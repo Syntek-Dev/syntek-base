@@ -34,9 +34,11 @@ COMMAND=$(printf '%s' "$INPUT" \
 
 printf '%s' "$COMMAND" | grep -qE 'gh pr (create|new)\b' || exit 0
 
-# Capture full output to a persistent log for post-mortem debugging.
+# Capture full output to a persistent log for post-mortem debugging, and send the
+# live copy to stderr: Claude Code shows only stderr for a PreToolUse hook that
+# exits 2, so a report on stdout reaches the model as "No stderr output".
 HOOK_LOG="/tmp/pre-pr-hook-$(date +%s).log"
-exec > >(tee "$HOOK_LOG") 2>&1
+exec > >(tee "$HOOK_LOG" >&2) 2>&1
 
 # ── 2  Paths and context ──────────────────────────────────────────────────────
 

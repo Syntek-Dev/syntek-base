@@ -169,17 +169,20 @@ than the same one in disguise.** An exclusion list drifts the safe way round: a 
 tomorrow is not named in it, so it runs, and if it should not have it fails loudly on its first
 pass. Three audits are named out — `cloc.sh` and `security.sh` because gates `[1/8]` and `[8/8]`
 already own them and running them twice reports one defect as two, `dependency-drift.sh` because
-it is a `copier update` helper that requires `--incoming DIR`. One integrity check is named out
-too: `shipped-artefacts.sh` asserts on a tree `copier copy` produced and exits `2` bare, so widening
-the second scope to the whole directory left the gate unable to pass at all. Everything else in
+it is a `copier update` helper that requires `--incoming DIR`. Three integrity checks are named
+out too, each because it exits `2` bare: `shipped-artefacts.sh` asserts on a tree `copier copy`
+produced, `register-index-routes.sh` takes generated-project roots (both run in
+`audit-template.yml`), and `template-integrity.sh` is the hook-leg dispatcher `lefthook.yml` calls
+with `--pre-commit` or `--pre-push`. Run bare, any of them leaves the gate unable to pass at all
+(the last two did, until 08/12/2026). Everything else in
 both directories runs, and **no count of either is written here** — the run prints its own, and
 a number copied into a document goes stale the next time a script is added.
 
 That leaves an exclusion list two silent failure modes — an entry matching no script, and an
 owner that has been deleted or has stopped invoking it — and `check-audits.sh` checks both
 before either loop runs, failing the gate rather than stepping over a scan nobody is running
-(`code/docs/GATE-REPORTING.md`). The integrity owner is a CI job rather than a lib check, so the
-guard opens `.github/workflows/audit-template.yml` and requires it to still name the script. <!-- doc-references: template-only -->
+(`code/docs/GATE-REPORTING.md`). An integrity owner is a CI workflow or `lefthook.yml` rather than
+a lib check, so the guard opens that file and requires it to still name the script. <!-- doc-references: template-only -->
 
 **A scope that ran nothing is a finding, not a pass.** A glob over a missing directory, or over
 one holding only excluded scripts, yields no iterations and no failures — reaching the verdict a

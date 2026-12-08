@@ -1636,6 +1636,10 @@ or story claims this entry.
 
 ## 23/11/2026 — the pre-PR hook calls two audits without the arguments they require
 
+✅ CLOSED 08/12/2026 — both named in `_INTEGRITY_SKIP` with their owners (`lefthook.yml`,
+`audit-template.yml`), on Sam's ruling of 08/12/2026. Record:
+"project-management/src/21-BUGS/BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026.md".
+
 **Type:** Active gap
 **Summary:** `.claude/hooks/lib/check-audits.sh` runs every integrity check in `.github/scripts/`
 as `bash "$script"` with no arguments (`:200`), excluding only the scripts named in

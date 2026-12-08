@@ -10,7 +10,7 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 | Column   | Items |
 | -------- | ----- |
 | Open     | 8     |
-| Fixed    | 5     |
+| Fixed    | 7     |
 | Verified | 3     |
 
 ## Open
@@ -30,6 +30,8 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 
 | ID                                                            | Title                                                                                                    | Status | File                                                                                                                                 |
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026       | the pre-PR hook runs two integrity checks without their required arguments, so every PR is blocked       | Fixed  | [BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026.md](BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026.md)             |
+| BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026                   | the pre-PR hook writes its blocked report to stdout, so Claude Code sees "No stderr output"              | Fixed  | [BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026.md](BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026.md)                                     |
 | BUG-RESTORE-RELATIVE-BACKUP-PATH-AFTER-DROP-15-11-2026        | `restore.sh` drops the database before discovering a relative backup path is wrong                       | Fixed  | [BUG-RESTORE-RELATIVE-BACKUP-PATH-AFTER-DROP-15-11-2026.md](BUG-RESTORE-RELATIVE-BACKUP-PATH-AFTER-DROP-15-11-2026.md)               |
 | BUG-TEST-RECORD-STORY-MAP-EMPTY-AFTER-COVERAGE-RUN-21-11-2026 | `story-map.json` reads `[]` after a coverage run, so a marked story's tests cannot be attributed         | Fixed  | [BUG-TEST-RECORD-STORY-MAP-EMPTY-AFTER-COVERAGE-RUN-21-11-2026.md](BUG-TEST-RECORD-STORY-MAP-EMPTY-AFTER-COVERAGE-RUN-21-11-2026.md) |
 | BUG-US009-MACHINE-SPEC-PROBE-ABORT-17-11-2026                 | `install.sh`'s host-profile probes abort the whole install when one probe fails                          | Fixed  | [BUG-US009-MACHINE-SPEC-PROBE-ABORT-17-11-2026.md](BUG-US009-MACHINE-SPEC-PROBE-ABORT-17-11-2026.md)                                 |
