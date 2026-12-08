@@ -1798,3 +1798,24 @@ Both records are `Fixed`, not `Verified`.
 generator against a fixture `--reports` directory holding an escaped pipe and RST markup, then
 format-checks and lints the result. Moving the heredoc into an importable module is the larger
 alternative, and it would make both defects unit-testable. No map or story claims this entry.
+
+## 08/12/2026 — dependency audits leave five surfaces unscanned, and the local cargo-deny is unpinned
+
+**Type:** Active gap
+**Summary:** The 08/12/2026 dependency sweep made all six legs of
+`code/src/scripts/dependencies/audit.sh` clean on `dev`, but its CI-parity pass found what no
+audit reads. (1) **Docker base images**: no image or OS-package CVE scan exists; images are
+pinned by tag, not digest (`python:3.14-slim` ×4, `postgres:18`, `valkey/valkey:8`,
+`nginx:mainline`), and the `apt-get install` packages in `Dockerfile.prod`/`.staging` are
+unpinned. (2) **GitHub Actions**: SHA-pinned, but nothing checks them for advisories or updates.
+(3) **maturin**: `code/src/rust/crates/nativecore/pyproject.toml` declares it, installed by
+`uv tool install`, in no lockfile. (4) **Mobile native dependencies**: CocoaPods and Gradle
+exist only after prebuild. (5) **Host binaries** (Opengrep, Playwright browsers, node, pnpm,
+uv): pinned, never scanned. Separately, local `audit.sh` runs whatever `cargo-deny` is on PATH
+(0.22.2 on this host) while CI pins 0.20.2 (`code/src/rust/.cargo-deny-version`), so a local
+Rust verdict is not guaranteed to match CI's; `claude.yml`'s per-PR security gate also has no
+Rust leg. The scheduled `audit-deps.yml` sweep audits `main` only, so it stays red (issue #14)
+until the fix reaches `main` through the promotion chain.
+**Blocked by / Action:** Nothing blocks it. Chart through `wayfinder` before cutting (house
+rule): an image-scan leg, an Actions update/advisory check, a cargo-deny version guard in
+`need_tool`, and a Rust leg in the per-PR gate. No map or story claims this entry.
