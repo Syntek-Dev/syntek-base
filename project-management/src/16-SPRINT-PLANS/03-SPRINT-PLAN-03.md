@@ -319,7 +319,7 @@ order is what revives US003's revision pass: the Gherkin scenario _"The citation
 against a recorded baseline, never as a bare pass"_, the QA task recording before/after finding
 counts, and `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` (superseded
 30/09/2026 by
-`../15-DECISIONS/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`, which
+`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`, which
 restates it unchanged but for the manual testing guide's path) are all written against a defect
 US004 will by then have removed, and the scenario is read as a plain pass. **That pass is not owed
 in SPRINT-02**, where US003 is worked under exactly the regime its scenario was written for; it is
@@ -383,10 +383,16 @@ constraint.
 
 Per-story implementation depth lives in `../17-STORY-PLANS/`, **not** here.
 
-| Story                  | Story plan (`../17-STORY-PLANS/`)                                  | Status    |
-| ---------------------- | ------------------------------------------------------------------ | --------- |
-| US004                  | `../17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` | Completed |
-| US003 — reserved carry | `../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md`           | Completed |
+| Story                  | Story plan (`../17-STORY-PLANS/`)                                  |
+| ---------------------- | ------------------------------------------------------------------ |
+| US004                  | `../17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` |
+| US003 — reserved carry | `../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md`           |
+
+<!-- STATUS COLUMN DROPPED 23/11/2026 under Sam's ruling on US012's manual-test row REMEDY-02: a plan
+     carries no status, so this table has no status cell (`CLAUDE.md` here -> "No status line, no
+     status cells"; `.claude/skills/completion/SKILL.md` -> Plans). `SPRINT-PLANS-BOARD.md` and
+     `../17-STORY-PLANS/STORY-PLANS-BOARD.md` show each plan under its parent's status. The mirror
+     notes below are history. -->
 
 <!-- RE-MIRRORED 22/11/2026 under Sam's ruling 3 on the US010 re-walk (manual-test row REMEDY-02):
      a sprint plan's Story Plans Status cell mirrors the STORY's status as
@@ -659,7 +665,7 @@ US003's other twelve rows being `N/A`.
 | `../15-DECISIONS/archive/ADR-US004-INSTANCE-ARTEFACT-CITER-TEST-02-09-2026.md`   | Check 2 reads the citing file's name, never `is_template_only()`. Superseded 30/09/2026 by `../15-DECISIONS/archive/ADR-US004-INSTANCE-ARTEFACT-CITER-TEST-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it unchanged but for the 18-TESTS template paths in its allowlist                                          |
 | `../15-DECISIONS/archive/ADR-US004-REGISTER-ROWS-MAY-BIND-A-CLASS-02-09-2026.md` | A `PROJECT-PATHS.md` row may name a class; `###` is three digits exactly. Superseded 30/09/2026 by `../15-DECISIONS/archive/ADR-US004-REGISTER-ROWS-MAY-BIND-A-CLASS-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it unchanged but for the two rows' paths, now under `18-TESTS/MANUAL/` and `18-TESTS/AUTOMATED/` |
 | `../15-DECISIONS/ADR-US001-INSTANCE-CITATION-UNVERIFIED-02-09-2026.md`           | The full-path citation form, and that no gate verifies a PM `src/` instance citation. **US004 makes the second half false**, which the ADR names as its own retirement condition                                                                                                                                       |
-| `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`    | A red `doc-references.sh` is read as a diff. **Still in force** — see below. Superseded 30/09/2026 by `../15-DECISIONS/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it unchanged but for the manual testing guide's path                                                     |
+| `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`    | A red `doc-references.sh` is read as a diff. **Still in force** — see below. Superseded 30/09/2026 by `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it unchanged but for the manual testing guide's path                                             |
 | `../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md`            | Prose doctrine is verified by human read-across; `doctrine-drift.sh` is a guard only                                                                                                                                                                                                                                   |
 
 <!-- UPDATED 30/09/2026: the first, second and fourth rows gain their successors, beside the three
@@ -680,10 +686,11 @@ Section 3 — is verified the way that ADR says, not because anything in the sto
 green** — a conjunction, and US004 **is** `S-06`. The second half will not hold when it lands,
 because correct forward references survive it: US006's to
 `code/src/scripts/_lib/posture-guard.sh`, in SPRINT-04, and US005's to
-`how-to/src/OUTBOUND-TIMEOUTS.md`, owned by an uncut slice. The ADR also calls for a **new record
+"how-to/src/OUTBOUND-TIMEOUTS.md", owned by an uncut slice. The ADR also calls for a **new record
 to supersede it** rather than being edited, and nobody has written one. The baseline discipline
 therefore stands for US004 itself — its run is read as a diff and never reported as a plain pass
 while a survivor stands, which is what `QA-PLAN-US004` AC-GAP-3 already requires.
+<!-- UPDATED 23/11/2026 (US014 P0b): path quoted, was backticked — a forward reference to the register uncut slice S-09 of MAP-RETRY-AND-IDEMPOTENCY creates; cleared a doc-references dangling-path finding. -->
 
 <!-- The table read, until 07/09/2026: ADR-US005-ONE-LAYER-DECIDES-TO-RETRY-04-09-2026 ("One
      layer decides; layers beneath make a single attempt; SDK retries clamped by default"),
@@ -714,10 +721,11 @@ apply throughout, from `code/docs/GATE-REPORTING.md`:
   scheduled **ahead** of this sprint in SPRINT-02, so if SPRINT-02 completed in full they have
   cleared before US004 is worked, and if US003 slipped here its three stand until it lands. Two
   classes this order cannot clear: US006's forward references to
-  `code/src/scripts/_lib/posture-guard.sh` and US005's to `how-to/src/OUTBOUND-TIMEOUTS.md`. The
+  `code/src/scripts/_lib/posture-guard.sh` and US005's to "how-to/src/OUTBOUND-TIMEOUTS.md". The
   set is **re-measured at implementation, never inherited from this list**, every survivor is
   named with its owner in `../18-TESTS/AUTOMATED/US004-TEST-STATUS.md`, and a bare pass is reported only if
   the run actually exits 0.
+  <!-- UPDATED 23/11/2026 (US014 P0b): path quoted, was backticked — a forward reference to the register uncut slice S-09 of MAP-RETRY-AND-IDEMPOTENCY creates; cleared a doc-references dangling-path finding. -->
 - **A baseline is only comparable against a run in the same git-index state** — and that
   dependence is the defect US004 removes, so it binds hardest before US004 lands.
   `../11-QA/PLANNING/QA-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` measured a **24-finding swing**

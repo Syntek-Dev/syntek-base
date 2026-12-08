@@ -65,6 +65,10 @@ allowBuilds:
 # patched pair:
 #   audit.ignore  →  2 low (2 ignored) | 4 moderate (4 ignored) | 3 high (3 ignored)   clean
 #   neither key   →  2 low | 4 moderate | 3 high                                     VULNERABLE
+# Re-proven 08/12/2026 after the third sweep added three, deleted one (withdrawn) and
+# narrowed two comments:
+#   audit.ignore  →  1 low (1 ignored) | 6 moderate (6 ignored) | 1 high (1 ignored)   clean
+#   neither key   →  1 low | 6 moderate | 1 high                                     VULNERABLE
 # Every entry now resolves, so the `(N ignored)` total equals the list length.
 #
 # Two @grpc/grpc-js entries — GHSA-5375-pq7m-f5r2 and GHSA-99f4-grh7-6pcq —
@@ -100,6 +104,9 @@ allowBuilds:
 # And GHSA-vfj7-8cjw-p6xm (braces <=3.0.3): GitHub WITHDREW the advisory on
 # 23/10/2026, so it matched nothing — braces is still 3.0.3 and unchanged. An ignore
 # for a withdrawn advisory is the same suppression waiting to re-arm.
+# GHSA-gcqx-w48m-w2h4 (deepmerge 4.2.0-4.3.1) was DELETED on 08/12/2026 on the same
+# ground: GitHub withdrew it on 16/11/2026, and `pnpm audit` read 5 ignored against 6
+# entries. deepmerge is still 4.3.1, under jest-config 30.
 #
 # Three more were DELETED on 09/11/2026 with Expo SDK 58, each because its named
 # trigger fired, and the patch went with its pair:
@@ -110,6 +117,11 @@ allowBuilds:
 #   query-string@7, so decode-uri-component is absent from the graph.
 # Proven by the report line: with all three gone the audit read 6 ignored and clean,
 # and with the key removed the same six, and only those, came back VULNERABLE.
+#
+# A cross-spawn override (">=7.1.1 <8", for GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh and
+# GHSA-w3gc-668g-rf8f) was added and REMOVED again on 08/12/2026, before it was pushed:
+# every consumer declares ^7.0.x, so a lockfile refresh alone reaches the patched 7.1.2,
+# and narrowest-first is a refresh. The lock, not a selector, now holds it.
 #
 # Every entry left below is LEFT VULNERABLE and says so. Were a patched-in-place
 # entry ever needed again, it would be a second kind — the code fixed, the line there
@@ -150,54 +162,94 @@ audit:
     # minimatch — NO FIX THIS GRAPH CAN CONSUME. Fixed only in >=11.0.1 (11.0.0 first
     # shipped 27/10/2026); the advisory range is a blanket <11.0.1, and every locked line
     # is already the newest of its major: 3.1.5 (legacy-v3), 8.0.7 (legacy-v8), 9.0.9
-    # (newest 9), 10.2.6 (newest 10; 10.2.5 also locked). 11 is a breaking rewrite, not a
+    # (newest 9), 10.2.6 (newest 10). 11 is a breaking rewrite, not a
     # floor: it drops makeRe, AST and MMRegExp, and `set` now holds Matcher objects where
     # glob 9/13's processor tests `instanceof RegExp` — glob itself took 11 only in its
-    # own 14.0.0 major. Every consumer declares ^3 / ^8 / ^9 / ^10 and none has a release
-    # on ^11 bar glob 14, so an override would cross a major for each one.
+    # own 14.0.0 major. Since 08/12/2026 root eslint (^10.16.0), @eslint/config-array
+    # 0.23.7 and @typescript-eslint/typescript-estree 8.74 are on ^11 and left this
+    # list by a refresh; every consumer still here declares ^3 / ^8 / ^9 / ^10 at its
+    # newest release, so an override would cross a major for each one.
     # What is actually exposed: the amplification is in firstPhasePreProcess(), run only
     # at optimizationLevel >= 2. 3.1.5 does not contain that code at all. eslint 9/10,
     # @eslint/config-array, @eslint/eslintrc, eslint-plugin-import/react,
     # @typescript-eslint/typescript-estree, @expo/fingerprint and test-exclude use the
-    # default level 1 and never reach it. glob 9.3.5 (test-exclude 6) and glob 13.0.6
+    # default level 1 and never reach it. glob 9.3.5 (test-exclude 6) and glob 13.0.7
     # (expo CLI/config/metro-config, jest 30) pass optimizationLevel: 2, on MOBILE
     # dev/build tooling, over glob patterns from repo config, never from a request.
     # The ROOT graph, which a web-only project has too, holds one more level-2 path (since
     # 09/11/2026): @usebruno/cli > @usebruno/requests > google-auth-library > gcp-metadata
     # 8.1.4 (exact gaxios 7.1.3) > rimraf 5.0.10 > glob 10.5.0 (optimizationLevel: 2) >
-    # minimatch 9.0.9. On paper that reaches the vulnerable function; in practice gaxios
-    # declares rimraf but its build never requires it, so the path is never loaded. Root
+    # minimatch 9.0.9, and a second parent, google-gax 5.0.8 (via
+    # @google-cloud/secret-manager 6.3.0). On paper that reaches the vulnerable function;
+    # in practice neither gaxios nor google-gax requires rimraf in its build, so the path
+    # is never loaded. Root
     # eslint 10 stays at level 1. Absent from every deployed artefact. Re-check when glob
     # ships a 13.x, 10.x or 9.x on minimatch ^11, when expo/jest-expo move to glob ^14,
-    # when gaxios drops rimraf or gcp-metadata leaves gaxios 7.1.3, or when minimatch
-    # backports the fix to 10.x / 9.x / 8.x.
+    # when gaxios and google-gax both drop rimraf, or when minimatch backports the
+    # fix to 10.x / 9.x / 8.x.
     - GHSA-g3hv-75wg-m249
-    # glob — NO FIX IN THE CONSUMERS' MAJOR. Affects 9.0.0-14.0.1, fixed only in
-    # >=14.0.2. 13.0.6 is the newest 13.x and every @expo/* consumer declares ^13.0.0,
-    # at the locked release and at latest alike (cli, config, config-plugins and
-    # metro-config 58.x; fingerprint 0.21), as do jest-config, jest-runtime
-    # and @jest/reporters 30 since 09/11/2026, so an override would cross a major.
-    # The flaw: traversal continues after an AbortSignal fires. Only @expo/cli's
-    # anyMatchAsync passes a signal (it aborts after the first match, in the
-    # TypeScript doctor check), so the cost is wasted local fs traversal over
-    # repo-defined patterns. The same line covers the jest 30 copies at 13.0.6 and
-    # test-exclude 6's at 9.3.5 (the `glob@<9` selector below): neither passes a
-    # signal, and no 9.x fix exists. It also covers glob 10.5.0 in the ROOT graph, which
-    # a web-only project has too: @usebruno/cli > @usebruno/requests >
-    # google-auth-library > gcp-metadata 8.1.4 (exact gaxios 7.1.3) > rimraf 5.0.10 >
-    # glob 10.5.0. gaxios declares rimraf but its
-    # build never requires it, so that copy is never loaded, let alone given a signal.
-    # Build-time / dev-only, absent from every deployed artefact. Re-check when
-    # @expo/* declares glob ^14, when gaxios drops rimraf or gcp-metadata leaves gaxios
-    # 7.1.3, or when a 13.x/10.x/9.x backport ships.
+    #
+    # Added 08/12/2026, on the same terms.
+    #
+    # minimatch — NO FIX THIS GRAPH CAN CONSUME. GHSA-c859-jr93-m5j4: escape() leaves a
+    # leading `!` / `#` live and loses `\\` under brace expansion. Affects >=7.4.0
+    # <=11.0.7, fixed only in 11.0.8; 8.0.7, 9.0.9 and 10.2.6 are each the newest of their
+    # major, with no backport. The eslint 10 and typescript-estree copies left with the
+    # refresh above. What is left declares ^8 / ^9 / ^10 at its newest release:
+    # @expo/fingerprint 0.21.9 (expo ^0.21.9; 0.22.0 is out of range and still ^10),
+    # glob 13.0.7, test-exclude 7.0.2 (babel-plugin-istanbul 8 ^7.0.1; 8.0.0 is still
+    # ^10), glob 10.5.0 (rimraf 5, test-exclude 7) and glob 9.3.5 (the `glob@<9`
+    # selector), and 11 drops makeRe while glob 9/10 test
+    # `instanceof RegExp` on mm.set. The function is unreachable here: glob only
+    # re-exports escape(), and no package in the graph and no repo code calls it; glob
+    # 13's default entry bundles its own minimatch besides, a copy `pnpm audit` cannot
+    # see. Dev/build tooling only,
+    # absent from every deployed artefact. Re-check when @expo/fingerprint, test-exclude
+    # or glob 13.x move to minimatch ^11, when expo/jest move to glob ^14, or when
+    # minimatch backports 11.0.8 to 10.x / 9.x / 8.x.
+    - GHSA-c859-jr93-m5j4
+    # glob — NO FIX IN THE CONSUMERS' MAJOR, for the 9.x and 10.x copies only. Affects
+    # 9.0.0-<13.0.7; the 13.x line was fixed by the 13.0.7 backport (06/11/2026) and
+    # the @expo/* and jest 30 copies took it by a refresh on 08/12/2026, so they no
+    # longer depend on this line. The flaw: traversal continues after an AbortSignal
+    # fires. What remains is test-exclude 6's 9.3.5 (the `glob@<9` selector below),
+    # which passes no signal, with no 9.x fix, and glob 10.5.0 under test-exclude 7.0.2
+    # (mobile jest 30 > @jest/transform > babel-plugin-istanbul 8), which passes none
+    # either. It also covers glob 10.5.0 in the ROOT graph, which a web-only project has
+    # too: @usebruno/cli > @usebruno/requests > google-auth-library > gcp-metadata 8.1.4
+    # (exact gaxios 7.1.3) > rimraf 5.0.10 > glob 10.5.0, and google-gax 5.0.8 as
+    # rimraf's second parent. Neither gaxios nor google-gax requires rimraf in its
+    # build, so that copy is never loaded, let alone given a signal. Build-time /
+    # dev-only, absent from every deployed artefact. Re-check when test-exclude 6 and 7
+    # (babel-plugin-istanbul) leave glob <13.0.7, when gaxios and google-gax both drop
+    # rimraf, or when a 10.x/9.x backport ships.
     - GHSA-3g3m-2fjr-6pw4
-    # deepmerge — NO PATCHED RELEASE EXISTS. Affects 4.2.0-4.3.1, and 4.3.1 is
-    # latest (unchanged since 03/2023). Sole consumer since 09/11/2026: jest-config@30
-    # (^4.3.1); the @expo/config path left with SDK 58. It merges only repo-authored
-    # jest config, never a request body, so an attacker-shaped source object needs write
-    # access to the repo. Dev-only (jest), absent from every deployed artefact and from
-    # a web-only project. Delete when deepmerge >4.3.1 ships or a jest without it is in.
-    - GHSA-gcqx-w48m-w2h4
+    # glob — NO FIX IN ANY CONSUMER'S MAJOR, AND THE FLAWED CODE IS NOT IN THE LOCKED
+    # LINES. GHSA-c6wh-w8c3-cv3g: a blanket <=14.0.5, fixed only in 14.0.6. Locked:
+    # 9.3.5 (test-exclude 6, via `glob@<9`), 10.5.0 (test-exclude 7; rimraf 5 in the
+    # ROOT graph) and 13.0.7 (@expo/cli and @expo/fingerprint ^13.0.0; jest 30
+    # ^13.0.6), each the newest of its major. The flaw is in the root-anchored absolute
+    # `ignore` glob 14.0.0 introduced (Ignore pastes `root` into a glob string and
+    # brace-expands it); 9/10/13 never anchor `ignore` at `root`, so there is no rule to
+    # bypass. Measured 08/12/2026: the advisory's repro behaves the same on 9.3.5,
+    # 10.5.0, 13.0.6 and 13.0.7 with a brace-free root. No consumer passes `root`, and
+    # every ignore list is a literal in the consumer's own dist. Crossing to 14 is not
+    # available: test-exclude 6 does promisify(require('glob')), which throws on glob 10
+    # and later. Dev/build-only, absent from every deployed artefact. Re-check when
+    # @expo/* and jest declare glob ^14, when test-exclude or rimraf leave glob <14, or
+    # if a consumer starts passing `root`. Delete when no locked glob is <=14.0.5.
+    - GHSA-c6wh-w8c3-cv3g
+    # glob — NO FIX IN THE CONSUMERS' MAJOR. GHSA-qxr8-q827-836c: affects 13.0.5-14.0.5,
+    # fixed only in 14.0.6; 13.0.7 is the newest 13.x and still inside it, and every
+    # 13.x consumer (@expo/cli and @expo/fingerprint ^13.0.0; jest 30 ^13.0.6) would
+    # cross a major to reach 14. The flaw: Ignore omits the braceExpandMax the pattern
+    # path sets, and 13.x has it too — glob 13.0.7 passes braceExpandMax 10_000 on the
+    # pattern path, while Ignore falls back to brace-expansion's 100_000 (measured
+    # 08/12/2026: `{a,b}` x15 gives 10000 globParts as a pattern, 32768 as an ignore).
+    # It needs an attacker-shaped ignore pattern, and every ignore a 13.x consumer
+    # passes is a literal in its own dist; jest 30 passes none. Mobile dev/build tooling, absent from every deployed artefact. Re-check when
+    # @expo/* and jest declare glob ^14, or when a 13.x release carries the fix.
+    - GHSA-qxr8-q827-836c
 # Each entry names a version this lockfile actually resolves to. One that matches
 # nothing exempts nothing, so it is deleted with the bump that stranded it
 # (02/11/2026: nine such, from the 14/10/2026 floors). Empty since 11/11/2026: the
@@ -317,11 +369,16 @@ overrides:
   glob@<9: ^9.3.5
   glob@>=10.0.0 <10.5.0: ^10.5.0
   glob@>=11.0.0 <11.1.0: ^11.1.0
-  # ws — GHSA-96hv-2xvq-fx4p, fixed 7.5.11 and 8.21.0. The old ">=8.21.0" floor sent
-  # react-native, metro, @react-native/dev-middleware and react-devtools-core (^7) to
-  # 8, when their own line carries the fix.
-  ws@>=7.0.0 <7.5.11: ^7.5.11
-  ws@>=8.0.0 <8.21.0: ^8.21.0
+  # ws — GHSA-96hv-2xvq-fx4p (fixed 7.5.11 / 8.21.0) and GHSA-37g9-w4hg-h9qr (high,
+  # unbounded auto-pong memory exhaustion; fixed 7.5.14 / 8.23.0, re-floored 08/12/2026).
+  # Split per major: the old ">=8.21.0" floor sent react-native, metro,
+  # @react-native/dev-middleware and react-devtools-core (^7) to 8, when their own line
+  # carries the fix. The 7.x selector restates what a refresh within ^7.5.10 takes; the
+  # 8.x one is load-bearing, because @usebruno/requests pins ws EXACTLY at 8.21.3
+  # (0.22.0 and 0.23.0 alike), so no in-range refresh moves it. Bounded by the 8.x
+  # major. Re-check when @usebruno/requests pins ws >=8.23.0.
+  ws@>=7.0.0 <7.5.14: ^7.5.14
+  ws@>=8.0.0 <8.23.0: ^8.23.0
   # brace-expansion is split per major, one fix per line (1.1.21, 2.1.7, 5.0.12 all
   # shipped 14/09/2026). The blanket ">=5.0.9 <6" it replaces forced minimatch 3
   # (^1.1.7) and minimatch 8 (^2.0.1) onto v5 — and v5's CommonJS build exports

@@ -10,15 +10,15 @@ One row per story in `02-STORIES/` and `02-STORIES/archive/`, filed under its st
 | Column            | Items |
 | ----------------- | ----- |
 | Open              | 0     |
-| Pending           | 2     |
+| Pending           | 0     |
 | In Progress       | 0     |
-| In Review         | 0     |
+| In Review         | 3     |
 | Accepted          | 0     |
 | Customer Review   | 0     |
 | Customer Accepted | 0     |
 | Rejected          | 0     |
 | Customer Rejected | 0     |
-| Blocked           | 1     |
+| Blocked           | 0     |
 | Completed         | 10    |
 | Closed            | 1     |
 
@@ -28,10 +28,7 @@ _None._
 
 ## Pending
 
-| ID    | Title                                                                                                                      | Status  | File                 |
-| ----- | -------------------------------------------------------------------------------------------------------------------------- | ------- | -------------------- |
-| US012 | A seeded file that never lands is reported, and the gate's header claim becomes true                                       | Pending | [US012.md](US012.md) |
-| US013 | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Pending | [US013.md](US013.md) |
+_None._
 
 ## In Progress
 
@@ -39,7 +36,11 @@ _None._
 
 ## In Review
 
-_None._
+| ID    | Title                                                                                                                      | Status    | File                 |
+| ----- | -------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------- |
+| US012 | A seeded file that never lands is reported, and the gate's header claim becomes true                                       | In Review | [US012.md](US012.md) |
+| US013 | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | In Review | [US013.md](US013.md) |
+| US014 | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | In Review | [US014.md](US014.md) |
 
 ## Accepted
 
@@ -63,9 +64,7 @@ _None._
 
 ## Blocked
 
-| ID    | Title                                                                                        | Status  | File                 |
-| ----- | -------------------------------------------------------------------------------------------- | ------- | -------------------- |
-| US014 | Structured JSON logging with a `request_id` on every entry, queried by Compose service label | Blocked | [US014.md](US014.md) |
+_None._
 
 ## Completed
 

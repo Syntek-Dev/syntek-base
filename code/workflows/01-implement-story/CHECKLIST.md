@@ -25,8 +25,10 @@ model: opus
 
 ## Execution Checklist
 
-- [ ] Story moved `Pending` → `In Progress` (and its sprint `Planned` → `In Progress` with its first story) by the `completion` skill, with a _Status history_ row · _opus_
 - [ ] Architectural plan saved to `project-management/src/17-STORY-PLANS/` · _opus_
+- [ ] The manual guide's pre-edit _Recorded during the build_ slots filled before the first source edit · _opus_
+- [ ] Then, still before the first source edit: story moved `Pending` → `In Progress` (and its sprint `Planned` → `In Progress` with its first story) by the `completion` skill, with a _Status history_ row; needs neither a board nor credentials · _opus_
+- [ ] Documentation-only story: Steps 2 to 8 (3a and 7M included) marked N/A, not skipped silently; the test, model, endpoint and frontend items below read N/A too · _opus_
 - [ ] Failing tests written before implementation · _opus_
 - [ ] The story's manual guide (`project-management/src/18-TESTS/MANUAL/US###-MANUAL-TESTING.md`) in `test-writer`'s brief, every row triaged in its handoff · _opus_
 - [ ] Models and migration created and applied · _opus_
@@ -65,7 +67,9 @@ confirms they exist before the PR. The record formats, templates, and destinatio
 - [ ] No spec left with a `PLANNING/` artefact but no `IMPLEMENTATION/` record · _opus_
 - [ ] Findings record written to `project-management/src/20-FINDINGS/` (even if nothing was found) · _opus_
 - [ ] `/GAPS.md` and `/DEFERRED.md` updated from those findings · _opus_
-- [ ] Touched `CONTEXT.md`/`CLAUDE.md` complete and the code-review-graph refreshed — hard gate before commit (`.claude/CLAUDE.md` Section 6) · _opus_
+- [ ] Touched `CONTEXT.md`/`CLAUDE.md` complete and the code-review-graph refreshed (graphify's
+      code layer alongside, advisory; its doc layer is the developer's `/graphify --update`) —
+      hard gate before commit (`.claude/CLAUDE.md` Section 6) · _opus_
 
 ### Owned by this layer
 
