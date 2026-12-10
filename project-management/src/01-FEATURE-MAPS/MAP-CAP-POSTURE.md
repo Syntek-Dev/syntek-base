@@ -133,33 +133,33 @@ finding is what a later grilling node opens with. N-009–N-021 and N-023 were s
 N-022 by its tracer spike, and the two build nodes N-024/N-025 by being specified onto S-07 —
 never performed — across the 01/09/2026 resolve sessions.
 
-| Node  | Decision                                                        | Type     | Settled    | Became                   |
-| ----- | --------------------------------------------------------------- | -------- | ---------- | ------------------------ |
-| N-001 | What sessions and auth counters actually do under cache loss    | research | 01/09/2026 | finding → N-011, N-013   |
-| N-002 | The SSE/presence design's real delivery semantics               | research | 01/09/2026 | finding → N-016          |
-| N-003 | The external stores' stated outage postures                     | research | 01/09/2026 | finding → N-017          |
-| N-004 | Cache-coherence doctrine and any promised staleness bound       | research | 01/09/2026 | finding → N-019          |
-| N-005 | Every limiter family's store and verified fail mode             | research | 01/09/2026 | finding → N-010, N-011   |
-| N-006 | Every replica-doctrine site, exact wording, and the phantom ADR | research | 01/09/2026 | finding → N-014, N-015   |
-| N-007 | The degraded contract's consumers and its promise's real scope  | research | 01/09/2026 | finding → N-012          |
-| N-008 | The best-ground halves and their (missing) owners               | research | 01/09/2026 | finding → N-018          |
-| N-009 | The owning artefact and how CAP is introduced                   | grilling | 01/09/2026 | decision → S-01, S-04    |
-| N-010 | One fail mode per limiter family                                | grilling | 01/09/2026 | decision → S-02          |
-| N-011 | The security-counter durability class                           | grilling | 01/09/2026 | decision → S-02          |
-| N-012 | The degraded contract                                           | grilling | 01/09/2026 | decision → S-03          |
-| N-014 | Replica doctrine unification                                    | grilling | 01/09/2026 | decision → S-03, S-04    |
-| N-015 | Trigger concreteness                                            | grilling | 01/09/2026 | decision → S-04          |
-| N-013 | The posture register's shape                                    | grilling | 01/09/2026 | decision → S-01          |
-| N-016 | The SSE delivery contract                                       | grilling | 01/09/2026 | decision → S-05          |
-| N-017 | External-surface postures                                       | grilling | 01/09/2026 | decision → S-05, GAPS.md |
-| N-018 | The best-ground statement                                       | grilling | 01/09/2026 | decision → S-06          |
-| N-020 | The phantom-ADR citation policy                                 | grilling | 01/09/2026 | decision → S-07          |
-| N-023 | The gate's name, scope, failure mode and registration           | grilling | 01/09/2026 | decision → S-07          |
-| N-024 | The unconditional repair sweep                                  | build    | 01/09/2026 | specified → S-07         |
-| N-025 | The mandated live fixes                                         | build    | 01/09/2026 | specified → S-07         |
-| N-019 | The page-cache staleness bound                                  | grilling | 01/09/2026 | decision → S-06          |
-| N-021 | Phase-2 doctrine sufficiency                                    | grilling | 01/09/2026 | decision → S-01          |
-| N-022 | Which posture rules are mechanically checkable                  | tracer   | 01/09/2026 | finding → N-023          |
+| Node  | Decision                                                        | Type     | Settled    | Became                                                                          |
+| ----- | --------------------------------------------------------------- | -------- | ---------- | ------------------------------------------------------------------------------- |
+| N-001 | What sessions and auth counters actually do under cache loss    | research | 01/09/2026 | finding → N-011, N-013                                                          |
+| N-002 | The SSE/presence design's real delivery semantics               | research | 01/09/2026 | finding → N-016                                                                 |
+| N-003 | The external stores' stated outage postures                     | research | 01/09/2026 | finding → N-017                                                                 |
+| N-004 | Cache-coherence doctrine and any promised staleness bound       | research | 01/09/2026 | finding → N-019                                                                 |
+| N-005 | Every limiter family's store and verified fail mode             | research | 01/09/2026 | finding → N-010, N-011                                                          |
+| N-006 | Every replica-doctrine site, exact wording, and the phantom ADR | research | 01/09/2026 | finding → N-014, N-015                                                          |
+| N-007 | The degraded contract's consumers and its promise's real scope  | research | 01/09/2026 | finding → N-012                                                                 |
+| N-008 | The best-ground halves and their (missing) owners               | research | 01/09/2026 | finding → N-018                                                                 |
+| N-009 | The owning artefact and how CAP is introduced                   | grilling | 01/09/2026 | decision → S-01, S-04                                                           |
+| N-010 | One fail mode per limiter family                                | grilling | 01/09/2026 | decision → S-02                                                                 |
+| N-011 | The security-counter durability class                           | grilling | 01/09/2026 | decision → S-02                                                                 |
+| N-012 | The degraded contract                                           | grilling | 01/09/2026 | decision → S-03                                                                 |
+| N-014 | Replica doctrine unification                                    | grilling | 01/09/2026 | decision → S-03, S-04                                                           |
+| N-015 | Trigger concreteness                                            | grilling | 01/09/2026 | decision → S-04                                                                 |
+| N-013 | The posture register's shape                                    | grilling | 01/09/2026 | decision → S-01                                                                 |
+| N-016 | The SSE delivery contract                                       | grilling | 01/09/2026 | decision → S-05                                                                 |
+| N-017 | External-surface postures                                       | grilling | 01/09/2026 | decision → S-05, GAPS.md (entry claimed 10/12/2026 by MAP-REPLIT-SURFACE N-016) |
+| N-018 | The best-ground statement                                       | grilling | 01/09/2026 | decision → S-06                                                                 |
+| N-020 | The phantom-ADR citation policy                                 | grilling | 01/09/2026 | decision → S-07                                                                 |
+| N-023 | The gate's name, scope, failure mode and registration           | grilling | 01/09/2026 | decision → S-07                                                                 |
+| N-024 | The unconditional repair sweep                                  | build    | 01/09/2026 | specified → S-07                                                                |
+| N-025 | The mandated live fixes                                         | build    | 01/09/2026 | specified → S-07                                                                |
+| N-019 | The page-cache staleness bound                                  | grilling | 01/09/2026 | decision → S-06                                                                 |
+| N-021 | Phase-2 doctrine sufficiency                                    | grilling | 01/09/2026 | decision → S-01                                                                 |
+| N-022 | Which posture rules are mechanically checkable                  | tracer   | 01/09/2026 | finding → N-023                                                                 |
 
 **N-001 — sessions and auth counters.** `SESSION_ENGINE` is set nowhere
 (`config/settings/base.py:159-162` holds only cookie flags), so the working tree runs Django's

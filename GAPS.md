@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 24/11/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 10/12/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -321,28 +321,6 @@ same aggregated tracking issue the existing legs use.
 
 ---
 
-## 01/09/2026 — staging and production have no mail backend, so mail is silently discarded
-
-**Type:** Active gap (blocker — a decision with no story behind it)
-**Summary:** `MAILERS` is defined in `code/src/django/config/settings/dev.py:22-29` (console)
-and `test.py:24-27` (locmem) only. `base.py`, `staging.py` and `production.py` define neither
-`MAILERS` nor any `EMAIL_*` setting, so both deployed environments fall through to Django's
-default SMTP backend against `localhost:25` — unconfigured, undocumented, and failing or
-discarding every send with no signal. Django 6.1 deprecates the whole `EMAIL_*` family
-(`RemovedInDjango70Warning`) and the two forms are mutually exclusive, so the fix is a
-`MAILERS` entry, never an `EMAIL_BACKEND` one. Measured 01/09/2026 from
-`MAP-CAP-POSTURE.md` N-017; the map states the posture and deliberately does not fix it, because
-the posture is `development` (nothing deployed — `how-to/src/DEPLOYMENT-POSTURE.md`) and
-choosing a relay is a real decision, not a doc repair.
-**Blocked by / Action:** Nothing blocks it. A story picks the staging and production relay
-(provider, credentials as environment variables, connection and read timeouts) and adds the
-`MAILERS` entry to both settings modules. `code/docs/NOTIFICATIONS.md` is still
-declared-not-wired, so this lands with the notification surface rather than ahead of it —
-but the silent fall-through is a defect in its own right and should not wait for a
-notification feature to be scheduled.
-
----
-
 ## 09/09/2026 — the staging/production security-settings block ships twice and has already drifted
 
 **Type:** Active gap
@@ -611,24 +589,6 @@ count of one would be a decision made on nothing.
 HA inside the sized envelope**. The posture then lands as a row in the dependency-posture
 register MAP-CAP-POSTURE `S-01` creates. No map claims this entry, because a claim would remove
 it before the trigger fires.
-
----
-
-## 02/11/2026 — shipped prose outside the three RC-5 files still names ClickUp as if every project had it
-
-**Type:** Active gap
-**Summary:** US007's re-cut (RC-5) marked every ClickUp **order** clickup-only in the two PR and
-release `STEPS.md` files and the story-plan template, which is all it was scoped to. Its closeout
-found the same assumption in prose it did not touch. The README seed's _ClickUp story sync_ section
-opens "Until the site is deployed, scrum boards are tracked in ClickUp" with no clickup-only
-marking (`.copier/README.md:600-603`). <!-- doc-references: template-only -->
-`.claude/skills/wayfinder/SKILL.md` (`:30-31`, `:241`, `:275`, `:303`) and
-`.claude/skills/scale-planning/SKILL.md:176` say stories sync through the `clickup-sync`
-workflow. Those six lines describe rather than order a step, but a project generated with
-`INCLUDE_CLICKUP: false` holds neither the workflow nor the scripts (`copier.yml:308-312`). <!-- doc-references: template-only -->
-Findings F-003 and F-004 in "project-management/src/20-FINDINGS/archive/FINDING-US007-STATUS-VOCABULARY-ONE-OWNER-02-11-2026.md".
-**Blocked by / Action:** Nothing blocks it. A docs pass marks each site clickup-only, or rewords it
-to hold without ClickUp, in one change. No map or story claims this entry.
 
 ---
 
