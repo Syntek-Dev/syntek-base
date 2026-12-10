@@ -1,6 +1,6 @@
 # SPRINT-07
 
-**Last Updated**: 22/11/2026 **Version**: 0.1.0 **Maintained By**: <%ORG_NAME%>
+**Last Updated**: 10/12/2026 **Version**: 0.1.0 **Maintained By**: <%ORG_NAME%>
 **Language**: British English (en_GB)
 
 ---
@@ -38,7 +38,7 @@ and a summary written for someone who has not opened it — while the `.copier/`
      is SPRINT-06's, `S-03`'s gate is uncut, and a goal reaching into either would re-merge halves
      the split exists to keep apart. -->
 
-**Status:** In Progress — US012 started 22/11/2026, its first story
+**Status:** Done — US012 Accepted 10/12/2026 (PR #46 to `staging`); US011 Closed, absorbed into US010; nothing carried over
 
 <!-- The sprint status vocabulary and its transitions are owned by
      `.claude/skills/completion/SKILL.md` -> The status vocabulary. Not restated here. -->
@@ -213,7 +213,7 @@ Notes.
 
 | ID      | Title                                                                                                    | MoSCoW      | SP  |
 | ------- | -------------------------------------------------------------------------------------------------------- | ----------- | --- |
-| US012   | A seeded file that never lands is reported, and the gate's header claim becomes true                     | Must Have   | 2   |
+| US012 ✓ | A seeded file that never lands is reported, and the gate's header claim becomes true                     | Must Have   | 2   |
 | US011 ✓ | The four indexes that shipped blank get a row per instance, and each register stops claiming it is empty | Should Have | 8   |
 
 **Total:** 10 SP — **2 committed, 8 stretch.** Rows listed in build order. The `Must` tier this
@@ -1020,6 +1020,10 @@ name the close paragraph cited before the plan existed, now cited by its full pa
 figure was not re-run, because SPRINT-06's record is amended in the same pass, for the reason given
 above.
 
+**GDPR and security gaps from review — recorded 10/12/2026, at US012's Accepted transition.** None.
+US012's GDPR and Security flags read N/A, and `19-REVIEWS/REVIEW-US012-SEED-PRESENCE-GATE.md`
+raises no security finding.
+
 ---
 
 ## Acceptance Criteria
@@ -1116,24 +1120,24 @@ blank, with no syntek-base literal in any of them and no leak reported by
      on 30/09/2026, which is when it closed for each; US012's plan read Reviewed from 21/09/2026
      and US011's from 27/09/2026. No row below moves with the sign-off. -->
 
-- [ ] US012 — `bash .github/scripts/shipped-artefacts.sh --self-test <generated-tree>` exits 0 as
+- [x] US012 — `bash .github/scripts/shipped-artefacts.sh --self-test <generated-tree>` exits 0 as
       `.github/workflows/audit-template.yml` runs it, in CI's `[3/4]` job on the pushed story
       branch and never against a tree made with a raw `uvx copier copy`, with the seeded-deletion
       probe among its probes seeing exactly one finding and the success line counting **6 probes**
       where it counted 5
-- [ ] US012 — the probe is shown **red before it is green**: committed and pushed without the loop,
+- [x] US012 — the probe is shown **red before it is green**: committed and pushed without the loop,
       on a tree in which every seed is present, its own line reports zero findings while the other
       five probes pass. **The probe line is the evidence, never the exit code alone** — a tree
       lacking the seed aborts the probe's `mv` with the same exit 1 and no probe line. Both run IDs
       are recorded in the story's test-status record
-- [ ] US012 — the existing seed cases still pass unchanged: the clean baseline, which now asserts
+- [x] US012 — the existing seed cases still pass unchanged: the clean baseline, which now asserts
       every seeded file landed, and check 3's map-leak probe beside the seeded
       `MAP-SCALE-PLANNING.md`, which must still see exactly one finding
-- [ ] US012 — the probe's substring runs from the moved path into the seed's own wording, shown by
+- [x] US012 — the probe's substring runs from the moved path into the seed's own wording, shown by
       a string test against the named-file message; the **negative** half — no `!` negation advice
       in the finding or the closing guidance beneath it — is read at review and recorded as read,
       never as asserted
-- [ ] US012 — a ShellCheck result over `.github/scripts/shipped-artefacts.sh` is recorded as clean,
+- [x] US012 — a ShellCheck result over `.github/scripts/shipped-artefacts.sh` is recorded as clean,
       as findings, or as not run with its reason, and **never as a `lint.sh` pass**
 
 - [ ] US011 — the `[3/4] Template Generation` job generates a project on every render path the
@@ -1271,14 +1275,14 @@ All tasks below are sprint-level rollups. Detailed task lists live in the story 
 
 | Story | Task                                                                                                                                          | Done |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---- |
-| US012 | Add a third loop to check 4, beside the `NAMED_SHIPPED` loop, asserting every entry of `"${SEEDED[@]}"` landed — never `"${SEEDED}"`          | [ ]  |
-| US012 | Give its finding the seed's repair — the path, then that it was seeded and did not land, then its `mv .copier/...` line — and no `!` negation | [ ]  |
-| US012 | Stop the closing guidance printed beneath the findings sending a seed finding to the `copier.yml` allowlist                                   | [ ]  |
-| US012 | Add the `--self-test` probe after the check-4 probe, moving the **last** entry of `SEEDED` by index expression — never a literal path         | [ ]  |
-| US012 | Leave `SEEDED` itself alone — growing it is US010's, and the loop must pass on one entry or eight                                             | [ ]  |
-| US012 | Rewrite the header contract — numbered list, too-tight and self-test paragraphs, exit-code lines, `--help`, the comments above `SEEDED`       | [ ]  |
-| US012 | Leave the "What it CANNOT check" paragraph unchanged — presence is asserted, content is not                                                   | [ ]  |
-| US012 | **Verify, do not re-cut** the `S-02` row on `MAP-SCRIPT-GUARDS.md`, and hand its `Register claimed` row to `22-implementation-documentation`  | [ ]  |
+| US012 | Add a third loop to check 4, beside the `NAMED_SHIPPED` loop, asserting every entry of `"${SEEDED[@]}"` landed — never `"${SEEDED}"`          | [x]  |
+| US012 | Give its finding the seed's repair — the path, then that it was seeded and did not land, then its `mv .copier/...` line — and no `!` negation | [x]  |
+| US012 | Stop the closing guidance printed beneath the findings sending a seed finding to the `copier.yml` allowlist                                   | [x]  |
+| US012 | Add the `--self-test` probe after the check-4 probe, moving the **last** entry of `SEEDED` by index expression — never a literal path         | [x]  |
+| US012 | Leave `SEEDED` itself alone — growing it is US010's, and the loop must pass on one entry or eight                                             | [x]  |
+| US012 | Rewrite the header contract — numbered list, too-tight and self-test paragraphs, exit-code lines, `--help`, the comments above `SEEDED`       | [x]  |
+| US012 | Leave the "What it CANNOT check" paragraph unchanged — presence is asserted, content is not                                                   | [x]  |
+| US012 | **Verify, do not re-cut** the `S-02` row on `MAP-SCRIPT-GUARDS.md`, and hand its `Register claimed` row to `22-implementation-documentation`  | [x]  |
 
 ### Measurement and Backfill Tasks
 
@@ -1355,15 +1359,15 @@ All tasks below are sprint-level rollups. Detailed task lists live in the story 
      copy` is what `.claude/CLAUDE.md` Section 6 bans; a hand-built fixture is lawful for iterating
      and indicative only (QA-PLAN-US012 AC-GAP-4). -->
 
-- [ ] US012 — commit the probe alone and push; record the `[3/4]` run's ID and the probe's own
+- [x] US012 — commit the probe alone and push; record the `[3/4]` run's ID and the probe's own
       zero-finding line as the red run, on a tree with every seed present
-- [ ] US012 — commit the loop and push; record the green run's ID and its **6 probes** success
+- [x] US012 — commit the loop and push; record the green run's ID and its **6 probes** success
       line, and confirm from the same run that the full check over both generated trees exits 0
-- [ ] US012 — confirm by a bash string test, which needs no tree, that the probe's substring does
+- [x] US012 — confirm by a bash string test, which needs no tree, that the probe's substring does
       not match the named-file message for the same path
-- [ ] US012 — read the seed finding and the closing guidance printed beneath it, and record that
+- [x] US012 — read the seed finding and the closing guidance printed beneath it, and record that
       neither advises a `!` negation or an allowlist edit
-- [ ] US012 — run ShellCheck by hand over the edited script and record the result, or record that
+- [x] US012 — run ShellCheck by hand over the edited script and record the result, or record that
       it was not run and why
 - [ ] US011 — **N/A — superseded**: the generated-tree grep for the four registers' literals is
       US010's one step over all seven index files, on every render path the template offers
@@ -1400,7 +1404,7 @@ All tasks below are sprint-level rollups. Detailed task lists live in the story 
 - [ ] US011 — the re-measured population recorded beside the cut-time figure of 43, with its date,
       so the drift between cutting and building is visible
 - [ ] US011 — a tester other than the author has signed the walk-through off
-- [ ] US012 — its manual testing guide walked at `22-implementation-documentation`, every row
+- [x] US012 — its manual testing guide walked at `22-implementation-documentation`, every row
       marked, and signed off. The guide is authored at
       `17-story-plans` Step 7.2 from the specs although the QA flag names the unit type alone
       (settled 03/10/2026, 16-sprint-plans grilling round 9 Q21); the finding-wording read above is
@@ -1621,7 +1625,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
       **N/A — dropped**, and the union narrows to US012's table, a member having left
 - [ ] No outstanding TODO or FIXME comments introduced in this sprint
 - [ ] All changes merged to `main` (or the active release branch)
-- [ ] Sprint `**Status:**` set to `Done`
+- [x] Sprint `**Status:**` set to `Done`
 - [ ] GDPR gaps identified during the sprint documented here — **N/A**, the GDPR flag reads `N/A`
 - [ ] Retrospective notes captured (optional — link or inline)
 

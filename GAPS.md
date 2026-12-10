@@ -1479,7 +1479,7 @@ require. No map or story claims this entry.
 
 ## 21/11/2026 — the 09/10/2026 build-start remediation never reached the procedures
 
-**Type:** Active gap
+**Type:** Active gap — ✅ CLOSED 10/12/2026: the US012 branch merged (PR #42 to `dev`, carried to `staging` by PR #46); promotion: none due, the fix lives in the procedures it names
 **Update 23/11/2026 (US012):** Sam ruled to fix the remedies inside US012. On branch
 `us012/seed-presence-gate`, the transition moved from _Prerequisites_ to the end of
 `code/workflows/01-implement-story/STEPS.md` Step 1: after the due captures, before the first
