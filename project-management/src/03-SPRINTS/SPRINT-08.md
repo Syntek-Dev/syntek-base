@@ -1,6 +1,6 @@
 # SPRINT-08
 
-**Last Updated**: 17/11/2026 **Version**: 0.2.0 **Maintained By**: <%ORG_NAME%>
+**Last Updated**: 23/11/2026 **Version**: 0.2.0 **Maintained By**: <%ORG_NAME%>
 **Language**: British English (en_GB)
 
 ---
@@ -24,12 +24,14 @@ is honest and every log line carries a request_id.
      CONFIRMED 01/11/2026 on US014's admission: the goal reads true of both members as written
      and is not rewritten (03-sprint-planning grilling round 1, Settled — Goal). -->
 
-**Status:** Planned
+**Status:** In Progress — US013 started 23/11/2026, its first story
 
 <!-- The sprint status vocabulary and its transitions are owned by
      `.claude/skills/completion/SKILL.md` -> The status vocabulary. Not restated here. -->
 
-**Timeline:** TBD · **Capacity:** **11 SP Must = 11 / 11 SP** — at capacity, the fill trigger,
+**Timeline:** TBD · **Capacity:** **16 SP Must = 16 / 11 SP** — **3 over the 13 SP grace, approved
+by <%DEVELOPER_NAME%> 23/11/2026** when US013 widened at build (3 → 8 SP, graphify beside
+code-review-graph). It read 11 SP Must = 11 / 11 SP — at capacity, the fill trigger — until then;
 two members, all-`Must`. US014 took the 8 SP `project-management/src/02-STORIES/CUT-PLAN.md` P8
 reserved, admitted 01/11/2026. The record is **full**, and its sprint plan and both story plans
 are **owed** once every member has cleared the specify tier. See Notes.
@@ -125,10 +127,10 @@ are **owed** once every member has cleared the specify tier. See Notes.
 
 | ID    | Title                                                                                                                      | MoSCoW    | SP  |
 | ----- | -------------------------------------------------------------------------------------------------------------------------- | --------- | --- |
-| US013 | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Must Have | 3   |
+| US013 | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Must Have | 8   |
 | US014 | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | Must Have | 8   |
 
-**Total:** 11 SP — all committed, no stretch tier. Two members, in build order US013 then US014.
+**Total:** 16 SP — all committed, no stretch tier; 3 over grace, approved 23/11/2026 (11 SP until US013 widened). Two members, in build order US013 then US014.
 
 <!-- US013 admitted 31/10/2026 at 03-sprint-planning, cut the same day from
      project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md slice `S-01` (nodes N-001, N-012
@@ -158,7 +160,7 @@ are **owed** once every member has cleared the specify tier. See Notes.
   US014, which is also P8's order.
 - **Neither US013 nor US014 blocks on US004**, for the reason SPRINT-04 to SPRINT-07 each record for their
   own members: the citation gate's baseline-diff regime
-  (`project-management/src/15-DECISIONS/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`)
+  (`project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`)
   is a reporting regime and sequences nothing. US013's own QA criterion reads `doc-references.sh`
   under it unless US004 has landed and the gate is green, and US014's doc-gate row does the same
   (added 01/11/2026 on its admission).
@@ -502,7 +504,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
       four H2s
 - [ ] `bash code/src/scripts/audits/doc-references.sh` — **read as a diff against the baseline
       captured before the first edit**, per
-      `project-management/src/15-DECISIONS/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
+      `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
       unless US004 has landed and the gate is green; never reported as a bare pass while the
       baseline stands
 - [ ] `bash code/src/scripts/audits/doctrine-drift.sh` — **regression guard only**: it reads fenced

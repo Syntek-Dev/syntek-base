@@ -251,10 +251,16 @@ US005's was written 05/09/2026 and repointed 07/09/2026; US006's was written 08/
 `17-story-plans`, taking the number `07-` that had been reserved for it that morning, and this
 table was repointed at it the same day by that workflow's Step 10.
 
-| Story | Story plan (`../17-STORY-PLANS/`)                                      | Status    |
-| ----- | ---------------------------------------------------------------------- | --------- |
-| US005 | `../17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` | Completed |
-| US006 | `../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md`               | Completed |
+| Story | Story plan (`../17-STORY-PLANS/`)                                      |
+| ----- | ---------------------------------------------------------------------- |
+| US005 | `../17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` |
+| US006 | `../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md`               |
+
+<!-- STATUS COLUMN DROPPED 23/11/2026 under Sam's ruling on US012's manual-test row REMEDY-02: a plan
+     carries no status, so this table has no status cell (`CLAUDE.md` here -> "No status line, no
+     status cells"; `.claude/skills/completion/SKILL.md` -> Plans). `SPRINT-PLANS-BOARD.md` and
+     `../17-STORY-PLANS/STORY-PLANS-BOARD.md` show each plan under its parent's status. The mirror
+     notes below are history. -->
 
 <!-- MIRRORED 22/11/2026 under Sam's ruling D on the US010 gate-22 walk (manual-test row REMEDY-02):
      US006's cell held the placeholder and now carries its plan's own `| Status |` header row,
@@ -503,7 +509,7 @@ them; US006's flag names no script, and neither story's own flag is rewritten to
 | `../15-DECISIONS/ADR-US006-POSTURE-CARRIER-FAILS-CLOSED-05-09-2026.md`         | **`.copier-answers.yml` is the one carrier, read once per invocation from `$PROJECT_ROOT` resolved via `BASH_SOURCE`, and the guard fails closed on every state but two** — a rendered carrier naming `development`, or a template checkout proven by `copier.yml` at the root, tested only after the carrier holds no legal posture. No state defaults to `development`; a refusal exits `4`; a damaged carrier has no override, its recovery path is repair; the helper is a new `_lib/` return contract (0 permit, 4 refuse, never `exit`) <!-- doc-references: template-only -->                       |
 | `../15-DECISIONS/ADR-US006-OVERRIDE-NAMES-THE-LIVE-POSTURE-05-09-2026.md`      | **The override is `--force-posture <posture>`, space-separated, and must name the posture the project is at now**, so an invocation pasted from history dies when the posture rises. It buys nothing else: `--yes` is inert above `development`; the flag, not the terminal, carries the authorisation; it is not honoured where no posture can be read; it is forwarded verbatim across the `server.sh` -> `seed-dev.sh` shell-out; the CI literal has a named owner and `\|\| true` is dropped. **Erratum, dated:** the fail-closed set is eight, not seven — the unrecognised carrier value was omitted |
 | `../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md`          | Prose doctrine is verified by human read-across; `doctrine-drift.sh` is a regression guard only. Binds US005's four rules and the guard's contract alike — neither adds a claims row                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`  | A red `doc-references.sh` is read as a diff against a recorded baseline, never as a bare pass. **Contingent here**: it retires by its own terms when US004 lands and the gate goes green, and SPRINT-03 is built before this sprint — see _Gate honesty_. Superseded 30/09/2026 by `../15-DECISIONS/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it unchanged, retirement terms included, but for the manual testing guide's path                                                                                                                                |
+| `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`  | A red `doc-references.sh` is read as a diff against a recorded baseline, never as a bare pass. **Contingent here**: it retires by its own terms when US004 lands and the gate goes green, and SPRINT-03 is built before this sprint — see _Gate honesty_. Superseded 30/09/2026 by `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it unchanged, retirement terms included, but for the manual testing guide's path                                                                                                                        |
 | `../15-DECISIONS/archive/ADR-US004-INSTANCE-ARTEFACT-CITER-TEST-02-09-2026.md` | Check 2 of the citation gate reads the citing file's name; instance citations of PM artefacts by a PM artefact are exempt. It is the class the record names for the 24 findings US006's staged artefacts add, none of which this sprint owns. Superseded 30/09/2026 by `../15-DECISIONS/archive/ADR-US004-INSTANCE-ARTEFACT-CITER-TEST-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it unchanged but for the 18-TESTS template paths in its allowlist                                                                                                                                                  |
 
 <!-- UPDATED 30/09/2026: the baseline-diff and instance-citer rows gain their successors, beside
