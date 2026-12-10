@@ -121,10 +121,16 @@ _AUDIT_SKIP_WHY=(
   'a `copier update` helper, not a scan — it requires --incoming DIR'
 )
 
-_INTEGRITY_SKIP=(shipped-artefacts.sh)
-_INTEGRITY_SKIP_OWNER=(.github/workflows/audit-template.yml)
+_INTEGRITY_SKIP=(shipped-artefacts.sh template-integrity.sh register-index-routes.sh)
+_INTEGRITY_SKIP_OWNER=(
+  .github/workflows/audit-template.yml
+  lefthook.yml
+  .github/workflows/audit-template.yml
+)
 _INTEGRITY_SKIP_WHY=(
   'it requires a generated project directory and exits 2 bare'
+  'a hook-leg dispatcher — it requires --pre-commit, --pre-push or --self-tests and exits 2 bare'
+  'it requires one or more generated-project ROOT arguments (or --self-test) and exits 2 bare'
 )
 
 # True when $1 appears among the remaining arguments.

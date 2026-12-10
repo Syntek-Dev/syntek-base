@@ -443,6 +443,29 @@ developer's own rights against a local stack. Recorded rather than omitted, per
 
 ---
 
+### Addendum — graphify beside code-review-graph (23/11/2026)
+
+**Status: Signed off 23/11/2026 by <%DEVELOPER_NAME%>** (implement-story session, before P7). Added when the story widened at build
+(`../../02-STORIES/US013.md` → the WIDENED comment under _Acceptance Criteria_; implement-story
+grilling rounds 1-3, 23/11/2026). The original scenarios above stand as signed off 31/10/2026;
+these cover only the new surface. Every ID continues its series.
+
+| ID    | Given                                                                           | When                                                           | Then                                                                                                                                                                                                                            |
+| ----- | ------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HP-15 | `.mcp.json` and `.codex/config.toml` as left                                    | Their server sets are compared                                 | Both declare `graphify` as `uvx --from "graphifyy[mcp]" graphify-mcp`, unpinned; `audits/mcp-parity.sh` exits 0                                                                                                                 |
+| HP-16 | The probe suite `code/src/scripts/tests/graph-update.sh`                        | It runs against the hook before the hook is edited, then after | Red before (each probe fails for its stated reason), green after; each probe runs in a scratch copy with a stub `graphify` on `PATH`                                                                                            |
+| HP-17 | A tool call with graphify present and no run in flight                          | `graph-update.sh` fires                                        | `graphify update .` starts detached and the call returns without waiting for it; no `--force` anywhere in the hook                                                                                                              |
+| HP-18 | A commit with graphify present                                                  | lefthook pre-commit runs                                       | A graphify advisory step runs beside `detect-changes` and the commit is never blocked by it                                                                                                                                     |
+| HP-19 | Every inventoried `code-review-graph` site                                      | Each is read                                                   | Each names graphify by the role split — code relationships to code-review-graph, cross-artefact questions to graphify, each the other's fallback; `.claude/CLAUDE.md` 3.1 and 3.3 and `code/docs/CODE-REVIEW-GRAPH.md` state it |
+| HP-20 | `.claude/CLAUDE.md` Section 6 and workflow 22 Step 7                            | Read                                                           | The staged-then-refreshed commit gate is still code-review-graph's alone; graphify's refresh is stated as advisory                                                                                                              |
+| ES-10 | No `graphify` on `PATH`                                                         | The hook fires, then a commit runs                             | Both exit 0; each reports graphify as an absent tool, once per state change for the hook; never "fresh"                                                                                                                         |
+| ES-11 | A run already holds the lock                                                    | The hook fires again                                           | No second run starts; nothing is reported for the skip beyond the state already reported                                                                                                                                        |
+| ES-12 | graphify refuses to overwrite (saved semantic nodes missing from the new graph) | The detached run ends                                          | The refusal is reported as unmeasured with its reason on the next call, once; `--force` is never passed                                                                                                                         |
+| ES-13 | The hook's existing code-review-graph pass                                      | It runs with the graphify change in place                      | Its refresh and its untracked-file notice behave exactly as before — the probe suite covers it                                                                                                                                  |
+| EC-08 | A local graphify run has written `graphify-out/`                                | `lint.sh --file-type markdown` runs                            | Nothing under `graphify-out/` is read; the `GAPS.md` entry is closed against this change                                                                                                                                        |
+| EC-09 | `install.sh` as left                                                            | Read                                                           | It installs neither graph tool; both stay host-provided, matching code-review-graph                                                                                                                                             |
+| EC-10 | `THIRD-PARTY-NOTICES.md`                                                        | Read                                                           | graphify is recorded as Apache-2.0, run as-is, needing no notice because nothing of its text is committed                                                                                                                       |
+
 ## 3. Accessibility notes (WCAG 2.2 AA)
 
 **N/A — no rendered screen or interactive component.** The output is Markdown read in an editor or
@@ -466,7 +489,7 @@ HP-04) is a dev log of a disposable stack, trimmed to what proves the command ra
 
 - **Precondition — recapture the `doc-references.sh` baseline before the first edit, finding by
   finding.** Per
-  `project-management/src/15-DECISIONS/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
+  `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
   the whole-tree count and every finding by identity go into
   `project-management/src/18-TESTS/MANUAL/US013-MANUAL-TESTING.md` before any file is touched. The
   gate-triage whole-tree run did not finish in 16 minutes, so no baseline exists yet; give it the
@@ -572,7 +595,7 @@ Taken on `pm/story-creation` at `9ee3ea7`, clean tree, before this plan was writ
 - `project-management/src/02-STORIES/US013.md` — the story this plan tests; AC-GAP-1 to -5 resolved in it 31/10/2026, the `qa-tester` fold applied 31/10/2026, AC-GAP-6 to -10 resolved in it 31/10/2026 (11-qa round 3), AC-GAP-11 and -12 resolved in it 31/10/2026 (11-qa round 4)
 - `project-management/src/03-SPRINTS/SPRINT-08.md` — the record US013 opens as its `Must`
 - `project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` — slice `S-01`, nodes N-001, N-012, N-013; `S-07` owns the LogQL blocks
-- `project-management/src/15-DECISIONS/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` — the baseline-and-diff regime
+- `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` — the baseline-and-diff regime
 - `project-management/src/11-QA/PLANNING/QA-PLAN-US012-SEED-PRESENCE-GATE.md` — the CI-render and fixture precedent
 - `project-management/src/11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — the docs-only precedent
 - `project-management/src/11-QA/IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies this plan

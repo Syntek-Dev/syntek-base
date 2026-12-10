@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 22/11/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 24/11/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -632,34 +632,6 @@ to hold without ClickUp, in one change. No map or story claims this entry.
 
 ---
 
-## 02/11/2026 — the PR and release steps order the status lifecycle out of step with its owner
-
-**Type:** Active gap
-**Summary:** US007's `23-pr-and-review` final pass found four places where the workflows that
-order status moves disagree with `.claude/skills/completion/SKILL.md`, the vocabulary's owner:
-
-- **No step orders a sprint's `Done` move (F-015).** The skill names
-  `project-management/workflows/24-release/` as the procedure of record for sprint completion
-  (`:178-179`), but no file in that workflow mentions a sprint. The build-start move `Planned` →
-  `In Progress` is on `code/workflows/01-implement-story/CHECKLIST.md:28`, while
-  `code/workflows/01-implement-story/STEPS.md:31` names only the story's move.
-- **`In Review` is set after the work it names (F-016).** The skill's meaning (`:55`) is "Code
-  review and QA running"; workflow 23 runs QA and review at Steps 1 and 2 and sets `In Review`
-  at Step 3, when the PR opens.
-- **The release step assumes customer review (F-017).** `project-management/workflows/24-release/STEPS.md:90-91` says each
-  released story went through `Customer Review`; a story whose `Customer review` flag is `N/A`
-  skips it.
-- **Step 3 of workflow 23 reads as though `completion` commits (F-018)**
-  (`project-management/workflows/23-pr-and-review/STEPS.md:57-59`); it never
-  does, and Step 3 lacks the `↳ New dispatch` line Steps 1 and 2 carry.
-
-Findings F-015 to F-018 in "project-management/src/20-FINDINGS/archive/FINDING-US007-STATUS-VOCABULARY-ONE-OWNER-02-11-2026.md".
-**Blocked by / Action:** F-016 needs a decision first: whether `In Review` moves earlier in
-workflow 23 or the skill's meaning is reworded. The other three are a docs pass over the two
-workflows and `code/workflows/01-implement-story/STEPS.md`, in one change. No map or story claims this entry.
-
----
-
 ## 03/11/2026 — the Playwright install instruction is an operating rule held in the audits register by a pin gate
 
 **Type:** Active gap
@@ -852,9 +824,9 @@ still exits 1 on 28 forward references owned by US005, US006, US010 and US014 (r
 15/11/2026 on `us006/posture-guard`: 18, owned by US005 (9), US014 (7) and US011 (2); US006
 now owns none). The baseline-diff
 regime of
-`project-management/src/15-DECISIONS/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`
+`project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`
 retires only when `S-06` lands **and** the gate goes green, so it stays in force, and so does
-`project-management/src/15-DECISIONS/ADR-US008-SCOPED-CITATION-BASELINE-09-09-2026.md`, whose
+`project-management/src/15-DECISIONS/archive/ADR-US008-SCOPED-CITATION-BASELINE-09-09-2026.md`, whose
 trigger is the same. Separately,
 `project-management/src/15-DECISIONS/ADR-US001-INSTANCE-CITATION-UNVERIFIED-02-09-2026.md` still
 says no gate verifies a PM `src/` citation, which Check 1 now does for the path form. Findings
@@ -865,6 +837,13 @@ builds the path. Until then every story captures a baseline before its first edi
 clears the last survivor writes one superseding ADR retiring the regime and ADR-US008-SCOPED by
 full filename on both. The ADR-US001 supersession is blocked by nothing and needs a driving story;
 no map or story claims either.
+**Update 24/11/2026:** both retirement conditions now hold. `S-06` landed as US004 (Completed,
+7.9.0), and US014 cleared the last survivors: `doc-references.sh` exits 0 on `dev` at the PR #44
+merge `94db8f02` ("Clean — every citation resolves"). US014 therefore owed the superseding ADR, and wrote it the same day:
+`project-management/src/15-DECISIONS/ADR-US014-CITATION-GATE-FLAT-MUST-PASS-24-11-2026.md`
+(Accepted) supersedes ADR-US003 and ADR-US008-SCOPED, so **the regime half of this entry is
+closed** — the gate is a flat must-pass. **Still open:** the ADR-US001 supersession, which needs a
+driving story; no map or story claims it.
 
 ---
 
@@ -1128,28 +1107,23 @@ lock agreement only. No map or story claims this entry.
 
 ---
 
-## 11/11/2026 — two small doc and lint defects found during the Node 26 move
+## 11/11/2026 — `03-PREREQUISITES.md` says `install.sh` checks version floors it never checks
 
 **Type:** Active gap
-**Summary:**
+**Heading updated 23/11/2026:** was "two small doc and lint defects found during the Node 26
+move" (11/11/2026). US013 claimed the lint half, so it has left this entry.
+**Summary:** `how-to/src/TEMPLATE-GUIDE/03-PREREQUISITES.md` says the floors in its table "are the
+ones `install.sh` actually checks ... it refuses rather than warning". `install.sh` compares no
+version of any tool. It checks that git, openssl, uv, pnpm and the Docker Compose v2 plugin are on
+`PATH` and prints their versions; it does not check Python or Node at all. So the sentence is false
+for every row of the table: Docker 24+, uv 0.13+, Python 3.14+, Node 26+ and pnpm 12.18.0+ (pnpm's
+floor is enforced, but by `package.json` `packageManager` and `engines`, not by `install.sh`). Found
+for Node while moving the floor to 26, and widened on 11/11/2026; the header and `--help` of
+`install.sh`, which also implied floors, now say presence only.
 
-- `how-to/src/TEMPLATE-GUIDE/03-PREREQUISITES.md` says the floors in its table "are the ones
-  `install.sh` actually checks ... it refuses rather than warning". `install.sh` compares no
-  version of any tool. It checks that git, openssl, uv, pnpm and the Docker Compose v2 plugin are
-  on `PATH` and prints their versions; it does not check Python or Node at all. So the sentence
-  is false for every row of the table: Docker 24+, uv 0.13+, Python 3.14+, Node 26+ and pnpm
-  12.18.0+ (pnpm's floor is enforced, but by `package.json` `packageManager` and `engines`, not by
-  `install.sh`). Found for Node while moving the floor to 26, and widened on 11/11/2026; the
-  header and `--help` of `install.sh`, which also implied floors, now say presence only.
-- `code/src/scripts/syntax/lint.sh --file-type markdown` lints the gitignored `graphify-out/`
-  directory, because its markdownlint globs carry no `!graphify-out/**` exclusion. A local
-  graphify run (412 issues in `GRAPH_REPORT.md` on 11/11/2026) therefore turns the whole
-  markdown lint red on any machine that has one.
-
-**Blocked by / Action:** Nothing blocks either. Add real floor checks to `install.sh` for uv,
+**Blocked by / Action:** Nothing blocks it. Add real floor checks to `install.sh` for uv,
 Python, Node and Docker, read from the same sources `audits/toolchain-pins.sh` uses, or narrow the
-guide's sentence to "presence only". Add the exclusion to `.markdownlint-cli2.jsonc`
-(or the script's glob list), matching `.gitignore`. No map or story claims this entry.
+guide's sentence to "presence only". No map or story claims this entry.
 
 ---
 
@@ -1505,7 +1479,18 @@ require. No map or story claims this entry.
 
 ## 21/11/2026 — the 09/10/2026 build-start remediation never reached the procedures
 
-**Type:** Active gap
+**Type:** Active gap — ✅ CLOSED 10/12/2026: the US012 branch merged (PR #42 to `dev`, carried to `staging` by PR #46); promotion: none due, the fix lives in the procedures it names
+**Update 23/11/2026 (US012):** Sam ruled to fix the remedies inside US012. On branch
+`us012/seed-presence-gate`, the transition moved from _Prerequisites_ to the end of
+`code/workflows/01-implement-story/STEPS.md` Step 1: after the due captures, before the first
+source edit, with no board or credentials needed. The documentation-only N/A sentence and the
+board-adapter sentence were added there and in `CHECKLIST.md`, and the skill's _Start the clock_
+in `.claude/skills/implement-story/SKILL.md` was changed to match. `.claude/skills/completion/SKILL.md`
+_Recording a story transition_ states that an enabled board adapter writes no status of its own
+(US012 F-008). **The mirror question is answered: dropped** (Sam, 23/11/2026). A plan carries
+no status (`project-management/src/16-SPRINT-PLANS/CLAUDE.md`), so the _Story Plans_ Status
+column was removed from sprint plans 01 to 07 (US012 F-009). **Nothing remains open; this entry
+closes when that branch merges.**
 **Update 22/11/2026:** Sam's ruling D routes REMEDY-01 here; it stays a Fail. REMEDY-02's cells were
 re-mirrored 22/11/2026 in sprint plans 01, 02, 04, 05 and 06, and no live `Not started` cell
 survives, but the re-walk still fails it: the cells copy each plan's stale Status row rather than
@@ -1630,3 +1615,207 @@ commit, which is the proof `CHANGELOG.md` 7.10.0 cites. Found by the independent
 already-activated entry and report those three cases as unmeasured (exit 3, "proved at a
 pre-v7.10.0 ref"), or document that it runs only with a pre-release `--story-ref` and update the
 CONTEXT.md case table to match. No map or story claims this entry.
+
+---
+
+## 23/11/2026 — the story-plan template gives a `hosts-story-add.sh` form that exits 1
+
+**Type:** Active gap
+**Summary:** `project-management/src/17-STORY-PLANS/00-STORY-PLAN-US000-TEMPLATE.md:503` and
+`:707` give `bash code/src/scripts/development/hosts-story-add.sh us###`. The script accepts only
+a numeric story number and exits 1 on anything else ("Story number must be numeric",
+`hosts-story-add.sh:26`). `how-to/workflows/02-worktree-setup/STEPS.md:79` has the working numeric
+form. The template's form was copied into the US006, US007 and US010 plans (the US012, US013 and US014 plans have the numeric form), so a
+plan written from the template gives its builder a command that fails. Still the case on
+23/11/2026. Finding F-007 in "project-management/src/20-FINDINGS/archive/FINDING-US012-SEED-PRESENCE-GATE-22-11-2026.md".
+**Blocked by / Action:** Nothing blocks it. Correct the two template lines to
+`hosts-story-add.sh ###` at the next `17-story-plans` pass. Filed plans stay as written. No map
+or story claims this entry.
+
+---
+
+## 23/11/2026 — the pre-PR hook calls two audits without the arguments they require
+
+✅ CLOSED 08/12/2026 — both named in `_INTEGRITY_SKIP` with their owners (`lefthook.yml`,
+`audit-template.yml`), on Sam's ruling of 08/12/2026. Record:
+"project-management/src/21-BUGS/BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026.md".
+
+**Type:** Active gap
+**Summary:** `.claude/hooks/lib/check-audits.sh` runs every integrity check in `.github/scripts/`
+as `bash "$script"` with no arguments (`:200`), excluding only the scripts named in
+`_INTEGRITY_SKIP`. `.github/scripts/register-index-routes.sh` needs `ROOT...` and
+`.github/scripts/template-integrity.sh` needs `--pre-commit`, `--pre-push` or `--self-tests`, so
+both exit 2 with their usage line and the gate reports them as failed, not as unrun. Every PR through
+`.claude/hooks/pre-pr-check.sh` is therefore blocked whatever the branch holds. Found by US012's
+final QA pass, 23/11/2026; neither the hook nor either script is changed on that branch.
+**Blocked by / Action:** Nothing blocks it. Name both in `_INTEGRITY_SKIP` with the owner that runs
+them with their arguments, as `shipped-artefacts.sh` already is (the guard then checks that owner
+still invokes them), or give the leg the arguments. No map or story claims this entry.
+
+## 23/11/2026 — four US013 deferrals no slice owns
+
+**Type:** Active gap
+**Summary:** US013's closeout deferred these, and no story or uncut slice of any feature map
+owns them — the one fitting slice, `S-04` of `MAP-RULE-OWNERSHIP`, took the three that concern
+09's workflow shape (`DEFERRED.md`, the US013 entry). Recorded from
+"project-management/src/20-FINDINGS/archive/FINDING-US013-LOG-DEBUG-WORKFLOW-SEAM-23-11-2026.md"
+(<%DEVELOPER_NAME%>'s routing, 23/11/2026).
+
+- **GlitchTip and Loki literals outside US013's six files.** Re-measured 23/11/2026 at `79a22cb7`,
+  case-insensitive, outside the 09 folder's four files, the `code/src/logs/` pair and
+  `project-management/src/`: **53 lines, 69 occurrences, 20 files** (the story's "about 58 lines in
+  21 files" does not reproduce; F-016). Occurrences by file: `code/docs/logging/DJANGO-LOGGING.md`
+  9; `.copier/README.md` 6; `code/docs/security/AUDIT-TRAIL.md` 6;
+  `code/docs/architecture/PROVIDER-NEUTRALITY.md` 5; `code/workflows/CONTEXT.md` 5;
+  `code/docs/BACKEND-CODING-PRINCIPLES.md` 4; `code/docs/logging/FRONTEND-LOGGING.md` 4;
+  `code/docs/logging/HEALTH-CONTRACT.md` 4; `code/docs/performance/API-AND-MONITORING.md` 4;
+  `copier.yml` 4; `how-to/src/SERVER-ARCHITECTURE/NIXOS-HANDOFF.md` 3; `code/CONTEXT.md` 2;
+  `code/docs/PERFORMANCE.md` 2; `how-to/src/TEMPLATE-GUIDE/05-ANSWERS.md` 2;
+  `how-to/src/TEMPLATE-GUIDE/13-DEPLOYMENT.md` 2; `how-to/src/TEMPLATE-TOKENS.md` 2; `RELEASES.md`
+  2; `code/docs/FRONTEND-CODING-PRINCIPLES.md` 1; `code/docs/logging/CLOUDINARY.md` 1;
+  `code/docs/security/MONITORING-AND-INCIDENT.md` 1. The `copier.yml`, `TEMPLATE-TOKENS.md` and
+  `05-ANSWERS.md` hits name the answers themselves and `RELEASES.md` is history, so not every hit is
+  a defect; each is triaged at the pass that takes them (F-016)
+- **Two "proven alternates" lists still name Alloy as a log destination.**
+  `code/docs/logging/OBSERVABILITY.md` "Proven alternates: Vector · Fluent Bit · Alloy · CloudWatch
+  Logs" (`:104` at `79a22cb7`, cited `:100` in the plan) and `how-to/src/PLATFORM-PROVIDERS.md`
+  _Logs_ row (`:38`). Alloy is a shipper, the reason Q16/Q18 dropped it from `LOG_AGGREGATOR`'s help
+  (11-qa round 4, Q17)
+- **`LOG_AGGREGATOR` offers pure shippers, so five rendered sentences are false.**
+  `TEMPLATE-TOKENS.md` defines the token as where logs are "shipped and queried", but `copier.yml`
+  offers Vector and Fluent Bit. On a Fluent Bit render: 09 `STEPS.md` "query `<%LOG_AGGREGATOR%>`
+  next" (Step 3), "no frontend log stream in" and "the Django exception in" (Step 4);
+  `code/src/logs/CONTEXT.md` "captures and ships to"; `code/src/logs/CLAUDE.md` "Grafana Alloy →".
+  Narrow the answer list or reword the five sites; a decision, not an edit. US014 edits the two
+  `code/src/logs/` files and reads this row before touching those lines (F-003)
+- **The "Prometheus + Grafana dashboards" cell** in 09 `CONTEXT.md`'s matrix stays literal under the
+  marker (N-012, Q11). A candidate for `<%OBSERVABILITY_STACK%>`, which is cell-shaped and would
+  fit; a later decision
+
+**Blocked by / Action:** Nothing blocks them. Each needs a feature map to claim it; the first three
+are one provider-neutrality slice in waiting. No map or story claims this entry.
+
+---
+
+## 23/11/2026 — `doc-references.sh` does not test a `bash <path>` token for a template-only citation
+
+**Type:** Active gap
+**Summary:** `code/src/scripts/audits/doc-references.sh` flags a bare backticked path to a
+copier-excluded file as a `[template-only citation]`, but not the same path written as a
+backticked command, `bash <path>`. Proof, in a `git archive HEAD` scratch copy at `5b622651`:
+`code/src/scripts/tests/CONTEXT.md:215` opened with the unmarked `bash` form of the excluded
+`graph-update.sh` suite and `--path` on that file reported "Clean"; with the token cut to the bare
+path, the same run reported `code/src/scripts/tests/CONTEXT.md:215 [template-only citation]`. So a
+shipped guide can promise a generated project a command whose script never travels, and the gate
+stays green. Found by US013's QA pass (Q9); that line now carries the marker by hand.
+**Blocked by / Action:** Nothing blocks it. Extract the path operand of a backticked `bash <path>`
+(and `sh`, `./<path>`) token and test it as the bare path is tested, with a fixture that fails
+without the fix. No map or story claims this entry.
+
+---
+
+## 23/11/2026 — two graphify-hook defects left open by the hung-run fix
+
+**Type:** Active gap
+**Summary:** The `bugfix` run behind
+"project-management/src/21-BUGS/archive/BUG-US013-GRAPHIFY-HOOK-HUNG-RUN-SILENT-23-11-2026.md" closed
+its Medium and two Lows; its second, independent QA pass found two further Lows in
+`.claude/hooks/graph-update.sh`, recorded rather than fixed (<%DEVELOPER_NAME%>, 23/11/2026;
+findings F-018 and F-019 of the US013 record). Neither can report `ok` for a run that did not
+finish, which is the defect the fix exists for.
+
+- **graphify can forge the timeout marker.** The reader takes a penultimate line
+  `timeout=<digits>` as the bound having fired without checking the exit code beside it. A
+  graphify whose own output ends `timeout=30`, exiting 1, is reported "timed out after 30 s",
+  and a refusal printed in the same run is masked. Still unmeasured, never `ok`. Smallest fix:
+  accept the marker only when the trailer is `exit=124` or `exit=137`, with a probe for each case
+- **The `mktemp`-failure branch writes `graphify.last` in place.** Every other outcome lands by
+  rename; this one truncates and rewrites, so a reader landing in that instant reads no outcome
+  and reports "no graphify update recorded yet" for one call, against the header's single-rename
+  claim. Smallest fix: write a sibling path and rename it, or say so in the header
+
+**Blocked by / Action:** Nothing blocks them. One small `bugfix` pass on the hook, red probes
+first. No map or story claims this entry.
+
+---
+
+## 23/11/2026 — the graphify notice can repeat where it should be said once
+
+**Type:** Active gap
+**Summary:** `.claude/hooks/graph-update.sh` reports a graphify state change once by keeping the
+last state in `.code-review-graph/.graphify-notice`. Two paths repeat it. Both are noise only: no
+outcome is misreported. Recorded from findings F-028 and F-029 of
+"project-management/src/20-FINDINGS/archive/FINDING-US013-LOG-DEBUG-WORKFLOW-SEAM-23-11-2026.md", which
+gave neither a register home before this entry.
+
+- **A read-only state directory (QA 8).** The state is written with its error discarded, so where
+  `.code-review-graph/` is not writable the previous state always reads empty and the same
+  unmeasured notice is emitted on every Edit, Write and Bash call. Found by the hostile QA pass over
+  US013's graphify change and deferred at `933df1e8` as unusual host state. Smallest fix: detect an
+  unwritable state directory once and say so, or fall back to a per-session path, with a probe that
+  makes the directory read-only
+- **Two hooks at once (review n3, Nit).** Two hook runs firing together can both read the previous
+  state and both emit the same notice; the untracked-file notice already behaves so. `5b622651`'s
+  subject names n1-n4 but its body acts on n1, n2 and n4 only. Smallest fix: read and write the
+  state under the hook's existing lock, or accept the duplicate in the header
+
+**Blocked by / Action:** Nothing blocks them. One small `bugfix` pass on the hook, red probes in
+`code/src/scripts/tests/graph-update.sh` first. No map or story claims this entry.
+
+---
+
+## 23/11/2026 — `test-writer` and `qa-tester` fork when loaded inside a dispatched agent
+
+**Type:** Active gap
+**Summary:** Both are task skills that fork. Loaded inside an agent a session has already
+dispatched to do that skill's job, each started a second agent instead of guiding the first:
+`test-writer` returned only a request for a brief, so the dispatched test-writer worked without the
+skill (US013's `bugfix` red loop 2); `qa-tester` ran a walk of its own that marked GRAPH-06 `Pass`
+and missed the `README.md`:246 reason the dispatched walker caught. The dispatch's independence held
+only because each agent ignored its fork's result. Recorded from findings F-036 and F-037 of
+"project-management/src/20-FINDINGS/archive/FINDING-US013-LOG-DEBUG-WORKFLOW-SEAM-23-11-2026.md"
+(<%DEVELOPER_NAME%>'s routing, 23/11/2026).
+**Blocked by / Action:** Nothing blocks it. Through skill authoring
+(`how-to/docs/SKILL-AUTHORING.md`): an inline entry point for an agent already dispatched for the
+skill's job, or a rule that a dispatch names the skill's procedure rather than loading the skill.
+Until then a dispatch brief says not to load the forking skill. No map or story claims this entry.
+
+---
+
+## 24/11/2026 — `test-record.sh` has no regression probe, so two of its US014 fixes are pinned by nothing
+
+**Type:** Active gap
+**Summary:** US014 fixed two defects in `code/src/scripts/tests/test-record.sh`'s inline Python:
+escaped pipes split a table cell (`1d35ae29`) and the written record was not Prettier-stable
+(`2a849997`). Both merged into `dev` at `94db8f02` with only a red-then-green reproduction
+command. The generator's Python is a heredoc that nothing can import, and no probe script for
+`test-record.sh` exists. So a regression would surface only as a failing lint or format on the
+next story's regenerated record. Recorded at `23-pr-and-review` Step 6 from section 7 of
+"project-management/src/21-BUGS/BUG-US014-TEST-RECORD-ESCAPED-PIPE-SPLITS-CELL-24-11-2026.md" and
+"project-management/src/21-BUGS/BUG-US014-TEST-RECORD-OUTPUT-NOT-PRETTIER-STABLE-24-11-2026.md".
+Both records are `Fixed`, not `Verified`.
+**Blocked by / Action:** Nothing blocks it. Add a `pm-boards.sh`-style probe that runs the
+generator against a fixture `--reports` directory holding an escaped pipe and RST markup, then
+format-checks and lints the result. Moving the heredoc into an importable module is the larger
+alternative, and it would make both defects unit-testable. No map or story claims this entry.
+
+## 08/12/2026 — dependency audits leave five surfaces unscanned, and the local cargo-deny is unpinned
+
+**Type:** Active gap
+**Summary:** The 08/12/2026 dependency sweep made all six legs of
+`code/src/scripts/dependencies/audit.sh` clean on `dev`, but its CI-parity pass found what no
+audit reads. (1) **Docker base images**: no image or OS-package CVE scan exists; images are
+pinned by tag, not digest (`python:3.14-slim` ×4, `postgres:18`, `valkey/valkey:8`,
+`nginx:mainline`), and the `apt-get install` packages in `Dockerfile.prod`/`.staging` are
+unpinned. (2) **GitHub Actions**: SHA-pinned, but nothing checks them for advisories or updates.
+(3) **maturin**: `code/src/rust/crates/nativecore/pyproject.toml` declares it, installed by
+`uv tool install`, in no lockfile. (4) **Mobile native dependencies**: CocoaPods and Gradle
+exist only after prebuild. (5) **Host binaries** (Opengrep, Playwright browsers, node, pnpm,
+uv): pinned, never scanned. Separately, local `audit.sh` runs whatever `cargo-deny` is on PATH
+(0.22.2 on this host) while CI pins 0.20.2 (`code/src/rust/.cargo-deny-version`), so a local
+Rust verdict is not guaranteed to match CI's; `claude.yml`'s per-PR security gate also has no
+Rust leg. The scheduled `audit-deps.yml` sweep audits `main` only, so it stays red (issue #14)
+until the fix reaches `main` through the promotion chain.
+**Blocked by / Action:** Nothing blocks it. Chart through `wayfinder` before cutting (house
+rule): an image-scan leg, an Actions update/advisory check, a cargo-deny version guard in
+`need_tool`, and a Rust leg in the per-PR gate. No map or story claims this entry.

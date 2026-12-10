@@ -248,7 +248,7 @@ diff and holds whichever of US011 and US012 lands first; landing US012 first mea
 exercised by the stronger check.
 
 **Neither member blocks on US004.**
-`../15-DECISIONS/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` is a
+`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` is a
 reporting regime and sequences nothing; see _Gate honesty_.
 
 ---
@@ -269,10 +269,16 @@ Per-story implementation depth lives in `../17-STORY-PLANS/`, **not** here. **Bo
 plan first, and US011's later the same day, once US010's plan was committed; each row here was
 repointed at its file by that workflow's Step 10. Neither prefix was assigned by this file.
 
-| Story | Story plan (`../17-STORY-PLANS/`)                                          | Status  |
-| ----- | -------------------------------------------------------------------------- | ------- |
-| US012 | `../17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md`              | Pending |
-| US011 | `../17-STORY-PLANS/archive/12-STORY-PLAN-US011-REGISTER-INDEX-BACKFILL.md` | Closed  |
+| Story | Story plan (`../17-STORY-PLANS/`)                                          |
+| ----- | -------------------------------------------------------------------------- |
+| US012 | `../17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md`              |
+| US011 | `../17-STORY-PLANS/archive/12-STORY-PLAN-US011-REGISTER-INDEX-BACKFILL.md` |
+
+<!-- STATUS COLUMN DROPPED 23/11/2026 under Sam's ruling on US012's manual-test row REMEDY-02: a plan
+     carries no status, so this table has no status cell (`CLAUDE.md` here -> "No status line, no
+     status cells"; `.claude/skills/completion/SKILL.md` -> Plans). `SPRINT-PLANS-BOARD.md` and
+     `../17-STORY-PLANS/STORY-PLANS-BOARD.md` show each plan under its parent's status. The mirror
+     notes below are history. -->
 
 <!-- RE-MIRRORED 22/11/2026 under Sam's ruling 3 on the US010 re-walk (manual-test row REMEDY-02):
      a sprint plan's Story Plans Status cell mirrors the STORY's status as
@@ -509,10 +515,10 @@ the same change as this plan. Both guides are authored at Step 7.2 and walked at
 
 ### Decisions binding this sprint
 
-| ADR                                                                                     | Authored at                                                               | What it binds                                                                                                                                                                                                                      |
-| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `../15-DECISIONS/archive/ADR-US010-INDEX-STATUS-READ-RULE-21-09-2026.md`                | `15-decisions` for US010, 21/09; committed `Accepted` in `0c5e635`, 27/09 | US011: every row's `Status`, and `DECISION-INDEX.md`'s tail values, read by one rule — bold markers, backticks, any trailing HTML comment and everything from the first middle dot onward removed, then trimmed. US011 owns no ADR |
-| `../15-DECISIONS/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` | Inherited; supersedes its predecessor, 30/09                              | Binds every story in this backlog until the citation gate is green. US011's citation criterion is read against it as a baseline diff; US012's criteria run no citation gate                                                        |
+| ADR                                                                                             | Authored at                                                               | What it binds                                                                                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `../15-DECISIONS/archive/ADR-US010-INDEX-STATUS-READ-RULE-21-09-2026.md`                        | `15-decisions` for US010, 21/09; committed `Accepted` in `0c5e635`, 27/09 | US011: every row's `Status`, and `DECISION-INDEX.md`'s tail values, read by one rule — bold markers, backticks, any trailing HTML comment and everything from the first middle dot onward removed, then trimmed. US011 owns no ADR |
+| `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` | Inherited; supersedes its predecessor, 30/09                              | Binds every story in this backlog until the citation gate is green. US011's citation criterion is read against it as a baseline diff; US012's criteria run no citation gate                                                        |
 
 **One superseded record is named beside its successor rather than dropped.**
 `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` reads `Superseded` since

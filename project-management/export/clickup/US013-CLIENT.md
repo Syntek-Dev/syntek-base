@@ -2,7 +2,7 @@
 
 | Status | MoSCoW | Story Points |
 | --- | --- | --- |
-| Pending | Must Have | 3 |
+| Completed | Must Have | 8 |
 
 ## Client Summary
 

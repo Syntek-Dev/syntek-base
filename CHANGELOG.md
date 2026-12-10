@@ -1,6 +1,6 @@
 # Changelog
 
-**Last Updated**: 22/11/2026 **Version**: 7.10.0 **Maintained By**: <%ORG_NAME%>
+**Last Updated**: 10/12/2026 **Version**: 7.11.0 **Maintained By**: <%ORG_NAME%>
 **Language**: British English (en_GB)
 
 All notable changes to this project will be documented in this file.
@@ -11,6 +11,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 
 ## [Unreleased]
+
+## [7.11.0] - 10/12/2026
+
+### Added
+
+- **Every Django log line is one JSON object carrying a `request_id` (US014).** New `code/src/django/apps/core/observability.py` holds a standard-library `JSONFormatter` and `RequestIDFilter` implementing the ADR-US014 line contract: five fixed keys (`timestamp`, `level`, `logger`, `message`, `request_id`), a staging and production extras allowlist, a message-free `exc_info`, a 16 KiB line cap counted with its newline, and a fallback that never raises. Each environment chooses its mode through `LOGGING`: **wide** in dev (console and the host-mounted `code/src/logs/django.log`), **minimal** on stdout in staging and production, a plain console in test. `RequestIDMiddleware` stores the validated or minted id on the request, so returned-error `django.request` lines carry it. `code/docs/logging/DJANGO-LOGGING.md` publishes the contract; `OBSERVABILITY.md` follows it.
+
+- **graphify runs beside code-review-graph, as an advisory refresh (US013).** `.claude/hooks/graph-update.sh` runs `graphify update .` detached, under `flock`, bounded by `timeout` (600 s, or `GRAPH_UPDATE_GRAPHIFY_TIMEOUT`), only when a content fingerprint of the tree has changed, and never with `--force`; an absent, refused, failed or timed-out run is reported as unmeasured, never as clean, and the hook always exits 0. `lefthook.yml` calls it with `--commit`; `.mcp.json` and `.codex/config.toml` gain the `graphify` MCP server in parity. `.claude/CLAUDE.md` Sections 3.1 to 3.3 and 6, `code/docs/CODE-REVIEW-GRAPH.md` and workflow 22 Step 7 state the role split: code-review-graph answers code relationships, graphify cross-artefact questions, each the other's fallback. A 199-probe suite, `code/src/scripts/tests/graph-update.sh`, runs in `audit-template.yml` and is copier-excluded.
+
+- **`shipped-artefacts.sh` check 4 asserts that every seeded file landed (US012).** A third loop over `SEEDED` reports a `.copier/` seed missing from a generated project, naming its repair (the `.copier/` source or its `mv` line in the copy-gated task, never a `!` negation). The script's header, `--help` and closing guidance now describe the check they make.
+
+### Changed
+
+- **The 09 debugging workflow runs through the scripts, renders its vendor names, and stops at the root cause (US013).** Steps 1 and 2 and the logs pair use `server.sh`, `logs.sh` and one `shell.sh` session; the log truncate lives once, in `code/src/logs/CONTEXT.md`. Vendor names render from `<%ERROR_TRACKING%>` and `<%LOG_AGGREGATOR%>` rather than being hardcoded, with the LogQL-bound Loki sites held under reference-stack markers. The fix steps are gone: the workflow hands off to `10-debug` at the root cause, and the verification step names the deploy as a precondition owned by `<%DEPLOY_REPO%>`. `copier.yml`'s `LOG_AGGREGATOR` help drops Alloy.
+
+- **Staging, production and test drop the plain-text access log, and every documented query selects by Compose service label (US014).** The three entrypoints no longer write the process server's text access log, staging runs it at `warning`, and every LogQL query in the docs selects `{service_name="django"}`. `how-to/src/SERVER-ARCHITECTURE/EDGE-REQUIREMENTS.md` entry 13 now has the edge set `X-Request-ID` unconditionally and gains the log-collection contract the deploy repository implements.
+
+- **The citation gate is a flat must-pass again (US014, ADR-US014-CITATION-GATE-FLAT-MUST-PASS-24-11-2026).** `audits/doc-references.sh` exits 0 on the whole tree, so the baseline-diff regime retires: a story's PR needs the gate to exit 0, with no pre-edit baseline. The two baseline ADRs are Superseded and archived.
+
+- **The build-start transition moves to after the pre-edit captures (US012, REMEDY-01).** `Pending → In Progress` is recorded at the end of `01-implement-story` Step 1, before the first source edit, with no board or credentials required; documentation-only stories gain an N/A rule. Sprint plans lose their Story Plans status column, because a plan carries no status.
+
+- **A worktree is for parallel stories only.** `how-to/docs/GIT-WORKTREES.md` owns the rule.
+
+- **In syntek-base's own planning, which does not ship:** `MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK` is charted with its research note; `MAP-FRAMEWORK-NEUTRAL-FOUNDATION` widens to per-framework starter packages and desktop toolkits (D9 to D14, slice S-11), with two research notes; US001 to US010 move to Completed with the feedback window waived; US012 to US014 are Customer Accepted on 10/12/2026, and SPRINT-07 and SPRINT-08 are Done.
+
+### Fixed
+
+- **The pre-PR gate no longer blocks every PR, and shows its report.** `.claude/hooks/lib/check-audits.sh` skips `template-integrity.sh` and `register-index-routes.sh`, which require arguments and exited 2 when run bare; `pre-pr-check.sh` tees its report to stderr, the only stream Claude Code shows for a blocking hook.
+
+- **The story map survives the second pytest session (US014).** The root `conftest.py` overwrote `reports/story-map.json` with the current session only, so the integration run left it empty and `test-record.sh` wrote no rows. Each session now merges into the previous map, pinned by four tests under `code/src/django/tests/unit/`.
+
+- **`test-record.sh` writes a record the format gate accepts (US014).** It splits table cells on unescaped pipes only, and runs `syntax/format.sh` over the record it writes; a failed format step exits 1 and names the record.
+
+- **The logs pair's `ERROR` grep matches the formatter's output (US014, F-008).** The line writes `"level": "ERROR"` with a space, so the old pattern never matched.
+
+- **A hung graphify run is never reported as `ok` (US013).** Every run is bounded by `timeout`; a missing `timeout` is unmeasured and starts no run.
+
+### Security
+
+- **Every open dependency advisory is cleared across Python, JavaScript and Rust.** Python: `filelock` 4.2.6 → 4.3.3. JavaScript, within declared ranges: `cross-spawn` 7.0.6 → 7.1.2 (GHSA-ghv9-86vm-4v8m, critical), `terser`, `node-forge` and `glob`; the `ws` selectors re-floored to 7.5.14 and 8.23.0 (GHSA-37g9-w4hg-h9qr); `eslint` ^10.16.0 and `typescript-eslint` ^8.74.0 floors. Three advisories with no fix in any consumer's major (minimatch, glob) join `audit.ignore`, and the withdrawn deepmerge entry is deleted. Rust: `serde_json` 1.0.154 → 1.0.157 (RUSTSEC-2026-0649, 0650, 0659) and the yanked `pin-project-lite` 0.2.17 → 0.2.19. `dependencies/audit.sh` is clean on all six legs.
+
+- **The protobufjs and css-what advisories are cleared, dev-time only through Bruno.** `protobufjs` 8.7.2 → 8.8.1, its 8.x override floor raised to ^8.8.0 (GHSA-vr58-973w-rrxh, GHSA-v773-3wx6-qc35, GHSA-85hq-9rm8-3w8q). `css-what` 6.2.2 → 8.1.0 through the bounded override `css-what@<8.1.0: >=8.1.0 <9` (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff): no 6.x backport exists, so this is a deliberate major crossing for `cheerio-select` and `css-select`, reached only through `@usebruno/js` > `cheerio`. css-what 8 is ESM-only and loads through Node 26's `require(esm)`; a cheerio selector probe returns correct results, `tests/api.sh` is green (11/11), and `dependencies/audit.sh` is clean on all six legs.
+
+- **The yanked `serde` 1.0.229 is replaced.** `serde`, `serde_core` and `serde_derive` 1.0.229 → 1.0.230, caught by CI's Rust advisories leg; `rust/test.sh` is green and `dependencies/audit.sh` is clean on all six legs.
 
 ## [7.10.0] - 22/11/2026
 
