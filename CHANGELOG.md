@@ -54,6 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **The protobufjs and css-what advisories are cleared, dev-time only through Bruno.** `protobufjs` 8.7.2 → 8.8.1, its 8.x override floor raised to ^8.8.0 (GHSA-vr58-973w-rrxh, GHSA-v773-3wx6-qc35, GHSA-85hq-9rm8-3w8q). `css-what` 6.2.2 → 8.1.0 through the bounded override `css-what@<8.1.0: >=8.1.0 <9` (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff): no 6.x backport exists, so this is a deliberate major crossing for `cheerio-select` and `css-select`, reached only through `@usebruno/js` > `cheerio`. css-what 8 is ESM-only and loads through Node 26's `require(esm)`; a cheerio selector probe returns correct results, `tests/api.sh` is green (11/11), and `dependencies/audit.sh` is clean on all six legs.
 
+- **The yanked `serde` 1.0.229 is replaced.** `serde`, `serde_core` and `serde_derive` 1.0.229 → 1.0.230, caught by CI's Rust advisories leg; `rust/test.sh` is green and `dependencies/audit.sh` is clean on all six legs.
+
 ## [7.10.0] - 22/11/2026
 
 ### Added
