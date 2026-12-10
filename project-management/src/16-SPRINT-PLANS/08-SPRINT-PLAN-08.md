@@ -303,7 +303,7 @@ Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `py
 - [ ] The `DEFERRED.md` entry for the out-of-scope vendor literals written by
       `22-implementation-documentation` (US013); items 1-2 of `GAPS.md`'s 17/09/2026 entry already
       left the register on 01/11/2026
-- [ ] All changes merged to `main` (or the active release branch); CI passing
+- [x] All changes merged to `main` (or the active release branch); CI passing — PR #47, `9ff04ced`, tag `v7.11.0`; 82 of 82 runs green (10/12/2026)
 - [ ] Sprint `**Status:**` set to `Done` by `completion`; version bumped if this sprint produces a
       release
 - [ ] Retrospective notes captured in `../03-SPRINTS/SPRINT-08.md` (optional)
