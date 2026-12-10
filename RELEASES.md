@@ -1,6 +1,6 @@
 # Releases — <%PROJECT_NAME%>
 
-**Last Updated**: 22/11/2026 **Version**: 7.10.0 **Maintained By**: <%ORG_NAME%>
+**Last Updated**: 10/12/2026 **Version**: 7.11.0 **Maintained By**: <%ORG_NAME%>
 **Language**: British English (en_GB)
 
 User-facing release notes for each published version.
@@ -8,6 +8,59 @@ User-facing release notes for each published version.
 ---
 
 ## Unreleased
+
+## v7.11.0 — 10/12/2026
+
+**Status:** Minor — the site's own logs become searchable records that tie every line back to the
+request that caused it, a second map of the project now keeps itself up to date beside the first,
+and the guide for tracking down a fault uses the project's own tools and names the services you
+actually chose. A check that a new project arrived complete gets stricter, the safety check run
+before proposing work stops blocking everyone, and every known security advisory in the project's
+building blocks is fixed.
+Nothing you have built stops working, but **the log format changes** — read "Logs you can search"
+before your next deploy.
+
+### Logs you can search
+
+Every line the site writes to its log is now a small structured record rather than free text, and
+each one carries the reference number of the request it belongs to, so every line from one failing
+page can be pulled out together. On a developer's machine the records are detailed; on staging and
+live they are kept short, hold only approved fields, and can never grow large enough to be split.
+The separate plain-text list of every page visit is no longer written on staging and live. If you
+have saved searches or alerts that read the old plain-text lines, they will need updating; the
+documented searches already use the new form. Whoever runs your servers should check the updated
+server requirements, which now ask the front-end server to always attach the request's reference.
+
+### A second project map that keeps itself current
+
+Alongside the existing map of how the code fits together, a second map that also covers the
+documentation and planning records now refreshes itself in the background as you work. It never
+slows you down, never blocks saving your work, and if it cannot run or takes too long it says so
+plainly rather than claiming everything is up to date.
+
+### Tracking down a fault
+
+The step-by-step guide for finding the cause of a fault now uses the project's own scripts
+throughout, names the error-tracking and log services you chose when the project was created, and
+stops once the cause is found — fixing it is handed to the guide made for that.
+
+### A new project is checked for every starting file
+
+The check that a freshly created project arrived complete now also confirms that every starting
+file it should have been given — its blank history, memory and contents pages — actually arrived,
+and says how to fix it if one did not.
+
+### Fixes
+
+The safety check that runs before work is proposed for review was failing for everyone, and when it
+did block, its report could not be seen; both are fixed. The automatic record of which tests belong
+to which piece of work was coming out empty, and could not be saved without a manual tidy; both are
+fixed. A search in the log-reading guide that never found errors now does.
+
+### Security
+
+Every known security advisory affecting the project's building blocks — in the Python, JavaScript
+and Rust parts alike — is resolved, including one rated critical in a tool used during development.
 
 ## v7.10.0 — 22/11/2026
 
