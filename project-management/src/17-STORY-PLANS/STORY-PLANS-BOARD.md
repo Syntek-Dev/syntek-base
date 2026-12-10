@@ -13,9 +13,9 @@ One row per story plan in `17-STORY-PLANS/` and `17-STORY-PLANS/archive/`, filed
 | Pending           | 0     |
 | In Progress       | 0     |
 | In Review         | 0     |
-| Accepted          | 3     |
+| Accepted          | 0     |
 | Customer Review   | 0     |
-| Customer Accepted | 0     |
+| Customer Accepted | 3     |
 | Rejected          | 0     |
 | Customer Rejected | 0     |
 | Blocked           | 0     |
@@ -40,11 +40,7 @@ _None._
 
 ## Accepted
 
-| Plan                | Story                           | Title                                                                                                                      | Status   | File                                                                                             |
-| ------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------ |
-| 11-STORY-PLAN-US012 | [US012](../02-STORIES/US012.md) | A seeded file that never lands is reported, and the gate's header claim becomes true                                       | Accepted | [11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md](11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md)           |
-| 13-STORY-PLAN-US013 | [US013](../02-STORIES/US013.md) | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Accepted | [13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md](13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md) |
-| 14-STORY-PLAN-US014 | [US014](../02-STORIES/US014.md) | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | Accepted | [14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md](14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md) |
+_None._
 
 ## Customer Review
 
@@ -52,7 +48,11 @@ _None._
 
 ## Customer Accepted
 
-_None._
+| Plan                | Story                           | Title                                                                                                                      | Status            | File                                                                                             |
+| ------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------ |
+| 11-STORY-PLAN-US012 | [US012](../02-STORIES/US012.md) | A seeded file that never lands is reported, and the gate's header claim becomes true                                       | Customer Accepted | [11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md](11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md)           |
+| 13-STORY-PLAN-US013 | [US013](../02-STORIES/US013.md) | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Customer Accepted | [13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md](13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md) |
+| 14-STORY-PLAN-US014 | [US014](../02-STORIES/US014.md) | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | Customer Accepted | [14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md](14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md) |
 
 ## Rejected
 

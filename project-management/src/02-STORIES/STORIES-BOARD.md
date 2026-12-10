@@ -13,9 +13,9 @@ One row per story in `02-STORIES/` and `02-STORIES/archive/`, filed under its st
 | Pending           | 0     |
 | In Progress       | 0     |
 | In Review         | 0     |
-| Accepted          | 3     |
+| Accepted          | 0     |
 | Customer Review   | 0     |
-| Customer Accepted | 0     |
+| Customer Accepted | 3     |
 | Rejected          | 0     |
 | Customer Rejected | 0     |
 | Blocked           | 0     |
@@ -40,11 +40,7 @@ _None._
 
 ## Accepted
 
-| ID    | Title                                                                                                                      | Status   | File                 |
-| ----- | -------------------------------------------------------------------------------------------------------------------------- | -------- | -------------------- |
-| US012 | A seeded file that never lands is reported, and the gate's header claim becomes true                                       | Accepted | [US012.md](US012.md) |
-| US013 | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Accepted | [US013.md](US013.md) |
-| US014 | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | Accepted | [US014.md](US014.md) |
+_None._
 
 ## Customer Review
 
@@ -52,7 +48,11 @@ _None._
 
 ## Customer Accepted
 
-_None._
+| ID    | Title                                                                                                                      | Status            | File                 |
+| ----- | -------------------------------------------------------------------------------------------------------------------------- | ----------------- | -------------------- |
+| US012 | A seeded file that never lands is reported, and the gate's header claim becomes true                                       | Customer Accepted | [US012.md](US012.md) |
+| US013 | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Customer Accepted | [US013.md](US013.md) |
+| US014 | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | Customer Accepted | [US014.md](US014.md) |
 
 ## Rejected
 

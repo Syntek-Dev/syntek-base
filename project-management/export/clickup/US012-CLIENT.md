@@ -2,7 +2,7 @@
 
 | Status | MoSCoW | Story Points |
 | --- | --- | --- |
-| Accepted | Must Have | 2 |
+| Customer Accepted | Must Have | 2 |
 
 ## Client Summary
 
