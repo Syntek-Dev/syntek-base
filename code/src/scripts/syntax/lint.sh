@@ -304,7 +304,10 @@ if wants markdown; then
         while IFS= read -r md_file; do md_targets+=(":$md_file"); done \
           < <(find "${TARGET_PATH%/}" -type f -name '*.md' | sort)
       elif [[ -e "$TARGET_PATH" ]]; then
-        md_targets+=(":$TARGET_PATH")
+        # A single file is filtered as the directory branch's `find` filters: only a `.md` is
+        # Markdown. Unfiltered, `--path x.sh` handed a shell script to markdownlint as a literal
+        # path and reported every `#` comment as a heading (10/12/2026).
+        [[ "$TARGET_PATH" == *.md ]] && md_targets+=(":$TARGET_PATH")
       else
         die "--path '$TARGET_PATH' does not exist."
       fi

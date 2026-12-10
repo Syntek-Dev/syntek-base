@@ -7,11 +7,12 @@
 | **Story plan**   | `../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md`                                          |
 | **Severity**     | Low — a false red on a scoped run; the unscoped run is unaffected                                     |
 | **Date found**   | 16/11/2026                                                                                            |
-| **Last Updated** | 16/11/2026                                                                                            |
+| **Last Updated** | 10/12/2026                                                                                            |
 | **Found during** | Build and closeout tooling (findings record Section 2.3) — scoping the lint to one shell or YAML file |
 | **Reporter**     | Claude (`22-implementation-documentation` Step 5), from finding F-033                                 |
 
-**Status:** Open
+**Status:** Fixed
+**Status note:** Fixed on `dev` 10/12/2026; found again while linting the `doc-references.sh` speed-up
 
 ---
 
@@ -66,14 +67,15 @@ to satisfy MD022 and friends — not run, because it would mutate a tracked file
 
 ## 6. The fix
 
-Not applied — recorded only.
+Applied 10/12/2026.
 
-**Approach (smallest):** in the file branch, add the target only when it ends in `.md`, so a
-non-Markdown file falls through to the existing "no .md files" line. Apply the same per-extension
-routing to the other `--path` legs that take a single file, if any lack it (`TODO(verify)` — the
-Python leg narrows by directory prefix at `:262`, not by extension).
+**Approach:** in the file branch, add the target only when it ends in `.md`, the same filter as
+the directory branch's `find`, so a non-Markdown file takes the existing "no .md files" line. Of
+the other single-file `--path` legs, ESLint already narrows by extension (`find -name '*.js'` and
+its siblings). The Python leg narrows by directory prefix only and is left as found
+(`TODO(verify)`: it needs the stack up, and is out of this fix's scope).
 
-**Files touched (expected):**
+**Files touched:**
 
 - `code/src/scripts/syntax/lint.sh` — `*.md` test on the single-file `--path` branch
 
@@ -83,8 +85,12 @@ Python leg narrows by directory prefix at `:262`, not by extension).
 | ----------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | `--path` on a shell file `TODO(verify)` harness | a script self-test or a bats-style case beside `lint.sh` | `lint.sh --path <some>.sh --file-type markdown` exits 0 and prints "nothing to lint" |
 
-- **Red:** exit 1 with markdownlint errors, as in Section 3.
-- **Green:** exit 0, "no .md files under '<path>' — nothing to lint".
+- **Red:** exit 1 with markdownlint errors, as in Section 3. Re-measured 10/12/2026 against
+  `code/src/scripts/audits/doc-references.sh`: 2812 issues.
+- **Green (10/12/2026):** both Section 3 commands exit 0 with "no .md files under '<path>' —
+  nothing to lint"; `--path GAPS.md` still lints one file, and a directory path still lints its
+  `.md` files.
+- **No automated harness:** `lint.sh` has no self-test. The probes above stand in for one.
 
 ## 8. Impact & related stories
 
@@ -102,10 +108,10 @@ Python leg narrows by directory prefix at `:262`, not by extension).
 
 **Sign-off:**
 
-- [ ] Regression test written **first**, seen to fail, now passing
-- [ ] `bash code/src/scripts/tests/all.sh` green
-- [ ] Root cause identified (symptom fix rejected)
-- [ ] Fix merged; **Status** flipped to `Fixed`, then `Verified` post-merge
+- [ ] Regression test written **first**, seen to fail, now passing — probes only; see Section 7
+- [ ] `bash code/src/scripts/tests/all.sh` green — not run; the change is confined to the host Markdown leg
+- [x] Root cause identified (symptom fix rejected)
+- [x] Fix on `dev`; **Status** `Fixed` — `Verified` post-merge
 
 ---
 

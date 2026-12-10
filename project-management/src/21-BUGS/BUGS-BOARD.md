@@ -9,8 +9,8 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 
 | Column   | Items |
 | -------- | ----- |
-| Open     | 8     |
-| Fixed    | 8     |
+| Open     | 7     |
+| Fixed    | 9     |
 | Verified | 3     |
 
 ## Open
@@ -23,7 +23,6 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 | BUG-TEST-SERVER-WORKTREE-URL-PORT-15-11-2026                          | `tests/server.sh up` prints the worktree test URL on the wrong port                             | Open   | [BUG-TEST-SERVER-WORKTREE-URL-PORT-15-11-2026.md](BUG-TEST-SERVER-WORKTREE-URL-PORT-15-11-2026.md)                                                   |
 | BUG-US002-DOCS-PAIRING-UNSTAGED-DELETION-03-11-2026                   | `docs-pairing.sh` mis-reports an unstaged deletion of a tracked half                            | Open   | [BUG-US002-DOCS-PAIRING-UNSTAGED-DELETION-03-11-2026.md](BUG-US002-DOCS-PAIRING-UNSTAGED-DELETION-03-11-2026.md)                                     |
 | BUG-US008-DOC-REFERENCES-NO-GIT-16-11-2026                            | `doc-references.sh` outside a git work tree reports "Nothing to check" and exits 0              | Open   | [BUG-US008-DOC-REFERENCES-NO-GIT-16-11-2026.md](BUG-US008-DOC-REFERENCES-NO-GIT-16-11-2026.md)                                                       |
-| BUG-US008-LINT-PATH-NON-MARKDOWN-16-11-2026                           | `lint.sh --path` runs markdownlint over a non-Markdown file                                     | Open   | [BUG-US008-LINT-PATH-NON-MARKDOWN-16-11-2026.md](BUG-US008-LINT-PATH-NON-MARKDOWN-16-11-2026.md)                                                     |
 | BUG-US010-TIMING-PROBES-LOAD-SENSITIVE-21-11-2026                     | `shipped-boards.sh`'s three 2 s timing probes fail under load                                   | Open   | [BUG-US010-TIMING-PROBES-LOAD-SENSITIVE-21-11-2026.md](BUG-US010-TIMING-PROBES-LOAD-SENSITIVE-21-11-2026.md)                                         |
 
 ## Fixed
@@ -35,6 +34,7 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 | BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026                   | the pre-PR hook writes its blocked report to stdout, so Claude Code sees "No stderr output"              | Fixed  | [BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026.md](BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026.md)                                     |
 | BUG-RESTORE-RELATIVE-BACKUP-PATH-AFTER-DROP-15-11-2026        | `restore.sh` drops the database before discovering a relative backup path is wrong                       | Fixed  | [BUG-RESTORE-RELATIVE-BACKUP-PATH-AFTER-DROP-15-11-2026.md](BUG-RESTORE-RELATIVE-BACKUP-PATH-AFTER-DROP-15-11-2026.md)               |
 | BUG-TEST-RECORD-STORY-MAP-EMPTY-AFTER-COVERAGE-RUN-21-11-2026 | `story-map.json` reads `[]` after a coverage run, so a marked story's tests cannot be attributed         | Fixed  | [BUG-TEST-RECORD-STORY-MAP-EMPTY-AFTER-COVERAGE-RUN-21-11-2026.md](BUG-TEST-RECORD-STORY-MAP-EMPTY-AFTER-COVERAGE-RUN-21-11-2026.md) |
+| BUG-US008-LINT-PATH-NON-MARKDOWN-16-11-2026                   | `lint.sh --path` runs markdownlint over a non-Markdown file                                              | Fixed  | [BUG-US008-LINT-PATH-NON-MARKDOWN-16-11-2026.md](BUG-US008-LINT-PATH-NON-MARKDOWN-16-11-2026.md)                                     |
 | BUG-US009-MACHINE-SPEC-PROBE-ABORT-17-11-2026                 | `install.sh`'s host-profile probes abort the whole install when one probe fails                          | Fixed  | [BUG-US009-MACHINE-SPEC-PROBE-ABORT-17-11-2026.md](BUG-US009-MACHINE-SPEC-PROBE-ABORT-17-11-2026.md)                                 |
 | BUG-US014-TEST-RECORD-ESCAPED-PIPE-SPLITS-CELL-24-11-2026     | the test-record generator splits a table cell on an escaped pipe, so the regenerated record fails lint   | Fixed  | [BUG-US014-TEST-RECORD-ESCAPED-PIPE-SPLITS-CELL-24-11-2026.md](BUG-US014-TEST-RECORD-ESCAPED-PIPE-SPLITS-CELL-24-11-2026.md)         |
 | BUG-US014-TEST-RECORD-OUTPUT-NOT-PRETTIER-STABLE-24-11-2026   | the test-record generator writes a record Prettier rewrites, so every regeneration fails the format gate | Fixed  | [BUG-US014-TEST-RECORD-OUTPUT-NOT-PRETTIER-STABLE-24-11-2026.md](BUG-US014-TEST-RECORD-OUTPUT-NOT-PRETTIER-STABLE-24-11-2026.md)     |
