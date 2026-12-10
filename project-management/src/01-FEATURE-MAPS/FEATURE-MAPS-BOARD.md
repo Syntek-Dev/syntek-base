@@ -9,7 +9,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 | Column         | Items |
 | -------------- | ----- |
-| Charting       | 3     |
+| Charting       | 5     |
 | Resolving      | 7     |
 | Blockers Clear | 4     |
 | Complete       | 9     |
@@ -21,6 +21,8 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | ------------------------------------ | --------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------- |
 | MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                                | Charting | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
 | MAP-GENERATION-COVERAGE              | Every valid offered configuration generates a complete, gated project                   | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)                           |
+| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways                               | Charting | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
+| MAP-REPLIT-SURFACE                   | the deploy target is a per-project choice, and Replit is the first one built            | Charting | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md)                                     |
 | MAP-SENTENCE-RULES                   | Text a reader acts on gets eight sentence rules, one owner, and a gate on changed lines | Charting | [MAP-SENTENCE-RULES.md](MAP-SENTENCE-RULES.md)                                     |
 
 ## Resolving
