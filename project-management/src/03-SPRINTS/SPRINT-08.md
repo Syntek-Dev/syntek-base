@@ -555,7 +555,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
       `22-implementation-documentation`, as US013's own Definition of Done provides (items 1-2 of
       `GAPS.md`'s 17/09/2026 entry left the register on 01/11/2026 — nothing to close)
 - [x] No outstanding TODO or FIXME comments introduced in this sprint
-- [ ] All changes merged to `main` (or the active release branch)
+- [x] All changes merged to `main` (or the active release branch) — PR #47, `9ff04ced`, tag `v7.11.0` (10/12/2026)
 - [x] Sprint `**Status:**` set to `Done`
 - [x] GDPR gaps identified during the sprint documented here — US014's GDPR flag is live
 - [ ] Retrospective notes captured (optional — link or inline)

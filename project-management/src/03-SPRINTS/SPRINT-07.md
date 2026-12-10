@@ -1624,7 +1624,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
       branch_; on the drop branch no further gate runs for it, its half reads
       **N/A — dropped**, and the union narrows to US012's table, a member having left
 - [ ] No outstanding TODO or FIXME comments introduced in this sprint
-- [ ] All changes merged to `main` (or the active release branch)
+- [x] All changes merged to `main` (or the active release branch) — PR #47, `9ff04ced`, tag `v7.11.0` (10/12/2026)
 - [x] Sprint `**Status:**` set to `Done`
 - [ ] GDPR gaps identified during the sprint documented here — **N/A**, the GDPR flag reads `N/A`
 - [ ] Retrospective notes captured (optional — link or inline)
