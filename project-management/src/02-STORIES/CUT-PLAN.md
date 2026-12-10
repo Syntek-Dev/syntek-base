@@ -1,6 +1,6 @@
 # CUT-PLAN — which map slice becomes which story, and in what order
 
-**Last Updated**: 19/11/2026 **Version**: 0.2.7 **Maintained By**: Sam
+**Last Updated**: 10/12/2026 **Version**: 0.2.8 **Maintained By**: Sam
 **Language**: British English (en_GB)
 
 ---
@@ -184,6 +184,66 @@ renumber.
 | 19  | MUTATION-TESTING             | S-01 (:171)                                                                                 | eight blocking nodes (:162)                                                                                      | US002, only if the hygiene check takes an audits row (:211)                              | Last but one: 17 blocking nodes, and S-06 waits on MAP-NATIVE-MOBILE-SURFACE (:218)                                                                                                 |
 | 20  | FRAMEWORK-NEUTRAL-FOUNDATION | none — "slice order is an index" (:198); the first batch is N-003, N-004 and N-007 (:77-80) | four blocking nodes on S-01 (:144)                                                                               | US010, US004, US002 (:101-102, :108)                                                     | Last: no stated first slice, 20 blocking nodes, and it holds nothing                                                                                                                |
 | 21  | GENERATION-COVERAGE          | S-01, its only slice                                                                        | N-005 to N-008 and N-011, five blocking nodes (MAP-GENERATION-COVERAGE.md → Frontier)                            | none — US010, US011 and US012 consume it, none waits on it                               | Charted 19/11/2026, appended under the append-never-renumber rule. Ranks with the `Blocked` maps: one slice, five blocking nodes, and P14 holds its cut                             |
+
+---
+
+## Archive readiness — 10/12/2026
+
+**Proposed — not settled.** Measured 10/12/2026 by `pm-archive.sh <ID> --dry-run` against every
+live map, story and sprint. Nothing was archived. **P14's condition is met:** US001 to US014 are on
+`main` in v7.11.0 (`9ff04ced`, PR #47; US011 `Closed`, absorbed into US010), so cutting resumes
+under P1. Every story dependency in the map sections below is now shipped, which **un-waits most
+`Proposed` rows**; the "No story has shipped" line under _Proposed map order_ is stale from today.
+
+### Maps — none archivable today
+
+A map archives only when it reads `Complete` **and** every `## Slices` row names a story. Nine read
+`Complete`; all fail on uncut slices. The other twelve are not `Complete`. Order below is **fewest
+slices between the map and `Closed`**, held slices last — a proposed resolve order for archiving,
+read beside P14's restart point (RULE-OWNERSHIP S-02, US015), not against it.
+
+| Rank | Map                     | Cuttable now (P4 round first, P12)       | Held, and by what                                                        | ~SP to archive | Why here                                                                                      |
+| ---- | ----------------------- | ---------------------------------------- | ------------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------------- |
+| 1    | SUBDOMAIN-ROUTING       | S-03, S-04, S-01                         | none                                                                     | ~13            | Three small slices; US008 and US002 shipped                                                   |
+| 2    | NAVIGATION              | S-01, S-02, S-03                         | none — P13's re-read on INSTRUCTION-DELIVERY is a merge note, not a hold | ~15            | Three slices; US004 and US002 shipped                                                         |
+| 3    | RETRY-AND-IDEMPOTENCY   | S-09, S-06, S-03, S-04, S-07, S-05, S-08 | none                                                                     | ~30            | Seven slices, all free; S-09's cut takes `F-01` (see **Owed**) and clears CAP S-01's cell     |
+| 4    | CAP-POSTURE             | S-06, S-01, S-02 to S-05, S-07           | none                                                                     | ~38            | Seven slices, all free once RETRY S-09 has settled `F-01`; S-07 is a split candidate          |
+| 5    | GATE-PARITY             | S-05, S-07, S-03, S-09                   | S-08, S-10 — MAP-BUN-TOPOLOGY                                            | ~23 + ~16 held | Archives only after BUN-TOPOLOGY resolves (P5, second)                                        |
+| 6    | ABSENCE                 | S-02, S-06, S-03                         | S-04, S-05 — MAP-NATIVE-MOBILE-SURFACE                                   | ~13 + ~8 held  | P2 lets S-04's Rust and desktop legs split off; S-05 still waits on NATIVE-MOBILE (P5, first) |
+| 7    | PROGRESSIVE-ENHANCEMENT | S-01, S-03, S-05, S-06, S-07, S-04, S-08 | S-02 — MAP-BUN-TOPOLOGY                                                  | ~47 + ~3 held  | Largest remaining body; S-03 is the critical path and a split candidate                       |
+| 8    | UPSTREAM-TRACKING       | none                                     | S-01 to S-03 — MAP-BUN-TOPOLOGY; S-02, S-03 also NATIVE-MOBILE-SURFACE   | ~21 held       | Nothing moves until both P5 maps resolve                                                      |
+| 9    | CLAUDE-DESIGN-HANDOFF   | none                                     | S1 to S5 — retiring into MAP-DESIGN-HANDOFF (N-007 / N-014 sitting)      | —              | Leaves by retirement, not by cutting; `pm-archive.sh` has no retirement route (question 2)    |
+
+### Stories and story plans — all 13 archivable
+
+`pm-archive.sh US###` passes for **US001 to US010, US012, US013 and US014** (all `Completed`). Each
+run sets `Closed`, appends the history row and moves the story **with its story plan** (`01-` to
+`14-` in `17-STORY-PLANS/`) into `archive/`. US011 and its plan are already archived.
+
+**Before archiving — these Owed rows target a story or sprint that `archive/` would freeze:**
+
+| Owed row (below)                                       | Frozen target                                                           | Must happen first                                            |
+| ------------------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------ |
+| US007's MAP-REGISTER-INDEXES `:556` → `:610` citations | US007.md, seven lines                                                   | Make the edit, or drop the row as not worth carrying         |
+| SPRINT-05 / SPRINT-06 CLOSED paragraphs                | SPRINT-05.md, SPRINT-06.md                                              | Make the edit before the sprints archive                     |
+| MAP-SCRIPT-GUARDS frontier counts at eight sites       | US006.md, US012.md, SPRINT-04.md, sprint plans 04 and 07, story plan 07 | Edit now, or record that archiving discharges it as history  |
+| `INCLUDE_MOBILE` criteria in US009 to US012            | all four shipped; "whichever is unshipped" now names none               | Re-home to the story cut from MAP-NATIVE-MOBILE-SURFACE S-01 |
+
+### Sprints and sprint plans — blocked twice
+
+`pm-archive.sh SPRINT-##` refuses **all eight** with "no US### rows found in its ## Story Summary
+table". **Cause:** every row reads `US### ✓`, the completion tick, and `pm-lib.sh`'s
+`sprint_members()` full-matches the cell against `US\d{3}`, so the tick hides every member — a
+script defect, not a record defect. Once it strips the tick, each sprint also needs every member
+`Closed`, so the order is: **fix the parser → archive the 13 stories → archive SPRINT-01 to
+SPRINT-08**, each carrying its `NN-SPRINT-PLAN-NN.md` into `16-SPRINT-PLANS/archive/`.
+
+### Questions for Sam
+
+1. **Resolve order:** archive-first (rank 1 → 4 above) or P14's restart at RULE-OWNERSHIP S-02?
+2. **CLAUDE-DESIGN-HANDOFF:** when it retires, is it archived by marking its slices retired, or does
+   `pm-archive.sh` gain a retirement route?
+3. **The four frozen-target Owed rows:** do each now, or drop them as discharged by archiving?
 
 ---
 
