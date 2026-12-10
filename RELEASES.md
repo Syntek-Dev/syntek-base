@@ -61,6 +61,8 @@ fixed. A search in the log-reading guide that never found errors now does.
 
 Every known security advisory affecting the project's building blocks — in the Python, JavaScript
 and Rust parts alike — is resolved, including one rated critical in a tool used during development.
+The last of them, in two building blocks the API-testing tool relies on, were cleared on release
+day; they are only ever used on a developer's machine, never by the running site.
 
 ## v7.10.0 — 22/11/2026
 

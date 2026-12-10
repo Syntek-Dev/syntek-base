@@ -52,6 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Every open dependency advisory is cleared across Python, JavaScript and Rust.** Python: `filelock` 4.2.6 → 4.3.3. JavaScript, within declared ranges: `cross-spawn` 7.0.6 → 7.1.2 (GHSA-ghv9-86vm-4v8m, critical), `terser`, `node-forge` and `glob`; the `ws` selectors re-floored to 7.5.14 and 8.23.0 (GHSA-37g9-w4hg-h9qr); `eslint` ^10.16.0 and `typescript-eslint` ^8.74.0 floors. Three advisories with no fix in any consumer's major (minimatch, glob) join `audit.ignore`, and the withdrawn deepmerge entry is deleted. Rust: `serde_json` 1.0.154 → 1.0.157 (RUSTSEC-2026-0649, 0650, 0659) and the yanked `pin-project-lite` 0.2.17 → 0.2.19. `dependencies/audit.sh` is clean on all six legs.
 
+- **The protobufjs and css-what advisories are cleared, dev-time only through Bruno.** `protobufjs` 8.7.2 → 8.8.1, its 8.x override floor raised to ^8.8.0 (GHSA-vr58-973w-rrxh, GHSA-v773-3wx6-qc35, GHSA-85hq-9rm8-3w8q). `css-what` 6.2.2 → 8.1.0 through the bounded override `css-what@<8.1.0: >=8.1.0 <9` (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff): no 6.x backport exists, so this is a deliberate major crossing for `cheerio-select` and `css-select`, reached only through `@usebruno/js` > `cheerio`. css-what 8 is ESM-only and loads through Node 26's `require(esm)`; a cheerio selector probe returns correct results, `tests/api.sh` is green (11/11), and `dependencies/audit.sh` is clean on all six legs.
+
 ## [7.10.0] - 22/11/2026
 
 ### Added
