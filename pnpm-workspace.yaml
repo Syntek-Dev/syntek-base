@@ -69,10 +69,6 @@ allowBuilds:
 # narrowed two comments:
 #   audit.ignore  →  1 low (1 ignored) | 6 moderate (6 ignored) | 1 high (1 ignored)   clean
 #   neither key   →  1 low | 6 moderate | 1 high                                     VULNERABLE
-# Re-proven 10/12/2026 after the css-what trio was added and the protobufjs override
-# raised to ^8.8.0 (clearing GHSA-vr58-973w-rrxh, GHSA-v773-3wx6-qc35, GHSA-85hq-9rm8-3w8q):
-#   audit.ignore  →  1 low (1 ignored) | 9 moderate (9 ignored) | 1 high (1 ignored)   clean
-#   neither key   →  1 low | 9 moderate | 1 high                                     VULNERABLE
 # Every entry now resolves, so the `(N ignored)` total equals the list length.
 #
 # Two @grpc/grpc-js entries — GHSA-5375-pq7m-f5r2 and GHSA-99f4-grh7-6pcq —
@@ -212,23 +208,6 @@ audit:
     # or glob 13.x move to minimatch ^11, when expo/jest move to glob ^14, or when
     # minimatch backports 11.0.8 to 10.x / 9.x / 8.x.
     - GHSA-c859-jr93-m5j4
-    #
-    # Added 10/12/2026, on the same terms.
-    #
-    # css-what — NO FIX IN THE CONSUMER'S MAJOR, AND THE PACKAGE IS NEVER LOADED. Three
-    # advisories, each fixed only in >=8.1.0: GHSA-4x64-245j-54h4 (raw structural
-    # delimiters re-emitted), GHSA-2xp8-p559-r942 (deeply nested selectors overflow the
-    # parser) and GHSA-9j36-46c5-8qff (serialising a nested AST overflows). The one path
-    # is @usebruno/cli > @usebruno/js 0.55.0 > cheerio 1.2.0 > cheerio-select 2.1.0 >
-    # css-what 6.2.2. cheerio-select 2.1.0 is the newest and declares ^6.1.0 (css-select
-    # 5.2.2 likewise); css-what 8 is ESM-only and two majors on, and only css-select 7
-    # takes it. @usebruno/js declares cheerio ^1.0.0 but nothing under its src/ requires
-    # it (checked 10/12/2026), so no selector ever reaches the parser. Dev-only (Bruno API
-    # test runner). Re-check when cheerio-select moves to css-what ^8, or when
-    # @usebruno/js starts requiring cheerio.
-    - GHSA-4x64-245j-54h4
-    - GHSA-2xp8-p559-r942
-    - GHSA-9j36-46c5-8qff
     # glob — NO FIX IN THE CONSUMERS' MAJOR, for the 9.x and 10.x copies only. Affects
     # 9.0.0-<13.0.7; the 13.x line was fixed by the 13.0.7 backport (06/11/2026) and
     # the @expo/* and jest 30 copies took it by a refresh on 08/12/2026, so they no
@@ -421,7 +400,17 @@ overrides:
   # 48v5-ccww affects 7.5.0-7.6.4, fixed 7.6.5. Both deleted; each line now carries
   # its own fix, bounded by its major.
   protobufjs@>=7.0.0 <7.6.5: ^7.6.5
+  # 8.x floor raised 10/12/2026 from ^8.6.6: GHSA-vr58-973w-rrxh, GHSA-v773-3wx6-qc35
+  # (moderate) and GHSA-85hq-9rm8-3w8q (low) affect <=8.7.2, fixed 8.8.0. Dev-time only,
+  # through @usebruno/requests > grpc-js-reflection-client.
   protobufjs@>=8.0.0 <8.8.0: ^8.8.0
+  # css-what — GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff (moderate),
+  # fixed only in 8.1.0; 6.2.2 is the newest 6.x, with no backport. Added 10/12/2026.
+  # A deliberate major crossing for cheerio-select / css-select (which ask for ^6), reached
+  # dev-time only through @usebruno/js > cheerio. css-what 8 is ESM-only; Node 26 (.nvmrc)
+  # loads it through require(esm), proven by the Bruno suite running green the same day.
+  # Re-check when cheerio-select or css-select move to css-what ^8.
+  css-what@<8.1.0: ">=8.1.0 <9"
   # yaml — GHSA-48c2-rrv3-qjmp (moderate, stack overflow on deeply nested collections),
   # affects >=2.0.0 <2.8.3. Added 09/11/2026 with @usebruno/cli 4.0 -> 4.3: its
   # @usebruno/js went from `yaml ^2.3.4` (0.50.0, which resolved here to 2.9.0) to an

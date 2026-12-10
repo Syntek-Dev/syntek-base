@@ -664,7 +664,7 @@ Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `py
       and dated the day it is written
 - [ ] GDPR constraints implemented and verified — **N/A**, the sprint's GDPR flag reads `N/A`
 - [ ] No outstanding TODO or FIXME comments introduced in this sprint
-- [ ] All changes merged to `main` (or the active release branch)
+- [x] All changes merged to `main` (or the active release branch) — PR #47, `9ff04ced`, tag `v7.11.0` (10/12/2026)
 - [ ] `../03-SPRINTS/SPRINT-07.md` `**Status:**` set to `Done`
 - [ ] Retrospective notes captured in `../03-SPRINTS/SPRINT-07.md` (optional)
 

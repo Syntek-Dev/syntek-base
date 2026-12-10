@@ -1,6 +1,6 @@
 # SPRINT-08
 
-**Last Updated**: 23/11/2026 **Version**: 0.2.0 **Maintained By**: <%ORG_NAME%>
+**Last Updated**: 10/12/2026 **Version**: 0.2.0 **Maintained By**: <%ORG_NAME%>
 **Language**: British English (en_GB)
 
 ---
@@ -24,7 +24,7 @@ is honest and every log line carries a request_id.
      CONFIRMED 01/11/2026 on US014's admission: the goal reads true of both members as written
      and is not rewritten (03-sprint-planning grilling round 1, Settled — Goal). -->
 
-**Status:** In Progress — US013 started 23/11/2026, its first story
+**Status:** Done — US013 and US014, both members, Accepted 10/12/2026 (PR #46 to `staging`); nothing carried over
 
 <!-- The sprint status vocabulary and its transitions are owned by
      `.claude/skills/completion/SKILL.md` -> The status vocabulary. Not restated here. -->
@@ -125,10 +125,10 @@ are **owed** once every member has cleared the specify tier. See Notes.
 
 ## Story Summary
 
-| ID    | Title                                                                                                                      | MoSCoW    | SP  |
-| ----- | -------------------------------------------------------------------------------------------------------------------------- | --------- | --- |
-| US013 | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Must Have | 8   |
-| US014 | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | Must Have | 8   |
+| ID      | Title                                                                                                                      | MoSCoW    | SP  |
+| ------- | -------------------------------------------------------------------------------------------------------------------------- | --------- | --- |
+| US013 ✓ | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Must Have | 8   |
+| US014 ✓ | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | Must Have | 8   |
 
 **Total:** 16 SP — all committed, no stretch tier; 3 over grace, approved 23/11/2026 (11 SP until US013 widened). Two members, in build order US013 then US014.
 
@@ -314,6 +314,15 @@ grace ceiling. Placing a dropped US011 therefore stays owed to `03-sprint-planni
 records, and this record names nothing for it. SPRINT-07 is annotated in this change to say this
 record now exists.
 
+**GDPR and security gaps from review — recorded 10/12/2026, at the Accepted transition.** US014's
+review (`19-REVIEWS/REVIEW-US014-STRUCTURED-JSON-LOGGING.md` Section 3.2) leaves three items open
+by design, each the controller's decision rather than the build's: the Art. 6(1)(f) legitimate
+interests assessment, the confirmed retention numbers (with the edge access log's), and the Art. 11
+legal sign-off. They are carried in `GDPR-IMPL-US014` and `09-GDPR/DATA-INVENTORY.md` 15a. US013
+raised no GDPR or security gap. US013's out-of-scope vendor literals and its two `Alloy` lists were
+routed to `GAPS.md` ("four US013 deferrals no slice owns"), not `DEFERRED.md`, on
+<%DEVELOPER_NAME%>'s routing of 23/11/2026; the three 09-shape items are in `DEFERRED.md`.
+
 ---
 
 ## Acceptance Criteria
@@ -344,42 +353,42 @@ Acceptance Criteria).
      template's generic criteria name surfaces (transactions, IDOR, signals, Celery, audit writes)
      that neither member introduces, so each is stated against what this sprint does ship. -->
 
-- [ ] US014's `apps/core/observability.py` is standard library only, typed throughout, and no
+- [x] US014's `apps/core/observability.py` is standard library only, typed throughout, and no
       source file exceeds 750 lines
-- [ ] No service method, endpoint, signal, Celery task or audit write is introduced this sprint —
+- [x] No service method, endpoint, signal, Celery task or audit write is introduced this sprint —
       the template's transaction, IDOR, idempotence and audit criteria have nothing to bind
-- [ ] Every Backend criterion in `project-management/src/02-STORIES/US014.md` is met
+- [x] Every Backend criterion in `project-management/src/02-STORIES/US014.md` is met
 
 ### GDPR Acceptance Criteria
 
-- [ ] No redaction is claimed anywhere; the minimisation claim — the staging/prod extras allowlist
+- [x] No redaction is claimed anywhere; the minimisation claim — the staging/prod extras allowlist
       and the dropped exception message, `message` not scrubbed — is the only one written
-- [ ] No PII field is introduced, so the template's encryption, HMAC, erasure and consent criteria
+- [x] No PII field is introduced, so the template's encryption, HMAC, erasure and consent criteria
       have nothing to bind
-- [ ] `09-GDPR/DATA-INVENTORY.md`:199 and :201 reconciled; every GDPR criterion in US014 met
+- [x] `09-GDPR/DATA-INVENTORY.md`:199 and :201 reconciled; every GDPR criterion in US014 met
 
 ### Security Acceptance Criteria
 
-- [ ] [A09:2025] Every log entry in every environment carries `request_id`, including a
+- [x] [A09:2025] Every log entry in every environment carries `request_id`, including a
       `django.request` line for a returned error response
-- [ ] No exception message and no non-allowlisted extra reaches staging or production stdout
-- [ ] No endpoint, rate limit or rendered input is introduced; no secrets, debug flags or
+- [x] No exception message and no non-allowlisted extra reaches staging or production stdout
+- [x] No endpoint, rate limit or rendered input is introduced; no secrets, debug flags or
       hardcoded credentials; every Security criterion in US014 met
 
 ### Logging Acceptance Criteria
 
 <!-- US014's own Logging flag is the only one that is not N/A; US013's reads N/A with its reason. -->
 
-- [ ] Every handler in every environment's `LOGGING` carries the `request_id` filter, and staging
+- [x] Every handler in every environment's `LOGGING` carries the `request_id` filter, and staging
       and production write one JSON object per line to stdout
-- [ ] Every LogQL selector in the 09 workflow and `OBSERVABILITY.md` selects
+- [x] Every LogQL selector in the 09 workflow and `OBSERVABILITY.md` selects
       `{service_name="django"}`, and `EDGE-REQUIREMENTS.md` states the relabel
-- [ ] No raw PII appears in `code/src/logs/django.log` after exercising the dev stack; every
+- [x] No raw PII appears in `code/src/logs/django.log` after exercising the dev stack; every
       Logging criterion in US014 met
 
 ### QA Acceptance Criteria — Automated
 
-- [ ] US014's unit suite, `apps/core/tests/unit/test_observability.py`, passes under
+- [x] US014's unit suite, `apps/core/tests/unit/test_observability.py`, passes under
       `tests/all.sh --coverage`, with `apps/core` at or above the 75 % line and branch floor
 
 ### QA Acceptance Criteria — Manual
@@ -389,10 +398,10 @@ Acceptance Criteria).
      automated criterion above is restored, as are the Backend, GDPR, Security and Logging
      sections. -->
 
-- [ ] All manual checks listed in the QA Tasks section below are complete and signed off
-- [ ] `project-management/src/18-TESTS/MANUAL/US013-MANUAL-TESTING.md` carries a tester sign-off
+- [x] All manual checks listed in the QA Tasks section below are complete and signed off
+- [x] `project-management/src/18-TESTS/MANUAL/US013-MANUAL-TESTING.md` carries a tester sign-off
       block — a path that does not exist on 31/10/2026; `17-story-plans` writes it
-- [ ] `project-management/src/18-TESTS/MANUAL/US014-MANUAL-TESTING.md` carries a tester sign-off
+- [x] `project-management/src/18-TESTS/MANUAL/US014-MANUAL-TESTING.md` carries a tester sign-off
       block — likewise absent on 01/11/2026; `17-story-plans` writes it
 - [x] **No `[OPEN]` acceptance-criteria gap remains** in US014's QA plan,
       `project-management/src/11-QA/PLANNING/QA-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — eighteen
@@ -440,23 +449,23 @@ Documentation and QA tasks; neither is restated here.
 
 ### Backend Tasks
 
-- [ ] US014 — `apps/core/observability.py`, the four environment `LOGGING` dicts with the filter on
+- [x] US014 — `apps/core/observability.py`, the four environment `LOGGING` dicts with the filter on
       every handler, `base.py`'s block deleted, the dated exception in `config/settings/CLAUDE.md`,
       and the dev logs mount
 
 ### GDPR Tasks
 
-- [ ] US014 — `09-gdpr-compliance` run and closed; the redaction forward reference, the
+- [x] US014 — `09-gdpr-compliance` run and closed; the redaction forward reference, the
       `DJANGO-LOGGING.md`:47 identifier and the `DATA-INVENTORY.md` reconciliation
 
 ### Security Tasks
 
-- [ ] US014 — `10-security-checks` run and closed, ruling on request paths in `django.request`
+- [x] US014 — `10-security-checks` run and closed, ruling on request paths in `django.request`
       messages; the two-stream split written into `MONITORING-AND-INCIDENT.md`
 
 ### Logging Tasks
 
-- [ ] US014 — `14-logging-checks` run and closed, confirming the collector relabel; the selector
+- [x] US014 — `14-logging-checks` run and closed, confirming the collector relabel; the selector
       rewrites and the `EDGE-REQUIREMENTS.md` section
 
 <!-- Each gate above, and 11-qa-checks, recomputes the FLAGS union when it closes, as US013's gate
@@ -464,24 +473,24 @@ Documentation and QA tasks; neither is restated here.
 
 ### QA Tasks — Automated
 
-- [ ] US014 — `apps/core/tests/unit/test_observability.py`, marked `story("US014")`
+- [x] US014 — `apps/core/tests/unit/test_observability.py`, marked `story("US014")`
 
 ### QA Tasks — Manual
 
-- [ ] US013 — the four documentation gates run, and their output recorded in its manual testing
+- [x] US013 — the four documentation gates run, and their output recorded in its manual testing
       guide, `doc-references.sh` read as a diff against the baseline captured before the first edit
-- [ ] US013 — the generated-project check: on the two CI default render paths, only that every
+- [x] US013 — the generated-project check: on the two CI default render paths, only that every
       token renders and every token name is a defined question; on one extra `sed` render with
       `ERROR_TRACKING=Bugsink` and `LOG_AGGREGATOR=Fluent Bit`, and there only, the case-insensitive
       unmarked-vendor-literal search; the paths it ran and their run IDs recorded
-- [ ] US013 — each routed command typed as written against a running dev stack, its output recorded
-- [ ] US013 — the human read-across: the truncate stated once between 09 Step 2 and
+- [x] US013 — each routed command typed as written against a running dev stack, its output recorded
+- [x] US013 — the human read-across: the truncate stated once between 09 Step 2 and
       `code/src/logs/CONTEXT.md`, and no sentence in scope reading wrongly with a substituted name
-- [ ] US013 — a tester other than the author has signed the walk-through off
-- [ ] US014 — every row of its manual testing guide walked and marked: the host-mounted log file,
+- [x] US013 — a tester other than the author has signed the walk-through off
+- [x] US014 — every row of its manual testing guide walked and marked: the host-mounted log file,
       the documented host-path commands, a staging-settings line through a JSON parser, the doc gates
-- [ ] US014 — a tester other than the author has signed the walk-through off
-- [ ] Cross-browser, responsive and accessibility walk-throughs — **N/A**, this sprint adds no
+- [x] US014 — a tester other than the author has signed the walk-through off
+- [x] Cross-browser, responsive and accessibility walk-throughs — **N/A**, this sprint adds no
       page, component or interactive surface
 
 ---
@@ -498,34 +507,34 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
      keep N/A with a reason restated against both members, because per code/docs/GATE-REPORTING.md
      a skip is never reported as a pass (03-sprint-planning grilling round 1 Q4). -->
 
-- [ ] `bash code/src/scripts/audits/docs-length.sh` — no file US013 or US014 edits crosses 270
+- [x] `bash code/src/scripts/audits/docs-length.sh` — no file US013 or US014 edits crosses 270
       counted lines without a dated allowance
-- [ ] `bash code/src/scripts/audits/docs-pairing.sh` — every pair US013 or US014 edits keeps its
+- [x] `bash code/src/scripts/audits/docs-pairing.sh` — every pair US013 or US014 edits keeps its
       four H2s
-- [ ] `bash code/src/scripts/audits/doc-references.sh` — **read as a diff against the baseline
+- [x] `bash code/src/scripts/audits/doc-references.sh` — **read as a diff against the baseline
       captured before the first edit**, per
       `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
       unless US004 has landed and the gate is green; never reported as a bare pass while the
       baseline stands
-- [ ] `bash code/src/scripts/audits/doctrine-drift.sh` — **regression guard only**: it reads fenced
+- [x] `bash code/src/scripts/audits/doctrine-drift.sh` — **regression guard only**: it reads fenced
       code, so the prose half of US013 is the read-across, never this gate
-- [ ] The generated-project check, with the render paths it ran recorded
-- [ ] `bash code/src/scripts/syntax/lint.sh` passes — the Markdown leg for both members and the ruff leg
+- [x] The generated-project check, with the render paths it ran recorded
+- [x] `bash code/src/scripts/syntax/lint.sh` passes — the Markdown leg for both members and the ruff leg
       for US014's Python
-- [ ] `bash code/src/scripts/syntax/check.sh` passes — US014's Python (`observability.py`, the
+- [x] `bash code/src/scripts/syntax/check.sh` passes — US014's Python (`observability.py`, the
       settings modules, the test)
-- [ ] `bash code/src/scripts/audits/negative-space.sh` passes — `RequestIDMiddleware` stays listed
-- [ ] `bash code/src/scripts/database/migrate.sh check` — **N/A**, neither member touches a model
-- [ ] `bash code/src/scripts/tests/all.sh --coverage` passes — US014's unit suite, `apps/core` at
+- [x] `bash code/src/scripts/audits/negative-space.sh` passes — `RequestIDMiddleware` stays listed
+- [x] `bash code/src/scripts/database/migrate.sh check` — **N/A**, neither member touches a model
+- [x] `bash code/src/scripts/tests/all.sh --coverage` passes — US014's unit suite, `apps/core` at
       or above the floor
-- [ ] Template, django-component, and HTMX-partial tests — **N/A**, neither member adds a template
+- [x] Template, django-component, and HTMX-partial tests — **N/A**, neither member adds a template
       or component
-- [ ] No secrets, debug flags, or hardcoded IDs introduced in this sprint
-- [ ] All GDPR tasks checked off — US014's
-- [ ] Every story's logging plan satisfied and the exclusion check run — US014's
-- [ ] All security acceptance criteria signed off — US014's
-- [ ] SEO acceptance criteria signed off — **N/A**, the sprint's SEO flag reads `N/A`
-- [ ] Accessibility (WCAG 2.2 AA) — **N/A**, neither member renders an interactive surface
+- [x] No secrets, debug flags, or hardcoded IDs introduced in this sprint
+- [x] All GDPR tasks checked off — US014's
+- [x] Every story's logging plan satisfied and the exclusion check run — US014's
+- [x] All security acceptance criteria signed off — US014's
+- [x] SEO acceptance criteria signed off — **N/A**, the sprint's SEO flag reads `N/A`
+- [x] Accessibility (WCAG 2.2 AA) — **N/A**, neither member renders an interactive surface
 
 ---
 
@@ -533,20 +542,20 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 
 - [ ] All stories in the Story Summary are individually marked **Completed** (their own DoD
       complete) — US013 and US014, both `Must`
-- [ ] **Admitting a story recomputes this record in the same change** — the FLAGS union, the Story
+- [x] **Admitting a story recomputes this record in the same change** — the FLAGS union, the Story
       Summary, the capacity line, the Notes' admission position, the goal if its members no longer
       carry it, and the backlog register in every copy
-- [ ] All sprint-level acceptance criteria met and verified by a reviewer
-- [ ] All sprint-level tasks checked off
-- [ ] All verification checks passed
-- [ ] No `[OPEN]` acceptance-criteria gap remains in any member's QA plan
-- [ ] The sprint plan (`16-sprint-plans`) and both story plans (`17-story-plans`) written — owed
+- [x] All sprint-level acceptance criteria met and verified by a reviewer
+- [x] All sprint-level tasks checked off
+- [x] All verification checks passed
+- [x] No `[OPEN]` acceptance-criteria gap remains in any member's QA plan
+- [x] The sprint plan (`16-sprint-plans`) and both story plans (`17-story-plans`) written — owed
       from 01/11/2026, when this record reached the fill trigger
-- [ ] The `DEFERRED.md` entry for the out-of-scope vendor literals written by
+- [x] The `DEFERRED.md` entry for the out-of-scope vendor literals written by
       `22-implementation-documentation`, as US013's own Definition of Done provides (items 1-2 of
       `GAPS.md`'s 17/09/2026 entry left the register on 01/11/2026 — nothing to close)
-- [ ] No outstanding TODO or FIXME comments introduced in this sprint
-- [ ] All changes merged to `main` (or the active release branch)
-- [ ] Sprint `**Status:**` set to `Done`
-- [ ] GDPR gaps identified during the sprint documented here — US014's GDPR flag is live
+- [x] No outstanding TODO or FIXME comments introduced in this sprint
+- [x] All changes merged to `main` (or the active release branch) — PR #47, `9ff04ced`, tag `v7.11.0` (10/12/2026)
+- [x] Sprint `**Status:**` set to `Done`
+- [x] GDPR gaps identified during the sprint documented here — US014's GDPR flag is live
 - [ ] Retrospective notes captured (optional — link or inline)
