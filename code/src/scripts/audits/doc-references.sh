@@ -735,8 +735,12 @@ is_reincluded() { # $1 = repo-relative path; 0 when a negation lifts it back out
 
 # `--` before the pattern: a CSS-token citation such as `--text-primary/-muted` reaches
 # here through is_excluded_by_rule(), and grep read it as an option and printed an error per token.
+# Matched in-process, with no `grep` fork: it runs once per citer and once per token, and the
+# fork alone cost ~35 s a full run. $SEEDED is still read afresh on every call, because the
+# self-tests reassign it between cases. Same semantics as `grep -qxF` for the one-line argument
+# every caller passes: a whole-line literal.
 is_seeded() {
-  [ -n "$SEEDED" ] && printf '%s\n' "$SEEDED" | grep -qxF -- "$1"
+  [ -n "$SEEDED" ] && [[ $'\n'"$SEEDED"$'\n' == *$'\n'"$1"$'\n'* ]]
 }
 
 # Direction A — the register. `how-to/src/PROJECT-PATHS.md` names every path a shipped
@@ -1281,6 +1285,7 @@ scan_files() { # $1 = newline-separated file list
   local file lineno token line prev is_naming_row stripped resolved sibling base
   local is_marked file_ships file_dir tmpl tmpl_base peeled plan citer_instance template_target
   local citer_seeded normalised check_tok date_dir relative tok_base root_tok is_ignored
+  local -a scan_lines=()
   local resolved_skip=false
   local -A scan_seen=()
   # What the token loop reported, keyed `line|repo-relative target`, so the link loop does not
@@ -1322,6 +1327,10 @@ scan_files() { # $1 = newline-separated file list
     if is_template_only "$file" || [ "$citer_seeded" = true ]; then file_ships=false; fi
     file_dir="${file%/*}"
     [ "$file_dir" = "$file" ] && file_dir="."
+    # The file's lines, read once. The two loops below read a token's line and the one above it
+    # for the markers; two `sed` forks per token were ~340 s of a 472 s full run (24/11/2026).
+    # A file that cannot be read is a script error, never a file read and found clean.
+    mapfile -t scan_lines 2>/dev/null < "$file" || die "cannot read $file"
     # Check 2 alone asks whether the CITING file is itself a per-project instance, read from its
     # filename. Never from is_template_only(): copier.yml excludes itself, so in a
     # generated project that set is empty and the exemption would silently never apply
@@ -1397,8 +1406,8 @@ scan_files() { # $1 = newline-separated file list
       # markers are matched separately and written out in full rather than folded into one
       # pattern, so `grep` still tells the two judgements apart in the tree
       # (`code/docs/FORWARD-VOICE.md` Section 4).
-      line="$(sed -n "${lineno}p" "$file" 2>/dev/null || true)"
-      prev="$(sed -n "$((lineno > 1 ? lineno - 1 : 1))p" "$file" 2>/dev/null || true)"
+      line="${scan_lines[lineno - 1]-}"
+      prev="${scan_lines[lineno > 1 ? lineno - 2 : 0]-}"
       case "$prev" in
         *'doc-references: ignore'*)        line="$line doc-references: ignore" ;;
         *'doc-references: template-only'*) line="$line doc-references: template-only" ;;
@@ -1715,7 +1724,7 @@ scan_files() { # $1 = newline-separated file list
           # A relative citation is already resolved against its citer: no shorthand reading.
           if [ "${resolved_skip:-false}" = false ] && [ "$relative" = false ] \
              && [ ! -e "$resolved" ]; then
-            sibling="$(dirname "$file")/$resolved"
+            sibling="$file_dir/$resolved"
             sibling="${sibling#./}"
             if [ -e "$sibling" ]; then
               resolved="$sibling"
@@ -1732,7 +1741,7 @@ scan_files() { # $1 = newline-separated file list
                 # beside the citer leaves the token as it was.
                 /*) ;;   # a root-anchored spelling, `/GAPS.md`: no leading folder to find
                 *)
-                  [ -d "$(dirname "$file")/${resolved%%/*}" ] && resolved="$sibling" ;;
+                  [ -d "$file_dir/${resolved%%/*}" ] && resolved="$sibling" ;;
               esac
             fi
           fi
@@ -1907,8 +1916,8 @@ scan_files() { # $1 = newline-separated file list
       esac
       link_tests=$((link_tests + 1))
       [ -n "${scan_hit[$lineno|$resolved]:-}${scan_hit[$lineno|tok:$check_tok]:-}" ] && continue
-      line="$(sed -n "${lineno}p" "$file" 2>/dev/null || true)"
-      prev="$(sed -n "$((lineno > 1 ? lineno - 1 : 1))p" "$file" 2>/dev/null || true)"
+      line="${scan_lines[lineno - 1]-}"
+      prev="${scan_lines[lineno > 1 ? lineno - 2 : 0]-}"
       case "$line$prev" in
         *'doc-references: ignore'*|*'doc-references: template-only'*) is_marked=true ;;
         *)                                                           is_marked=false ;;
@@ -2472,6 +2481,34 @@ st_qa_round_probes() {
 # ── Review round (06/11/2026) ───────────────────────────────────────────────────────────────
 # One probe set per reproduced finding, tagged RED (fails against the detector before this round,
 # and must) or GUARD. The probes needing the copier contract go through st_needs_contract().
+# 10/12/2026 — is_seeded() matches in-process rather than through `grep -qxF`. Pin the semantics
+# it must keep: a whole-line literal, never a prefix, a substring or a glob, and an option-shaped
+# argument read as data. Each case is RED against a substring or unquoted-glob rewrite.
+st_seeded_match_probes() {
+  local saved="$SEEDED" label want got arg
+  log ""
+  log "  is_seeded() matches one whole line, literally:"
+  SEEDED=$'GAPS.md\n.claude/MEMORY.md\n--text-primary\nDEFERRED.md'
+  while IFS='|' read -r label want arg; do
+    st_probes=$((st_probes + 1))
+    if is_seeded "$arg"; then got=yes; else got=no; fi
+    if [ "$got" = "$want" ]; then log "  ✓ $label"; else st_fail "is_seeded: $label (got $got)"; fi
+  done <<'CASES'
+first line matches|yes|GAPS.md
+last line matches|yes|DEFERRED.md
+option-shaped line matches as data|yes|--text-primary
+a prefix of a line does not match|no|GAPS
+a line's suffix does not match|no|MEMORY.md
+two lines joined do not match|no|GAPS.md .claude/MEMORY.md
+a glob does not match|no|*.md
+the empty string does not match|no|
+CASES
+  SEEDED=""
+  st_probes=$((st_probes + 1))
+  if is_seeded "GAPS.md"; then st_fail "is_seeded: an empty set matched"; else log "  ✓ an empty set matches nothing"; fi
+  SEEDED="$saved"
+}
+
 st_review_round_probes() {
   local BT=$'\x60' out err
 
@@ -3576,6 +3613,9 @@ $st_r4"
 
   # ── 09/11/2026 — a declined surface's gated paths are passed, counted, and fail closed ─
   st_f051_probes
+
+  # ── 10/12/2026 — is_seeded() keeps grep -qxF's whole-line literal match ─
+  st_seeded_match_probes
 
   # ── 12/11/2026 — the template-artefact class: no marker excuses a record that never ships ─
   st_artefact_probes

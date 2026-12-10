@@ -10,7 +10,7 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 | Column   | Items |
 | -------- | ----- |
 | Open     | 8     |
-| Fixed    | 7     |
+| Fixed    | 8     |
 | Verified | 3     |
 
 ## Open
@@ -30,6 +30,7 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 
 | ID                                                            | Title                                                                                                    | Status | File                                                                                                                                 |
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| BUG-DOC-REFERENCES-FULL-RUN-SLOW-10-12-2026                   | `doc-references.sh` takes nearly eight minutes for a full run, on forks per token                        | Fixed  | [BUG-DOC-REFERENCES-FULL-RUN-SLOW-10-12-2026.md](BUG-DOC-REFERENCES-FULL-RUN-SLOW-10-12-2026.md)                                     |
 | BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026       | the pre-PR hook runs two integrity checks without their required arguments, so every PR is blocked       | Fixed  | [BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026.md](BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026.md)             |
 | BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026                   | the pre-PR hook writes its blocked report to stdout, so Claude Code sees "No stderr output"              | Fixed  | [BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026.md](BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026.md)                                     |
 | BUG-RESTORE-RELATIVE-BACKUP-PATH-AFTER-DROP-15-11-2026        | `restore.sh` drops the database before discovering a relative backup path is wrong                       | Fixed  | [BUG-RESTORE-RELATIVE-BACKUP-PATH-AFTER-DROP-15-11-2026.md](BUG-RESTORE-RELATIVE-BACKUP-PATH-AFTER-DROP-15-11-2026.md)               |

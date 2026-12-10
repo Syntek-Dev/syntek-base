@@ -1779,3 +1779,21 @@ until the fix reaches `main` through the promotion chain.
 **Blocked by / Action:** Nothing blocks it. Chart through `wayfinder` before cutting (house
 rule): an image-scan leg, an Actions update/advisory check, a cargo-deny version guard in
 `need_tool`, and a Rust leg in the per-PR gate. No map or story claims this entry.
+
+---
+
+## 10/12/2026 — the PR gate's remaining run time, three speed-ups not yet charted
+
+**Type:** Active gap
+**Summary:** `doc-references.sh` went from 471 s to 55 s
+("project-management/src/21-BUGS/BUG-DOC-REFERENCES-FULL-RUN-SLOW-10-12-2026.md"). Three more
+cuts were measured on 24/11/2026 and none is built:
+(1) **The pre-PR audits leg runs serially.** `.claude/hooks/lib/check-audits.sh` runs one audit
+at a time. Running them in parallel was estimated at ~145 → ~55 s once the port above landed.
+(2) **`code/src/scripts/tests/graph-update.sh` at pre-push** spends 127 s of its 131 s in sleeping stubs.
+(3) **`pre_commit()` in `.github/scripts/template-integrity.sh`** runs its detectors serially, 14 s,
+an estimated ~7 s if run in parallel. Each estimate dates from 24/11/2026 and needs re-measuring.
+Scoping `doc-references.sh` to changed files was rejected: a rename breaks citations in untouched files.
+**Blocked by / Action:** Nothing blocks it. Chart through `wayfinder` before cutting (house
+rule: map first, then cut). A parallel leg has to keep each audit's output whole and its exit
+status attributed. No map or story claims this entry.
