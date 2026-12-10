@@ -53,7 +53,7 @@ jobs:
       # cloc is the metric the rule is written in, so the audit exits 2 without it rather
       # than reporting a green job having measured nothing.
       - name: Install cloc
-        run: sudo apt-get install -y --no-install-recommends cloc
+        run: sudo apt-get update -q && sudo apt-get install -y --no-install-recommends cloc
 
       # On a pull request the baseline is the merge-base, so cumulative branch growth cannot
       # creep past one commit at a time the way a HEAD baseline lets it. A push has no branch
