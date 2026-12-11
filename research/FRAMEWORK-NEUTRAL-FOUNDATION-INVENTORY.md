@@ -104,6 +104,37 @@ capabilities or architectural decisions:
 - The graph overview returned a build dated 17/09/2026 with `head_matches_build=false`; it was
   used only for orientation. Current file inspection owns the findings in this note.
 
+## Re-measured 11/12/2026
+
+Every claim above was re-checked against the tree on 11/12/2026, by reading files only, with no
+generation, test or graph probe. **None is refuted.** The line citations are stale, after 16 commits
+to `copier.yml` and about 179 across the rules, manifests, CI and scripts, but the findings stand.
+The current positions:
+
+- **Root rules:** `.claude/CLAUDE.md:249-271`.
+- **Mobile, Rust and desktop questions:** `copier.yml:768-836`.
+- **`_exclude`:** `copier.yml:230-346`.
+- **`_migrations`:** `copier.yml:895-1094`, now 17 entries.
+- **`_tasks`:** `copier.yml:1099-1197`, where the perl rename and `uv lock` have no `when:`.
+- **Template audit:** `audit-template.yml:204-302`.
+
+Two additions:
+
+- **`claude.yml` also assumes Django and Compose** (`:151`, `:358-387`).
+- **The Django spread by area:**
+  - **Skills:** 44 of 78 files.
+  - **Code workflows:** 53 of 54 files.
+  - **PM workflows:** 50 of 98 files.
+  - **Scripts:** 104 of 306 files.
+  - **CI workflows:** 18 of 44.
+
+Three apparent defects were checked and rejected:
+
+- **`/admin/design-tokens` is correct.** `/admin/` is the custom admin area and `/control/` the
+  built-in one (`code/docs/URL-STRATEGY.md:25-36`).
+- **The two `v4.0.0` migration keys are deliberate.** They are documented at `copier.yml:944-960`.
+- **The `v7.8.0` re-run of the v7.7.0 script is deliberate.** It is documented at `copier.yml:1043-1048`.
+
 ## Sources
 
 All primary sources are first-party repository files linked beside their claims. No external
@@ -114,5 +145,5 @@ sources or verbatim third-party quotations were used. Inspection date: 09/10/202
 Research nodes **N-001** (coupling inventory) and **N-002** (generation/update compatibility) of
 [MAP-FRAMEWORK-NEUTRAL-FOUNDATION](../project-management/src/01-FEATURE-MAPS/MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md),
 charted 09/10/2026.
-This note is ready for destination-compatible profile and core decisions;
-no ADR, story or plan has been authored, and research graduation remains pending.
+N-001 and N-002 resolved on this note, re-measured, on 11/12/2026; no ADR, story or plan has been
+authored from it.
