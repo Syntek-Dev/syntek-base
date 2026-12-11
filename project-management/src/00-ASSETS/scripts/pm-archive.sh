@@ -158,7 +158,14 @@ def fix_relative(tok, old_dir, new_dir):
     resolved = moves.get(resolved, resolved)
     if not (ROOT / resolved).exists():
         return tok
-    return os.path.relpath(resolved, new_dir) + ("#" + frag if frag else "")
+    rel = os.path.relpath(resolved, new_dir)
+    if all(seg == ".." for seg in rel.split("/")):
+        # The target is a folder the file now sits inside (its own folder, from archive/): a
+        # bare `../` would drop the name, so climb past it and name it — the move changes the
+        # depth and nothing else, which is all `pm-board.sh --check` admits.
+        rel = os.path.join(os.path.relpath(os.path.dirname(resolved), new_dir),
+                           os.path.basename(resolved))
+    return rel + ("#" + frag if frag else "")
 
 for old, new in moves.items():
     od, nd = os.path.dirname(old), os.path.dirname(new)

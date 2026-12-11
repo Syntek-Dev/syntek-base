@@ -60,6 +60,8 @@
 #   sprint tick A Story Summary ID cell reading `US### ✓` (the completion tick) still names its
 #              member, so pm-archive.sh SPRINT-## judges the sprint by that story's status; a
 #              cell naming a US### in any other shape refuses the archive rather than dropping it.
+#   self folder A moved plan's link to its own folder (`../17-STORY-PLANS/`) is re-pointed as
+#              `../../17-STORY-PLANS/`, not `../`, so --check admits the move.
 #   templates  only the shipped template names (…-US000-TEMPLATE, …-000-TEMPLATE, …-00-TEMPLATE,
 #              US000-TEMPLATE) are templates: a record whose descriptor holds TEMPLATE is a row,
 #              and pm-archive.sh rewrites the paths it carries.
@@ -79,7 +81,7 @@ KEEP=false
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --keep) KEEP=true; shift ;;
-    --help|-h) sed -n '6,70p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --help|-h) sed -n '6,72p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) printf 'pm-boards.sh: unknown argument %s\n' "$1" >&2; exit 2 ;;
   esac
 done
@@ -595,6 +597,20 @@ probe_sprint_tick() {  # a Story Summary ID cell carrying the completion tick st
     bash -c '[[ $1 -ne 0 ]] && grep -qF "US041 ✔" <<< "$2"' _ "$rc" "$out"
 }
 
+probe_self_folder() {  # a moved plan's link to its own folder keeps the folder's name
+  local out rc plan="02-STORY-PLAN-US042-SELF-FOLDER"
+  echo "self folder"
+  printf '# US042: A story\n\n**Status:** Completed\n' > "$SRC/02-STORIES/US042.md"
+  printf '# STORY-PLAN-US042\n\n| Record | Destination |\n| ------ | ----------- |\n| This plan | `../17-STORY-PLANS/` |\n' \
+    > "$SRC/17-STORY-PLANS/$plan.md"
+  board --write --quiet --root "$FX"; fgit add -A; fgit commit -q -m self-folder
+  archive US042 --date 01/02/2026 >/dev/null 2>&1
+  check "a plan's link to its own folder is re-pointed one level deeper, the name kept" \
+    grep -qF '`../../17-STORY-PLANS/`' "$SRC/17-STORY-PLANS/archive/$plan.md"
+  rc=0; out="$(board --check --root "$FX" 2>&1)" || rc=$?
+  check "  and --check admits that move" bash -c '! grep -qF "$2" <<< "$1"' _ "$out" "$plan"
+}
+
 echo "pm-boards.sh — fixture at $FX"
 if ! build_fixture >/dev/null 2>&1; then
   fail "the fixture could not be built (pm-board.sh --write or the first commit failed)"
@@ -612,6 +628,7 @@ else
   probe_freeze
   probe_freeze_round5
   probe_sprint_tick
+  probe_self_folder
 fi
 probe_formatters
 echo ""
