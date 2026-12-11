@@ -35,7 +35,7 @@ All anchors are in `project-management/src/01-FEATURE-MAPS/MAP-FRAMEWORK-NEUTRAL
 
 - **Round 6 not yet asked.** Ready, blocking decisions: N-010 (`:282`), N-014 (`:285`, now carries
   D33), N-016 residue (`:287` — scope enforcement, root/raw-socket privilege, Copier mission shape,
-  whether AI may read decrypted evidence), N-018 (`:288`), N-020 (`:289`), N-037 (`:304`), N-039
+  whether AI may read decrypted evidence, and the evidence-encryption tool on hosts without Nix — agenix needs Nix; plain `age`/`rage` or sops with age read the same `.age` format), N-018 (`:288`), N-020 (`:289`), N-037 (`:304`), N-039
   (`:305`, how `wagtail/` relates to `django/`), N-042 (`:307`, syntek-os directories).
 - **Tryouts ready:** N-053 (`:314`, Rust CLI on Linux plus a Wine smoke test only; run
   `rustup target add x86_64-pc-windows-msvc` first; macOS, Windows and WSL need other hosts or CI),
