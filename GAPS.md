@@ -1797,3 +1797,31 @@ Scoping `doc-references.sh` to changed files was rejected: a rename breaks citat
 **Blocked by / Action:** Nothing blocks it. Chart through `wayfinder` before cutting (house
 rule: map first, then cut). A parallel leg has to keep each audit's output whole and its exit
 status attributed. No map or story claims this entry.
+
+---
+
+## 11/12/2026 — the forge migration has no map
+
+**Type:** Planned feature
+**Summary:** The move off GitHub (Forgejo is the named target, `MAP-RULE-OWNERSHIP.md`) touches
+37 workflows and GitHub-specific required-check semantics, and no map or register entry held it.
+MAP-NATIVE-MOBILE-SURFACE N-005 (Sam, 11/12/2026) settled that it is charted as its own
+`MAP-FORGE-MIGRATION`. Its N-006 and N-007, and so slices S-03 and S-04, wait on that map;
+MAP-FRAMEWORK-NEUTRAL-FOUNDATION F-08 and the cut plan's S-03/S-04 rows cite the same dependency.
+**Blocked by / Action:** Nothing blocks the charting. Chart `MAP-FORGE-MIGRATION` through
+`wayfinder` after the P16 resolve pass; that map claims this entry and removes it.
+
+---
+
+## 11/12/2026 — the orphan audit cannot see `code/src/`
+
+**Type:** Active gap
+**Summary:** `template-orphans.sh` scans `project-management/src/` alone (`SCAN_ROOTS`). A
+`/prototype` run for MAP-NATIVE-MOBILE-SURFACE N-001 (11/12/2026, Copier 9.19.1) updated a
+mobile-true project to a template that retires the surface: the project's own
+`code/src/mobile/app/profile.tsx` was left behind and `template-update.sh` reported "No orphans
+predicted". Every optional surface (`mobile/`, `rust/`, `rust/crates/desktop/`) and any future
+retired or renamed tree under `code/src/` has the same blind spot. The same run showed a
+**modified** template file is deleted silently, with no conflict or `.rej`.
+**Blocked by / Action:** MAP-NATIVE-MOBILE-SURFACE S-01 extends the scan to the trees it retires;
+this entry holds the general case. Chart through `wayfinder` before cutting. No map claims it.
