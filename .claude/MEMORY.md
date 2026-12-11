@@ -98,6 +98,10 @@ only in a template or an artefact is a question, not a fact.
 
 ## Project State
 
+### Sam is syntek-base's client — 11/12/2026
+
+syntek-base has no outside client: Sam is the client, so a decision that a generated project would put to a client is asked of Sam in the grilling round, and `/to-questionnaire` is never used here (Sam, 11/12/2026, `CUT-PLAN.md` P16). A node a session cannot settle goes to `/prototype` or `/research` instead.
+
 ### Never write the retired health-test name anywhere — 02/11/2026
 
 TruffleHog 3.96.0's Lob detector "verifies" any `test_` + 35 word characters as a Lob key, and
