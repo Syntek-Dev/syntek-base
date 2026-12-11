@@ -1816,5 +1816,5 @@ The env read-deny must not be weakened to fix it: the deny is the non-negotiable
 instruction chain is what is broken.
 **Blocked by / Action:** Nothing blocks it. Fix through `bugfix` when Sam asks: confirm it in a
 live session, then find a profile shape that keeps the deny and the chain, or report it upstream.
-`MAP-INSTRUCTION-DELIVERY` N-012 carries a frontier note, because the root-rules route for Codex
-depends on the chain loading. No map or story claims this entry.
+`MAP-INSTRUCTION-DELIVERY` S-02 carries a note, because its Codex leg cannot pass until the
+chain loads. No map or story claims this entry.
