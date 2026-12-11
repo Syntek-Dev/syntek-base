@@ -330,8 +330,10 @@ def norm(text):
     it: an `archive/` segment, and the `./` / `../` depth of a relative path, each only inside a
     path that ends at a `.md` filename. Collapsing `../` runs is not enough — a link rewritten
     one level deeper and later back to the bare filename must compare equal. A bare `archive/` or
-    `../` in prose is not a path, so adding or removing one is an edit."""
-    path = re.compile(r"(?<![\w./-])((?:\.\.?/)*)((?:[\w.-]+/)*?)((?:archive/)?)([\w.-]+\.md)(?![\w-])")
+    `../` in prose is not a path, so adding or removing one is an edit. A path may start after a
+    `/` that no path character precedes (`…/src/03-SPRINTS/SPRINT-08.md`), because pm-archive.sh's
+    reference rewrite matches there too."""
+    path = re.compile(r"(?<![\w.-])(?<![\w.-]/)((?:\.\.?/)*)((?:[\w.-]+/)*?)((?:archive/)?)([\w.-]+\.md)(?![\w-])")
     def strip(m):
         segs = [s for s in m.group(2).split("/") if s and s != "archive"]
         return "/".join(segs + [m.group(4)])

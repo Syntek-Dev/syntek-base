@@ -62,6 +62,8 @@
 #              cell naming a US### in any other shape refuses the archive rather than dropping it.
 #   self folder A moved plan's link to its own folder (`../17-STORY-PLANS/`) is re-pointed as
 #              `../../17-STORY-PLANS/`, not `../`, so --check admits the move.
+#   elided path A frozen file citing `…/src/03-SPRINTS/SPRINT-43.md` admits pm-archive.sh's
+#              `archive/` rewrite of it when the sprint archives.
 #   templates  only the shipped template names (…-US000-TEMPLATE, …-000-TEMPLATE, …-00-TEMPLATE,
 #              US000-TEMPLATE) are templates: a record whose descriptor holds TEMPLATE is a row,
 #              and pm-archive.sh rewrites the paths it carries.
@@ -81,7 +83,7 @@ KEEP=false
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --keep) KEEP=true; shift ;;
-    --help|-h) sed -n '6,72p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --help|-h) sed -n '6,74p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) printf 'pm-boards.sh: unknown argument %s\n' "$1" >&2; exit 2 ;;
   esac
 done
@@ -611,6 +613,22 @@ probe_self_folder() {  # a moved plan's link to its own folder keeps the folder'
   check "  and --check admits that move" bash -c '! grep -qF "$2" <<< "$1"' _ "$out" "$plan"
 }
 
+probe_elided_path() {  # a frozen file citing `…/src/<folder>/<file>.md` admits that path's archive rewrite
+  local out rc plan="03-STORY-PLAN-US043-ELIDED-PATH"
+  echo "elided path"
+  printf '# US043: A story\n\n**Status:** Completed\n' > "$SRC/02-STORIES/US043.md"
+  printf '# STORY-PLAN-US043\n\nThe tick lands in `…/src/03-SPRINTS/SPRINT-43.md`.\n' > "$SRC/17-STORY-PLANS/$plan.md"
+  printf '# SPRINT-43\n\n**Status:** Done\n\n## Story Summary\n\n| ID | Title | MoSCoW | SP |\n| -- | ----- | ------ | -- |\n| US043 ✓ | A story | Must Have | 1 |\n' \
+    > "$SRC/03-SPRINTS/SPRINT-43.md"
+  board --write --quiet --root "$FX"; fgit add -A; fgit commit -q -m elided
+  archive US043 --date 01/02/2026 >/dev/null 2>&1; fgit add -A; fgit commit -q -m archive-us043
+  archive SPRINT-43 --date 01/02/2026 >/dev/null 2>&1
+  check "archiving a sprint rewrites an elided path to it inside a frozen plan" \
+    grep -qF '…/src/03-SPRINTS/archive/SPRINT-43.md' "$SRC/17-STORY-PLANS/archive/$plan.md"
+  rc=0; out="$(board --check --root "$FX" 2>&1)" || rc=$?
+  check "  and --check admits that rewrite" bash -c '! grep -qF "$2" <<< "$1"' _ "$out" "$plan"
+}
+
 echo "pm-boards.sh — fixture at $FX"
 if ! build_fixture >/dev/null 2>&1; then
   fail "the fixture could not be built (pm-board.sh --write or the first commit failed)"
@@ -629,6 +647,7 @@ else
   probe_freeze_round5
   probe_sprint_tick
   probe_self_folder
+  probe_elided_path
 fi
 probe_formatters
 echo ""

@@ -10,7 +10,7 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 | Column   | Items |
 | -------- | ----- |
 | Open     | 7     |
-| Fixed    | 11    |
+| Fixed    | 12    |
 | Verified | 3     |
 
 ## Open
@@ -31,6 +31,7 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------ |
 | BUG-DOC-REFERENCES-FULL-RUN-SLOW-10-12-2026                   | `doc-references.sh` takes nearly eight minutes for a full run, on forks per token                        | Fixed  | [BUG-DOC-REFERENCES-FULL-RUN-SLOW-10-12-2026.md](BUG-DOC-REFERENCES-FULL-RUN-SLOW-10-12-2026.md)                                     |
 | BUG-PM-ARCHIVE-SELF-FOLDER-LINK-11-12-2026                    | `pm-archive.sh` re-points a plan's link to its own folder as a bare `../`, which `--check` refuses       | Fixed  | [BUG-PM-ARCHIVE-SELF-FOLDER-LINK-11-12-2026.md](BUG-PM-ARCHIVE-SELF-FOLDER-LINK-11-12-2026.md)                                       |
+| BUG-PM-BOARD-ELIDED-PATH-REWRITE-11-12-2026                   | `pm-board.sh --check` refuses `pm-archive.sh`'s rewrite of an elided path in a frozen file               | Fixed  | [BUG-PM-BOARD-ELIDED-PATH-REWRITE-11-12-2026.md](BUG-PM-BOARD-ELIDED-PATH-REWRITE-11-12-2026.md)                                     |
 | BUG-PM-LIB-SPRINT-MEMBERS-TICK-11-12-2026                     | `pm-archive.sh SPRINT-##` refuses every sprint, because the completion tick hides its members            | Fixed  | [BUG-PM-LIB-SPRINT-MEMBERS-TICK-11-12-2026.md](BUG-PM-LIB-SPRINT-MEMBERS-TICK-11-12-2026.md)                                         |
 | BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026       | the pre-PR hook runs two integrity checks without their required arguments, so every PR is blocked       | Fixed  | [BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026.md](BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026.md)             |
 | BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026                   | the pre-PR hook writes its blocked report to stdout, so Claude Code sees "No stderr output"              | Fixed  | [BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026.md](BUG-PRE-PR-HOOK-REPORT-ON-STDOUT-24-11-2026.md)                                     |
