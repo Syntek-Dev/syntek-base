@@ -289,9 +289,21 @@ def dependencies(text, own):
             deps.append(m.group(1))
     return deps
 
+SPRINT_MEMBER = re.compile(r"(US\d{3})(?:\s*✓)?")
+
 def sprint_members(text):
-    return [r[0].replace("`", "") for r in table_rows(section(text, "Story Summary"))
-            if re.fullmatch(r"US\d{3}", r[0].replace("`", ""))]
+    """The US### in a sprint's `## Story Summary`. An ID cell may carry the completion tick
+    (`US007 ✓`), which the `completion` skill writes when the story completes."""
+    found = (SPRINT_MEMBER.fullmatch(r[0].replace("`", "").strip())
+             for r in table_rows(section(text, "Story Summary")))
+    return [m.group(1) for m in found if m]
+
+def sprint_unread(text):
+    """Story Summary ID cells that name a US### in a shape `sprint_members()` does not read —
+    bold, a link, a strike, another tick glyph. Reported, never dropped: a member skipped here
+    would let the sprint archive past a story that is not Closed."""
+    cells = (r[0].replace("`", "").strip() for r in table_rows(section(text, "Story Summary")))
+    return [c for c in cells if re.search(r"US\d{3}", c) and not SPRINT_MEMBER.fullmatch(c)]
 
 def map_slices(text):
     """[(slice, story_cell, cut?)] from the first table under `## Slices`. A slice id is `S-01`
@@ -500,6 +512,9 @@ def eligibility(item):
         members = sprint_members(item.text)
         if not members:
             why.append("no US### rows found in its ## Story Summary table")
+        for cell in sprint_unread(item.text):
+            why.append(f"Story Summary ID cell {cell!r} is not a bare US### or US### ✓ — "
+                       "fix the row; an unread member could still be open")
         for sid in members:
             s = find("stories", sid)
             if not s:
@@ -615,7 +630,7 @@ def warnings():
         if sp.archived or sp.status == "Closed":
             continue
         found = [find("stories", m) for m in sprint_members(sp.text)]
-        if found and all(f and f.status == "Closed" for f in found):
+        if found and not sprint_unread(sp.text) and all(f and f.status == "Closed" for f in found):
             out.append(f"{sp.id}: every story in it is Closed — set it Closed and archive it "
                        f"(pm-archive.sh {sp.id})")
     for m in items("maps"):

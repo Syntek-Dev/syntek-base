@@ -57,6 +57,9 @@
 #   formatters the real .prettierignore, .markdownlint-cli2.jsonc and lefthook.yml skip every
 #              boarded archive/'s records, so an archive move that rewrites a table cell trips no
 #              formatter — and still read archive/'s own CONTEXT.md and CLAUDE.md.
+#   sprint tick A Story Summary ID cell reading `US### ✓` (the completion tick) still names its
+#              member, so pm-archive.sh SPRINT-## judges the sprint by that story's status; a
+#              cell naming a US### in any other shape refuses the archive rather than dropping it.
 #   templates  only the shipped template names (…-US000-TEMPLATE, …-000-TEMPLATE, …-00-TEMPLATE,
 #              US000-TEMPLATE) are templates: a record whose descriptor holds TEMPLATE is a row,
 #              and pm-archive.sh rewrites the paths it carries.
@@ -76,7 +79,7 @@ KEEP=false
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --keep) KEEP=true; shift ;;
-    --help|-h) sed -n '6,67p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --help|-h) sed -n '6,70p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) printf 'pm-boards.sh: unknown argument %s\n' "$1" >&2; exit 2 ;;
   esac
 done
@@ -573,6 +576,25 @@ probe_formatters() {  # the real configs: archive/'s records are frozen, so no f
     bash -c '[[ $(grep -cF "\"$2\"" "$1") -ge 2 && $(grep -cF "\"$3\"" "$1") -ge 2 ]] && ! grep -qF "archive/**" "$1"' _ "$lh" "$rec" "$us"
 }
 
+probe_sprint_tick() {  # a Story Summary ID cell carrying the completion tick still names its member
+  local out rc sa="$SRC/03-SPRINTS/SPRINT-40.md"
+  echo "sprint tick"
+  printf '# US040: A ticked story\n\n**Status:** Completed\n' > "$SRC/02-STORIES/US040.md"
+  printf '# SPRINT-40\n\n**Status:** Done\n\n## Story Summary\n\n| ID | Title | MoSCoW | SP |\n| -- | ----- | ------ | -- |\n| US040 ✓ | A ticked story | Must Have | 3 |\n' > "$sa"
+  board --write --quiet --root "$FX"; fgit add -A; fgit commit -q -m sprint-tick
+  rc=0; out="$(archive SPRINT-40 --dry-run 2>&1)" || rc=$?
+  check "a sprint whose rows read US### ✓ is not refused for having no members" \
+    bash -c '! grep -qF "no US### rows found" <<< "$1"' _ "$out"
+  check "  and names the ticked member that is not yet Closed" \
+    grep -qF "member US040 is 'Completed', not 'Closed'" <<< "$out"
+  archive US040 --date 01/02/2026 >/dev/null 2>&1; fgit add -A; fgit commit -q -m archive-us040
+  check "  and passes its dry run once that member is Closed" archive SPRINT-40 --dry-run
+  printf '| US041 ✔ | A row in another tick glyph | Must Have | 1 |\n' >> "$sa"
+  rc=0; out="$(archive SPRINT-40 --dry-run 2>&1)" || rc=$?
+  check "  but a row naming a story in an unread shape refuses the archive, naming the cell" \
+    bash -c '[[ $1 -ne 0 ]] && grep -qF "US041 ✔" <<< "$2"' _ "$rc" "$out"
+}
+
 echo "pm-boards.sh — fixture at $FX"
 if ! build_fixture >/dev/null 2>&1; then
   fail "the fixture could not be built (pm-board.sh --write or the first commit failed)"
@@ -589,6 +611,7 @@ else
   probe_round3
   probe_freeze
   probe_freeze_round5
+  probe_sprint_tick
 fi
 probe_formatters
 echo ""
