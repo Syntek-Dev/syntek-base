@@ -1,15 +1,15 @@
 # BUG: US002 — `docs-pairing.sh` mis-reports an unstaged deletion of a tracked half
 
-| Field            | Value                                                                                                                             |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Story**        | US002 — the audits register regains the headroom nine new gates need (surfaced by; the defect predates it)                        |
-| **Story doc**    | `../02-STORIES/US002.md`                                                                                                          |
-| **Story plan**   | `../17-STORY-PLANS/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` → _Verification corrections, 03/11/2026 (QA triage)_, BITE-01 |
-| **Severity**     | Low                                                                                                                               |
-| **Date found**   | 03/11/2026                                                                                                                        |
-| **Last Updated** | 03/11/2026                                                                                                                        |
-| **Found during** | QA breaker pass (M-3, L-7) and the manual walk — `../18-TESTS/MANUAL/US002-MANUAL-TESTING.md` row BITE-01                         |
-| **Reporter**     | Claude, on Sam's behalf; finding F-014 in `../20-FINDINGS/archive/FINDING-US002-AUDITS-REGISTER-HEADROOM-03-11-2026.md`           |
+| Field            | Value                                                                                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Story**        | US002 — the audits register regains the headroom nine new gates need (surfaced by; the defect predates it)                                |
+| **Story doc**    | `../02-STORIES/archive/US002.md`                                                                                                          |
+| **Story plan**   | `../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` → _Verification corrections, 03/11/2026 (QA triage)_, BITE-01 |
+| **Severity**     | Low                                                                                                                                       |
+| **Date found**   | 03/11/2026                                                                                                                                |
+| **Last Updated** | 03/11/2026                                                                                                                                |
+| **Found during** | QA breaker pass (M-3, L-7) and the manual walk — `../18-TESTS/MANUAL/US002-MANUAL-TESTING.md` row BITE-01                                 |
+| **Reporter**     | Claude, on Sam's behalf; finding F-014 in `../20-FINDINGS/archive/FINDING-US002-AUDITS-REGISTER-HEADROOM-03-11-2026.md`                   |
 
 **Status:** Open
 
@@ -125,8 +125,8 @@ regression check is the scripted run above.
 
 ## Cross-references
 
-- `../02-STORIES/US002.md` — the story whose QA pass and walk surfaced it
-- `../17-STORY-PLANS/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` — the plan that files it rather than fixing it
+- `../02-STORIES/archive/US002.md` — the story whose QA pass and walk surfaced it
+- `../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` — the plan that files it rather than fixing it
 - `code/workflows/10-debug/` — the TDD debug procedure
 - `code/docs/GATE-REPORTING.md` — why a gate that cannot read its input must not report as though it had
 - `../18-TESTS/MANUAL/US002-MANUAL-TESTING.md` — the walk, row BITE-01

@@ -71,7 +71,7 @@
 > repository was re-measured on 30/09/2026 against the tree committed together with the 18-TESTS
 > split, one commit (settled 30/09/2026, 16-sprint-plans grilling round 4 Q13 and Q14), with this
 > gate's corrections applied. Section 4a's three citations into
-> `project-management/src/02-STORIES/US008.md` follow the story as this gate corrects it, on
+> `project-management/src/02-STORIES/archive/US008.md` follow the story as this gate corrects it, on
 > 28/09/2026 and 30/09/2026. One citation had moved: the split adds two lines to `copier.yml`'s
 > `_exclude` list, so the `v6.0.0` migration note cited by TM-15 and Section 3b at
 > `copier.yml:929-932` now sits at `:931-934`, the text unchanged. Both are re-pointed, and
@@ -274,7 +274,7 @@ what it says.
      decision and is not amended. It also stood in the story and its QA plan, both corrected to
      72 (settled 30/09/2026, 16-sprint-plans grilling round 3 Q11), and in
      project-management/src/16-SPRINT-PLANS/05-SPRINT-PLAN-05.md, corrected on 28/09/2026, and in
-     project-management/src/17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md, corrected
+     project-management/src/17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md, corrected
      to 72 on 30/09/2026 with the superseded wording kept in its dated comment (settled
      30/09/2026, 16-sprint-plans grilling round 4 Q15). The table's ADR row gained its
      supersession on 28/09/2026. -->
@@ -392,12 +392,12 @@ and each changes an acceptance criterion rather than a wording:
 3. **TM-02/TM-08 — what does the gate claim to prove?** A clause over a directory cannot prove a
    global rule. The owner guide should state the gate's reach so a green run is not over-read.
    **Settled 17/09/2026 as acceptance criteria** in
-   `project-management/src/02-STORIES/US008.md:924-934` (AC-GAP-4, AC-GAP-5).
+   `project-management/src/02-STORIES/archive/US008.md:924-934` (AC-GAP-4, AC-GAP-5).
 4. **TM-10/TM-11 — what cutover shape does the rename require?** The story says _when_ is the
    operator's decision; it does not say a rolling deploy is unsafe, or that rollback costs the
    same as the deploy. **Settled 17/09/2026 as acceptance criteria** in
-   `project-management/src/02-STORIES/US008.md:758-767` (the keyed advisory's cutover notice) and
-   `project-management/src/02-STORIES/US008.md:1003-1008` (AC-GAP-8).
+   `project-management/src/02-STORIES/archive/US008.md:758-767` (the keyed advisory's cutover notice) and
+   `project-management/src/02-STORIES/archive/US008.md:1003-1008` (AC-GAP-8).
 5. **TM-15 — which release carries the doctrine, and what happens to the ADR that pinned
    `v7.6.0`?** This gate cannot rewrite `ADR-US008-FIRST-MINOR-MIGRATION-KEY-09-09-2026`, whose
    supporting evidence Section 3b measured as no longer holding. `15-decisions` owns it.
@@ -478,7 +478,7 @@ acceptance criteria; the assessment numbers them.
 - `project-management/src/10-SECURITY/THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US000-TEMPLATE.md` — the post-implementation review that re-assesses this model
 - `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US008-HOST-ONLY-COOKIES.md` — the posture assessment that consumes this model
 - `project-management/src/10-SECURITY/VULNERABILITIES/PLANNING/` — where blocking findings escalate; none from this model
-- `project-management/src/02-STORIES/US008.md` — the story being modelled
+- `project-management/src/02-STORIES/archive/US008.md` — the story being modelled
 - `project-management/src/01-FEATURE-MAPS/MAP-SUBDOMAIN-ROUTING.md` — _The cookie spine_, N-004 to N-008, where the doctrine was argued
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP Top 10 (2025) / NIST CSF 2.0 reference
 - `project-management/workflows/10-security-checks/` — the workflow that produces this model

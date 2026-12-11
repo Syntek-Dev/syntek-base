@@ -9,23 +9,23 @@
 | Status | `Open`                             |
 
 <!-- BORN WITH ITS PREFIX, 18/09/2026. The number `09-` was reserved for this story on 17/09/2026,
-     recorded in `../02-STORIES/US009.md` (its Dependencies section, "This story builds ninth, at a
+     recorded in `../../02-STORIES/archive/US009.md` (its Dependencies section, "This story builds ninth, at a
      `09-` prefix reserved in project-management/src/17-STORY-PLANS/ and not yet written") and as a
-     no-file row in `../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Story Plans — the code master_.
+     no-file row in `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Story Plans — the code master_.
      The prefix is the story's position in the settled build order across the WHOLE backlog —
      US007, US001, US002, US003, US004, US005, US006, US008, US009 — not its sprint and not a
      per-sprint counter, so US009 is ninth, second in SPRINT-05 behind US008. It is RENUMBERED
      whenever build order changes, which is the OPPOSITE of the sibling rule for the sprint plans:
      a sprint plan carries two numbers and a mismatch between them is information, while a story
-     plan carries one, so its prefix must track build order or it says nothing. `./CLAUDE.md` owns
+     plan carries one, so its prefix must track build order or it says nothing. `../CLAUDE.md` owns
      the rule. Re-derived 18/09/2026 against the run on disk, contiguous `00-` to `08-` after
      US008's plan landed earlier the same day, and confirmed still current. The descriptor
      `HOOK-ARMING` matches the story's QA plan, its threat model and its assessment, as every
      existing pair does. Build order 2 is second of {US008, US009}, the order
-     `../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Build order_ settled on 17/09/2026 on the
-     MoSCoW tiering rule in `../../docs/planning/SPRINTS.md` (`:47-55`).
-     `../../docs/planning/CADENCE.md` carries the one-story-at-a-time rule that
-     `../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` cites for US008-first; it carries no
+     `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Build order_ settled on 17/09/2026 on the
+     MoSCoW tiering rule in `../../../docs/planning/SPRINTS.md` (`:47-55`).
+     `../../../docs/planning/CADENCE.md` carries the one-story-at-a-time rule that
+     `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` cites for US008-first; it carries no
      `Must`-before-`Should` rule, and an earlier draft of this comment attributed the tiering
      to it. -->
 
@@ -38,12 +38,12 @@
      now. The dated comments below quote superseded wording with the same substitution. No
      constraint, finding or decision moves. -->
 
-Implements `../15-DECISIONS/ADR-US009-INSTALL-IS-THE-SOLE-ARMING-PATH-17-09-2026.md` (`package.json`'s
+Implements `../../15-DECISIONS/ADR-US009-INSTALL-IS-THE-SOLE-ARMING-PATH-17-09-2026.md` (`package.json`'s
 `prepare` script is **removed** so the root `install.sh` becomes the only thing in this repository
 that writes `.git/hooks/`, and the silent-absence cost that creates is closed by a `postinstall`
 that announces and arms nothing; its Option D — adding `--ignore-scripts` to the other eleven
 invocations — is declined and stays out of scope). No other ADR binds this story: `N-019` was
-settled on `../01-FEATURE-MAPS/MAP-GATE-PARITY.md` on 27/08/2026, and the slice split that produced
+settled on `../../01-FEATURE-MAPS/MAP-GATE-PARITY.md` on 27/08/2026, and the slice split that produced
 `S-11` is a charting act rather than an architecture decision.
 
 ---
@@ -56,7 +56,7 @@ describes is happening anyway — at a moment nobody chose.**
 Two halves, and the story is only worth 5 SP because they are one change:
 
 1. **The absence.** `.copier/README.md:450` tells a reader that `bash install.sh` "runs
-   `lefthook install`, which registers the pre-commit hooks". <!-- RE-POINTED 17/11/2026 (F-023, ../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md), by quoted text: cited `.copier/README.md:442` until then. The claim sentence sits at :450, its text unchanged; drift from other stories' commits had moved it to :449 by a0ca304, and US009's own e5b3426 (red phase) moved it one more line --> The root `install.sh` writes nothing
+   `lefthook install`, which registers the pre-commit hooks". <!-- RE-POINTED 17/11/2026 (F-023, ../../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md), by quoted text: cited `.copier/README.md:442` until then. The claim sentence sits at :450, its text unchanged; drift from other stories' commits had moved it to :449 by a0ca304, and US009's own e5b3426 (red phase) moved it one more line --> The root `install.sh` writes nothing
    under `.git/` — measured 18/09/2026, its only git references are a prerequisite check at `:371`
    and a version print at `:383`. `how-to/src/CONTRIBUTING.md:155` makes the same claim in four
    words: "Hooks are installed by `bash install.sh`." Both are false today.
@@ -188,7 +188,7 @@ script table (`:46-49`) move.
 **P3 is independent of P1 and P2, and that is deliberate.** The manifest edit shares no file with
 the script work and can land first or last. Keeping it uncoupled means a failure in the
 `postinstall`'s silence clauses localises to the manifest rather than to the arming path — the same
-reasoning `../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` applies to its own P4.
+reasoning `archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` applies to its own P4.
 
 **P1 precedes P2, and the order is forced by the proof.** The story's automated criterion is that a
 probe asserts `.git/hooks/pre-commit` exists and is lefthook's after the arming code completes. That
@@ -424,14 +424,14 @@ every fixture above carries this repository's own config precisely so the tree u
 gains a file.
 
 **The workflow is named, because the story delegated that to this gate and a table column is not an
-answer.** `project-management/src/02-STORIES/US009.md:362` reads "the probe's home is settled at `17-story-plans`". **No existing
+answer.** `project-management/src/02-STORIES/archive/US009.md:362` reads "the probe's home is settled at `17-story-plans`". **No existing
 workflow can host it**: `audit-template.yml` sets up **uv only** (`:143-144`) — no node, no pnpm —
 and the workflows that do have them are single-purpose. So the probes land in a new
 ".github/workflows/audit-hook-arming.yml", on push and pull request, with the setup block
 `.github/workflows/syntax-js-ts.yml:29-47` already establishes: `actions/checkout` →
 `pnpm/action-setup` → `actions/setup-node` → `pnpm install --frozen-lockfile` → the probes. **The
 probe body lives in "code/src/scripts/tests/hook-arming.sh"**, per `.claude/CLAUDE.md` Section 6 —
-the workflow calls the script and never inlines the assertions. <!-- RE-POINTED 30/09/2026: the story sentence was cited as "`../02-STORIES/US009.md` `:304`" and the setup block as `.github/workflows/syntax-js-ts.yml:31-47` until then. The sentence sits at :362 in the tree committed together with the 18-TESTS split, its text unchanged; the setup block opens with `actions/checkout` at :29, two lines above the old range, as it did when this plan was written -->
+the workflow calls the script and never inlines the assertions. <!-- RE-POINTED 30/09/2026: the story sentence was cited as "`../../02-STORIES/archive/US009.md` `:304`" and the setup block as `.github/workflows/syntax-js-ts.yml:31-47` until then. The sentence sits at :362 in the tree committed together with the 18-TESTS split, its text unchanged; the setup block opens with `actions/checkout` at :29, two lines above the old range, as it did when this plan was written -->
 
 **That setup block is itself a twelfth unsuppressed `pnpm install`**, and it fires the new
 `postinstall`. Recorded here rather than discovered in a CI log: the notice is silent there because
@@ -506,7 +506,7 @@ tick while walking straight past it. **Each assertion names its own single line 
 on that line only.** `MAP-BUN-TOPOLOGY.md`'s N-024 / S-01 note (the `GAPS.md` row of 11/09/2026
 until 01/11/2026) owns the defect; US009 does not fix it (Section 7.6, TM-06).
 
-> **Correction 17/11/2026 (F-024, `../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md`):** the
+> **Correction 17/11/2026 (F-024, `../../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md`):** the
 > block above is **not live**. It was fixed upstream in `8dceffb` (14/10/2026), before this story's
 > build began: the `--local` branch of `code/src/scripts/development/install-frontend.sh` now
 > removes an array of targets, which cannot dangle a `\`. Every `install-frontend.sh:79-81` reading
@@ -517,7 +517,7 @@ until 01/11/2026) owns the defect; US009 does not fix it (Section 7.6, TM-06).
 > requires is what shipped, so the obligation was met against the fixed file.
 >
 > **And the owner named above has not recorded the fix.** Read 17/11/2026:
-> `../01-FEATURE-MAPS/MAP-BUN-TOPOLOGY.md`'s N-024 / S-01 note still describes the dangling `\` at
+> `../../01-FEATURE-MAPS/MAP-BUN-TOPOLOGY.md`'s N-024 / S-01 note still describes the dangling `\` at
 > `:79-81` as the open defect, and its register row still reads "**Conditional** — `bugfix` first".
 > Neither names `8dceffb`. That map belongs to `01-feature-map`; it is not edited here.
 
@@ -534,7 +534,7 @@ confirmed, by reading it.
 | `.copier/README.md:450`          | "…runs `lefthook install`, which registers the pre-commit hooks" | True  |
 | `how-to/src/CONTRIBUTING.md:155` | "Hooks are installed by `bash install.sh`."                      | True  |
 
-<!-- RE-POINTED 17/11/2026, the `.copier/README.md` row above (F-023, ../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md), by quoted text: cited `.copier/README.md:442` until then. The claim sentence sits at :450, its text unchanged; drift from other stories' commits had moved it to :449 by a0ca304, and US009's own e5b3426 (red phase) moved it one more line -->
+<!-- RE-POINTED 17/11/2026, the `.copier/README.md` row above (F-023, ../../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md), by quoted text: cited `.copier/README.md:442` until then. The claim sentence sits at :450, its text unchanged; drift from other stories' commits had moved it to :449 by a0ca304, and US009's own e5b3426 (red phase) moved it one more line -->
 
 Both are re-read against the changed script and both are confirmed **unmodified in the diff**. The
 story names only the first; the second is the same claim in four words and is found by this plan —
@@ -599,14 +599,14 @@ documentation sites the story does not name, in place of the two it does; and th
 `.copier/README.md` line the manifest edit falsifies.
 
 **It is not re-estimated to 8, for the same reason
-`../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` holds its own 8 as a wide 8:**
+`archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` holds its own 8 as a wide 8:**
 
 - The surface does not change shape — bash files in existing families, one manifest edit, one
   caller, and the probes the story already priced. The seam count does not move.
 - **The additions are consequences of one decision**, not a widening of the subject. The extraction
   forces the workflow, the workflow forces the probe script, and the manifest edit forces the
   README line. A story that had priced the extraction would have priced all of them.
-- `../../docs/planning/STORIES.md` puts the advisory split at >8 and the epic threshold at 13.
+- `../../../docs/planning/STORIES.md` puts the advisory split at >8 and the epic threshold at 13.
   Neither is near, and the story keeps one subject.
 - **Fibonacci offers nothing between 5 and 8.** Moving to 8 for one extra file would price this
   story equal to US008 — six phases across settings, a gate, two migration entries and a repaired
@@ -655,10 +655,10 @@ P1 or P2 and can land first.
    `GAPS.md` row of 11/09/2026 until 01/11/2026) owns it. This story reads that file, asserts
    against three of its lines, and must neither depend on the defect nor mask it (Section 7.6,
    TM-06). Re-confirmed live 18/09/2026.
-3. **`../01-FEATURE-MAPS/MAP-GATE-PARITY.md`'s `S-03`**, the retained half (N-006 + N-017) — ships after `S-05`, not
+3. **`../../01-FEATURE-MAPS/MAP-GATE-PARITY.md`'s `S-03`**, the retained half (N-006 + N-017) — ships after `S-05`, not
    after this story. The two halves were split at slice selection on 17/09/2026 and are not
    re-merged.
-4. **The Bun swap.** `../01-FEATURE-MAPS/MAP-BUN-TOPOLOGY.md` `:62` puts `install.sh` inside its surface and `:220`
+4. **The Bun swap.** `../../01-FEATURE-MAPS/MAP-BUN-TOPOLOGY.md` `:62` puts `install.sh` inside its surface and `:220`
    records that lefthook's hook template has no bun branch. That map is **29 open / 21 blocking**
    and cannot produce a story, so this one ships against pnpm as the tree stands.
 
@@ -680,16 +680,16 @@ a different thing from a gate nobody thought about.
 ## Security
 
 **This story's Security flag is filled where the map's slice manifest left it blank**, on the
-`../02-STORIES/US006.md:15-22` precedent: a manifest written for one kind of slice must not skip the
+`../../02-STORIES/archive/US006.md:15-22` precedent: a manifest written for one kind of slice must not skip the
 only gate able to check what the story actually ships. **That reasoning is vindicated here** — the
 three largest findings, TM-01, TM-02 and TM-03, are all outside the state list the story gave QA,
 and none would have surfaced from `11-qa-checks` alone.
 
 ### The findings, and the zero that is a reading
 
-`../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US009-HOOK-ARMING.md` raised **twelve
+`../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US009-HOOK-ARMING.md` raised **twelve
 threats across five STRIDE categories: 0 CRITICAL, 0 HIGH, 7 MEDIUM, 4 LOW, 1 INFO.** Nothing
-escalates to `../10-SECURITY/VULNERABILITIES/PLANNING/` and sprint planning is not gated.
+escalates to `../../10-SECURITY/VULNERABILITIES/PLANNING/` and sprint planning is not gated.
 
 **That zero is a measured outcome with its reason, never "the security gate passed".** Every
 severity is a present-state reading of a template repository with one developer, no deployment and
@@ -705,7 +705,7 @@ closed: it is pre-existing, raised here rather than absorbed.
 
 ### The fourteen constraints, mapped to phases
 
-`../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US009-HOOK-ARMING.md` Section 7 carries
+`../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US009-HOOK-ARMING.md` Section 7 carries
 **fourteen** constraints, 7.1 to 7.14. Each is an acceptance criterion; the implementation
 assessment closes it with evidence.
 
@@ -730,7 +730,7 @@ assessment closes it with evidence.
 count is **fourteen**; the section's own closing sentence agrees ("None of the fourteen…").
 Correcting the opening line belongs to `10-security-checks`, not to this plan — see _Measured
 divergences_. **Resolved 28/09/2026** (corrected 17/11/2026, F-020 of
-`../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md`): the assessment was amended at sign-off,
+`../../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md`): the assessment was amended at sign-off,
 and Section 7 now opens "Fourteen constraints" (`ASSESSMENT-PLAN-US009-HOOK-ARMING.md:252`).
 
 ### The trust boundaries this story moves
@@ -814,7 +814,7 @@ probe, which is what makes P1's extraction testable at all.
 | `audits/docs-pairing.sh`    | **Yes** — the new script lands in a directory that already carries both files; neither is created                                                                                                                                                                                                                                                           |
 | `syntax/lint.sh`            | **Yes, for markdown.** Its legs are ruff, markdownlint-cli2, ESLint and clippy — **none of them reads bash**                                                                                                                                                                                                                                                |
 | `syntax/format.sh`          | **Yes** — Prettier formats the changed `package.json` and every changed Markdown file                                                                                                                                                                                                                                                                       |
-| `syntax/check.sh`           | **`N/A`** — no Python, no TypeScript and no Rust in the diff; its legs are basedpyright, tsc and cargo. Its Python leg also dies with "No containers are running", and this story starts no stack. The story's Verification Checks name it, so it is recorded rather than dropped — `../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` already reads `N/A` for US009 |
+| `syntax/check.sh`           | **`N/A`** — no Python, no TypeScript and no Rust in the diff; its legs are basedpyright, tsc and cargo. Its Python leg also dies with "No containers are running", and this story starts no stack. The story's Verification Checks name it, so it is recorded rather than dropped — `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` already reads `N/A` for US009 |
 | **ShellCheck**              | **Yes, and by hand.** No project script runs it. Present on this host at 0.11.0 (18/09/2026)                                                                                                                                                                                                                                                                |
 | `audits/dict-discipline.sh` | `N/A` — no Python, no dictionary                                                                                                                                                                                                                                                                                                                            |
 | `audits/css-tokens.sh`      | `N/A` — no CSS                                                                                                                                                                                                                                                                                                                                              |
@@ -939,16 +939,16 @@ rather than left blank.** There is no Python in this diff.
 | ES-01, ES-02, ES-03 | A broken `lefthook install`: reported in the `err` idiom naming it, exit 2, never swallowed                                                                                                       |
 | HP-06               | `.copier/README.md:450` and `how-to/src/CONTRIBUTING.md:155` re-read against the changed script and confirmed true, with the re-reads recorded and both files confirmed unmodified at those lines |
 
-<!-- RE-POINTED 17/11/2026, the HP-06 row above (F-023, ../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md), by quoted text: cited `.copier/README.md:442` until then. The claim sentence sits at :450, its text unchanged; drift from other stories' commits had moved it to :449 by a0ca304, and US009's own e5b3426 (red phase) moved it one more line -->
+<!-- RE-POINTED 17/11/2026, the HP-06 row above (F-023, ../../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md), by quoted text: cited `.copier/README.md:442` until then. The claim sentence sits at :450, its text unchanged; drift from other stories' commits had moved it to :449 by a0ca304, and US009's own e5b3426 (red phase) moved it one more line -->
 
-The rows a person walks are in `../18-TESTS/MANUAL/US009-MANUAL-TESTING.md`, authored from this
+The rows a person walks are in `../../18-TESTS/MANUAL/US009-MANUAL-TESTING.md`, authored from this
 plan before code (backfilled 30/09/2026) and walked, not written, at `22`.
 
 **A tester other than the author signs the walk-through off**, and the output is recorded in it.
 **The scratch clone starts with no `.git/hooks/pre-commit`** — which a fresh clone does by
 construction — or HP-01 proves nothing. **This working tree's hook is not cleared**; see P0.
 
-**One story task is superseded and recorded as such.** `../02-STORIES/US009.md`'s QA task "wire
+**One story task is superseded and recorded as such.** `../../02-STORIES/archive/US009.md`'s QA task "wire
 both probes into the generation job so they run on both `INCLUDE_MOBILE` poles" cannot be done as
 written — AC-GAP-6, and P4 above. The generation job keeps the grep; the probes move to their own
 workflow. Recorded `N/A — superseded`, the same treatment the two documentation files get.
@@ -968,15 +968,15 @@ constraint is confirmed by **reading the assertion's form**.
 
 ## Documentation Write-Ups (Implementation Records)
 
-Owned by `../../workflows/22-implementation-documentation/`, **not by this story**. Named here so
+Owned by `../../../workflows/22-implementation-documentation/`, **not by this story**. Named here so
 the implementer knows what that workflow will ask for.
 
 | Record                     | Destination                                                                                                                            | Carries                                                                                                |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Implementation record      | The per-discipline `IMPLEMENTATION/` folders the rows below name, plus "project-management/src/19-REVIEWS/" for the code-review record | The divergences re-resolved; the ShellCheck reading; what `.git/hooks/pre-commit` held at P0           |
-| Test record                | "project-management/src/18-TESTS/AUTOMATED/US009-TEST-STATUS.md" and `../18-TESTS/MANUAL/US009-MANUAL-TESTING.md`                      | The three walk-throughs with their output, and every `N/A` row with its reason rather than blank       |
-| Security assessment (impl) | `../10-SECURITY/ASSESSMENTS/IMPLEMENTATION/`                                                                                           | The fourteen constraints closed with evidence, and the twelve threats re-assessed against shipped code |
-| QA record (impl)           | `../11-QA/IMPLEMENTATION/`                                                                                                             | The nine AC-GAPs verified closed in the shipped change                                                 |
+| Test record                | "project-management/src/18-TESTS/AUTOMATED/US009-TEST-STATUS.md" and `../../18-TESTS/MANUAL/US009-MANUAL-TESTING.md`                      | The three walk-throughs with their output, and every `N/A` row with its reason rather than blank       |
+| Security assessment (impl) | `../../10-SECURITY/ASSESSMENTS/IMPLEMENTATION/`                                                                                           | The fourteen constraints closed with evidence, and the twelve threats re-assessed against shipped code |
+| QA record (impl)           | `../../11-QA/IMPLEMENTATION/`                                                                                                             | The nine AC-GAPs verified closed in the shipped change                                                 |
 
 **And one register row it must open.** `22-implementation-documentation` owns every `GAPS.md`
 write, and Section 7.2's second limb — the eleven unsuppressed invocations raised as their own
@@ -989,7 +989,7 @@ carries it until it is.
    split has moved between P0 and the close, the finding has moved, and AC-GAP-1's and AC-GAP-3's
    shared evidence has to be restated rather than inherited.
 2. **The map's line drift.** `project-management/src/01-FEATURE-MAPS/MAP-GATE-PARITY.md:326` cites `.copier/README.md:436`; the claim is at
-   `:442` today. Substance intact, and the map is not edited by this story. <!-- CORRECTED 30/09/2026: read "`../01-FEATURE-MAPS/MAP-GATE-PARITY.md` `:326` cites" until then, the story's own off-by-one this plan names under _Measured divergences_; the map carries the citation at :325 -->
+   `:442` today. Substance intact, and the map is not edited by this story. <!-- CORRECTED 30/09/2026: read "`../../01-FEATURE-MAPS/MAP-GATE-PARITY.md` `:326` cites" until then, the story's own off-by-one this plan names under _Measured divergences_; the map carries the citation at :325 -->
 3. **What `.git/hooks/pre-commit` held at P0** — present, lefthook's, and armed by none of this
    story's paths. It is the evidence the silent channel was live, and it is destroyed by the
    baseline that records it.
@@ -1002,9 +1002,9 @@ carries it until it is.
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `code/src/scripts/development/CONTEXT.md` | **Two edits.** The tree block gains "install-hooks.sh" and the script table gains its row. `:6`'s "three" is left alone — it counts toolchain installers |
 | `code/src/scripts/development/CLAUDE.md`  | Read for a rule that must move with the new script; edited only if one is found                                                                          |
-| `../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` | The US009 row in _Story Plans — the code master_, the `Should` table's two cells, and the branch reference — **Step 10 of this workflow, not the build** |
-| `../02-STORIES/US009.md`                  | The plan cited under _Decisions_, in the form US006 and US007 use — **Step 10**                                                                          |
-| `../17-STORY-PLANS/CONTEXT.md`            | **Nothing.** It ships and holds no index by recorded decision                                                                                            |
+| `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` | The US009 row in _Story Plans — the code master_, the `Should` table's two cells, and the branch reference — **Step 10 of this workflow, not the build** |
+| `../../02-STORIES/archive/US009.md`                  | The plan cited under _Decisions_, in the form US006 and US007 use — **Step 10**                                                                          |
+| `../CONTEXT.md`            | **Nothing.** It ships and holds no index by recorded decision                                                                                            |
 
 **`code/src/scripts/development/CONTEXT.md:6` is the line most likely to be edited by mistake**,
 because it reads like a count of the `install-*.sh` files. It counts toolchain installers, so it
@@ -1019,7 +1019,7 @@ stays at three; see _Architecture Decision_.
 
 ## Status Propagation & ClickUp Sync
 
-`../02-STORIES/US009.md`'s `**Status:**` moves `Open` → `In Progress` at the first commit on
+`../../02-STORIES/archive/US009.md`'s `**Status:**` moves `Open` → `In Progress` at the first commit on
 `us009/hook-arming`, and → `Completed` only at `completion`, after review and QA have passed. This
 plan's own `| Status |` header row moves with it.
 
@@ -1045,11 +1045,11 @@ hand.
 
 | Deferred                                                                       | To                                                                                                       | Why                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The eleven unsuppressed `pnpm install` invocations                             | A later story — **but the `GAPS.md` row does not exist yet**; `22-implementation-documentation` opens it | TM-02. Eleven edits across six files for a control whose only consumer this story deletes. Section 7.2's second limb is unsatisfied until the row is written (corrected 17/11/2026, F-025 / F-026 of `../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md`: re-measured, the tree holds **18** invocations, **6** suppressed and **12** not, and the row exists — `GAPS.md`, "17/11/2026 — twelve `pnpm install` invocations still run dependency lifecycle scripts" — so 7.2's second limb is satisfied from that date) |
+| The eleven unsuppressed `pnpm install` invocations                             | A later story — **but the `GAPS.md` row does not exist yet**; `22-implementation-documentation` opens it | TM-02. Eleven edits across six files for a control whose only consumer this story deletes. Section 7.2's second limb is unsatisfied until the row is written (corrected 17/11/2026, F-025 / F-026 of `../../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md`: re-measured, the tree holds **18** invocations, **6** suppressed and **12** not, and the row exists — `GAPS.md`, "17/11/2026 — twelve `pnpm install` invocations still run dependency lifecycle scripts" — so 7.2's second limb is satisfied from that date) |
 | `install-frontend.sh:79-81`'s `sudo rm -rf`                                    | `MAP-BUN-TOPOLOGY.md` N-024 / S-01 (from `GAPS.md`, 11/09/2026)                                          | Not this story's defect. This story must not mask it, which is a different obligation from fixing it                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Whether Step 4 should use `--frozen-lockfile`                                  | A dependency-management story                                                                            | TM-08. `install-frontend.sh:84` carries `--ignore-scripts` but **not** `--frozen-lockfile`, so Step 4 may resolve a newer 2.x and rewrite the lockfile                                                                                                                                                                                                                                                                                                                                                                              |
 | Persisting whether the hooks were armed for a commit                           | **Nothing — accepted residual**                                                                          | TM-12, `INFO`. A setup script is not the audit trail                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `../01-FEATURE-MAPS/MAP-GATE-PARITY.md`'s `S-03` retained half (N-006 + N-017) | After `S-05`, which lands the shared `_lib/template-tree.sh`                                             | Cutting it now writes three ad-hoc guards `S-05` then rewrites                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `../../01-FEATURE-MAPS/MAP-GATE-PARITY.md`'s `S-03` retained half (N-006 + N-017) | After `S-05`, which lands the shared `_lib/template-tree.sh`                                             | Cutting it now writes three ad-hoc guards `S-05` then rewrites                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | Section 7's "Eleven constraints" opening line                                  | `10-security-checks`                                                                                     | The assessment owns its own header; a story plan does not correct a gate's text. **Resolved 28/09/2026** (corrected 17/11/2026, F-020): the assessment was amended at sign-off and Section 7 now opens "Fourteen constraints"                                                                                                                                                                                                                                                                                                       |
 
 **Nothing here is deferred _by_ this story in the `DEFERRED.md` sense** — each row is work that was
@@ -1091,7 +1091,7 @@ number, third octet 1 for dev and 0 for test.
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "code/src/docker/docker-compose.us009.dev.yml"  | Dev stack override — copied from `code/src/docker/docker-compose.usXXX.dev.yml.example`; `name:` `<%PROJECT_SLUG%>-dev-us009`; nginx published on `127.0.0.9:3080:80`; subnet `10.9.1.0/24` |
 | "code/src/docker/docker-compose.us009.test.yml" | Test stack override — from `code/src/docker/docker-compose.usXXX.test.yml.example`; `name:` `<%PROJECT_SLUG%>-test-us009`; `127.0.0.9:3081:80`; subnet `10.9.0.0/24`                        |
-| "code/src/docker/nginx/dev-us009.conf"          | Named per `./CLAUDE.md`'s four-file rule — **and not generated**: see below                                                                                                                 |
+| "code/src/docker/nginx/dev-us009.conf"          | Named per `../CLAUDE.md`'s four-file rule — **and not generated**: see below                                                                                                                 |
 | "code/src/docker/nginx/test-us009.conf"         | Same                                                                                                                                                                                        |
 
 **The two Nginx files are named because this folder's rule names them, and the docker layer says
@@ -1103,7 +1103,7 @@ contradiction.
 
 **And the stack is very likely never started.** This story runs no container: the probes need a
 scratch `git init` and nothing else, and the manual walk-throughs need a clean clone rather than a
-worktree. The isolation files are specified because `./CLAUDE.md` requires them of every plan and
+worktree. The isolation files are specified because `../CLAUDE.md` requires them of every plan and
 because the worktree is still where the branch is developed — not because the work needs a
 database.
 
@@ -1116,26 +1116,26 @@ None is corrected by this plan; a plan is not the writer of the record it reads.
 
 | Divergence                                                                                                               | Measured                                                                                                                                                                   | Owner                                                                                                                                                                                                                                                                          |
 | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`lefthook.yml:66-69`** — cited by `../02-STORIES/US009.md`, the threat model, the assessment **and the QA plan**       | The block is at **`:73-76`** at HEAD `f045aac`. It was at **`:66-69`** at `1e00a4b`, where all four measured it — **every one of them was right**                          | This plan cites `:73-76`; the four artefacts stand                                                                                                                                                                                                                             |
+| **`lefthook.yml:66-69`** — cited by `../../02-STORIES/archive/US009.md`, the threat model, the assessment **and the QA plan**       | The block is at **`:73-76`** at HEAD `f045aac`. It was at **`:66-69`** at `1e00a4b`, where all four measured it — **every one of them was right**                          | This plan cites `:73-76`; the four artefacts stand                                                                                                                                                                                                                             |
 | **`.copier/README.md:441`** — the claim the story makes true                                                             | The claim is at **`:442`** at `f045aac`; it was at `:441` at `1e00a4b` — **again right when measured**                                                                     | This plan cites `:442` (corrected 17/11/2026, F-023: `:450` today, its text unchanged; the plan's four live citations are re-pointed)                                                                                                                                          |
 | **`audit-template.yml:151-161`** — the story's first QA criterion                                                        | The generation step is **`:151-163`**, two lines longer; the story's range truncates the `done`. AC-GAP-6 already found this on 17/09/2026                                 | The QA plan has it right; the story does not                                                                                                                                                                                                                                   |
-| **`lefthook.yml:222-236`** — the `template-integrity` leg, cited by `../02-STORIES/US009.md`                             | The leg is at **`:229-242`** at `f045aac`. Same commit, same class as the two above                                                                                        | This plan cites `:229-242`                                                                                                                                                                                                                                                     |
+| **`lefthook.yml:222-236`** — the `template-integrity` leg, cited by `../../02-STORIES/archive/US009.md`                             | The leg is at **`:229-242`** at `f045aac`. Same commit, same class as the two above                                                                                        | This plan cites `:229-242`                                                                                                                                                                                                                                                     |
 | **`how-to/src/CONTRIBUTING.md:155`** — "Hooks are installed by `bash install.sh`"                                        | **False today**, and made true by this story without being edited. **No artefact names it** — the story, the QA plan and the assessment all name `.copier/README.md` alone | Found at this gate; carried in P5                                                                                                                                                                                                                                              |
 | **Assessment Section 7 opens "Eleven constraints"** and lists **fourteen** (7.1 to 7.14), closing "None of the fourteen" | The item count is **fourteen**                                                                                                                                             | `10-security-checks`; **Resolved 28/09/2026** (corrected 17/11/2026, F-020): amended at sign-off, Section 7 now opens "Fourteen constraints"                                                                                                                                   |
 | **The assessment and QA plan headers read "3 of 11 SP"**                                                                 | The story is **5 SP** and SPRINT-05 is **13 / 11 at grace**, both since the re-estimate of 17/09/2026                                                                      | `10-security-checks` and `11-qa-checks`; **Superseded** (corrected 17/11/2026, F-021): both headers read "5 of 13 SP" from 20/09/2026, and the story is now **8 SP** with SPRINT-05 at **16 / 11** since the re-estimate of 17/11/2026; each header carries a dated correction |
 
 **One citation of a citation is also off by one, and it is in the bullet about line drift.**
-`../02-STORIES/US009.md` reports the map's `.copier/README.md:436` reference as sitting at
-`../01-FEATURE-MAPS/MAP-GATE-PARITY.md` `:326`; it is at **`:325`**. The map also carries a second,
+`../../02-STORIES/archive/US009.md` reports the map's `.copier/README.md:436` reference as sitting at
+`../../01-FEATURE-MAPS/MAP-GATE-PARITY.md` `:326`; it is at **`:325`**. The map also carries a second,
 dated re-measurement at **`:504`** — "`:436` then, `:441` today, re-measured 17/09/2026" — and
 `:504` is the one `f045aac` actually invalidated. Neither is edited by this story.
 
 **Four of the seven moved in the same commit, and none is a defect in the story.** `f045aac` —
 the Playwright-pin change of 18/09/2026 — edited both `lefthook.yml` and `.copier/README.md`. The
 story's citations were **correct at the commit it measured against**, which is the whole reason
-`../15-DECISIONS/ADR-US001-INSTANCE-CITATION-UNVERIFIED-02-09-2026.md`'s rule exists: **re-resolve
+`../../15-DECISIONS/ADR-US001-INSTANCE-CITATION-UNVERIFIED-02-09-2026.md`'s rule exists: **re-resolve
 by quoted text, never trust the number**. This plan carries the numbers as at `f045aac` and expects
-them to move again. Re-measured 30/09/2026 against the tree committed together with the 18-TESTS split: `lefthook.yml:73-76`, `lefthook.yml:229-242` and `.copier/README.md:442` hold, and this plan's other `.copier/README.md` and `copier.yml` numbers are re-pointed in place, each beside a dated comment. The story's own copies of the first, third and fourth rows, its tasks' `:441` and its map `:326` were re-pointed in `../02-STORIES/US009.md` the same day at the 16-sprint-plans gate; its Gherkin keeps `:441` by the decision recorded beneath that scenario. **Re-measured 17/11/2026 (F-023):** `.copier/README.md:442` no longer holds — the claim sentence is at `:450`, its text unchanged, and this plan's four live citations of it are re-pointed beside dated comments; the `:442` in this paragraph and the row above is the 30/09/2026 reading, kept.
+them to move again. Re-measured 30/09/2026 against the tree committed together with the 18-TESTS split: `lefthook.yml:73-76`, `lefthook.yml:229-242` and `.copier/README.md:442` hold, and this plan's other `.copier/README.md` and `copier.yml` numbers are re-pointed in place, each beside a dated comment. The story's own copies of the first, third and fourth rows, its tasks' `:441` and its map `:326` were re-pointed in `../../02-STORIES/archive/US009.md` the same day at the 16-sprint-plans gate; its Gherkin keeps `:441` by the decision recorded beneath that scenario. **Re-measured 17/11/2026 (F-023):** `.copier/README.md:442` no longer holds — the claim sentence is at `:450`, its text unchanged, and this plan's four live citations of it are re-pointed beside dated comments; the `:442` in this paragraph and the row above is the 30/09/2026 reading, kept.
 
 ---
 
@@ -1182,7 +1182,7 @@ them to move again. Re-measured 30/09/2026 against the tree committed together w
       sixteen, and the assertion says so**; `install-frontend.sh` otherwise unchanged
 - [ ] The three assertions are written per line and **neither depend on nor mask** `:79-81`
 - [ ] `.copier/README.md:450` and `how-to/src/CONTRIBUTING.md:155` re-read and confirmed true, the
-      re-reads recorded, and **neither line edited** <!-- RE-POINTED 17/11/2026 (F-023, ../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md), by quoted text: cited `.copier/README.md:442` until then. The claim sentence sits at :450, its text unchanged; drift from other stories' commits had moved it to :449 by a0ca304, and US009's own e5b3426 (red phase) moved it one more line -->
+      re-reads recorded, and **neither line edited** <!-- RE-POINTED 17/11/2026 (F-023, ../../20-FINDINGS/archive/FINDING-US009-HOOK-ARMING-17-11-2026.md), by quoted text: cited `.copier/README.md:442` until then. The claim sentence sits at :450, its text unchanged; drift from other stories' commits had moved it to :449 by a0ca304, and US009's own e5b3426 (red phase) moved it one more line -->
 - [ ] `.copier/README.md:1091`'s `pnpm prepare` replaced, so removing the script does not leave a
       shipped instruction naming a command that no longer exists, and the Development-scripts table at `:1096-1109` carries an "install-hooks.sh" row (P3) <!-- RE-POINTED 30/09/2026: read "`.copier/README.md:1085`'s" until then; see the comment closing P3. CORRECTED 30/09/2026: the line ended "naming a command that no longer exists" until then, naming one half of P3's README edit; the table row is the other, recorded in P3 since 18/09/2026 -->
 - [ ] "code/src/scripts/development/install-hooks.sh" carries a header, a `usage()`, `--help`/`-h`
@@ -1199,7 +1199,7 @@ them to move again. Re-measured 30/09/2026 against the tree committed together w
 - [ ] All fourteen assessment constraints closed with evidence in the implementation assessment
 - [ ] The twelve threats re-assessed against shipped code; the five promotion triggers restated
 - [ ] The nine AC-GAPs verified closed in the shipped change
-- [ ] `../01-FEATURE-MAPS/MAP-GATE-PARITY.md`'s `S-11` Slices row **confirmed still reading US009** — it was written at the 17/09/2026 split, so this is a check rather than an edit; its `Acceptance` cell is the part a close can still change
+- [ ] `../../01-FEATURE-MAPS/MAP-GATE-PARITY.md`'s `S-11` Slices row **confirmed still reading US009** — it was written at the 17/09/2026 split, so this is a check rather than an edit; its `Acceptance` cell is the part a close can still change
 - [ ] **The `GAPS.md` row for the eleven unsuppressed `pnpm install` invocations is open** (Section 7.2's second limb), or its absence is restated as still owed — **never ticked as covered**
 - [ ] Every gate above run and recorded per `code/docs/GATE-REPORTING.md`; nothing skipped silently
 

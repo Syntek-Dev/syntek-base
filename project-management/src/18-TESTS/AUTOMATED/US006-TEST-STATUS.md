@@ -4,8 +4,8 @@ _The automated-test record for US006: what each automated check proves and wheth
 
 **Last Updated**: 15/11/2026 · **Story**: US006 · **Status**: Partial
 
-- **Story:** `../../02-STORIES/US006.md` — the destructive dev scripts read the deployment posture, and refuse to run above development
-- **Story plan:** `../../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md` — the code master this record closes the loop on
+- **Story:** `../../02-STORIES/archive/US006.md` — the destructive dev scripts read the deployment posture, and refuse to run above development
+- **Story plan:** `../../17-STORY-PLANS/archive/07-STORY-PLAN-US006-POSTURE-GUARD.md` — the code master this record closes the loop on
 - **Branch:** `us006/posture-guard`
 
 > **Half this file is generated.** Everything between the `BEGIN GENERATED` and `END GENERATED`
@@ -97,7 +97,7 @@ bash code/src/scripts/tests/test-record.sh US006
 ```
 
 ShellCheck has **no project script** — `syntax/lint.sh` carries no shell leg, and no CI job or
-lefthook entry runs it (`../../02-STORIES/US006.md`, _QA Acceptance Criteria — Automated_). It was
+lefthook entry runs it (`../../02-STORIES/archive/US006.md`, _QA Acceptance Criteria — Automated_). It was
 run by hand, from the repository root, over the helper, the self-test harness and the six callers:
 
 ```bash
@@ -129,7 +129,7 @@ runners, `_lib/posture-guard.sh` and `install.sh`. The self-test was re-run afte
 
 ### 2.1 The self-test, case by case
 
-Case numbers are the proof-case list of `../../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md`
+Case numbers are the proof-case list of `../../17-STORY-PLANS/archive/07-STORY-PLAN-US006-POSTURE-GUARD.md`
 (_The proof-case list, and how each case is proved_). **Mode** is the guard mode the case ran in:
 `refuse` is the five destroying callers' mode, `warn` is `migrate.sh`'s. **rc** is the guard's
 observed return; a `refuse`-mode permit case returns `0` by design. A refusal passes only on return
@@ -370,8 +370,8 @@ writing).
 
 ## Cross-references
 
-- `../../02-STORIES/US006.md` — the story under test; its _QA Acceptance Criteria — Automated_ asks for the self-test exit 0 and ShellCheck recorded here
-- `../../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md` — the implementation plan this record closes; its proof-case table numbers every case above
+- `../../02-STORIES/archive/US006.md` — the story under test; its _QA Acceptance Criteria — Automated_ asks for the self-test exit 0 and ShellCheck recorded here
+- `../../17-STORY-PLANS/archive/07-STORY-PLAN-US006-POSTURE-GUARD.md` — the implementation plan this record closes; its proof-case table numbers every case above
 - `../MANUAL/US006-MANUAL-TESTING.md` — the paired manual testing guide; it carries the M half of cases 14, 20 and 21 (TARGET-01 to TARGET-05, SEED-01 to SEED-03) and the CI teardown rows
 - `../../11-QA/PLANNING/QA-PLAN-US006-POSTURE-GUARD.md` — the scenarios the QA record closes
 - `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US006-POSTURE-GUARD.md` — the threat model the guard answers

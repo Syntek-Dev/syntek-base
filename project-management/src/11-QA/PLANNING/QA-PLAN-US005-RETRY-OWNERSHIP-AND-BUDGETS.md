@@ -18,7 +18,7 @@
 ## 1. Acceptance criteria gaps
 
 **Fifteen gaps found. All fifteen were resolved into
-`project-management/src/02-STORIES/US005.md` on 05/09/2026. Nothing blocks `16-sprint-plans`.**
+`project-management/src/02-STORIES/archive/US005.md` on 05/09/2026. Nothing blocks `16-sprint-plans`.**
 
 - **AC-GAP-1** `[RESOLVED]` — **the story's one worked code literal was wrong, and it was the
   rule's only concrete form.** Scenario 1 required the guide to name `boto3`'s
@@ -41,13 +41,13 @@
   decision a reader may have relied on; this one had not reached a commit, so nobody could have.
   Settled 05/09/2026: corrected across all three in one pass, each carrying a dated correction
   note, and the ADR gains a _The clamp's correct form_ section stating the vendor semantics. Added
-  to `project-management/src/02-STORIES/US005.md` on 05/09/2026.
+  to `project-management/src/02-STORIES/archive/US005.md` on 05/09/2026.
 - **AC-GAP-2** `[RESOLVED]` — **the story shares a target file with its own blocker and does not
   say so.** `code/docs/NEGATIVE-SPACE.md:226` is repointed by US001 (its Scenario 5) _and_ by this
   story (its seventh scenario). One of the two will find the line already moved. Resolved: the
   scenario now states the repoint as conditional on US001's landing state and requires the story
   to verify the line's content rather than assume it. Added to
-  `project-management/src/02-STORIES/US005.md` on 05/09/2026.
+  `project-management/src/02-STORIES/archive/US005.md` on 05/09/2026.
 - **AC-GAP-3** `[RESOLVED]` — **an orphan task whose evidence expires.** "Record the four
   competing budgets and their worst cases **before** any of them is edited" is the first
   documentation task and no acceptance criterion demanded it, breaching the story's own "all tasks
@@ -116,13 +116,13 @@
   the retry half for every surface, including HTTP clients and the CLI, with no idempotency
   precondition anywhere — a retried `POST` whose first attempt succeeded server-side and timed out
   client-side executes twice. Slice `S-03` holds the other half and is not yet a story; it appears
-  in `project-management/src/02-STORIES/US005.md` only inside a quoted map sentence. Resolved: the
+  in `project-management/src/02-STORIES/archive/US005.md` only inside a quoted map sentence. Resolved: the
   owner rule gains an idempotency precondition naming where the proof lives until `S-03` ships, and
   Dependencies gains an `S-03` runs-beside row. Added on 05/09/2026.
 - **AC-GAP-12** `[RESOLVED]` — **a marker is silencing the citation gate on a citation that is
-  simply wrong.** `project-management/src/02-STORIES/US005.md` carries
+  simply wrong.** `project-management/src/02-STORIES/archive/US005.md` carries
   `<!-- doc-references: template-only -->` on a citation of
-  `project-management/src/17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`, which
+  `project-management/src/17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`, which
   does not exist — that plan is written at `17-story-plans`, after the sprint fills. The marker
   sets the gate's naming-row flag and the dangling-path record is skipped, so the story's "three
   forward findings" are three measured plus one masked. `code/docs/FORWARD-VOICE.md` reserves the
@@ -293,7 +293,7 @@ Section 7 are not restated here. Two of them are QA-visible and are the ones a t
   arithmetic strings out — a recomputation whose working is not recorded is indistinguishable from
   one nobody did.
 - **Three gates, and none of them reads prose.** There is no pytest run, no coverage figure and no
-  migration check. `project-management/src/02-STORIES/US005.md`'s Verification Checks mark each
+  migration check. `project-management/src/02-STORIES/archive/US005.md`'s Verification Checks mark each
   `N/A` with its reason and the QA record must do the same rather than leave them blank.
 
 ## 7. Gate baselines, measured 05/09/2026
@@ -310,7 +310,7 @@ because a regression guard with no recorded starting point cannot show a regress
 | `docs-length.sh`    | No file over 300; five approaching. `code/docs/TASK-AUTHORING.md` at 266 is the file this story watches |
 
 **The three US005 findings, named individually** so a fourth is visible immediately:
-`project-management/src/02-STORIES/US005.md:128` and
+`project-management/src/02-STORIES/archive/US005.md:128` and
 `project-management/src/15-DECISIONS/ADR-US005-ONE-LAYER-DECIDES-TO-RETRY-04-09-2026.md:14`, both
 citing `code/docs/reliability/`; and that ADR at `:122`, citing
 "how-to/src/OUTBOUND-TIMEOUTS.md". **A fourth is masked** — see AC-GAP-12 — and removing the marker
@@ -319,7 +319,7 @@ makes it visible rather than creating it.
 
 **Budgeted delta from this session's artefacts, measured 05/09/2026 rather than estimated.**
 The six files — this plan, the two security artefacts, `SPRINT-03.md`,
-`project-management/src/02-STORIES/US005.md` and its ADR — report **14** findings, all
+`project-management/src/02-STORIES/archive/US005.md` and its ADR — report **14** findings, all
 `[dangling path]` forward references, up from the 3 the story and its ADR carried alone. Every
 one is correct and none is deferred; each clears when the file it names exists:
 
@@ -354,7 +354,7 @@ Three consequences for whoever works this story:
   it afterwards.** That is not a defect in them and must not be "fixed" by adding
   `doc-references: template-only` markers — the marker would then be a lie the moment the files
   land, which is the same misuse `AC-GAP-12` removes from the story.
-- **It is fresh evidence for US004** (`project-management/src/02-STORIES/US004.md`), whose whole
+- **It is fresh evidence for US004** (`project-management/src/02-STORIES/archive/US004.md`), whose whole
   subject is that this gate gives a different verdict on the same citation depending on the git
   index. Recorded here rather than opened as a new gap, because the story that owns the repair
   already exists and is already in SPRINT-02.
@@ -367,7 +367,7 @@ that owns it, and the index state stated beside the figure.
 ## Cross-references
 
 - `project-management/src/11-QA/IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies this plan against the shipped change
-- `project-management/src/02-STORIES/US005.md` — the story this plan tests and fed fourteen of fifteen gaps back into
+- `project-management/src/02-STORIES/archive/US005.md` — the story this plan tests and fed fourteen of fifteen gaps back into
 - `project-management/src/03-SPRINTS/SPRINT-03.md` — the sprint whose flag union AC-GAP-15 recomputed
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US005-RETRY-AMPLIFICATION.md` · `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US005-RETRY-AMPLIFICATION.md` — the security gate that raised AC-GAP-8, AC-GAP-11 and AC-GAP-15
 - `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` — the regime Section 7 runs under, superseded 30/09/2026 by `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it unchanged but for the manual testing guide's path <!-- UPDATED 30/09/2026: successor added beside the superseded record,

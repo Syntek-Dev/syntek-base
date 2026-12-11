@@ -12,9 +12,9 @@
 | **Assessed against** | The story plan (its CORRECTED 22/11/2026 block first), `code/docs/GATE-REPORTING.md`, `../../18-TESTS/MANUAL/CLAUDE.md`; `code/docs/DATABASE.md` read — nothing applies, no model, migration, index or query ships                                      |
 | **Outcome**          | 11 findings · 0 expensive-to-retrofit · 7 manual rows amended (F-001, F-002, F-003 at the walk; F-011 on 23/11/2026) · 3 manual Fails (F-003, F-008, F-009), each proposed non-blocking                                                              |
 
-**Codes from:** `../../17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` — the
+**Codes from:** `../../17-STORY-PLANS/archive/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` — the
 implementation master this story was built from.
-**Story:** `../../02-STORIES/US012.md` — the acceptance criteria the work satisfied.
+**Story:** `../../02-STORIES/archive/US012.md` — the acceptance criteria the work satisfied.
 
 ---
 
@@ -101,8 +101,8 @@ None — no expensive-to-retrofit findings. No schema, scope column, constraint 
 
 ## Cross-references
 
-- `../../02-STORIES/US012.md` — the story these findings came from
-- `../../17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` — the plan this closes the loop on
+- `../../02-STORIES/archive/US012.md` — the story these findings came from
+- `../../17-STORY-PLANS/archive/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` — the plan this closes the loop on
 - `../../18-TESTS/MANUAL/US012-MANUAL-TESTING.md` — the walked guide; each row amended there is a finding here
 - `../../18-TESTS/AUTOMATED/US012-TEST-STATUS.md` — the run IDs and hand readings
 - `../../11-QA/IMPLEMENTATION/QA-IMPL-US012-SEED-PRESENCE-GATE-22-11-2026.md` — the scenario-by-scenario record

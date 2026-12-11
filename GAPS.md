@@ -1250,7 +1250,7 @@ it on a developer-facing channel removes the notice there. No map or story claim
 file is never read. A template-only citation in a shipped config therefore passes unchecked and
 dies in every generated project. Found as review `CR-01` on US009 at `23-pr-and-review`
 (17/11/2026): the `allowBuilds` comment in `pnpm-workspace.yaml` named US009's ADR, a decision
-record copier excludes, and the gate stayed green. Story: "project-management/src/02-STORIES/US009.md".
+record copier excludes, and the gate stayed green. Story: "project-management/src/02-STORIES/archive/US009.md".
 **Blocked by / Action:** Nothing blocks it. The next story touching `doc-references.sh` decides
 whether the scan widens to comment lines in shipped `*.yaml` / `*.yml` (JSON carries no comments,
 so only its string values could cite) and adds a fixture for a dead citation in each, or records
@@ -1350,7 +1350,7 @@ generated board ("project-management/src/15-DECISIONS/ADR-US010-REGISTER-INDEXES
 `pm-board.sh --check` fails a stale board in required `[1/4]` (`audit-template.yml:84`), and
 `shipped-boards.sh` gates the seeds. So the window does not open. N-003's presence, symmetry and
 status clauses are satisfied by construction for every boarded register. The story states that
-`S-03` has nothing left to assert that those two do not ("project-management/src/02-STORIES/US010.md",
+`S-03` has nothing left to assert that those two do not ("project-management/src/02-STORIES/archive/US010.md",
 Dependencies, re-cut). That is the story's claim; this gate did not measure it clause by clause.
 TM-10 stays LOW. The map's `:421-422` sentence ("may run once S-02 has landed") still contradicts
 N-003's presence clause. Finding F-019 in "project-management/src/20-FINDINGS/archive/FINDING-US010-SEEDED-REGISTER-INDEXES-21-11-2026.md".

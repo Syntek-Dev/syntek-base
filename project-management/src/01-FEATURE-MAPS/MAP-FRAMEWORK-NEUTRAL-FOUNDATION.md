@@ -128,7 +128,7 @@ profile, N-007), and Squarespace and Wix being hosted platforms with no self-hos
   own decision record. It consumes this map's OS and machine-role support (F-06, N-014, N-015) and
   shares the native-only preference; none of its open questions is charted here.
 - **Index row withheld deliberately.** [MAP-REGISTER-INDEXES](MAP-REGISTER-INDEXES.md) N-001 and
-  S-01/S-02, now carried by [US010](../02-STORIES/US010.md), own relocation/backfill into a
+  S-01/S-02, now carried by [US010](../02-STORIES/archive/US010.md), own relocation/backfill into a
   non-shipping `MAP-INDEX.md`. It does not exist at charting. The existing ruling declines a
   per-project row in the shipped `CONTEXT.md`; this map follows that ruling and awaits backfill.
 
@@ -152,34 +152,34 @@ existing owners retained. They do not prevent charting. The three loose entries 
 `GAPS.md`'s **Still open, found on the way** count individually; the PE entry counts once and both
 of its subitems are covered. The triage does not treat a historical release table as new entries.
 
-| Register entry                                                                   | Verdict   | Relationship / existing owner                                                                           |
-| -------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------- |
-| 16/08/2026 loose item — coverage guide names undeclared pytest flags/xdist       | unrelated | Existing testing defect; profile verification must remeasure it if that runner is reused                |
-| 16/08/2026 loose item — base dev stacks collide on `10.0.1.0/24`                 | unrelated | Existing environment defect; selecting network allocation is not this chart's deliverable               |
-| 16/08/2026 loose item — `pnpm-update.sh` header names files it no longer updates | unrelated | Existing documentation repair                                                                           |
-| 31/08/2026 — PE markup/prefix gate and CSS-check prerequisites                   | unrelated | Progressive-enhancement work; both subitems remain with their existing map                              |
-| 31/08/2026 — htmx v4 migration waits on two triggers                             | unrelated | This chart does not choose an htmx upgrade                                                              |
-| 01/09/2026 — unchanged Cargo lock hides new RUSTSEC advisories                   | unrelated | Existing Rust dependency-sweep defect; N-022 must account for it when promising maintained Rust support |
-| 01/09/2026 — staging/production mail is discarded                                | unrelated | Existing Django mail implementation; N-020 does not promise to wire its absent relay                    |
-| 01/09/2026 — story status has competing vocabularies                             | unrelated | [US007](../02-STORIES/US007.md) owns reconciliation; N-010 consumes the canonical outcome               |
-| 01/09/2026 — shipped `CONTEXT.md` index-row instruction remains                  | blocks    | Registration prerequisite; [US010](../02-STORIES/US010.md) owns it; no index relocation in this map     |
-| 02/09/2026 — citation gate applies shipped rules to unshipped trees              | blocks    | Documentation verification prerequisite for S-01/S-03; [US004](../02-STORIES/US004.md) owns it          |
-| 09/09/2026 — duplicated Django security-settings block has drifted               | unrelated | Existing doctrine repair; extraction inventories it without claiming the repair                         |
-| 09/09/2026 — Copier migration advisory disappears from preview                   | unrelated | Existing preview defect; N-002 records its effect before an update tracer relies on preview evidence    |
-| 11/09/2026 — frontend installer supplies stray arguments to deletion             | unrelated | Existing bug explicitly routed to immediate bugfix; not delayed until this programme                    |
-| 11/09/2026 — Bun tracers lack provisioned Bun                                    | unrelated | Only blocks that map's chosen Bun tracers; this map does not select Bun                                 |
-| 16/09/2026 — MCP servers are declared twice                                      | unrelated | MAP-INSTRUCTION-DELIVERY owns its chosen mechanism; current parity continues meanwhile                  |
-| 17/09/2026 — audit register lacks the believed headroom                          | blocks    | Extending audit registration in S-04 needs the split owned by [US002](../02-STORIES/US002.md)           |
-| 17/09/2026 — three maps' prose disagrees with their tables                       | unrelated | Existing map maintenance; this chart checks its own counts and node coverage                            |
-| 17/09/2026 — backlog register copies lack a drift gate                           | unrelated | Sprint-register ownership; no backlog maintenance is performed here                                     |
-| 18/09/2026 — Codex instruction chains exceed budget                              | blocks    | S-01/S-09 cannot claim scalable instruction loading without MAP-INSTRUCTION-DELIVERY S-02/S-05 evidence |
-| 09/10/2026 — Playwright pin differs from the currently rooted browser            | unrelated | Current browser prerequisite; relevant UI verification records unrun evidence until provisioned         |
-| 09/10/2026 — human and agents share GitHub identity                              | unrelated | MAP-NATIVE-DESIGN-TIER owns its approval mechanism; new profiles do not fix account provisioning        |
+| Register entry                                                                   | Verdict   | Relationship / existing owner                                                                               |
+| -------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
+| 16/08/2026 loose item — coverage guide names undeclared pytest flags/xdist       | unrelated | Existing testing defect; profile verification must remeasure it if that runner is reused                    |
+| 16/08/2026 loose item — base dev stacks collide on `10.0.1.0/24`                 | unrelated | Existing environment defect; selecting network allocation is not this chart's deliverable                   |
+| 16/08/2026 loose item — `pnpm-update.sh` header names files it no longer updates | unrelated | Existing documentation repair                                                                               |
+| 31/08/2026 — PE markup/prefix gate and CSS-check prerequisites                   | unrelated | Progressive-enhancement work; both subitems remain with their existing map                                  |
+| 31/08/2026 — htmx v4 migration waits on two triggers                             | unrelated | This chart does not choose an htmx upgrade                                                                  |
+| 01/09/2026 — unchanged Cargo lock hides new RUSTSEC advisories                   | unrelated | Existing Rust dependency-sweep defect; N-022 must account for it when promising maintained Rust support     |
+| 01/09/2026 — staging/production mail is discarded                                | unrelated | Existing Django mail implementation; N-020 does not promise to wire its absent relay                        |
+| 01/09/2026 — story status has competing vocabularies                             | unrelated | [US007](../02-STORIES/archive/US007.md) owns reconciliation; N-010 consumes the canonical outcome           |
+| 01/09/2026 — shipped `CONTEXT.md` index-row instruction remains                  | blocks    | Registration prerequisite; [US010](../02-STORIES/archive/US010.md) owns it; no index relocation in this map |
+| 02/09/2026 — citation gate applies shipped rules to unshipped trees              | blocks    | Documentation verification prerequisite for S-01/S-03; [US004](../02-STORIES/archive/US004.md) owns it      |
+| 09/09/2026 — duplicated Django security-settings block has drifted               | unrelated | Existing doctrine repair; extraction inventories it without claiming the repair                             |
+| 09/09/2026 — Copier migration advisory disappears from preview                   | unrelated | Existing preview defect; N-002 records its effect before an update tracer relies on preview evidence        |
+| 11/09/2026 — frontend installer supplies stray arguments to deletion             | unrelated | Existing bug explicitly routed to immediate bugfix; not delayed until this programme                        |
+| 11/09/2026 — Bun tracers lack provisioned Bun                                    | unrelated | Only blocks that map's chosen Bun tracers; this map does not select Bun                                     |
+| 16/09/2026 — MCP servers are declared twice                                      | unrelated | MAP-INSTRUCTION-DELIVERY owns its chosen mechanism; current parity continues meanwhile                      |
+| 17/09/2026 — audit register lacks the believed headroom                          | blocks    | Extending audit registration in S-04 needs the split owned by [US002](../02-STORIES/archive/US002.md)       |
+| 17/09/2026 — three maps' prose disagrees with their tables                       | unrelated | Existing map maintenance; this chart checks its own counts and node coverage                                |
+| 17/09/2026 — backlog register copies lack a drift gate                           | unrelated | Sprint-register ownership; no backlog maintenance is performed here                                         |
+| 18/09/2026 — Codex instruction chains exceed budget                              | blocks    | S-01/S-09 cannot claim scalable instruction loading without MAP-INSTRUCTION-DELIVERY S-02/S-05 evidence     |
+| 09/10/2026 — Playwright pin differs from the currently rooted browser            | unrelated | Current browser prerequisite; relevant UI verification records unrun evidence until provisioned             |
+| 09/10/2026 — human and agents share GitHub identity                              | unrelated | MAP-NATIVE-DESIGN-TIER owns its approval mechanism; new profiles do not fix account provisioning            |
 
 **Claimed means gone** (`.claude/CLAUDE.md` Section 9). The four **blocks** entries left `GAPS.md`
 on 01/11/2026; each is carried by its owner, which this chart cites rather than restates: the
-index-row instruction by [US010](../02-STORIES/US010.md), the citation gate by
-[US004](../02-STORIES/US004.md), the audit-register headroom by [US002](../02-STORIES/US002.md),
+index-row instruction by [US010](../02-STORIES/archive/US010.md), the citation gate by
+[US004](../02-STORIES/archive/US004.md), the audit-register headroom by [US002](../02-STORIES/archive/US002.md),
 and the Codex instruction budget by MAP-INSTRUCTION-DELIVERY S-02/S-05. Any newly discovered build
 prerequisite is routed to its owner before a slice is cut; an unrelated verdict does not declare a
 defect harmless.

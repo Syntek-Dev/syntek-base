@@ -18,7 +18,7 @@
      a per-sprint counter, so US001 is second, behind US007. It is RENUMBERED whenever build order
      changes, which is the OPPOSITE of the sibling rule for the sprint plans: a sprint plan
      carries two numbers and a mismatch between them is information, while a story plan carries
-     one, so its prefix must track build order or it says nothing. `./CLAUDE.md` owns the rule.
+     one, so its prefix must track build order or it says nothing. `../CLAUDE.md` owns the rule.
      Every story-plan citation in this file was repointed the same day. The `| Date |` row above
      is this plan's authoring date and is not bumped for a rename; the `| Sprint |` row is
      untouched — the prefix records build order, the row records the sprint, and the two are
@@ -34,12 +34,12 @@
 > rows are kept in a dated comment there. `Date` above is this plan's authoring date and is
 > deliberately not bumped, on the precedent `04-STORY-PLAN-US003-ABSENCE-GUIDE.md` set on 05/09/2026.
 
-Rests on `../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` <!-- doc-references: template-only -->
+Rests on `../../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` <!-- doc-references: template-only -->
 (prose doctrine is verified by human read-across; `doctrine-drift.sh` is a regression guard only)
-and `../15-DECISIONS/ADR-US001-INSTANCE-CITATION-UNVERIFIED-02-09-2026.md` <!-- doc-references: template-only -->
+and `../../15-DECISIONS/ADR-US001-INSTANCE-CITATION-UNVERIFIED-02-09-2026.md` <!-- doc-references: template-only -->
 (no gate verifies a PM `src/` citation in either form).
 
-> **Source authority.** Where this plan and `../02-STORIES/US001.md` <!-- doc-references: template-only --> differ on what
+> **Source authority.** Where this plan and `../../02-STORIES/archive/US001.md` <!-- doc-references: template-only --> differ on what
 > must survive the migration, **the story wins**. On what a documentation file may weigh and which
 > half of a pair a line belongs in, `code/docs/DOCUMENTATION-LENGTH.md` and
 > `code/docs/DOCUMENTATION-PAIRING.md` win over both. This plan records the engineering route.
@@ -77,12 +77,12 @@ room to absorb any more.
 | The rules being moved              | `code/docs/TASK-AUTHORING.md`                                                                         | `## Idempotency` (45 counted) · `## Retries and backoff` (17 counted)            |
 | The section being reduced          | `code/docs/performance/API-AND-MONITORING.md`                                                         | `## Background Jobs and Queues (Celery)` (24 counted)                            |
 | Pointers to repoint                | `code/docs/PROCESS-MODEL.md` · `code/docs/NEGATIVE-SPACE.md` · `code/docs/CONTEXT.md`                 | Each currently points at the old home                                            |
-| Story                              | `../02-STORIES/US001.md` <!-- doc-references: template-only -->                                       | Seven scenarios and the QA acceptance criteria                                   |
-| QA                                 | `../11-QA/PLANNING/QA-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` <!-- doc-references: template-only --> | Six resolved AC-gaps, HP/ES/EC scenario tables                                   |
-| Sprint plan                        | `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` <!-- doc-references: template-only -->                      | Build order, phase disposition, the gate-honesty constraint                      |
+| Story                              | `../../02-STORIES/archive/US001.md` <!-- doc-references: template-only -->                                       | Seven scenarios and the QA acceptance criteria                                   |
+| QA                                 | `../../11-QA/PLANNING/QA-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` <!-- doc-references: template-only --> | Six resolved AC-gaps, HP/ES/EC scenario tables                                   |
+| Sprint plan                        | `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` <!-- doc-references: template-only -->                      | Build order, phase disposition, the gate-honesty constraint                      |
 
-**Not applicable, and why:** `../04-DATABASE/` through `../10-SECURITY/`, `../12-SEO/`,
-`../13-API-DESIGN/`, `../14-LOGGING/` — the story's corresponding flags all read `N/A`. It ships
+**Not applicable, and why:** `../../04-DATABASE/` through `../../10-SECURITY/`, `../../12-SEO/`,
+`../../13-API-DESIGN/`, `../../14-LOGGING/` — the story's corresponding flags all read `N/A`. It ships
 Markdown only: no model, endpoint, screen, personal-data path, log line or public page.
 
 ## Architecture Decision
@@ -92,7 +92,7 @@ verified, and how a PM `src/` citation is checked — and its remaining decision
 migration. The one open choice is deliberately left to implementation:
 
 **The family's file names are decided in the story, not inherited from the map**, with the
-reasoning recorded in the family's own `CONTEXT.md` (`project-management/src/02-STORIES/US001.md` <!-- doc-references: template-only --> Scenario 1). This plan does not
+reasoning recorded in the family's own `CONTEXT.md` (`project-management/src/02-STORIES/archive/US001.md` <!-- doc-references: template-only --> Scenario 1). This plan does not
 pre-empt them; it fixes the constraints they must satisfy — one directory under `code/docs/`, a
 `CONTEXT.md` + `CLAUDE.md` pair, each guide carrying routing frontmatter, each under 270 counted
 lines at birth, and each stating at least one rule that migrated into it.
@@ -118,7 +118,7 @@ touches none of them, not to dodge a gate.
 **Step A: capture the rule inventory before moving anything.** The story's Scenario 6 requires
 every rule in the three source sections to be accounted for as moved, kept or deliberately
 deleted. **That inventory is not reconstructible from the diff** once the sections are reduced, so
-it is captured first and recorded in `../18-TESTS/MANUAL/US001-MANUAL-TESTING.md`. This is US001's
+it is captured first and recorded in `../../18-TESTS/MANUAL/US001-MANUAL-TESTING.md`. This is US001's
 AC-GAP-2 and it is the single highest-risk step in the story.
 
 Capture alongside it the `doc-references.sh` baseline — the finding **identities**, not the count.
@@ -182,9 +182,9 @@ repointed until its target exists and the file names are settled.
 | ------------------------------------------- | ------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | How prose doctrine is verified              | Human read-across; the gate is a regression guard | `doctrine-drift.sh` as the duplicate check | It reads **fenced code only** and this doctrine is prose — a green run would examine nothing             | `ADR-US001-PROSE-DOCTRINE-VERIFICATION`                                                           |
 | How PM artefacts cite one another           | Full repo-relative path, understood as unverified | Bare filename; or stripping the backticks  | The path is readable; nothing checks it either way, and the record says so rather than claiming coverage | `ADR-US001-INSTANCE-CITATION-UNVERIFIED`                                                          |
-| Where the family's file names are decided   | In this story, reasoning in its `CONTEXT.md`      | Inherited from the feature map             | The map is an index, not a vault; names are an implementation concern the story owns                     | `project-management/src/02-STORIES/US001.md` <!-- doc-references: template-only --> Scenario 1    |
-| Celery specifics in `TASK-AUTHORING.md`     | Stay                                              | Move with the ladder                       | They are one surface's expression, not cross-surface doctrine — the split the whole story turns on       | `project-management/src/02-STORIES/US001.md` <!-- doc-references: template-only --> Scenarios 2–3 |
-| Duplicated rules in `API-AND-MONITORING.md` | Deleted                                           | Moved to the family                        | A duplicate has a home already; moving it would recreate the two-claimants problem in a new place        | `project-management/src/02-STORIES/US001.md` <!-- doc-references: template-only --> Scenario 4    |
+| Where the family's file names are decided   | In this story, reasoning in its `CONTEXT.md`      | Inherited from the feature map             | The map is an index, not a vault; names are an implementation concern the story owns                     | `project-management/src/02-STORIES/archive/US001.md` <!-- doc-references: template-only --> Scenario 1    |
+| Celery specifics in `TASK-AUTHORING.md`     | Stay                                              | Move with the ladder                       | They are one surface's expression, not cross-surface doctrine — the split the whole story turns on       | `project-management/src/02-STORIES/archive/US001.md` <!-- doc-references: template-only --> Scenarios 2–3 |
+| Duplicated rules in `API-AND-MONITORING.md` | Deleted                                           | Moved to the family                        | A duplicate has a home already; moving it would recreate the two-claimants problem in a new place        | `project-management/src/02-STORIES/archive/US001.md` <!-- doc-references: template-only --> Scenario 4    |
 
 **Settled at the build's opening grilling, 03/11/2026** (Sam, `implement-story`). Recorded here
 because the inventory cites them and the walk needs a decision of record to read Scenario 4
@@ -200,7 +200,7 @@ against:
 
 | Story | Relationship | Detail                                                                                                                                                                                                                                                                                                                                          |
 | ----- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| US007 | Independent  | **Co-member since 07/09/2026, built first.** Shares no file. The sprint runs US007 then this story — a sequencing call settled 07/09/2026, not a dependency: the vocabulary US007 makes canonical is settled before anything in this sprint or the next writes a `**Status:**` value against it (`../03-SPRINTS/SPRINT-01.md` → _Dependencies_) |
+| US007 | Independent  | **Co-member since 07/09/2026, built first.** Shares no file. The sprint runs US007 then this story — a sequencing call settled 07/09/2026, not a dependency: the vocabulary US007 makes canonical is settled before anything in this sprint or the next writes a `**Status:**` value against it (`../../03-SPRINTS/SPRINT-01.md` → _Dependencies_) |
 | US002 | Independent  | Shares no file. Co-member until 07/09/2026; now opens SPRINT-02 behind US007. No order between the two is recommended any longer, because none is needed                                                                                                                                                                                        |
 | US003 | Independent  | SPRINT-02 — its `Should` stretch since 07/09/2026, after two moves (SPRINT-02 → SPRINT-03 on 05/09/2026, and back). Shares no file                                                                                                                                                                                                              |
 
@@ -211,13 +211,13 @@ against:
      Superseded by the cascade re-plan of 07/09/2026, recorded under the header: US002 left
      SPRINT-01 for SPRINT-02 and US007 — cut that day, `Must Have`, 5 SP — arrived first in the
      build order, so the blast-radius tiebreak the first row cites has nothing left to decide
-     between (`../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Build order_). The US003 cell was true
+     between (`../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Build order_). The US003 cell was true
      on 02/09/2026, false from 05/09/2026 to 07/09/2026 while US003 sat in SPRINT-03, and true
      again now; rewritten because "SPRINT-02" alone no longer says why. -->
 
 - **Blocked by:** nothing. Wave 0. **Ordered behind US007** (SPRINT-01, build order 1) since
   07/09/2026 — a sequencing call the sprint record fixes and this plan does not re-derive;
-  `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Build order_ records that within the sprint nothing
+  `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Build order_ records that within the sprint nothing
   fails if it is reversed.
 - **Blocks:** `project-management/src/01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md` <!-- doc-references: template-only --> slices `S-02` and `S-03`, both of which write into the
   family this story creates, and the **reliability half** of `project-management/src/01-FEATURE-MAPS/MAP-CAP-POSTURE.md` <!-- doc-references: template-only --> `S-01`. That map's
@@ -268,7 +268,7 @@ guard**, not a duplicate detector) · markdown lint and format.
 **`doctrine-drift.sh` is genuinely in scope for this story**, unlike US002's: its scan roots
 include `code/docs`, which is where every file here lives. What it cannot do is read prose — see
 the ADR. The distinction between the two stories is recorded in
-`../15-DECISIONS/ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md` <!-- doc-references: template-only -->.
+`../../15-DECISIONS/ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md` <!-- doc-references: template-only -->.
 
 ## Testing
 
@@ -286,7 +286,7 @@ rather than left to be inferred as a pass.
 | The migration lost nothing               | The Step A inventory balances: every rule moved, kept, or deleted with reason |
 | A cold reader reaches the migrated rules | Open `TASK-AUTHORING.md` cold and reach them in one hop                       |
 
-The rows a person walks for these checks are in `../18-TESTS/MANUAL/US001-MANUAL-TESTING.md`,
+The rows a person walks for these checks are in `../../18-TESTS/MANUAL/US001-MANUAL-TESTING.md`,
 authored from this plan before code (backfilled 30/09/2026) and walked at `22`.
 
 **Requirement corrected 09/10/2026:** capture the citation baseline before the first source
@@ -307,18 +307,18 @@ The path gate makes no section-level claim.
 ## Documentation Write-Ups (Implementation Records)
 
 Owned by `22-implementation-documentation`, which walks rather than writes this story's manual
-guide: `../18-TESTS/MANUAL/US001-MANUAL-TESTING.md` was authored before code from this plan
+guide: `../../18-TESTS/MANUAL/US001-MANUAL-TESTING.md` was authored before code from this plan
 (backfilled 30/09/2026), and the walk records in it the before/after rule inventory, the
 `doc-references.sh` baseline, the gate output, and the read-across sign-off.
 
-**That file was cited twice by `project-management/src/02-STORIES/US001.md` <!-- doc-references: template-only --> and did not exist** — a live forward reference no
+**That file was cited twice by `project-management/src/02-STORIES/archive/US001.md` <!-- doc-references: template-only --> and did not exist** — a live forward reference no
 gate catches, named in `ADR-US001-INSTANCE-CITATION-UNVERIFIED`. The 30/09/2026 backfill created
 it, which cleared it.
 
 <!-- 30/09/2026: this section read "This story produces ../18-TESTS/US001-MANUAL-TESTING.md
      carrying ..." and "That file is cited twice ... today and does not exist ... It is created by
      this story, which clears it" until the 18-TESTS folder split into MANUAL/ and AUTOMATED/ and
-     the manual guide's authorship moved to 17-story-plans Step 7.2 (../18-TESTS/CLAUDE.md -> The
+     the manual guide's authorship moved to 17-story-plans Step 7.2 (../../18-TESTS/CLAUDE.md -> The
      record lifecycle). -->
 
 ## CONTEXT.md & Index Updates
@@ -330,15 +330,15 @@ it, which cleared it.
 - `code/docs/CONTEXT.md` takes two independent edits — an index row and a repointed citation.
 - **The Plans Index row is declined, on the record — and since 08/09/2026 nothing asks for it.**
   Until that day `project-management/workflows/17-story-plans/STEPS.md` Step 10.2 required a row
-  in `../17-STORY-PLANS/CONTEXT.md` → _Plans Index_. **That section has never existed, and the
+  in `../CONTEXT.md` → _Plans Index_. **That section has never existed, and the
   row was never added.** `CONTEXT.md` is re-included by `copier.yml` <!-- doc-references: template-only --> and therefore **ships**, so an
   instance row naming a `STORY-PLAN-US###` would put a per-project citation in a shipped file —
-  the same defect ten feature maps declined for `../01-FEATURE-MAPS/CONTEXT.md`, and the reason
+  the same defect ten feature maps declined for `../../01-FEATURE-MAPS/CONTEXT.md`, and the reason
   that index still reads _"None charted yet"_ against twelve maps. `project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` <!-- doc-references: template-only --> slice
   `S-01` owns relocating these indexes into seeded files and its `N-003` gate names the
   folder-level index file — "STORY-PLAN-INDEX.md" — specifically. **The decline stands until that
   slice lands.** Step 10.2 was re-pointed on 08/09/2026 at where this plan is indexed today: its
-  row in `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Story Plans — the code master_.
+  row in `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Story Plans — the code master_.
 
 ## Deferred Items
 
@@ -378,10 +378,10 @@ it, which cleared it.
 - [ ] `docs-length.sh`, `docs-pairing.sh`, `doctrine-drift.sh`, lint and format pass
 - [ ] `doc-references.sh` satisfies the stable-identity baseline rule above; existing findings
       are attributed and never misreported as a pass
-- [ ] `../18-TESTS/MANUAL/US001-MANUAL-TESTING.md` is walked and its rule inventory balances
+- [ ] `../../18-TESTS/MANUAL/US001-MANUAL-TESTING.md` is walked and its rule inventory balances
 - [ ] The human read-across is done and signed off by someone other than the author
 - [ ] Story `**Status:**` moved to `Completed`; this plan's row in
-      `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Story Plans — the code master_ mirrors it
+      `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Story Plans — the code master_ mirrors it
 
 <!-- 08/09/2026, later the same day: the two "Plans Index" sites in this plan were rewritten to
      describe what exists. Superseded text, preserved rather than deleted — the CONTEXT.md & Index
@@ -389,11 +389,11 @@ it, which cleared it.
      "requires a row in" the folder's `CONTEXT.md` → _Plans Index_ and that "That section does not
      exist, and the row is not added", and named the file the `N-003` gate creates,
      "STORY-PLAN-INDEX.md", in backticks; the Definition of Done ended "the Plans Index row
-     updated". Why: no Plans Index exists — `../17-STORY-PLANS/CONTEXT.md` → _The plans index_
+     updated". Why: no Plans Index exists — `../CONTEXT.md` → _The plans index_
      records its absence as a decision — and Step 10.2 stopped asking for the row on 08/09/2026,
-     when the `17-story-plans` workflow files and `../17-STORY-PLANS/CLAUDE.md` were re-pointed at
+     when the `17-story-plans` workflow files and `../CLAUDE.md` were re-pointed at
      where a plan is indexed today: its sprint plan's _Story Plans — the code master_ table. This
-     plan's row is in `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`. The decline itself stands and is kept; the
+     plan's row is in `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`. The decline itself stands and is kept; the
      backticks came off the index filename because the file exists nowhere yet and the citation
      gate reads backticked tokens. -->
 

@@ -3,8 +3,8 @@
 | Field            | Value                                                                             |
 | ---------------- | --------------------------------------------------------------------------------- |
 | **Story**        | US010 — the register indexes become generated boards (re-cut 19/11/2026)          |
-| **Story doc**    | `../02-STORIES/US010.md`                                                          |
-| **Story plan**   | `../17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md`                |
+| **Story doc**    | `../02-STORIES/archive/US010.md`                                                  |
+| **Story plan**   | `../17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md`        |
 | **Target story** | N/A — not yet assigned; an open report, its fixing story is chosen at triage      |
 | **Severity**     | Low                                                                               |
 | **Date found**   | 21/11/2026                                                                        |
@@ -109,7 +109,7 @@ unrepaired for that reason.
 
 ## Cross-references
 
-- `../02-STORIES/US010.md` — the story this defect belongs to
-- `../17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the code master
+- `../02-STORIES/archive/US010.md` — the story this defect belongs to
+- `../17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the code master
 - `code/workflows/10-debug/` — the TDD debug procedure (failing test first)
 - `../18-TESTS/MANUAL/US010-MANUAL-TESTING.md` → _Fix round 10 — 21/11/2026_ — where it was recorded

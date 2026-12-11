@@ -63,7 +63,7 @@
 | Area               | Source                                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | Sprint definition  | `../03-SPRINTS/SPRINT-03.md`                                                                                        |
-| User stories       | `../02-STORIES/US004.md`                                                                                            |
+| User stories       | `../02-STORIES/archive/US004.md`                                                                                    |
 | Feature maps       | `../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` slice `S-06`                                                             |
 | Database           | **N/A** — US004 reads `DB: N/A`; no model, migration or RLS policy in scope                                         |
 | User flows         | **N/A** — US004 reads `User Flow: N/A`; no user journey in scope                                                    |
@@ -114,9 +114,9 @@ carries both of US005's artefacts.
 
 ### Must
 
-| ID    | Title                                                                                 | Phases touched               | SP  | Story plan                                                         | Git branch                      |
-| ----- | ------------------------------------------------------------------------------------- | ---------------------------- | --- | ------------------------------------------------------------------ | ------------------------------- |
-| US004 | The citation gate stops depending on the git index, and the PM tree becomes checkable | Script + docs — no code lane | 8   | `../17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` | `us004/citation-gate-git-index` |
+| ID    | Title                                                                                 | Phases touched               | SP  | Story plan                                                                 | Git branch                      |
+| ----- | ------------------------------------------------------------------------------------- | ---------------------------- | --- | -------------------------------------------------------------------------- | ------------------------------- |
+| US004 | The citation gate stops depending on the git index, and the PM tree becomes checkable | Script + docs — no code lane | 8   | `../17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` | `us004/citation-gate-git-index` |
 
 **8 SP committed against a capacity of 11.**
 
@@ -168,7 +168,7 @@ one situation, a story that would otherwise split badly, adding that it "is not 
 allowance". A carry-over is not that situation — but a carry arriving into a single-member sprint
 buys a stretch tier rather than an overcommitment, because the `Must` tier stays at 8 either way.
 **If US003 carries here, do not read the 13 as an overrun.** Whoever closes SPRINT-02 makes the
-call and records it in both records and in `../02-STORIES/US003.md`.
+call and records it in both records and in `../02-STORIES/archive/US003.md`.
 
 <!-- Until 08/09/2026 the sentence read "`CADENCE.md` → _Sprint capacity_ owns both figures —
      capacity 11 SP, grace 13 SP". CADENCE.md's table gives the two figures as
@@ -233,7 +233,7 @@ _None._
 - **US006** — refused admission here on 05/09/2026, and the refusal stands on new arithmetic. Its
   8 SP would give **16 / 11** without the carry and **21 / 11** with it: over grace either way. It
   stays in SPRINT-04, now its **second** member behind US005 in build order, and
-  `../02-STORIES/US006.md` Dependencies records exactly that — it opened the record as sole
+  `../02-STORIES/archive/US006.md` Dependencies records exactly that — it opened the record as sole
   member on 05/09/2026 and has been its second member since 07/09/2026 — so the story,
   `../03-SPRINTS/SPRINT-03.md` and this plan agree.
 - **US007** — the story `**Status:**` vocabulary gets one owner, `Must Have`, 5 SP, cut 07/09/2026.
@@ -244,7 +244,7 @@ _None._
   was right for the wrong reason and stands.
 
 <!-- The US006 bullet's last sentence read "It stays in SPRINT-04, now beside US005, and
-     `../02-STORIES/US006.md` Dependencies records SPRINT-04 as the sprint it opens" until
+     `../02-STORIES/archive/US006.md` Dependencies records SPRINT-04 as the sprint it opens" until
      08/09/2026. "Opens" was true of 05/09/2026 and false since the cascade, which put US005
      ahead of it: the story file was corrected to "second member, behind US005 in build order" on
      07/09/2026, `../03-SPRINTS/SPRINT-03.md` -> _Notes_ corrected its identical sentence on
@@ -294,7 +294,7 @@ who finds `03` on both segments should know it was checked rather than copied.
 **The ordering this plan carried is reversed, and US004's own story provided for it at cutting.**
 The US004-before-US003 constraint — settled at `03-sprint-planning` on 02/09/2026 as intra-sprint,
 carried across US003's move here on 05/09/2026 as cross-sprint — now runs the other way: US003 is
-worked in SPRINT-02, ahead of this sprint, and US004 lands second. `../02-STORIES/US004.md`
+worked in SPRINT-02, ahead of this sprint, and US004 lands second. `../02-STORIES/archive/US004.md`
 Dependencies, _Collision with US003, named at cutting_, admits either order: if US003 lands first,
 the three `code/docs/ABSENCE.md` forward references resolve on their own, and whichever lands
 second reads the other's disposition rather than re-deriving it. US004 therefore reads US003's —
@@ -333,9 +333,9 @@ owed here in the carry case only, and it belongs to whoever picks US003 up, not 
 
 **The `build order N` on the story-plan headers is a recommendation, not a constraint**, on the
 precedent `01-SPRINT-PLAN-01.md` sets for saying so. Both headers were repointed by
-`17-story-plans` on 07/09/2026: `../17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md`'s
+`17-story-plans` on 07/09/2026: `../17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md`'s
 `| Sprint |` row reads "SPRINT-03 · Wave 1 · build order 1" — first of one now, where it was first
-of {US004, US003} — and `../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md`'s `| Sprint |` row
+of {US004, US003} — and `../17-STORY-PLANS/archive/04-STORY-PLAN-US003-ABSENCE-GUIDE.md`'s `| Sprint |` row
 reads "SPRINT-02 · Wave 0 · build order 2", the same figure as at authoring with its meaning
 reversed:
 behind US002 as the stretch tier, not behind US004. In the carry case the figure fits again in its
@@ -383,10 +383,10 @@ constraint.
 
 Per-story implementation depth lives in `../17-STORY-PLANS/`, **not** here.
 
-| Story                  | Story plan (`../17-STORY-PLANS/`)                                  |
-| ---------------------- | ------------------------------------------------------------------ |
-| US004                  | `../17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` |
-| US003 — reserved carry | `../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md`           |
+| Story                  | Story plan (`../17-STORY-PLANS/`)                                          |
+| ---------------------- | -------------------------------------------------------------------------- |
+| US004                  | `../17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` |
+| US003 — reserved carry | `../17-STORY-PLANS/archive/04-STORY-PLAN-US003-ABSENCE-GUIDE.md`           |
 
 <!-- STATUS COLUMN DROPPED 23/11/2026 under Sam's ruling on US012's manual-test row REMEDY-02: a plan
      carries no status, so this table has no status cell (`CLAUDE.md` here -> "No status line, no
@@ -405,7 +405,7 @@ Per-story implementation depth lives in `../17-STORY-PLANS/`, **not** here.
 file's `| Status |` header row, which carries the story-status set and nothing else. That has been
 this plan's own convention since it was written on 05/09/2026, before US007 existed, and the
 re-plan of 07/09/2026 kept it rather than chose it: the US004 row arrived carrying its plan's
-`Open` as the US005 row had carried its plan's `Blocked`. `../02-STORIES/US007.md` Scenario 8 names
+`Open` as the US005 row had carried its plan's `Blocked`. `../02-STORIES/archive/US007.md` Scenario 8 names
 this convention as the one it will ratify onto every plan and onto the template's legend — a
 ratification that is US007's to make when it ships, not this plan's to claim in advance
 (08/09/2026). The same rule is why `01-SPRINT-PLAN-01.md` and `02-SPRINT-PLAN-02.md` leave their
@@ -416,7 +416,7 @@ and it is not a pre-computation of the FLAGS union, which `../03-SPRINTS/SPRINT-
 the same story on the same grounds.
 
 <!-- The paragraph's second sentence read, from 07/09/2026 until 08/09/2026: "That is the position
-     `../02-STORIES/US007.md` ratifies onto every plan, and it is why neither cell reads a value
+     `../02-STORIES/archive/US007.md` ratifies onto every plan, and it is why neither cell reads a value
      from the template's legend." Reworded because it read as though the ratification were already
      in force; US007 is scheduled, not shipped, and 02-SPRINT-PLAN-02.md was reverted the same day
      for claiming the same thing. The cells are unchanged — verbatim mirroring predates US007 and
@@ -440,7 +440,7 @@ that day, and its own _Story Plans — the code master_ states why US005's plan 
      is SPRINT-04's, which is not yet written (re-verified 08/09/2026)" from 08/09/2026 until
      09/09/2026. The stamp was added by the same commit that wrote
      project-management/src/16-SPRINT-PLANS/04-SPRINT-PLAN-04.md — 8a03e3f, 08/09/2026 — so the
-     clause was false at the instant it was re-verified. project-management/src/02-STORIES/US007.md
+     clause was false at the instant it was re-verified. project-management/src/02-STORIES/archive/US007.md
      -> Acceptance Criteria already reads this clause as superseded on 08/09/2026; corrected here on
      09/09/2026, which makes that reading true. -->
 
@@ -451,7 +451,7 @@ that day, and its own _Story Plans — the code master_ states why US005's plan 
      `Blocked` — the first in this repository to do so. US003's blocker is build order against a
      story that changes no file it touches, which is a sequencing fact the plan states in prose
      rather than a status." The plan-versus-plan reasoning survives above; the rows it was about do
-     not. ../02-STORIES/US007.md cites this passage by line, and the US005/US003 pair by name, as
+     not. ../02-STORIES/archive/US007.md cites this passage by line, and the US005/US003 pair by name, as
      the position it ratifies; that citation is owed a re-resolve by the story, not by this
      plan. 08/09/2026: paid. US007.md re-resolved it by section name that day — its Scenarios 8
      and 11 now cite _Story Plans — the code master_ by name, describe the agreement-versus-
@@ -676,7 +676,7 @@ US003's other twelve rows being `N/A`.
      below says nobody has written: that one retires the regime, and remains unwritten. The
      superseded records' citations are kept, not repointed. -->
 
-The first four are the ADRs `../02-STORIES/US004.md` Decisions names. The fifth is inherited on
+The first four are the ADRs `../02-STORIES/archive/US004.md` Decisions names. The fifth is inherited on
 the precedent `02-SPRINT-PLAN-02.md` set for the same story on 05/09/2026; the story's own list
 does not name it, and it is carried here because US004's one prose edit — `code/docs/FORWARD-VOICE.md`
 Section 3 — is verified the way that ADR says, not because anything in the story cites it.
@@ -700,7 +700,7 @@ while a survivor stands, which is what `QA-PLAN-US004` AC-GAP-3 already requires
      ("US003's crib cells cite nothing that does not yet exist"). Two paragraphs followed. The
      first: "**One ADR in that list was corrected rather than superseded**, and a reader should
      not mistake that for drift: ADR-US005-ONE-LAYER-DECIDES-TO-RETRY's worked clamp literal was
-     wrong and was fixed in place on 05/09/2026 across the ADR, ../02-STORIES/US005.md and the
+     wrong and was fixed in place on 05/09/2026 across the ADR, ../02-STORIES/archive/US005.md and the
      map's N-008, the record not having reached a commit. **The vendor semantics behind it are
      per-story depth and live in STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md → The clamp's
      correct form**, not here." The second read the baseline-diff ADR as standing "for both
@@ -804,7 +804,7 @@ Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `py
      untracked: 151 tree-wide** — 67 [dangling path], 60 [template-only citation], 24 [instance
      citation]. Count the script's **finding lines**, not grep hits over its whole output: its
      explanatory footer repeats the class labels, and a first pass here reported a breakdown
-     summing to 152 against a stated 151. The QA plan's **56** and ../02-STORIES/US005.md's **53**
+     summing to 152 against a stated 151. The QA plan's **56** and ../02-STORIES/archive/US005.md's **53**
      both predate this session and US006's artefacts; none of the three is comparable without its
      index state." The 151 was a session measurement of the whole tree and is not inherited: the
      record's own check says the set is re-measured at implementation. The docs-length check named
@@ -825,7 +825,7 @@ Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `py
       carry is reserved into this plan by `../03-SPRINTS/SPRINT-02.md`'s Definition of Done and
       held by `../03-SPRINTS/SPRINT-03.md` from its side. If US003 carried here, it is
       **Completed** here or explicitly carried on again with its reason recorded in both records
-      and in `../02-STORIES/US003.md` — a `Should` is never dropped silently, and **US003 has
+      and in `../02-STORIES/archive/US003.md` — a `Should` is never dropped silently, and **US003 has
       already moved twice** (SPRINT-02 → SPRINT-03 on 05/09/2026, SPRINT-03 → SPRINT-02 on
       07/09/2026), so a third move records all three. If it did not carry, that is stated here
       rather than left as an unexplained 8 / 11. **In the carry case US004 is worked first and
@@ -847,7 +847,7 @@ Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `py
      DoD complete, verified by a reviewer" and "**US003 is Completed, or explicitly carried to
      SPRINT-04** with its reason recorded in `../03-SPRINTS/SPRINT-03.md`; a `Should` is never
      dropped silently, and **US003 has already moved once**, so a second move records both." The
-     second mirrored the record's clause of the same date, which ../02-STORIES/US006.md cited by
+     second mirrored the record's clause of the same date, which ../02-STORIES/archive/US006.md cited by
      line (`03-SPRINT-PLAN-03.md:357-359`) as the live reservation to SPRINT-04 until that story's
      own correction of 07/09/2026. Superseded 07/09/2026 on both halves: US003 has
      moved twice, and the carry now runs INTO this sprint from SPRINT-02, not out of it to

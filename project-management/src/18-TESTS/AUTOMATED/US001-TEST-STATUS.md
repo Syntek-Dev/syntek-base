@@ -4,8 +4,8 @@ _The automated-test record for US001: what each automated test checks and whethe
 
 **Last Updated**: 03/11/2026 · **Story**: US001 · **Status**: Partial
 
-- **Story:** `../../02-STORIES/US001.md` — reliability doctrine gets an owning guide, and every pointer reaches it
-- **Story plan:** `../../17-STORY-PLANS/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — the code master this record closes the loop on
+- **Story:** `../../02-STORIES/archive/US001.md` — reliability doctrine gets an owning guide, and every pointer reaches it
+- **Story plan:** `../../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — the code master this record closes the loop on
 - **Branch:** `us001/reliability-doctrine-home`
 
 > **Half this file is generated.** Everything between the `BEGIN GENERATED` and `END GENERATED`
@@ -100,7 +100,7 @@ gates below, each run through `code/src/scripts/**/*.sh` on 03/11/2026:
 
 | Item                                       | Type             | Reason / owner                                                                                                                                                                                                               |
 | ------------------------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Every suite                                | Out of scope     | No code path. The story edits Markdown only: the reliability family, the guides it migrated out of, their pointers and its own PM records. Every FLAGS row but `QA` reads `N/A` (`../../02-STORIES/US001.md`)                |
+| Every suite                                | Out of scope     | No code path. The story edits Markdown only: the reliability family, the guides it migrated out of, their pointers and its own PM records. Every FLAGS row but `QA` reads `N/A` (`../../02-STORIES/archive/US001.md`)        |
 | Unit, integration, API, E2E, accessibility | Not run          | Not run for this story. The unit and integration artefacts and the coverage report the generator read (dated 02/11/2026) came from a whole-project run outside this closeout. None carries a US001 marker, and none could    |
 | Coverage figures in Section 1.2            | Not attributable | The 100.0% line and branch figures, and the "Met? Yes", are the whole Django project's coverage, which the no-test block prints regardless. They say nothing about US001, which has no module in scope (the filed bug above) |
 | Auth-critical row                          | N/A              | No module in the authentication, session or permission path is in scope; this story has no module in scope at all                                                                                                            |
@@ -120,8 +120,8 @@ exits 0 as a warning. None of the 72 is a US001 test, because the story wrote no
 
 ## Cross-references
 
-- `../../02-STORIES/US001.md` — the story under test
-- `../../17-STORY-PLANS/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — the implementation plan this record closes
+- `../../02-STORIES/archive/US001.md` — the story under test
+- `../../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — the implementation plan this record closes
 - `../MANUAL/US001-MANUAL-TESTING.md` — the paired manual testing guide, authored before code and walked after it; it carries the story's only executed checks
 - `../../11-QA/IMPLEMENTATION/QA-IMPL-US001-RELIABILITY-DOCTRINE-HOME-03-11-2026.md` — whether the specified scenarios were met
 - `../../20-FINDINGS/archive/FINDING-US001-RELIABILITY-DOCTRINE-HOME-03-11-2026.md` — the findings

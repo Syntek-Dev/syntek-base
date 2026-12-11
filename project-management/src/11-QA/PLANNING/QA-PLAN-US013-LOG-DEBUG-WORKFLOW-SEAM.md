@@ -131,7 +131,7 @@
 ## 1. Acceptance criteria gaps
 
 **Twelve gaps found. AC-GAP-1 to -5 are `[RESOLVED] 31/10/2026` into
-`project-management/src/02-STORIES/US013.md`;** four are precision repairs settled in 11-qa round
+`project-management/src/02-STORIES/archive/US013.md`;** four are precision repairs settled in 11-qa round
 1, and the fifth, a consequence of Q8 that round did not reach, was settled in 11-qa round 2.
 **AC-GAP-6 to -10 are `[RESOLVED] 31/10/2026`**, raised by the `qa-tester` run of 31/10/2026 and
 settled in 11-qa round 3 (Q12 to Q16), each into the story. **AC-GAP-11 and -12 are `[RESOLVED] 31/10/2026`**,
@@ -446,7 +446,7 @@ developer's own rights against a local stack. Recorded rather than omitted, per
 ### Addendum — graphify beside code-review-graph (23/11/2026)
 
 **Status: Signed off 23/11/2026 by <%DEVELOPER_NAME%>** (implement-story session, before P7). Added when the story widened at build
-(`../../02-STORIES/US013.md` → the WIDENED comment under _Acceptance Criteria_; implement-story
+(`../../02-STORIES/archive/US013.md` → the WIDENED comment under _Acceptance Criteria_; implement-story
 grilling rounds 1-3, 23/11/2026). The original scenarios above stand as signed off 31/10/2026;
 these cover only the new surface. Every ID continues its series.
 
@@ -592,7 +592,7 @@ Taken on `pm/story-creation` at `9ee3ea7`, clean tree, before this plan was writ
 
 ## Cross-references
 
-- `project-management/src/02-STORIES/US013.md` — the story this plan tests; AC-GAP-1 to -5 resolved in it 31/10/2026, the `qa-tester` fold applied 31/10/2026, AC-GAP-6 to -10 resolved in it 31/10/2026 (11-qa round 3), AC-GAP-11 and -12 resolved in it 31/10/2026 (11-qa round 4)
+- `project-management/src/02-STORIES/archive/US013.md` — the story this plan tests; AC-GAP-1 to -5 resolved in it 31/10/2026, the `qa-tester` fold applied 31/10/2026, AC-GAP-6 to -10 resolved in it 31/10/2026 (11-qa round 3), AC-GAP-11 and -12 resolved in it 31/10/2026 (11-qa round 4)
 - `project-management/src/03-SPRINTS/SPRINT-08.md` — the record US013 opens as its `Must`
 - `project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` — slice `S-01`, nodes N-001, N-012, N-013; `S-07` owns the LogQL blocks
 - `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` — the baseline-and-diff regime

@@ -443,7 +443,7 @@ numbers them.
 - `project-management/src/10-SECURITY/THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US000-TEMPLATE.md` — the post-implementation review that re-assesses this model
 - `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US009-HOOK-ARMING.md` — the posture assessment that consumes this model
 - `project-management/src/10-SECURITY/VULNERABILITIES/PLANNING/` — where blocking findings escalate; none from this model
-- `project-management/src/02-STORIES/US009.md` — the story being modelled
+- `project-management/src/02-STORIES/archive/US009.md` — the story being modelled
 - `project-management/src/01-FEATURE-MAPS/MAP-GATE-PARITY.md` — `S-11` and node `N-019`, where the hook lifecycle was settled
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP Top 10 (2025) / NIST CSF 2.0 reference
 - `project-management/workflows/10-security-checks/` — the workflow that produces this model

@@ -86,7 +86,7 @@ is the reason both records exist. Only the target moves, from a bare sibling to 
   of 230. The gate is 270, so this is inside tolerance; the plan states where the further lines
   come from.
 - **Negative / trade-off:** A thin `CLAUDE.md` exists mainly because the pairing rule requires it.
-- **Follow-on:** `project-management/src/02-STORIES/US002.md` <!-- doc-references: template-only --> Scenario 3 must name
+- **Follow-on:** `project-management/src/02-STORIES/archive/US002.md` <!-- doc-references: template-only --> Scenario 3 must name
   **three** files rather than "one of the two" — amended in the same change, because the criterion
   as written cannot be satisfied by any split at all.
 - **Follow-on:** The superseded record's Consequences claiming the file is bound by

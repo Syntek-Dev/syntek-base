@@ -32,7 +32,7 @@ ADR-US008-SCOPED: "This exception dies with the rule it excepts from."
 
 **Both conditions now hold, measured 24/11/2026:**
 
-- **`S-06` landed** as US004 (`project-management/src/02-STORIES/US004.md`, Completed, shipped in
+- **`S-06` landed** as US004 (`project-management/src/02-STORIES/archive/US004.md`, Completed, shipped in
   7.9.0).
 - **The gate is green.** US014 cleared the last 21 surviving findings: six by building the files
   they cited, twelve by quoting forward and historical references, and three by retiring the

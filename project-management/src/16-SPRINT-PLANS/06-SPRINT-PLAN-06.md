@@ -36,7 +36,7 @@
 ## Sprint Goal
 
 > **Re-cut 19/11/2026 — scope and estimate, recorded without a status change.** US010 was re-cut
-> at its build's first step (`../02-STORIES/US010.md` -> _Re-cut — 19/11/2026_; grilling rounds 1
+> at its build's first step (`../02-STORIES/archive/US010.md` -> _Re-cut — 19/11/2026_; grilling rounds 1
 > to 4 with <%DEVELOPER_NAME%>). It now builds three generated boards — decisions, findings and
 > bugs — on 7.7.0's `pm-board.sh` and seed chain, not seven hand-written index files. **US011's
 > remaining criteria are absorbed into US010** (round 2 Q1); US011's own status is left for a
@@ -79,7 +79,7 @@
 | Area               | Source                                                                                                                                                                                                                                                                                                                                                                             |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Sprint definition  | `../03-SPRINTS/SPRINT-06.md`                                                                                                                                                                                                                                                                                                                                                       |
-| User stories       | `../02-STORIES/US010.md` — the sole member. `../02-STORIES/US009.md` in the carry case only; it is SPRINT-05's stretch, reserved here and not a member                                                                                                                                                                                                                             |
+| User stories       | `../02-STORIES/archive/US010.md` — the sole member. `../02-STORIES/archive/US009.md` in the carry case only; it is SPRINT-05's stretch, reserved here and not a member                                                                                                                                                                                                             |
 | Feature maps       | `../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` slices `S-01` and the narrowed `S-02` (US010)                                                                                                                                                                                                                                                                                         |
 | Database           | **N/A** — US010 reads `DB: N/A`; no model, migration or RLS policy in scope                                                                                                                                                                                                                                                                                                        |
 | User flows         | **N/A** — US010 reads `User Flow: N/A`; no user journey in scope                                                                                                                                                                                                                                                                                                                   |
@@ -92,7 +92,7 @@
 | API design         | **N/A** — US010 reads `API: N/A`; no Django Ninja surface and no MCP tool                                                                                                                                                                                                                                                                                                          |
 | Logging            | **N/A** — US010 reads `Logging: N/A`; no log line                                                                                                                                                                                                                                                                                                                                  |
 | Decisions          | **Three records bind this sprint** — two authored by US010 at `15-decisions` on 21/09/2026 and one inherited. Listed under _Sprint-wide Constraints_                                                                                                                                                                                                                               |
-| **Story plans**    | `../17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — written 03/10/2026 by `17-story-plans` under the reserved "10-", and indexed here by that workflow's Step 10. In the carry case: `../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md`, written 18/09/2026                                                                                                   |
+| **Story plans**    | `../17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — written 03/10/2026 by `17-story-plans` under the reserved "10-", and indexed here by that workflow's Step 10. In the carry case: `../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`, written 18/09/2026                                                                                   |
 | Test records       | **The manual testing guide exists:** `../18-TESTS/MANUAL/US010-MANUAL-TESTING.md`, authored by `17-story-plans` Step 7.2 from the specs on 03/10/2026, straight after the story plan and committed with it. The test-status record lands under `../18-TESTS/AUTOMATED/`, written by `22-implementation-documentation`, and is not cited here by filename because it does not exist |
 
 <!-- UPDATED 03/10/2026, 17-story-plans Step 10 for US010. The two rows above read otherwise until
@@ -125,7 +125,7 @@ read by its flag. Measured 03/10/2026:
 | `12` SEO         | `N/A`      | **N/A by flag**                                                                                                                              |
 | `13` API design  | `N/A`      | **N/A by flag**                                                                                                                              |
 | `14` Logging     | `N/A`      | **N/A by flag**                                                                                                                              |
-| Story validation | —          | **Met.** Role/goal/benefit, MoSCoW, Gherkin, Dependencies, Tasks and an 8 SP estimate are all present in `../02-STORIES/US010.md`            |
+| Story validation | —          | **Met.** Role/goal/benefit, MoSCoW, Gherkin, Dependencies, Tasks and an 8 SP estimate are all present in `../02-STORIES/archive/US010.md`    |
 
 **Three procedure texts are flag-blind, and each is read by its flag rather than as written.**
 Step 1's security line, the workflow checklist's security box and
@@ -148,9 +148,9 @@ the record states both under _Notes_.
 
 ### Must
 
-| ID    | Title                                                                                    | Phases touched                                      | SP  | Story plan                                                         | Git branch                      |
-| ----- | ---------------------------------------------------------------------------------------- | --------------------------------------------------- | --- | ------------------------------------------------------------------ | ------------------------------- |
-| US010 | The seven register indexes are born seeded, and the map index leaves the file that ships | Docs + copier seed seam + CI scripts — no code lane | 8   | `../17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` | `us010/seeded-register-indexes` |
+| ID    | Title                                                                                    | Phases touched                                      | SP  | Story plan                                                                 | Git branch                      |
+| ----- | ---------------------------------------------------------------------------------------- | --------------------------------------------------- | --- | -------------------------------------------------------------------------- | ------------------------------- |
+| US010 | The seven register indexes are born seeded, and the map index leaves the file that ships | Docs + copier seed seam + CI scripts — no code lane | 8   | `../17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` | `us010/seeded-register-indexes` |
 
 **8 SP committed against a capacity of 11.**
 
@@ -209,7 +209,7 @@ take.** The 3 SP under capacity and the 2 SP of grace above it are together exac
 the grace is held for that carry and for nothing else (<%DEVELOPER_NAME%>'s call at
 `03-sprint-planning`, 20/09/2026). If US009 carries here, do not read the 13 as an overrun.
 Whoever closes SPRINT-05 makes the call and records it in both records and in
-`../02-STORIES/US009.md`.
+`../02-STORIES/archive/US009.md`.
 
 **A landed carry re-opens this plan.** It is revised in the same change that admits US009, never
 left describing a one-member sprint that now has two (`../03-SPRINTS/SPRINT-06.md` ->
@@ -273,7 +273,7 @@ US008. The citation-gate regime under _Decisions binding this sprint_ is a repor
 cannot be blocked on a gate it is forbidden to repair" — and sequences nothing.
 
 **Four adjacencies are ordered rather than blocked**, each a rebase and never a wait (re-measured
-21/09/2026 and 27/09/2026 against the widened write set, per `../02-STORIES/US010.md` ->
+21/09/2026 and 27/09/2026 against the widened write set, per `../02-STORIES/archive/US010.md` ->
 _Dependencies_):
 
 - **US012 (SPRINT-07)** edits `.github/scripts/shipped-artefacts.sh`'s check 4 and the comment above
@@ -300,7 +300,7 @@ split at `02-story-creation`.
 
 **That reorders the backlog, so two story-plan prefixes swap.** US010 would build ninth and US009
 tenth, so US010's plan takes "09-" in place of the reserved "10-", and US009's plan, on disk as
-`../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md`, is renumbered to "10-". The plans, their
+`../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`, is renumbered to "10-". The plans, their
 rows in `./05-SPRINT-PLAN-05.md` and in this plan, and every citation of them move in the same change
 that admits US009 (`../../workflows/17-story-plans/STEPS.md` Step 2 -> _Renumber when build order
 changes_). **This plan's own name does not move**: SPRINT-05 keeps US008 and still builds before
@@ -318,17 +318,17 @@ instruction own `In Progress` after due pre-edit captures and before the first s
 documentation-only stories reuse Step 1 with code phases N/A. A configured board adapter
 publishes that same event. Earlier comments describing these rows as `Not started` record the old state,
 not an instruction to retain it. Exhaustive generation evidence for these stories follows the
-72-case matrix in `project-management/src/17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` -> _Every valid offered configuration — approved 09/10/2026_; mobile-only evidence cannot close their generation criteria.
+72-case matrix in `project-management/src/17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` -> _Every valid offered configuration — approved 09/10/2026_; mobile-only evidence cannot close their generation criteria.
 
 Per-story implementation depth lives in `../17-STORY-PLANS/`, **not** here. **The member's plan
 exists.** It was written 03/10/2026 by `17-story-plans` under the "10-" reserved for it, and this
 table was repointed at it by that workflow's Step 10. The reserved-carry row points at a plan that
 also exists, so whoever takes the carry finds it from this index; it is not a membership claim.
 
-| Story                  | Story plan (`../17-STORY-PLANS/`)                                  |
-| ---------------------- | ------------------------------------------------------------------ |
-| US010                  | `../17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` |
-| US009 — reserved carry | `../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md`             |
+| Story                  | Story plan (`../17-STORY-PLANS/`)                                          |
+| ---------------------- | -------------------------------------------------------------------------- |
+| US010                  | `../17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` |
+| US009 — reserved carry | `../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`             |
 
 <!-- STATUS COLUMN DROPPED 23/11/2026 under Sam's ruling on US012's manual-test row REMEDY-02: a plan
      carries no status, so this table has no status cell (`CLAUDE.md` here -> "No status line, no
@@ -377,7 +377,7 @@ must track build order or it says nothing. Do not read either guardrail across t
      THE US009 ROW READS "Not started" BY DESIGN, and the value is KNOWINGLY FALSE: it is a value in
      no status set anywhere in this repository, and the plan it points at carries `Open` in its own
      `| Status |` header row, which is NOT mirrored here. It takes that value on the rule
-     ../02-STORIES/US007.md Scenario 8 states — "re-counted immediately before the edit, a plan
+     ../02-STORIES/archive/US007.md Scenario 8 states — "re-counted immediately before the edit, a plan
      written between now and then joining the population and taking the same rule".
      ./03-SPRINT-PLAN-03.md's verbatim mirror of `Open` on its reserved-carry row is the second
      live convention and is deliberately NOT followed; the template's legend
@@ -389,7 +389,7 @@ must track build order or it says nothing. Do not read either guardrail across t
      ./02-SPRINT-PLAN-02.md, US005 and US006 in ./04-SPRINT-PLAN-04.md, US008 and US009 in
      ./05-SPRINT-PLAN-05.md. This cell is the NINTH, and the second to point at US009's plan. The
      story owner re-counts before their own edit rather than inheriting this figure.
-     ../02-STORIES/US007.md is NOT edited by this pass. -->
+     ../02-STORIES/archive/US007.md is NOT edited by this pass. -->
 
 <!-- 03/10/2026, LATER THE SAME DAY — 17-story-plans Step 10 for US010. THE US010 ROW HAS JOINED
      THE POPULATION, as the comment above said it would once its plan existed. Superseded text,
@@ -410,13 +410,13 @@ must track build order or it says nothing. Do not read either guardrail across t
      alongside it, fills its own row in 07-SPRINT-PLAN-07.md the same way and commits second, so
      that cell is the ELEVENTH; US011's plan, written later, adds the next, if US007 has not shipped
      by then. Flagged so no addition is silent. The story owner re-counts before their own edit
-     rather than inheriting this figure, and ../02-STORIES/US007.md is NOT edited by this pass. -->
+     rather than inheriting this figure, and ../02-STORIES/archive/US007.md is NOT edited by this pass. -->
 
 ### What this change leaves undone, and who does it
 
 - **US010's reservation is now recorded in the story, and taken up.**
   `../../workflows/17-story-plans/STEPS.md` Step 2 records a reserved number in the story that owns
-  it as well as in the sprint plan's index. `../02-STORIES/US010.md` did not, measured when this
+  it as well as in the sprint plan's index. `../02-STORIES/archive/US010.md` did not, measured when this
   plan was written; **US010's story-plan commit records it**, in a dated comment on the story's
   _Dependencies_ sprint-membership line, beside the reference Step 10 item 3 adds there — not under
   _Decisions_, so that no line of the story moves under the citations other records hold (settled
@@ -433,8 +433,8 @@ must track build order or it says nothing. Do not read either guardrail across t
 
 <!-- UPDATED 03/10/2026, 17-story-plans Step 10 for US010, and lifted out of the list for the
      Prettier reason SPRINT-05 recorded on 20/09/2026. The first bullet read "US010's reservation is
-     not yet recorded in the story." and went on: "../02-STORIES/archive/US011.md and ../02-STORIES/US012.md
-     record theirs; ../02-STORIES/US010.md does not, measured 03/10/2026. The row above and
+     not yet recorded in the story." and went on: "../02-STORIES/archive/US011.md and ../02-STORIES/archive/US012.md
+     record theirs; ../02-STORIES/archive/US010.md does not, measured 03/10/2026. The row above and
      ../03-SPRINTS/SPRINT-06.md -> Dependencies carry the reservation meanwhile, and US010's
      story-plan commit records it, when Step 10 item 3 references the plan in the story. This
      change does not edit the story" until then. That commit has now done what the bullet said it
@@ -648,7 +648,7 @@ Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `py
       reviewer, once `17-story-plans` has written that plan under "10-", or "09-" in the carry case
 - [ ] **The carry-over question is disposed of in writing, either way.** If US009 carried here, it is
       Completed here or carried on again with its reason recorded in both records and in
-      `../02-STORIES/US009.md`, and this plan was revised in the change that admitted it. If it did
+      `../02-STORIES/archive/US009.md`, and this plan was revised in the change that admitted it. If it did
       not carry, that is stated rather than left as an unexplained 8 / 11
 - [ ] **The carry's deadline is the record's close.** If US009 is still undecided then, the close
       waits on that decision or the reservation is released in writing

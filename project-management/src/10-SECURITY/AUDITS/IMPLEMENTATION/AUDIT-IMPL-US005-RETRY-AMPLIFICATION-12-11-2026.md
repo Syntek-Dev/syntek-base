@@ -154,7 +154,7 @@ and none reviewed this record. Reported open, not met (`.ai/INSTRUCTIONS.md`).
 - `../../ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US005-RETRY-AMPLIFICATION-12-11-2026.md` — the posture assessment this audit feeds
 - `../../THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US005-RETRY-AMPLIFICATION-12-11-2026.md` — the re-assessed STRIDE model
 - `../../VULNERABILITIES/IMPLEMENTATION/` — nothing escalated; Section 2 says what was checked
-- `../../../02-STORIES/US005.md` — the story audited
+- `../../../02-STORIES/archive/US005.md` — the story audited
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP / NIST CSF reference
 - `project-management/workflows/22-implementation-documentation/` — where this record is written
 - `code/docs/GATE-REPORTING.md` — why a timed-out run and an unrun self-test are not reported as passes

@@ -3,7 +3,7 @@
 | Field            | Value                                                                                                                      |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | **Story**        | N/A — cross-cutting (surfaced by US007)                                                                                    |
-| **Story doc**    | N/A — surfaced in `../02-STORIES/US007.md`'s walk                                                                          |
+| **Story doc**    | N/A — surfaced in `../02-STORIES/archive/US007.md`'s walk                                                                  |
 | **Story plan**   | N/A — cross-cutting                                                                                                        |
 | **Severity**     | Low                                                                                                                        |
 | **Date found**   | 02/11/2026                                                                                                                 |
@@ -102,6 +102,6 @@ There is no test harness for the lint configuration. The regression check is a s
 
 ## Cross-references
 
-- `../02-STORIES/US007.md` — the story whose walk surfaced it
+- `../02-STORIES/archive/US007.md` — the story whose walk surfaced it
 - `code/workflows/10-debug/` — the TDD debug procedure
 - `../18-TESTS/MANUAL/US007-MANUAL-TESTING.md` — the walk, row GATES-09

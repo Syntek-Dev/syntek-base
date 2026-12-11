@@ -33,9 +33,9 @@ lifecycle_. The superseded record names the two records at their old root-level 
 Context (`:22-23` and `:36`), its Option A (`:52`) and its Follow-on (`:117-118`) of
 `project-management/src/15-DECISIONS/archive/ADR-US004-REGISTER-ROWS-MAY-BIND-A-CLASS-02-09-2026.md`.
 Implemented as written, that Follow-on would register two paths nothing now creates and leave
-every citation of the split paths unregistered. `project-management/src/02-STORIES/US004.md:272-276`
+every citation of the split paths unregistered. `project-management/src/02-STORIES/archive/US004.md:272-276`
 and `:286-287`, and
-`project-management/src/17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md:245-246`,
+`project-management/src/17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md:245-246`,
 already carry the split paths.
 
 **The change that made the split first re-pointed those paths inside the Accepted record itself.**
@@ -49,11 +49,11 @@ where its successor states it.
 
 **The superseded record's premise survives the split.** Both records are still forward references
 written after the story that cites them exists — the guide at `17`, the automated record at `22`
-(`project-management/src/02-STORIES/US004.md:272-276`). Its Context, its four options and its
+(`project-management/src/02-STORIES/archive/US004.md:272-276`). Its Context, its four options and its
 reasons for choosing its Option B are unchanged and are not repeated here: read
 `project-management/src/15-DECISIONS/archive/ADR-US004-REGISTER-ROWS-MAY-BIND-A-CLASS-02-09-2026.md:12-101`.
 Its figures — 16 findings rising to 38, all 22 additions forward references — are that day's
-measurement at the root-level paths. `project-management/src/02-STORIES/US004.md:348-353` records
+measurement at the root-level paths. `project-management/src/02-STORIES/archive/US004.md:348-353` records
 that the 30/09/2026 backfill of the US001 to US009 manual guides means the figure cannot recur as
 written, and that the story already requires it reproduced at implementation, never inherited.
 This record does not re-measure it.
@@ -79,7 +79,7 @@ decision itself — one literal row per story, patterned rows with `###` transla
 
 - **Summary:** re-point the paths and keep the old text in a dated comment, the form a story plan
   uses for a moved path
-  (`project-management/src/17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md:395-400`).
+  (`project-management/src/17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md:395-400`).
 - **Pros:** the move is visible on the page; still one record.
 - **Cons:** still an edit to an Accepted decision — the dated-note form belongs to artefacts that
   are not immutable. Rejected (settled 30/09/2026, 16-sprint-plans grilling round 6 Q17).
@@ -156,19 +156,19 @@ justification into every line it touches — 22 of them, as measured that day.
   record stands exactly as accepted, so what was decided, and when, stays legible.
 - **Negative / trade-off:** the decision now exists in two records, and citations of the
   superseded filename still name the record no longer in force:
-  `project-management/src/02-STORIES/US004.md:157` and
-  `project-management/src/17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md:64`. Each
+  `project-management/src/02-STORIES/archive/US004.md:157` and
+  `project-management/src/17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md:64`. Each
   is kept, not re-pointed, and each now has this record cited beside it, at
-  `project-management/src/02-STORIES/US004.md:161` and
-  `project-management/src/17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md:68`.
+  `project-management/src/02-STORIES/archive/US004.md:161` and
+  `project-management/src/17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md:68`.
 - **What changes:** the two paths only. The rows are written into `MANUAL/` and `AUTOMATED/`, where
   the superseded record wrote them at the `18-TESTS/` root.
 - **What does not:** every rule, count and follow-on besides those paths — the patterned row, the
   `###` spelling, exactly three digits, exactly two rows, no `17-STORY-PLANS` row, and each
   trade-off and follow-on below.
 - **Follow-on:** US004's implementation reads this record, not the superseded one. Its driving
-  story's _Decisions_ list (`project-management/src/02-STORIES/US004.md:133-171`) already carries
-  this record, beside the superseded one, at `project-management/src/02-STORIES/US004.md:161-164`,
+  story's _Decisions_ list (`project-management/src/02-STORIES/archive/US004.md:133-171`) already carries
+  this record, beside the superseded one, at `project-management/src/02-STORIES/archive/US004.md:161-164`,
   per `project-management/workflows/15-decisions/STEPS.md` Step 12.
 
 **Carried unchanged from the superseded record**, so that they stay in force:

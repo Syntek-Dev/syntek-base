@@ -3,7 +3,7 @@
 | Field            | Value                                                                                                                  |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | **Story**        | N/A — cross-cutting (surfaced by US006)                                                                                |
-| **Story doc**    | N/A — surfaced in the env-print audit during workflow 23 of `../02-STORIES/US006.md`                                   |
+| **Story doc**    | N/A — surfaced in the env-print audit during workflow 23 of `../02-STORIES/archive/US006.md`                           |
 | **Story plan**   | N/A — cross-cutting                                                                                                    |
 | **Severity**     | Low                                                                                                                    |
 | **Date found**   | 15/11/2026                                                                                                             |
@@ -130,7 +130,7 @@ recording `docker`, and can assert on the recorded `exec` arguments without a st
 
 ## Cross-references
 
-- `../02-STORIES/US006.md` — the story whose review surfaced it
+- `../02-STORIES/archive/US006.md` — the story whose review surfaced it
 - `../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md` — F-029
 - `code/src/scripts/database/manageusers.sh` — the script
 - `code/docs/MANAGEMENT-COMMANDS.md` — where arguments are treated as untrusted input

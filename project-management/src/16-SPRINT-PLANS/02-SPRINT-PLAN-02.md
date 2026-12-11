@@ -57,7 +57,7 @@
 | Area               | Source                                                                                                                                                                                                               |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Sprint definition  | `../03-SPRINTS/SPRINT-02.md`                                                                                                                                                                                         |
-| User stories       | `../02-STORIES/US002.md` · `../02-STORIES/US003.md`                                                                                                                                                                  |
+| User stories       | `../02-STORIES/archive/US002.md` · `../02-STORIES/archive/US003.md`                                                                                                                                                  |
 | Feature maps       | `../01-FEATURE-MAPS/MAP-ABSENCE.md` slice `S-01` (US003) · `../01-FEATURE-MAPS/MAP-PROGRESSIVE-ENHANCEMENT.md` slice `S-04`, whose Flags column names US002's shrink as a **precondition** — US002 owns no slice row |
 | Database           | **N/A** — both stories read `DB: N/A`; no model, migration or RLS policy in scope                                                                                                                                    |
 | User flows         | **N/A** — both read `User Flow: N/A`; no user journey in scope                                                                                                                                                       |
@@ -94,9 +94,9 @@ the sprint that carries it, so nothing this plan relies on is affected.
 
 ### Must
 
-| ID    | Title                                                        | Phases touched           | SP  | Story plan                                                          | Git branch                       |
-| ----- | ------------------------------------------------------------ | ------------------------ | --- | ------------------------------------------------------------------- | -------------------------------- |
-| US002 | The audits register regains the headroom nine new gates need | Docs only — no code lane | 3   | `../17-STORY-PLANS/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` | `us002/audits-register-headroom` |
+| ID    | Title                                                        | Phases touched           | SP  | Story plan                                                                  | Git branch                       |
+| ----- | ------------------------------------------------------------ | ------------------------ | --- | --------------------------------------------------------------------------- | -------------------------------- |
+| US002 | The audits register regains the headroom nine new gates need | Docs only — no code lane | 3   | `../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` | `us002/audits-register-headroom` |
 
 **3 SP committed against a capacity of 11.**
 
@@ -122,9 +122,9 @@ audit registrations across eight slices and seven maps — every story that adds
 
 ### Should
 
-| ID    | Title                                                                        | Phases touched           | SP  | Story plan                                               | Git branch            |
-| ----- | ---------------------------------------------------------------------------- | ------------------------ | --- | -------------------------------------------------------- | --------------------- |
-| US003 | Absence gets an owning guide, born under 270 with every clause's tier stated | Docs only — no code lane | 5   | `../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` | `us003/absence-guide` |
+| ID    | Title                                                                        | Phases touched           | SP  | Story plan                                                       | Git branch            |
+| ----- | ---------------------------------------------------------------------------- | ------------------------ | --- | ---------------------------------------------------------------- | --------------------- |
+| US003 | Absence gets an owning guide, born under 270 with every clause's tier stated | Docs only — no code lane | 5   | `../17-STORY-PLANS/archive/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` | `us003/absence-guide` |
 
 **US003 is back, and the first move is not pretended away.** It was this plan's `Should` stretch
 from 02/09/2026, left for SPRINT-03 on 05/09/2026 to give a single-member all-`Must` sprint some
@@ -215,7 +215,7 @@ _None._
   stories; not `DEFERRED.md` rows.
 - **The nine audit registrations US002 unblocks** — across eight slices and seven maps, each
   needing three counted lines in the register US002 shrinks. The full table is in
-  `../02-STORIES/US002.md` → _Dependencies_. Blocked by US002, not deferred; none is yet a story.
+  `../02-STORIES/archive/US002.md` → _Dependencies_. Blocked by US002, not deferred; none is yet a story.
 - **US004 itself** — this plan's `Must` tier from 02/09/2026 until 07/09/2026, when it moved to
   `../03-SPRINTS/SPRINT-03.md` on the re-plan, before either sprint was worked. Recorded here as a
   `Won't` rather than left absent, on the rule this plan applied to US003 on 05/09/2026: a story
@@ -248,7 +248,7 @@ _None._
 ## Build order — US002 then US003, behind SPRINT-01 and ahead of SPRINT-03
 
 **Within the sprint the order is set by tier, not by dependency.** Neither member's story names an
-upstream, and neither depends on the other: `../02-STORIES/US003.md` names US002 as parallel work
+upstream, and neither depends on the other: `../02-STORIES/archive/US003.md` names US002 as parallel work
 that "neither blocks", and they share no file — US002 edits the `code/src/scripts/audits/` pair and
 creates `slop-family/` beneath it; US003 creates `code/docs/ABSENCE.md` and edits four `SKILL.md`
 files, `README.md`, three index surfaces and the drift table. The committed `Must` is worked first
@@ -261,15 +261,15 @@ then US003), SPRINT-03 (US004), SPRINT-04 (US005 then US006) — number order �
 constraints put it there:
 
 - **Upstream, and the reason for the cascade: US007 in SPRINT-01 ships before US002.**
-  `../02-STORIES/US007.md` → _Dependencies_ states it — the status fixtures US002's line of work
+  `../02-STORIES/archive/US007.md` → _Dependencies_ states it — the status fixtures US002's line of work
   builds are string-compared against whichever vocabulary is canonical when they are written, so
-  the vocabulary is settled first. **`../02-STORIES/US002.md`'s own Dependencies still read "No
+  the vocabulary is settled first. **`../02-STORIES/archive/US002.md`'s own Dependencies still read "No
   upstream dependencies"** — true of its content, and now false of its ordering. That story-file
   edit is owed by `02-story-creation` and is not made here.
 - **Reversed, and recorded rather than left to be discovered: US003 is now built before US004.**
   The US004-before-US003 ordering settled at `03-sprint-planning` on 02/09/2026 — and carried
   across US003's move on 05/09/2026 as a cross-sprint constraint — turns round on this re-plan.
-  `../02-STORIES/US004.md` → _Dependencies_, _Collision with US003, named at cutting_, admits
+  `../02-STORIES/archive/US004.md` → _Dependencies_, _Collision with US003, named at cutting_, admits
   either order: "if US003 lands first, the three `code/docs/ABSENCE.md` forward references resolve
   on their own. Whichever lands second reads the other's disposition rather than re-deriving it."
   US003 was only ever blocked in ordering, not in content — its baseline-diff scenario is written
@@ -294,7 +294,7 @@ constraints put it there:
   05/09/2026 as "SPRINT-01 before SPRINT-02"; it is the same direction one sprint later on each
   side, and it now agrees with the build order rather than fighting it.
 
-**`../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` was brought into line with this order on
+**`../17-STORY-PLANS/archive/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` was brought into line with this order on
 07/09/2026, and says so in its own header** (verified 08/09/2026). Its second header note records
 the return to SPRINT-02 and that the US004-before-US003 order is reversed; the paragraph that
 called the plan "more current than its story" — because "US004 lands first and removes the defect
@@ -336,10 +336,10 @@ on that plan is owed to this order.
 Per-story implementation depth lives in `../17-STORY-PLANS/`, **not** here. Both plans exist,
 written on 02/09/2026, and both carry a `| Sprint |` row repointed to this sprint on 07/09/2026.
 
-| Story | Story plan (`../17-STORY-PLANS/`)                                   |
-| ----- | ------------------------------------------------------------------- |
-| US002 | `../17-STORY-PLANS/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` |
-| US003 | `../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md`            |
+| Story | Story plan (`../17-STORY-PLANS/`)                                           |
+| ----- | --------------------------------------------------------------------------- |
+| US002 | `../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` |
+| US003 | `../17-STORY-PLANS/archive/04-STORY-PLAN-US003-ABSENCE-GUIDE.md`            |
 
 <!-- STATUS COLUMN DROPPED 23/11/2026 under Sam's ruling on US012's manual-test row REMEDY-02: a plan
      carries no status, so this table has no status cell (`CLAUDE.md` here -> "No status line, no
@@ -418,8 +418,8 @@ and this plan does not pre-empt a claimed slice by building one.
      03-SPRINT-PLAN-03.md indexes it now. This comment is kept because the first move happened;
      the table above is the live fact.
      08/09/2026: both paths in this comment are pre-rename names, kept as written. US003's plan is
-     now ../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md and US004's
-     ../17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md. -->
+     now ../17-STORY-PLANS/archive/04-STORY-PLAN-US003-ABSENCE-GUIDE.md and US004's
+     ../17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md. -->
 
 <!-- 08/09/2026 — STORY-PLAN FILENAMES GAINED AN `<exec-order>-` PREFIX, and every live citation in
      this plan was repointed the same day: US002's plan is `03-STORY-PLAN-US002-…` and US003's
@@ -531,7 +531,7 @@ changed in one row.** The unit type — the gate self-test and its fixture pair 
 with US004 alone and left with it, because a union narrows only when a member leaves;
 `routing-skills.sh` and `skill-conformance.sh`, which left with US003 on 05/09/2026, return with
 it; and `docs-pairing.sh`, which US002 alone names, enters. The result is the union of
-`../02-STORIES/US002.md` and `../02-STORIES/US003.md` and nothing more.
+`../02-STORIES/archive/US002.md` and `../02-STORIES/archive/US003.md` and nothing more.
 `../03-SPRINTS/SPRINT-02.md`'s FLAGS comment records the same recomputation, and the spelling
 decision that goes with it — all six names written with `.sh`, following SPRINT-03's precedent,
 where US002's flag carries the suffix and US003's does not. **Neither story's own flag is rewritten
@@ -617,7 +617,7 @@ repair the third is a sprint away.** Three rules apply throughout, from `code/do
      most able to lie about one" and its first rule read: "doc-references.sh never reports a plain
      pass here. Findings survive US004 whatever it does, and they are tree-wide facts its run will
      meet, not SPRINT-02 members. Re-measured 05/09/2026: four citations of
-     code/src/scripts/audits/SLOP-FAMILY.md — in ../02-STORIES/US004.md, ../03-SPRINTS/SPRINT-02.md,
+     code/src/scripts/audits/SLOP-FAMILY.md — in ../02-STORIES/archive/US004.md, ../03-SPRINTS/SPRINT-02.md,
      ../11-QA/PLANNING/QA-PLAN-US004-CITATION-GATE-GIT-INDEX.md and this plan itself — every one
      owned by US002 in SPRINT-01. The code/docs/ABSENCE.md survivors left with US003 and are now
      SPRINT-03's; ../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md carries them." Its second and third rules

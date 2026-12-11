@@ -203,7 +203,7 @@ fails closed as a silent 403 rather than a startup error. The verdict above stan
 - `../../THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US008-HOST-ONLY-COOKIES-16-11-2026.md` — the re-assessed STRIDE model
 - `../../ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US008-HOST-ONLY-COOKIES-16-11-2026.md` — the posture assessment this audit feeds
 - `../../VULNERABILITIES/IMPLEMENTATION/` — where new CRITICAL/HIGH would be escalated; none
-- `../../../02-STORIES/US008.md` — the story audited
+- `../../../02-STORIES/archive/US008.md` — the story audited
 - `../../../18-TESTS/MANUAL/US008-MANUAL-TESTING.md` · `../../../18-TESTS/AUTOMATED/US008-TEST-STATUS.md` — walked rows and automated captures
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP / NIST CSF reference
 - `project-management/workflows/22-implementation-documentation/` — where this record is written

@@ -2,7 +2,7 @@
 
 | Status | MoSCoW | Story Points |
 | --- | --- | --- |
-| Completed | Should Have | 5 |
+| Closed | Should Have | 5 |
 
 ## Client Summary
 

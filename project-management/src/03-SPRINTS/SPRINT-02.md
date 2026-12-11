@@ -127,7 +127,7 @@ born behind it.
 ## Dependencies
 
 - **Neither member's own story file names an upstream dependency, and neither depends on the
-  other.** Both are wave 0 of their maps' cutting orders. `project-management/src/02-STORIES/US003.md`
+  other.** Both are wave 0 of their maps' cutting orders. `project-management/src/02-STORIES/archive/US003.md`
   names US002 as parallel work that "neither blocks", and they share no file — US002 edits the
   `code/src/scripts/audits/` pair and creates `slop-family/` beneath it; US003 creates
   `code/docs/ABSENCE.md` and edits four `SKILL.md` files, `README.md`, three index surfaces and
@@ -135,19 +135,19 @@ born behind it.
   dependency**: the committed `Must` is worked first and the stretch `Should` second, so an
   overrun costs the stretch and never the commitment.
 - **US002 gains one upstream constraint on this re-plan, and it is cross-sprint: US007, in
-  SPRINT-01, ships first.** `project-management/src/02-STORIES/US007.md` Dependencies: US002
+  SPRINT-01, ships first.** `project-management/src/02-STORIES/archive/US007.md` Dependencies: US002
   unblocks `MAP-REGISTER-INDEXES.md` slice `S-03`, which builds `register-indexes.sh` and its
   `broken/` + `clean/` status fixtures, and those fixtures are built against whichever
   `**Status:**` vocabulary is canonical when they are written — so the vocabulary is settled
   before the line of work that will string-compare it opens. This is the constraint the whole
   cascade of 07/09/2026 exists to honour, and it is why US002 is here rather than in SPRINT-01.
-  **`project-management/src/02-STORIES/US002.md`'s own Dependencies still read "No upstream
+  **`project-management/src/02-STORIES/archive/US002.md`'s own Dependencies still read "No upstream
   dependencies"** (re-read 08/09/2026) —
   true of its content, and now false of its ordering. The story-file edit is owed by
   `02-story-creation` and is not made here.
 - **The US004-before-US003 ordering settled on 02/09/2026 is REVERSED by this re-plan, and the
   reversal is recorded rather than left to be discovered.** US003 is worked here, in SPRINT-02;
-  US004 is worked in SPRINT-03. `project-management/src/02-STORIES/US004.md` Dependencies name the
+  US004 is worked in SPRINT-03. `project-management/src/02-STORIES/archive/US004.md` Dependencies name the
   collision and admit either order — "if US003 lands first, the three `code/docs/ABSENCE.md`
   forward references resolve on their own. Whichever lands second reads the other's disposition
   rather than re-deriving it." US003 was only ever blocked in ordering, not in content: its
@@ -176,7 +176,7 @@ born behind it.
   Verification Checks name at cutting belongs to a member of this sprint: the three
   `code/docs/ABSENCE.md` forward references are US003's and clear when the guide lands; the three
   "code/src/scripts/audits/SLOP-FAMILY.md" citations are US002's <!-- UPDATED 03/11/2026 (US002 Step H): the superseded name is quoted, not backticked, so it no longer reads as a path; the argument lives in `code/src/scripts/audits/slop-family/CONTEXT.md`. Its baseline `dangling path` finding: cleared by US002, 03/11/2026. -->
-  (`project-management/src/02-STORIES/US004.md` -> Acceptance Criteria, the scenario _The classes
+  (`project-management/src/02-STORIES/archive/US004.md` -> Acceptance Criteria, the scenario _The classes
   this story owns are cleared, and the baseline regime retires_) and are US002's to disposition
   when it ships.
 - **US003's carry is reserved into SPRINT-03.** The Definition of Done below provides that the
@@ -189,7 +189,7 @@ born behind it.
 - **US002 unblocks nine audit registrations across eight slices and seven maps** — every story
   that adds a script under `code/src/scripts/audits/` needs three counted lines in a register
   `docs-length.sh` measured at 299 of 300 on 17/09/2026. Its full table is in
-  `project-management/src/02-STORIES/US002.md`. <!-- UPDATED 03/11/2026 (US002 Step H): this bullet read "in a register with two lines of headroom", and the SPRINT-02 → SPRINT-03 dependency "from 298 to 230 counted lines", until then. A standing guard on that file cites docs-length.sh, not a number, and a figure kept as history carries its measurement date. -->
+  `project-management/src/02-STORIES/archive/US002.md`. <!-- UPDATED 03/11/2026 (US002 Step H): this bullet read "in a register with two lines of headroom", and the SPRINT-02 → SPRINT-03 dependency "from 298 to 230 counted lines", until then. A standing guard on that file cites docs-length.sh, not a number, and a figure kept as history carries its measurement date. -->
 - **US003 unblocks five slices** on `project-management/src/01-FEATURE-MAPS/MAP-ABSENCE.md` —
   `S-02` (the Python `None` clause), `S-03` (the HTMX contract), `S-04` (the optional-surface
   remainders), `S-05` (tiers and the mechanical legs) and `S-06` (consumer wiring). Every one
@@ -411,15 +411,15 @@ discipline of 05/09/2026: `project-management/src/16-SPRINT-PLANS/02-SPRINT-PLAN
 mirroring edit on 07/09/2026 — its capacity line reads `3 SP Must + 5 SP Should = 8 / 11 ·
 Stories: 2`, its `Stories` section carries US002 under _Must_ and US003 under _Should_, and its
 goal is this record's verbatim. The three story plans were repointed the same day:
-`project-management/src/17-STORY-PLANS/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md`'s
+`project-management/src/17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md`'s
 `| Sprint |` row reads "SPRINT-02 · Wave 0 · build order 1",
-`project-management/src/17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md`'s reads
+`project-management/src/17-STORY-PLANS/archive/04-STORY-PLAN-US003-ABSENCE-GUIDE.md`'s reads
 "SPRINT-02 · Wave 0 · build order 2", and
-`project-management/src/17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md`'s reads
-"SPRINT-03 · Wave 1 · build order 1". `project-management/src/02-STORIES/US003.md` -> _MoSCoW
+`project-management/src/17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md`'s reads
+"SPRINT-03 · Wave 1 · build order 1". `project-management/src/02-STORIES/archive/US003.md` -> _MoSCoW
 Priority_, in the comment beneath the tier, carries its return note — "MOVED BACK TO SPRINT-02,
 07/09/2026" — beneath the 05/09/2026 "MOVED TO SPRINT-03" one; the FLAGS comment at the head of
-that file carries neither. Still open as read on 08/09/2026: `project-management/src/02-STORIES/US002.md`'s
+that file carries neither. Still open as read on 08/09/2026: `project-management/src/02-STORIES/archive/US002.md`'s
 Dependencies do not yet name the US007 ordering, which is `02-story-creation`'s edit (see
 Dependencies above). Named so it is not lost.
 
@@ -697,7 +697,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 - [ ] `bash code/src/scripts/audits/docs-pairing.sh` — US002 moves operating rules from
       `code/src/scripts/audits/CONTEXT.md` into its sibling `CLAUDE.md`, neither half carrying the
       other's headings afterwards, and creates `code/src/scripts/audits/slop-family/`, which owes
-      both halves of its pair (`project-management/src/02-STORIES/US002.md` Scenarios 3 and 4).
+      both halves of its pair (`project-management/src/02-STORIES/archive/US002.md` Scenarios 3 and 4).
       US003 creates no directory. The gate exits 0 today as well, so it confirms the pairs are
       intact and decides nothing about whether the move happened — which rules moved is recorded
       by hand
@@ -791,7 +791,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
      before the sprint opened, with its reason recorded in the Notes. It was not dropped and it
      was not silent." True from 05/09/2026 until 07/09/2026, when US003 returned and the carry
      clause above became live again — now reserving into SPRINT-03 rather than, as SPRINT-03's
-     own clause did, into SPRINT-04. project-management/src/02-STORIES/US006.md -> Dependencies
+     own clause did, into SPRINT-04. project-management/src/02-STORIES/archive/US006.md -> Dependencies
      cites the second row above as the live reservation, since its own correction of 07/09/2026,
      and until 08/09/2026 it did so two ways at once: by section name (_Definition of Done_,
      second row), which is durable, and by line (SPRINT-02.md:584-588, as it then read), which the repair passes

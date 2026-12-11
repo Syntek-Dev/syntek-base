@@ -204,8 +204,8 @@ spellings, F-021), both mitigated 15/11/2026. No CRITICAL or HIGH in the present
 - `../PLANNING/THREAT-MODEL-PLAN-US006-POSTURE-GUARD.md` — the model re-assessed here
 - `../../ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US006-POSTURE-GUARD-15-11-2026.md` — the posture record consuming this review
 - `../../VULNERABILITIES/IMPLEMENTATION/` — nothing escalated; Section 4 says what was checked
-- `../../../02-STORIES/US006.md` — the story reviewed
-- `../../../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md` — the 09/10/2026 target decision and the Key Decisions cited above
+- `../../../02-STORIES/archive/US006.md` — the story reviewed
+- `../../../17-STORY-PLANS/archive/07-STORY-PLAN-US006-POSTURE-GUARD.md` — the 09/10/2026 target decision and the Key Decisions cited above
 - `../../../18-TESTS/MANUAL/US006-MANUAL-TESTING.md` — the walked rows cited above
 - `../../../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md` — F-001, F-002, F-018, and the workflow 23 review's F-020 to F-026
 - `../../../21-BUGS/BUG-RESTORE-RELATIVE-BACKUP-PATH-AFTER-DROP-15-11-2026.md` — F-023, pre-existing in `restore.sh`

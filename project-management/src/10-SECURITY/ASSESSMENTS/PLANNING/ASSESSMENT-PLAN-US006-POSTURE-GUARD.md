@@ -180,7 +180,7 @@ staging or production`. Not a pointer to a procedure: `how-to/src/DEPLOYMENT-POS
       its existing selection on failure, with cleared binding outputs and no local fallback;
       on success it binds the validated socket. Migration locality remains an accepted residual.
 
-**15/11/2026 amendment:** the twelve above are restated in `../../../02-STORIES/US006.md`'s
+**15/11/2026 amendment:** the twelve above are restated in `../../../02-STORIES/archive/US006.md`'s
 _Security Acceptance Criteria_ wording — 7.5, 7.6 and 7.7 as amended at gate 11 (05/09/2026), and
 7.12 as added there — so this record and the story no longer disagree (`US006` P4). Each item's
 OWASP and NIST mapping is unchanged and sits against its finding in the Section 6 table.

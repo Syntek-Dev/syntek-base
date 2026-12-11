@@ -168,8 +168,8 @@ walked.
 ## Cross-references
 
 - `../PLANNING/QA-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` — the pre-development plan verified here
-- `../../02-STORIES/US002.md` — the story under review
-- `../../17-STORY-PLANS/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` — the plan, its Key Decisions and QA-triage corrections
+- `../../02-STORIES/archive/US002.md` — the story under review
+- `../../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` — the plan, its Key Decisions and QA-triage corrections
 - `../../18-TESTS/AUTOMATED/US002-TEST-STATUS.md` · `../../18-TESTS/MANUAL/US002-MANUAL-TESTING.md` — downstream test records
 - `../../20-FINDINGS/archive/FINDING-US002-AUDITS-REGISTER-HEADROOM-03-11-2026.md` — the findings this review cites
 - `../../19-REVIEWS/REVIEW-US002-AUDITS-REGISTER-HEADROOM.md` — the code review and QA breaker pass

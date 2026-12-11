@@ -11,10 +11,10 @@
 | **Date**     | 12/11/2026                                                                                                                                                                                                                                                               |
 | **Verdict**  | No blocker. 3 Medium and 5 Low confirmed at Steps 1-2, 2 refuted; 1 Medium and 6 Low/Info raised by the fix-round verifier. **Every one fixed in this PR** (Sam, 12/11/2026). Awaits Sam's reviewer approval                                                             |
 
-**Codes from:** `../17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` → _Key
+**Codes from:** `../17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` → _Key
 Decisions_ and its "Added 11/11/2026", "Added 12/11/2026" and "Settled 12/11/2026" sections — every
 ruling there is Sam's, and none is re-raised here.
-**Story:** `../02-STORIES/US005.md` — the acceptance criteria this review judges against.
+**Story:** `../02-STORIES/archive/US005.md` — the acceptance criteria this review judges against.
 
 ---
 
@@ -151,8 +151,8 @@ rather than "a usable" `Retry-After`; still true, since the class exists only wi
 
 ## Cross-references
 
-- `../02-STORIES/US005.md` — the story under review
-- `../17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` — the plan
+- `../02-STORIES/archive/US005.md` — the story under review
+- `../17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` — the plan
 - `../18-TESTS/AUTOMATED/US005-TEST-STATUS.md` · `../18-TESTS/MANUAL/US005-MANUAL-TESTING.md` — the
   test records
 - `../11-QA/IMPLEMENTATION/QA-IMPL-US005-RETRY-OWNERSHIP-AND-BUDGETS-12-11-2026.md` — the paired QA record

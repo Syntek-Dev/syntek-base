@@ -4,8 +4,8 @@ _The automated-test record for US009: what each automated check proves and wheth
 
 **Last Updated**: 17/11/2026 · **Story**: US009 · **Status**: Green
 
-- **Story:** `../../02-STORIES/US009.md` — the git hooks arm on purpose at install, and the README claim that they already do becomes true
-- **Story plan:** `../../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md` — the code master this record closes the loop on
+- **Story:** `../../02-STORIES/archive/US009.md` — the git hooks arm on purpose at install, and the README claim that they already do becomes true
+- **Story plan:** `../../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` — the code master this record closes the loop on
 - **Branch:** `us009/hook-arming`
 
 > **Half this file is generated.** Everything between the `BEGIN GENERATED` and `END GENERATED`
@@ -203,8 +203,8 @@ story (Section 3) · verified 17/11/2026.
 
 ## Cross-references
 
-- `../../02-STORIES/US009.md`: the story under test
-- `../../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md`: the implementation plan this record closes, with its closing answer sections
+- `../../02-STORIES/archive/US009.md`: the story under test
+- `../../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`: the implementation plan this record closes, with its closing answer sections
 - `../MANUAL/US009-MANUAL-TESTING.md`: the paired manual testing guide. A manual `Fail` beside a green suite is a missing test
 - `../../11-QA/PLANNING/QA-PLAN-US009-HOOK-ARMING.md`: owns the HP / ES / EC / PA scenario IDs cited above
 - `../../15-DECISIONS/ADR-US009-INSTALL-IS-THE-SOLE-ARMING-PATH-17-09-2026.md`: install is the sole arming path

@@ -11,9 +11,9 @@
 | **Date**     | 15/11/2026                                                                                                                                |
 | **Verdict**  | Approve — every finding fixed on the branch at Sam's direction, bar R-011 (pre-existing, routed to a bug report)                          |
 
-**Codes from:** `../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md` — the implementation
+**Codes from:** `../17-STORY-PLANS/archive/07-STORY-PLAN-US006-POSTURE-GUARD.md` — the implementation
 master, with its dated errata (the workflow 23 erratum covers every change below).
-**Story:** `../02-STORIES/US006.md` — the acceptance criteria this review traced to code.
+**Story:** `../02-STORIES/archive/US006.md` — the acceptance criteria this review traced to code.
 
 ---
 
@@ -137,8 +137,8 @@ Review IDs map one to one onto the findings record; the `F-0NN` there carries th
 
 ## Cross-references
 
-- `../02-STORIES/US006.md` — the story under review
-- `../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md` — the plan this code was written from
+- `../02-STORIES/archive/US006.md` — the story under review
+- `../17-STORY-PLANS/archive/07-STORY-PLAN-US006-POSTURE-GUARD.md` — the plan this code was written from
 - `../18-TESTS/AUTOMATED/US006-TEST-STATUS.md` · `../18-TESTS/MANUAL/US006-MANUAL-TESTING.md` — the test records
 - `../11-QA/IMPLEMENTATION/QA-IMPL-US006-POSTURE-GUARD-15-11-2026.md` — the paired QA review
 - `../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md` — F-001 to F-029

@@ -11,9 +11,9 @@
 | **Date**     | 17/11/2026                                                                                                                                                                                                              |
 | **Verdict**  | Approve-with-nits                                                                                                                                                                                                       |
 
-**Codes from:** `../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md` — the implementation
+**Codes from:** `../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` — the implementation
 master this review closes the loop on.
-**Story:** `../02-STORIES/US009.md` — the acceptance criteria the code must satisfy.
+**Story:** `../02-STORIES/archive/US009.md` — the acceptance criteria the code must satisfy.
 
 ---
 
@@ -144,8 +144,8 @@ Accepted` is Sam's, after CI and his approval.
 
 ## Cross-references
 
-- `../02-STORIES/US009.md` — the story under review
-- `../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md` — the plan this code was written from
+- `../02-STORIES/archive/US009.md` — the story under review
+- `../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` — the plan this code was written from
 - `../18-TESTS/AUTOMATED/US009-TEST-STATUS.md` · `../18-TESTS/MANUAL/US009-MANUAL-TESTING.md` — the
   test records this review reads against
 - `../11-QA/IMPLEMENTATION/QA-IMPL-US009-HOOK-ARMING-17-11-2026.md` — the paired QA review

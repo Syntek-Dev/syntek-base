@@ -148,8 +148,8 @@ N/A — no personal data processed. The script reads file names in a generated t
 ## Cross-references
 
 - `../PLANNING/QA-PLAN-US012-SEED-PRESENCE-GATE.md` — the pre-development plan verified here
-- `../../02-STORIES/US012.md` — the story under review
-- `../../17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` — the plan, its CORRECTED 22/11/2026 block first
+- `../../02-STORIES/archive/US012.md` — the story under review
+- `../../17-STORY-PLANS/archive/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` — the plan, its CORRECTED 22/11/2026 block first
 - `../../18-TESTS/AUTOMATED/US012-TEST-STATUS.md` · `../../18-TESTS/MANUAL/US012-MANUAL-TESTING.md`
   — downstream test records
 - `../../20-FINDINGS/archive/FINDING-US012-SEED-PRESENCE-GATE-22-11-2026.md` — the findings F-001 to F-010

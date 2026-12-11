@@ -120,7 +120,7 @@ None is CRITICAL or HIGH; nothing is escalated to `../../VULNERABILITIES/IMPLEME
 | Seed-if-absent update migration for a pre-change project             | TM-14                 | LOW          | `GAPS.md`, this gate 22 — written 21/11/2026 (F-020)                |
 | A guard refusing an existing target on recopy / copy-over            | TM-18                 | LOW          | `GAPS.md`, this gate 22 — written 21/11/2026 (F-021)                |
 | The memory-survival probe's blind case                               | TM-N6                 | INFO         | `GAPS.md`, this gate 22 — written 21/11/2026 (F-022)                |
-| `SEEDED`'s presence loop and deletion probe                          | TM-09                 | LOW          | US012 (`../../../02-STORIES/US012.md`, `Pending`)                   |
+| `SEEDED`'s presence loop and deletion probe                          | TM-09                 | LOW          | US012 (`../../../02-STORIES/archive/US012.md`, `Pending`)           |
 | The 72-case generation matrix                                        | TM-01, TM-04          | —            | `../../../01-FEATURE-MAPS/MAP-GENERATION-COVERAGE.md` S-01, uncut   |
 | Gates bending to pass their own change; bypass; unprotected branches | TM-15, TM-N1 to TM-N5 | MEDIUM / LOW | This record; review rules in `code/workflows/02-tdd-cycle/STEPS.md` |
 | CI Copier version, actionlint                                        | TM-N7                 | INFO         | This record, unmeasured                                             |
@@ -156,7 +156,7 @@ gate owed written 21/11/2026 (F-019 to F-022).
 - `../../AUDITS/IMPLEMENTATION/AUDIT-IMPL-US010-SEEDED-REGISTER-INDEXES-21-11-2026.md` — F-001 to F-011, the same residuals as audit findings
 - `../../ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US010-SEEDED-REGISTER-INDEXES-21-11-2026.md` — the posture assessment that consumes this review
 - `../../VULNERABILITIES/IMPLEMENTATION/` — nothing escalated
-- `../../../02-STORIES/US010.md` — the story reviewed, its re-cut and Security Acceptance Criteria
+- `../../../02-STORIES/archive/US010.md` — the story reviewed, its re-cut and Security Acceptance Criteria
 - `../../../18-TESTS/MANUAL/US010-MANUAL-TESTING.md` — the TM-15 firings and fix-round records
 - `../../../15-DECISIONS/ADR-US010-REGISTER-INDEXES-ARE-GENERATED-BOARDS-19-11-2026.md` — the re-cut decision
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP Top 10 / NIST CSF 2.0 reference

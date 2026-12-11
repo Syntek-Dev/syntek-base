@@ -84,7 +84,7 @@ rather than only here, because a reader running the gate is not reading this rec
   exposed to. It will be skipped eventually; the manual-testing record is the only thing making
   that visible.
 - **Follow-on:** No script change. The re-scoped wording is enforced in
-  `project-management/src/02-STORIES/US001.md` and
+  `project-management/src/02-STORIES/archive/US001.md` and
   `project-management/src/11-QA/PLANNING/QA-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` (AC-GAP-1).
   A later ADR should revisit this if `doctrine-drift.sh` ever gains a prose corpus — at which
   point the human step becomes redundant rather than merely unenforced.

@@ -3,8 +3,8 @@
 | Field            | Value                                                                                                |
 | ---------------- | ---------------------------------------------------------------------------------------------------- |
 | **Story**        | US014 — Structured JSON logging with a `request_id` on every entry, queried by Compose service label |
-| **Story doc**    | `../02-STORIES/US014.md`                                                                             |
-| **Story plan**   | `../17-STORY-PLANS/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md`                                   |
+| **Story doc**    | `../02-STORIES/archive/US014.md`                                                                     |
+| **Story plan**   | `../17-STORY-PLANS/archive/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md`                           |
 | **Target story** | US014 — fixed on its branch before its PR                                                            |
 | **Severity**     | Low                                                                                                  |
 | **Date found**   | 24/11/2026                                                                                           |
@@ -114,8 +114,8 @@ The red and green are the reproduction command in section 3:
 
 ## Cross-references
 
-- `../02-STORIES/US014.md` — the story this defect belongs to
-- `../17-STORY-PLANS/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the code master the fix closes the loop on
+- `../02-STORIES/archive/US014.md` — the story this defect belongs to
+- `../17-STORY-PLANS/archive/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the code master the fix closes the loop on
 - `code/workflows/10-debug/` — the TDD debug procedure (failing test first)
 - `code/src/scripts/tests/CLAUDE.md` — the generator's contract
 - `../18-TESTS/AUTOMATED/US014-TEST-STATUS.md` — the record this defect broke

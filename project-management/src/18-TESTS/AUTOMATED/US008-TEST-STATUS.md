@@ -4,8 +4,8 @@ _The automated-test record for US008: what each automated check proves and wheth
 
 **Last Updated**: 16/11/2026 · **Story**: US008 · **Status**: Green
 
-- **Story:** `../../02-STORIES/US008.md` — cookies go host-only under `__Host-` names, the CSRF cookie goes httpOnly, and one guide owns the rule
-- **Story plan:** `../../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the code master this record closes the loop on
+- **Story:** `../../02-STORIES/archive/US008.md` — cookies go host-only under `__Host-` names, the CSRF cookie goes httpOnly, and one guide owns the rule
+- **Story plan:** `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the code master this record closes the loop on
 - **Branch:** `us008/host-only-cookies`
 
 > **Half this file is generated.** Everything between the `BEGIN GENERATED` and `END GENERATED`
@@ -182,8 +182,8 @@ was read (Section 2), and none of the 72 unmarked tests belongs to this story.
 
 ## Cross-references
 
-- `../../02-STORIES/US008.md` — the story under test
-- `../../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the implementation plan this record closes
+- `../../02-STORIES/archive/US008.md` — the story under test
+- `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the implementation plan this record closes
 - `../MANUAL/US008-MANUAL-TESTING.md` — the paired manual testing guide, authored before code and walked after it; a manual `Fail` beside a green suite is a missing test
 - `code/src/scripts/audits/_lib/negative-space-cookies.sh` — the cookie clauses and their self-test half
 - `code/docs/security/CRYPTO-AND-DATA.md` — the owner guide for cookie scope, and what the gate cannot see

@@ -21,7 +21,7 @@
      then re-opened against the cited file with REFUTED as the default; three that did not survive
      are kept in Section 8 because the next reader will otherwise raise them again. Seven survived.
 
-     THIS PLAN DOES NOT EDIT THE STORY. `../../02-STORIES/US007.md` is left as it stands; every
+     THIS PLAN DOES NOT EDIT THE STORY. `../../02-STORIES/archive/US007.md` is left as it stands; every
      gap below is routed, with its consequence, and the `[OPEN]` tags are re-tagged there, not
      here, when the story takes them. -->
 
@@ -40,23 +40,23 @@
 ## 1. Acceptance criteria gaps
 
 **Seven gaps found — two blocking, three material, two minor. All seven were resolved into
-`project-management/src/02-STORIES/US007.md` on 08/09/2026**, by the `story` skill under
+`project-management/src/02-STORIES/archive/US007.md` on 08/09/2026**, by the `story` skill under
 `11-qa-checks` Step 5, later the same day this plan was written. Nothing blocks
 `16-sprint-plans` for US007 on this count, and the number `17-story-plans` held for the plan was
 taken up the same evening, after `15-decisions` had run over the ADR set — the coherence pass
 this plan's header folds in — with no new ADR raised:
-`project-management/src/17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` was
+`project-management/src/17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` was
 written and committed alongside this plan, and its _Architecture Decision_ section records why.
 
 <!-- Until 09/09/2026 the last clause read: "and 17-story-plans may write the plan whose number is
      reserved once 15-decisions confirms the ADR set." Already false at the commit that carried it:
      0539de0 of 08/09/2026 22:52 created this plan and
-     project-management/src/17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md
+     project-management/src/17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md
      together, and that plan's Architecture Decision section records that no ADR is raised. -->
 
 <!-- Until later on 08/09/2026 this paragraph read: "Seven gaps found — two blocking, three
      material, two minor. All seven are [OPEN]. None was resolved into
-     project-management/src/02-STORIES/US007.md by this pass, which records and routes; the story
+     project-management/src/02-STORIES/archive/US007.md by this pass, which records and routes; the story
      skill resolves them there under 02-story-creation, before 17-story-plans writes the plan
      whose number is reserved." -->
 
@@ -86,7 +86,7 @@ seven were resolved; the paragraph stands as the record of what bound them.
      project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md's QA row and QA bullet to name
      this file, and edited project-management/src/03-SPRINTS/SPRINT-01.md without touching its
      clause. That surviving clause is already row 3 of the divergence table in
-     project-management/src/17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md,
+     project-management/src/17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md,
      owned by the sprint record's next pass. -->
 
 **Two are blocking, and they are the same defect seen from two sides.** AC-GAP-1 is that the
@@ -106,7 +106,7 @@ the story's current wording would satisfy both criteria as written and still be 
   matched a prefixed token, and Check 1 drops any token with no `/` — and the same detector's own
   comment says so in terms: "the citation was checked by nothing at all". Measured today: of 136
   `[instance citation]` findings tree-wide, **39 are bare prefixed plan basenames** across 13
-  files, **7 of them inside `project-management/src/02-STORIES/US007.md`** (`:202`, `:707`,
+  files, **7 of them inside `project-management/src/02-STORIES/archive/US007.md`** (`:202`, `:707`,
   `:708`, `:709` and three at `:796` — the morning's reading; 4 by the evening of 08/09/2026, R2
   having cleared the three at `:796`, EC-10). A story baselined under HEAD's detector and closed under the
   working tree's would be charged with all 39, none of them its own — and the story's criterion
@@ -138,7 +138,7 @@ the story's current wording would satisfy both criteria as written and still be 
   criterion and Verification Check, the capture and re-run Tasks rows and the first QA Task carry
   it. Re-measured at resolution: the working-tree blob is still
   `b9e4e129f2781b37af3879db54af15999daa151d`, HEAD `98e3847`, 84 porcelain entries. Added to
-  `project-management/src/02-STORIES/US007.md` on 08/09/2026.
+  `project-management/src/02-STORIES/archive/US007.md` on 08/09/2026.
 - **AC-GAP-2** `[RESOLVED]` — **blocking — "by identity" names no method, and at 254 findings the
   diff must be mechanical.**
   `ADR-US003-CITATION-GATE-BASELINE-DIFF`'s own stated cost of the regime it chose is that "a new
@@ -278,7 +278,7 @@ the story's current wording would satisfy both criteria as written and still be 
   artefacts repeat "the one field of its measured population that moves, to **Completed**". But
   `project-management/workflows/23-pr-and-review/STEPS.md:57` orders `In Review` at Step 3, the
   story's Scenario 4 leaves that order standing as legal, and the `completion` skill records the
-  interim state — so `project-management/src/02-STORIES/US007.md:4` will read `In Review` from
+  interim state — so `project-management/src/02-STORIES/archive/US007.md:4` will read `In Review` from
   the moment the PR is raised until it merges, which is before the DoD. A tester taking the
   after-list at PR time, as the record's sign-off row implies, sees a value the criterion did not
   predict; a string-comparing gate of the kind US002 unblocks would flag it. **Resolution:** the
@@ -429,19 +429,19 @@ bites, not a defect to expect.
 
 ### Edge cases (EC-nn)
 
-| ID    | Given                                                                                                                                                                                                                                                                                            | When                                                | Then                                                                                                                                                                                                                                              |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| EC-01 | The pre-edit tree is dirty with another session's files — 75 entries at the morning's capture (Section 7), 85 at the evening re-measurement of 08/09/2026                                                                                                                                        | The baseline is captured                            | The index state is recorded beside it — HEAD, the porcelain count, and a `git stash create` SHA — so the tree is re-materialisable; a finding whose file entered or left the index between capture and close is the index move's, not the story's |
-| EC-02 | Another story lands on the branch between capture and close                                                                                                                                                                                                                                      | The diff is read                                    | Its findings appear as `>` lines outside the story's edit set and are classified as ES-03; the story's verdict does not move                                                                                                                      |
-| EC-03 | The same `(file, kind, token)` appears twice in the baseline and three times at close                                                                                                                                                                                                            | The normalised sets are diffed                      | The count column changes and the line shows as removed-and-added — caught. A set comparison would have shown nothing, which is why multiplicity is kept                                                                                           |
-| EC-04 | A story edit above a pre-existing finding shifts that finding's line number                                                                                                                                                                                                                      | The diff is read                                    | Nothing shows: identity dropped the line number. A `file:line` diff would have reported a false removal and a false addition for every such finding                                                                                               |
-| EC-05 | The `skill-conformance.sh` baseline was empty and the close run is red on `.claude/skills/completion/SKILL.md` for a clause the story's edit caused                                                                                                                                              | The tester reads it                                 | The story's, full stop — the empty-baseline-plus-exit-0 path is the only pass this gate has for US007, and this is not it                                                                                                                         |
-| EC-06 | The PR is raised and Step 3 of `23-pr-and-review` writes `In Review` into the story's own header                                                                                                                                                                                                 | The after-list is taken                             | The story's own field reads `In Review`, a legal intermediate on the `Open` → `In Progress` → `In Review` → `Completed` trajectory (AC-GAP-7); every other field still holds its captured value                                                   |
-| EC-07 | A story, sprint record or story plan is created between today and the first edit                                                                                                                                                                                                                 | The Scenario 12 population is re-counted at capture | It joins the population; the count is re-taken and not inherited from the seventeen measured on the evening of 08/09/2026 — sixteen that morning, US006's plan written between, which is this row's own case                                      |
-| EC-08 | `STORIES.md` reads 104 and `SPRINTS.md` 93 by the gate today, against the 97 and 88 the story quotes from 07/09/2026                                                                                                                                                                             | The implementer reads the criterion                 | The criterion is the gate's reading before and after, not the story's figure — both files already moved by 7 and 5 today in the rename pass, which is the case for a method over a number                                                         |
-| EC-09 | `docs-length.sh --path … --limit 1` always exits non-zero — everything is over a one-line limit                                                                                                                                                                                                  | It is run to read a figure                          | The invocation is a measurement, never a pass/fail leg; the tree-wide run at 300 is the leg. The record labels the two uses apart                                                                                                                 |
-| EC-10 | The four pre-existing findings inside `project-management/src/02-STORIES/US007.md` itself — seven at the morning's reading, three cleared when R2 rewrote its `:796` clause to full paths — bare prefixed plan basenames, one in its Decisions block and three in its superseded-clauses comment | The story's DoD edit sets its header to `Completed` | They sit in the baseline and are not the story's to clear; if the implementer repoints them to full paths anyway, they appear as `<` lines, which is fine and is recorded as a clearance, not a requirement                                       |
-| EC-11 | The `template-only` marker is reached for to clear a `>` line                                                                                                                                                                                                                                    | The tester reads the citation                       | It is admitted only where the path resolves here and copier excludes it — `code/docs/FORWARD-VOICE.md` Section 4 — never on a dangling path or an instance citation, which are corrected or dropped                                               |
+| ID    | Given                                                                                                                                                                                                                                                                                                    | When                                                | Then                                                                                                                                                                                                                                              |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| EC-01 | The pre-edit tree is dirty with another session's files — 75 entries at the morning's capture (Section 7), 85 at the evening re-measurement of 08/09/2026                                                                                                                                                | The baseline is captured                            | The index state is recorded beside it — HEAD, the porcelain count, and a `git stash create` SHA — so the tree is re-materialisable; a finding whose file entered or left the index between capture and close is the index move's, not the story's |
+| EC-02 | Another story lands on the branch between capture and close                                                                                                                                                                                                                                              | The diff is read                                    | Its findings appear as `>` lines outside the story's edit set and are classified as ES-03; the story's verdict does not move                                                                                                                      |
+| EC-03 | The same `(file, kind, token)` appears twice in the baseline and three times at close                                                                                                                                                                                                                    | The normalised sets are diffed                      | The count column changes and the line shows as removed-and-added — caught. A set comparison would have shown nothing, which is why multiplicity is kept                                                                                           |
+| EC-04 | A story edit above a pre-existing finding shifts that finding's line number                                                                                                                                                                                                                              | The diff is read                                    | Nothing shows: identity dropped the line number. A `file:line` diff would have reported a false removal and a false addition for every such finding                                                                                               |
+| EC-05 | The `skill-conformance.sh` baseline was empty and the close run is red on `.claude/skills/completion/SKILL.md` for a clause the story's edit caused                                                                                                                                                      | The tester reads it                                 | The story's, full stop — the empty-baseline-plus-exit-0 path is the only pass this gate has for US007, and this is not it                                                                                                                         |
+| EC-06 | The PR is raised and Step 3 of `23-pr-and-review` writes `In Review` into the story's own header                                                                                                                                                                                                         | The after-list is taken                             | The story's own field reads `In Review`, a legal intermediate on the `Open` → `In Progress` → `In Review` → `Completed` trajectory (AC-GAP-7); every other field still holds its captured value                                                   |
+| EC-07 | A story, sprint record or story plan is created between today and the first edit                                                                                                                                                                                                                         | The Scenario 12 population is re-counted at capture | It joins the population; the count is re-taken and not inherited from the seventeen measured on the evening of 08/09/2026 — sixteen that morning, US006's plan written between, which is this row's own case                                      |
+| EC-08 | `STORIES.md` reads 104 and `SPRINTS.md` 93 by the gate today, against the 97 and 88 the story quotes from 07/09/2026                                                                                                                                                                                     | The implementer reads the criterion                 | The criterion is the gate's reading before and after, not the story's figure — both files already moved by 7 and 5 today in the rename pass, which is the case for a method over a number                                                         |
+| EC-09 | `docs-length.sh --path … --limit 1` always exits non-zero — everything is over a one-line limit                                                                                                                                                                                                          | It is run to read a figure                          | The invocation is a measurement, never a pass/fail leg; the tree-wide run at 300 is the leg. The record labels the two uses apart                                                                                                                 |
+| EC-10 | The four pre-existing findings inside `project-management/src/02-STORIES/archive/US007.md` itself — seven at the morning's reading, three cleared when R2 rewrote its `:796` clause to full paths — bare prefixed plan basenames, one in its Decisions block and three in its superseded-clauses comment | The story's DoD edit sets its header to `Completed` | They sit in the baseline and are not the story's to clear; if the implementer repoints them to full paths anyway, they appear as `<` lines, which is fine and is recorded as a clearance, not a requirement                                       |
+| EC-11 | The `template-only` marker is reached for to clear a `>` line                                                                                                                                                                                                                                            | The tester reads the citation                       | It is admitted only where the path resolves here and copier excludes it — `code/docs/FORWARD-VOICE.md` Section 4 — never on a dangling path or an instance citation, which are corrected or dropped                                               |
 
 <!-- EC-10's Given read "The seven pre-existing findings inside ... itself — bare prefixed plan
      basenames in its own comments and Tasks row" until the evening of 08/09/2026. Re-measured
@@ -599,7 +599,7 @@ or hardcoded IDs introduced — and the Verification Checks carry it.
   disk.** `project-management/src/17-STORY-PLANS/` held `01-` for it — the story's position in
   the settled build order, not a counter — and `17-story-plans` took the number up on 08/09/2026,
   after the seven gaps were resolved and `15-decisions` had run over the ADR set:
-  `project-management/src/17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md`,
+  `project-management/src/17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md`,
   committed alongside this plan. The rule stands — a reserved number is not a plan, and nothing
   may cite one as existing; what changed is that this number is no longer merely reserved. So the
   citation is the full path, per the plan-naming bullet above, never the bare prefixed basename.
@@ -701,11 +701,11 @@ reader does not raise them again.
 ## Cross-references
 
 - `project-management/src/11-QA/IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies this plan against the shipped change
-- `project-management/src/02-STORIES/US007.md` — the story this plan tests, which took the seven gaps on 08/09/2026
+- `project-management/src/02-STORIES/archive/US007.md` — the story this plan tests, which took the seven gaps on 08/09/2026
 - `project-management/src/03-SPRINTS/SPRINT-01.md` — the sprint record that admitted US007 on 07/09/2026, whose QA criterion the open gaps now bind
 - `project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` — the sprint plan whose QA reference row took this file's path on 08/09/2026 and names it Signed off, seven found and seven resolved
 - `project-management/src/18-TESTS/MANUAL/US007-MANUAL-TESTING.md` — the manual guide the baseline, the hashes and every read-across land in; authored before code (backfilled 30/09/2026) and walked at `22-implementation-documentation`
-- `project-management/src/17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — the story plan, written by `17-story-plans` on 08/09/2026 under the number reserved for it, after the gaps resolved and in the same commit as this plan; it defers to this plan's Section 6 for the capture-and-diff procedure
+- `project-management/src/17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — the story plan, written by `17-story-plans` on 08/09/2026 under the number reserved for it, after the gaps resolved and in the same commit as this plan; it defers to this plan's Section 6 for the capture-and-diff procedure
 
 <!-- Until 09/09/2026 two rows above read otherwise. The sprint-plan row:
      project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md — the sprint plan whose QA row

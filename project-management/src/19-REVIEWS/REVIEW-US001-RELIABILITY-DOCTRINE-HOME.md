@@ -9,9 +9,9 @@
 | **Date** | 03/11/2026 |
 | **Verdict** | Approve-with-fixes (code review) · Pass-with-fixes (QA breaker pass) — every fix landed in the build |
 
-**Codes from:** `../17-STORY-PLANS/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`
+**Codes from:** `../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`
 → _The one lane — documentation_ and _Key Decisions_ (Q1 to Q3, settled 03/11/2026).
-**Story:** `../02-STORIES/US001.md` — the acceptance criteria this review
+**Story:** `../02-STORIES/archive/US001.md` — the acceptance criteria this review
 judges against.
 
 ---
@@ -198,8 +198,8 @@ expected to add one identity of its own (finding F-009).
 
 ## Cross-references
 
-- `../02-STORIES/US001.md` — the story under review
-- `../17-STORY-PLANS/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — the plan, and its Key Decisions Q1 to Q3
+- `../02-STORIES/archive/US001.md` — the story under review
+- `../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — the plan, and its Key Decisions Q1 to Q3
 - `../18-TESTS/AUTOMATED/US001-TEST-STATUS.md` · `../18-TESTS/MANUAL/US001-MANUAL-TESTING.md` — the test records
 - `../11-QA/IMPLEMENTATION/QA-IMPL-US001-RELIABILITY-DOCTRINE-HOME-03-11-2026.md` — the paired QA review
 - `../20-FINDINGS/archive/FINDING-US001-RELIABILITY-DOCTRINE-HOME-03-11-2026.md` — the findings

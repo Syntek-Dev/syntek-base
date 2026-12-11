@@ -66,7 +66,7 @@
 | Area              | Source                                                                                                                                                                                                                                      |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Sprint definition | `../03-SPRINTS/SPRINT-08.md`                                                                                                                                                                                                                |
-| User stories      | `../02-STORIES/US013.md` · `../02-STORIES/US014.md`                                                                                                                                                                                         |
+| User stories      | `../02-STORIES/archive/US013.md` · `../02-STORIES/archive/US014.md`                                                                                                                                                                         |
 | Feature map       | `../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` — `S-01` (US013), `S-07` (US014) · cut order `../02-STORIES/CUT-PLAN.md` P8                                                                                                                      |
 | Database          | **N/A** — neither member touches a model                                                                                                                                                                                                    |
 | User flows        | **N/A** — no user journey                                                                                                                                                                                                                   |
@@ -86,10 +86,10 @@
 
 ### Must
 
-| ID    | Title                                                                                                                      | Phases touched                                                                                                 | SP  | Story plan                                                         | Git branch                      |
-| ----- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --- | ------------------------------------------------------------------ | ------------------------------- |
-| US013 | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Docs + `copier.yml` text — no code lane (widened 23/11/2026: graphify beside code-review-graph, one hook lane) | 8   | `../17-STORY-PLANS/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` | `us013/log-debug-workflow-seam` |
-| US014 | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | Backend                                                                                                        | 8   | `../17-STORY-PLANS/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` | `us014/structured-json-logging` |
+| ID    | Title                                                                                                                      | Phases touched                                                                                                 | SP  | Story plan                                                                 | Git branch                      |
+| ----- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --- | -------------------------------------------------------------------------- | ------------------------------- |
+| US013 | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Docs + `copier.yml` text — no code lane (widened 23/11/2026: graphify beside code-review-graph, one hook lane) | 8   | `../17-STORY-PLANS/archive/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` | `us013/log-debug-workflow-seam` |
+| US014 | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | Backend                                                                                                        | 8   | `../17-STORY-PLANS/archive/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` | `us014/structured-json-logging` |
 
 ### Should
 
@@ -116,10 +116,10 @@ drop, has no receiving record here (19 / 11 is past the grace ceiling) and stays
 ## Build order — US013 then US014, and both name segments read `08`
 
 - **US013 builds first, at `13-`.** It has no upstream dependency
-  (`../02-STORIES/US013.md` -> Dependencies).
+  (`../02-STORIES/archive/US013.md` -> Dependencies).
 - **US014 builds second, at `14-`,** and merges after US013, rebasing onto its edits to 09
   Step 4, 09 `CONTEXT.md` and the `code/src/logs/` pair.
-- **US014 merges after US008** (`../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md`).
+- **US014 merges after US008** (`../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md`).
   US008 edits `base.py`, `staging.py`, `production.py` and `EDGE-REQUIREMENTS.md` and pins
   `dev.py` and `test.py`; US014 rewrites all five settings modules and adds a log section to
   `EDGE-REQUIREMENTS.md`, so it lands second. **If US008 has not merged when US014 is otherwise
@@ -147,10 +147,10 @@ Per-story implementation depth lives in `../17-STORY-PLANS/`, **not** here. **Bo
 first — and its Step 10 repointed each row below at its file. Neither prefix was assigned by this
 file; each is the reservation the record held.
 
-| Story | Story plan (`../17-STORY-PLANS/`)                                  | Manual testing guide (`../18-TESTS/MANUAL/`) |
-| ----- | ------------------------------------------------------------------ | -------------------------------------------- |
-| US013 | `../17-STORY-PLANS/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` | `../18-TESTS/MANUAL/US013-MANUAL-TESTING.md` |
-| US014 | `../17-STORY-PLANS/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` | `../18-TESTS/MANUAL/US014-MANUAL-TESTING.md` |
+| Story | Story plan (`../17-STORY-PLANS/`)                                          | Manual testing guide (`../18-TESTS/MANUAL/`) |
+| ----- | -------------------------------------------------------------------------- | -------------------------------------------- |
+| US013 | `../17-STORY-PLANS/archive/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` | `../18-TESTS/MANUAL/US013-MANUAL-TESTING.md` |
+| US014 | `../17-STORY-PLANS/archive/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` | `../18-TESTS/MANUAL/US014-MANUAL-TESTING.md` |
 
 **Each manual testing guide is written straight after its story plan and committed with it**
 (settled 03/10/2026, 16-sprint-plans grilling round 9 Q22). Both members owe one: US013's QA flag

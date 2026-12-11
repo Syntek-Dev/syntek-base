@@ -160,7 +160,7 @@ been walked; Section 6 carries that leg.
 ## 4. Deviations from plan
 
 Each departure follows a ruling with the developer recorded in
-`../../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md`.
+`../../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`.
 
 | Deviation                                                                                                                 | Justification                                                                                                                                                                                                                                                         |
 | ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -247,8 +247,8 @@ reads this from a real install and has not been walked, so the property is obser
 ## Cross-references
 
 - `../PLANNING/QA-PLAN-US009-HOOK-ARMING.md` — the pre-development plan verified here
-- `../../02-STORIES/US009.md` — the story under review
-- `../../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md` — the closing answer sections every
+- `../../02-STORIES/archive/US009.md` — the story under review
+- `../../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` — the closing answer sections every
   deviation in Section 4 cites
 - `../../18-TESTS/AUTOMATED/US009-TEST-STATUS.md` · `../../18-TESTS/MANUAL/US009-MANUAL-TESTING.md`
   — the downstream test records

@@ -31,7 +31,7 @@ findings the story cannot clear while remaining correct:
 | Source                                                                              | Findings | Class                                                                   |
 | ----------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
 | Pre-existing at `82ec176`                                                           | 7        | PM-`src/` template-only — the `GAPS.md` entry's class                   |
-| the story, `project-management/src/02-STORIES/US003.md`                             | 8        | 3 forward references to the guide it creates; 5 PM-`src/` template-only |
+| the story, `project-management/src/02-STORIES/archive/US003.md`                             | 8        | 3 forward references to the guide it creates; 5 PM-`src/` template-only |
 | the sprint, `project-management/src/03-SPRINTS/SPRINT-02.md`                        | 2        | 1 forward reference; 1 PM-`src/` template-only                          |
 | the QA plan, `project-management/src/11-QA/PLANNING/QA-PLAN-US003-ABSENCE-GUIDE.md` | 5        | 3 forward references; 2 PM-`src/` template-only                         |
 | **Total**                                                                           | **22**   | **10 forward references · 12 PM-`src/` template-only**                  |

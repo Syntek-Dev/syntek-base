@@ -6,7 +6,7 @@
 **Deciders:** <%DEVELOPER_NAME%>
 **Supersedes:** None
 **Superseded by:** `project-management/src/15-DECISIONS/ADR-US010-REGISTER-INDEXES-ARE-GENERATED-BOARDS-19-11-2026.md`
-**Related:** US010 · US011 · `project-management/src/02-STORIES/US010.md` · `project-management/src/02-STORIES/archive/US011.md` · `project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` N-002, N-003 and slice S-03 · `project-management/src/15-DECISIONS/archive/ADR-US010-MAP-STATUS-IS-AN-ENUM-PREFIX-21-09-2026.md` (the writer-side format for maps)
+**Related:** US010 · US011 · `project-management/src/02-STORIES/archive/US010.md` · `project-management/src/02-STORIES/archive/US011.md` · `project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` N-002, N-003 and slice S-03 · `project-management/src/15-DECISIONS/archive/ADR-US010-MAP-STATUS-IS-AN-ENUM-PREFIX-21-09-2026.md` (the writer-side format for maps)
 
 ---
 
@@ -26,7 +26,7 @@ re-measured under it on 27/09/2026 and is unchanged:
   fifteen"; the companion record measures nine of the twelve as free prose and three as failing the
   format some other way.)
 - **`02-STORIES`** (`US[0-9]{3}.md`) — `**Status:**` at :4. 11 instances, all `Open`. A twelfth,
-  `project-management/src/02-STORIES/US012.md`, matches the pattern and reads `Open`, but is still
+  `project-management/src/02-STORIES/archive/US012.md`, matches the pattern and reads `Open`, but is still
   untracked on 27/09/2026 and is not counted.
 - **`03-SPRINTS`** (`SPRINT-[0-9]{2}.md`) — `**Status:**` at :20 to :41 in the working tree, or :20
   to :33 at HEAD. A concurrent session has moved SPRINT-07's to :41. 7 instances, all `Planned`.
@@ -44,7 +44,7 @@ re-measured under it on 27/09/2026 and is unchanged:
 **An instance is a tracked file that matches its register's pattern: the test is positive**
 (settled 27/09/2026, grilling round 3 Q22; "tracked" added 27/09/2026 at the final pass, to agree
 with N-003 at `project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:232` and with
-`project-management/src/02-STORIES/US010.md:563`). N-003's test as charted was negative. It
+`project-management/src/02-STORIES/archive/US010.md:563`). N-003's test as charted was negative. It
 counted a tracked `.md` that is not `CONTEXT.md`, not `CLAUDE.md`, not `*TEMPLATE*` and not the
 index itself
 (`project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:231-234`, as read 21/09/2026).
@@ -78,21 +78,21 @@ three shipped files, and US010 removes it from all three, as a task and a criter
 **Two stories have already given three answers, each where its case was met.**
 
 - Maps: the index cell "string-equals that leading enum value"
-  (`project-management/src/02-STORIES/US010.md:329`, as read 21/09/2026).
+  (`project-management/src/02-STORIES/archive/US010.md:329`, as read 21/09/2026).
 - Decisions: "its row carries the enum value alone", for the one ADR whose Status line carries a
   trailing HTML comment (`project-management/src/02-STORIES/archive/US011.md:230`, as read 21/09/2026).
 - Plans: "with the backticks stripped and the value preserved" (the same story, :217, as read
   21/09/2026).
 
 Those quotations are the three answers as written. The write-back of 27/09/2026 replaced each with a
-case of the rule below: maps now at `project-management/src/02-STORIES/US010.md:577` and :586
+case of the rule below: maps now at `project-management/src/02-STORIES/archive/US010.md:577` and :586
 (the spine at :555); the decision now at `project-management/src/02-STORIES/archive/US011.md:325`, and the plans at :304
 and :307 of the same story (re-measured 27/09/2026 against the final pre-commit text).
 
 Each is silent on the others' cases — "leading enum value" presumes a prefix only maps will have,
 "enum value alone" says nothing about backticks, "backticks stripped" nothing about comments — and
 US010's carrier inventory names five registers and omits findings and bugs
-(`project-management/src/02-STORIES/US010.md:467-471`, as read 21/09/2026). The two registers with
+(`project-management/src/02-STORIES/archive/US010.md:467-471`, as read 21/09/2026). The two registers with
 no instance yet are the two with no reading.
 
 **The markup is measured, not imagined.**
@@ -122,7 +122,7 @@ US011 writes one row per instance across four registers, 43 at cutting
 re-counted at build. Whatever reading US011
 uses becomes the rows S-03 is later built against.
 
-**Line numbers in `project-management/src/02-STORIES/US010.md`.** Every citation of that file in
+**Line numbers in `project-management/src/02-STORIES/archive/US010.md`.** Every citation of that file in
 this record was read on 21/09/2026 in the working copy, which includes a concurrent session's
 uncommitted edits. At HEAD the same line numbers point elsewhere. The feedback edits returned with
 this record lengthen that file's Decisions section, which moves the lines below it again. Each US010
@@ -211,8 +211,8 @@ The terms, precisely:
   27/09/2026, grilling round 6 Q32).
 - **The carrier line** is the one line each register's status is read from. The key string also
   appears elsewhere in these files: `**Status:**` occurs on 21 lines of
-  `project-management/src/02-STORIES/US007.md` and 7 of
-  `project-management/src/03-SPRINTS/SPRINT-01.md`, `project-management/src/02-STORIES/US008.md:219`
+  `project-management/src/02-STORIES/archive/US007.md` and 7 of
+  `project-management/src/03-SPRINTS/SPRINT-01.md`, `project-management/src/02-STORIES/archive/US008.md:219`
   quotes a sprint's `**Status:** Planned` mid-line, and maps carry `| **Status** |` table rows
   (`project-management/src/01-FEATURE-MAPS/MAP-NAVIGATION.md:547`). So the carrier line is fixed
   per register:
@@ -236,7 +236,7 @@ The terms, precisely:
   reading.
 
 Worked readings, from the tree on 21/09/2026: a story's `**Status:** Open` reads `Open`; the plan at
-`project-management/src/17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md:9` reads
+`project-management/src/17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md:9` reads
 `Blocked`; the US004 record's :11 reads `Proposed`;
 `project-management/src/01-FEATURE-MAPS/MAP-NATIVE-MOBILE-SURFACE.md:4` reads `Charting`; and a map
 rewritten to the companion format — `Blockers clear — stories may start`, a middle dot, then prose —
@@ -253,7 +253,7 @@ after the rows exist.
 **Why these four strips and no more.** Each answers a measured case above, and each removes markup,
 never words. The rule never translates — `Superseded` stays `Superseded` — so N-002's "never
 translated" holds; which values are legal stays with each register's declaring template, where
-`project-management/src/02-STORIES/US007.md:400-402` puts it.
+`project-management/src/02-STORIES/archive/US007.md:400-402` puts it.
 
 **It dissolves the three answers rather than overruling them.** "The leading enum value" is what the
 cut at the first middle dot yields from a map in the companion format; "the enum value alone" is the
@@ -302,9 +302,9 @@ register (round 1 Q7).
   wraps its status today.
 - **Follow-on** `[RESOLVED] 27/09/2026` — US010 writes the rule into its spine — each index's
   reading rule and each seed — and its carrier inventory
-  (`project-management/src/02-STORIES/US010.md:467-471` as read 21/09/2026) gains findings and
+  (`project-management/src/02-STORIES/archive/US010.md:467-471` as read 21/09/2026) gains findings and
   bugs. The write-back of 27/09/2026 carried both into US010's text: the inventory, findings and
-  bugs included, is now at `project-management/src/02-STORIES/US010.md:931-943`, and the task that
+  bugs included, is now at `project-management/src/02-STORIES/archive/US010.md:931-943`, and the task that
   writes each index's `## How to read a row` at :944-951 (re-measured 27/09/2026 against the final
   pre-commit text). The build writes them into the files.
 - **Follow-on** `[RESOLVED] 27/09/2026` — US011 applies the rule and cites this record. Its
@@ -333,7 +333,7 @@ register (round 1 Q7).
   `project-management/src/17-STORY-PLANS/CONTEXT.md` and
   `project-management/src/17-STORY-PLANS/00-STORY-PLAN-US000-TEMPLATE.md`, as a task and a
   criterion, at the lines the Context names (settled 27/09/2026, grilling round 6 Q33). US010 now
-  carries it as a task (`project-management/src/02-STORIES/US010.md:1036-1045`), a scenario
+  carries it as a task (`project-management/src/02-STORIES/archive/US010.md:1036-1045`), a scenario
   (:668-674) and a manual check (:891-893), re-measured 27/09/2026 against the final pre-commit
   text. The build removes the permission from the files. This record edits none of the three.
 - **Follow-on:** S-03 inherits the rule, and N-003's status clause is asserted against the
@@ -352,16 +352,16 @@ register (round 1 Q7).
   `project-management/src/15-DECISIONS/ADR-US004-CITED-PLAN-PREFIX-IS-OPTIONAL-08-09-2026.md` is
   scheduled nowhere. It entered as Proposed on 08/09/2026, to be checked "at US004's own
   15-decisions pass" (its :8-9); that pass ran on 02/09/2026, before the record existed
-  (`project-management/src/02-STORIES/US004.md:165-166`), and US004's Decisions list names four other
+  (`project-management/src/02-STORIES/archive/US004.md:165-166`), and US004's Decisions list names four other
   records (:129-148). On 21/09/2026, among files tracked before this pass, the filename is cited
   only by US011, `project-management/src/15-DECISIONS/archive/ADR-US008-SCOPED-CITATION-BASELINE-09-09-2026.md`
-  and `project-management/src/17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md`.
+  and `project-management/src/17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md`.
   This pass's untracked artefacts also cite it: this record,
   `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US010-SEEDED-REGISTER-INDEXES.md`
   and `project-management/src/11-QA/PLANNING/QA-PLAN-US011-REGISTER-INDEX-BACKFILL.md`. Two
   citers were added since, re-measured 27/09/2026: US010, whose Decisions section names the
   sign-off as this record's Follow-on and leaves that ADR unedited
-  (`project-management/src/02-STORIES/US010.md:479-481`, in its final pre-commit text), and
+  (`project-management/src/02-STORIES/archive/US010.md:479-481`, in its final pre-commit text), and
   `project-management/src/11-QA/PLANNING/QA-PLAN-US010-SEEDED-REGISTER-INDEXES.md`, whose AC-GAP-14
   resolution says the same, cited by entry because that plan's lines were still moving on
   27/09/2026. At HEAD 71a32d7 the same three tracked files, and no others, cite it on 27/09/2026,

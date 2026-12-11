@@ -12,9 +12,9 @@
 | **Assessed against** | `code/docs/security/CRYPTO-AND-DATA.md`, `code/docs/NEGATIVE-SPACE.md`, `code/docs/GATE-REPORTING.md`, `code/docs/DOCUMENTATION-LENGTH.md`, `code/docs/FORWARD-VOICE.md`, `../../18-TESTS/MANUAL/CLAUDE.md`, the story plan's _Key Decisions_ and the 16/11/2026 implementation rulings; `code/docs/DATABASE.md` read — nothing applies, no model, migration or query ships |
 | **Outcome**          | 40 findings · 0 expensive-to-retrofit · 6 manual rows amended (F-001 to F-005, F-036) · after the 16/11/2026 re-walk at `195e5b3`: 54 Pass. First walk at `43acdf5`: 50 Pass, 1 Fail (COOKIE-05, F-006, not a US008 defect), 3 Unmeasured                                                                                                                                   |
 
-**Codes from:** `../../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the
+**Codes from:** `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the
 implementation master this story was built from.
-**Story:** `../../02-STORIES/US008.md` — the acceptance criteria the work satisfied.
+**Story:** `../../02-STORIES/archive/US008.md` — the acceptance criteria the work satisfied.
 
 ---
 
@@ -157,8 +157,8 @@ column; every finding is a document, a gate or a script, each changeable in one 
 
 ## Cross-references
 
-- `../../02-STORIES/US008.md` — the story these findings came from
-- `../../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the plan this closes the loop on
+- `../../02-STORIES/archive/US008.md` — the story these findings came from
+- `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the plan this closes the loop on
 - `../../18-TESTS/MANUAL/US008-MANUAL-TESTING.md` — the walked guide; F-001 to F-005 are its amendments
 - `../../18-TESTS/AUTOMATED/US008-TEST-STATUS.md` — the automated record, Green at `43acdf5`
 - "../../19-REVIEWS/REVIEW-US008-HOST-ONLY-COOKIES.md" — the merge-gating review, not yet written

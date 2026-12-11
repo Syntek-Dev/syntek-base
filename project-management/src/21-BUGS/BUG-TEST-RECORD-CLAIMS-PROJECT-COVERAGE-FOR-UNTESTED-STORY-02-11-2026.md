@@ -3,7 +3,7 @@
 | Field            | Value                                                                                                                      |
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | **Story**        | N/A — cross-cutting (surfaced by US007)                                                                                    |
-| **Story doc**    | N/A — surfaced in `../02-STORIES/US007.md`'s closeout                                                                      |
+| **Story doc**    | N/A — surfaced in `../02-STORIES/archive/US007.md`'s closeout                                                              |
 | **Story plan**   | N/A — cross-cutting                                                                                                        |
 | **Severity**     | Low                                                                                                                        |
 | **Date found**   | 02/11/2026                                                                                                                 |
@@ -124,6 +124,6 @@ citation. Because it is generated text, no hand edit may clear it.
 
 ## Cross-references
 
-- `../02-STORIES/US007.md` — the story whose closeout surfaced it
+- `../02-STORIES/archive/US007.md` — the story whose closeout surfaced it
 - `code/workflows/10-debug/` — the TDD debug procedure
 - `../18-TESTS/AUTOMATED/` — the record the generator writes

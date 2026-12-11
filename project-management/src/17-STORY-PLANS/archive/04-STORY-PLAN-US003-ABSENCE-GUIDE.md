@@ -19,7 +19,7 @@
      RENUMBERED whenever build order changes, which is the OPPOSITE of the sibling rule for the
      sprint plans: a sprint plan carries two numbers and a mismatch between them is information,
      while a story plan carries one, so its prefix must track build order or it says nothing.
-     `./CLAUDE.md` owns the rule. Every story-plan citation in this file was repointed the same
+     `../CLAUDE.md` owns the rule. Every story-plan citation in this file was repointed the same
      day. The `| Date |` row above is this plan's authoring date and is not bumped for a rename;
      the `| Sprint |` row is untouched — the prefix records build order, the row records the
      sprint, and the two are different facts. -->
@@ -32,12 +32,12 @@
      earlier sprints and is "behind US002, as the stretch tier" now. -->
 
 > **US003 moved from SPRINT-02 to SPRINT-03 on 05/09/2026, before either sprint was worked.**
-> Its `Should` tier and its wave-0 position on `../01-FEATURE-MAPS/MAP-ABSENCE.md` are
+> Its `Should` tier and its wave-0 position on `../../01-FEATURE-MAPS/MAP-ABSENCE.md` are
 > unchanged — only the sprint it is scheduled in moved. **The US004-before-US003 build order
 > survived the move**, as a **cross-sprint** constraint rather than an intra-sprint one, so
 > every clause below that rests on US004 landing first reads exactly as written. `Date` above
-> is this plan's authoring date and is deliberately not bumped; `../03-SPRINTS/SPRINT-03.md`
-> → _Notes_ records the move, and `../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` its arithmetic.
+> is this plan's authoring date and is deliberately not bumped; `../../03-SPRINTS/SPRINT-03.md`
+> → _Notes_ records the move, and `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` its arithmetic.
 
 > **US003 moved back from SPRINT-03 to SPRINT-02 on 07/09/2026, before any sprint was worked —
 > its second move. The note above records the first and stands as the record of it.** US007 —
@@ -56,11 +56,11 @@
 > at its close and lands in SPRINT-03 behind US004, the original order returns and those clauses
 > read as first written. In SPRINT-02 the story's own reading wins: the `doc-references.sh`
 > baseline is captured before any file is edited and the gate is read as a diff against it, per
-> `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`, superseded 30/09/2026 by
-> `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
+> `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`, superseded 30/09/2026 by
+> `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
 > which restates it unchanged but for the manual testing guide's path. <!-- UPDATED 30/09/2026: successor added beside the superseded record, which the 18-TESTS split superseded for the manual testing guide's path alone (settled 30/09/2026, 16-sprint-plans grilling round 6 Q17; settled 30/09/2026, 16-sprint-plans grilling round 7 Q18). -->
 > The reservation is
-> `../03-SPRINTS/SPRINT-02.md` → _Definition of Done_, second row; `../03-SPRINTS/SPRINT-03.md`
+> `../../03-SPRINTS/SPRINT-02.md` → _Definition of Done_, second row; `../../03-SPRINTS/SPRINT-03.md`
 > → _Definition of Done_, second row, receives it and names the third move that would follow.
 > The `Sprint plan` row below names `02-SPRINT-PLAN-02.md`, rewritten the same day to {US002,
 > US003} at 8 / 11 as the sprint-plan half of the six-artefact discipline — it carries this story
@@ -76,12 +76,12 @@
      pass; it described the file's 05/09/2026 state and was false by the time the change was
      committed. Corrected against the plan as it stands on disk. -->
 
-Implements `../15-DECISIONS/ADR-US003-CRIB-SELF-CONTAINED-AT-BIRTH-02-09-2026.md` (the crib's
+Implements `../../15-DECISIONS/ADR-US003-CRIB-SELF-CONTAINED-AT-BIRTH-02-09-2026.md` (the crib's
 cells cite nothing that does not yet exist) under
-`../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` (prose doctrine is verified
+`../../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` (prose doctrine is verified
 by a human read-across, never by `doctrine-drift.sh`).
 
-> **Source authority.** Where this plan and `../02-STORIES/US003.md` differ on **what must be
+> **Source authority.** Where this plan and `../../02-STORIES/archive/US003.md` differ on **what must be
 > true**, the story wins. Where they differ on **the state of the citation gate**, this plan
 > wins — see the correction below. On what a documentation file may weigh,
 > `code/docs/DOCUMENTATION-LENGTH.md` wins over both.
@@ -94,8 +94,8 @@ by a human read-across, never by `doctrine-drift.sh`).
 > QA task recording before/after finding counts, and an ADR binding both. **US004 lands first and
 > removes the defect all three exist for.** This plan therefore plans against a gate that simply
 > passes, and records that those three parts of the story are superseded by US004 shipping rather
-> than by anyone editing them. `../03-SPRINTS/SPRINT-03.md` → _Dependencies_ carried the same
-> flag until 07/09/2026; `../03-SPRINTS/SPRINT-02.md` → _Dependencies_ now carries its
+> than by anyone editing them. `../../03-SPRINTS/SPRINT-03.md` → _Dependencies_ carried the same
+> flag until 07/09/2026; `../../03-SPRINTS/SPRINT-02.md` → _Dependencies_ now carries its
 > conditional form.
 
 ---
@@ -118,7 +118,7 @@ with more than one meaning is modelled as an enum rather than a null — is stat
 all. The six kinds appear implicitly across six surfaces with no single statement and no crib
 mapping them onto the languages this stack actually uses.
 
-This is slice `S-01` of `../01-FEATURE-MAPS/MAP-ABSENCE.md`, nodes `N-008`, `N-009` and `N-018`,
+This is slice `S-01` of `../../01-FEATURE-MAPS/MAP-ABSENCE.md`, nodes `N-008`, `N-009` and `N-018`,
 and **five further slices cite the guide it creates** — `S-02` the Python `None` clause, `S-03`
 the HTMX contract, `S-04` the optional-surface remainders, `S-05` tiers and mechanical legs, and
 `S-06` consumer wiring, which names the dependency in its own acceptance.
@@ -135,13 +135,13 @@ the HTMX contract, `S-04` the optional-surface remainders, `S-05` tiers and mech
 | Forward-looking claims         | `code/docs/FORWARD-VOICE.md`                               | Named a sibling; governs what the crib may promise about clauses not yet written                                                                                                                                                                                        |
 | The RLS middleware instance    | `code/docs/rls/MIDDLEWARE-AND-NINJA.md`                    | _Row locking_, the guard paragraph, is the never-overload rule's one shipped instance                                                                                                                                                                                   |
 | Attribution                    | `README.md` → _Influences_ · `.claude/CLAUDE.md` Section 6 | Licence checked **before** deriving; the row lands in the same commit                                                                                                                                                                                                   |
-| Story                          | `../02-STORIES/US003.md`                                   | Eleven scenarios (nine when written; recounted 04/11/2026), the acceptance this plan implements                                                                                                                                                                         |
-| QA                             | `../11-QA/PLANNING/QA-PLAN-US003-ABSENCE-GUIDE.md`         | Seven resolved AC-gaps and the scenario tables                                                                                                                                                                                                                          |
-| Sprint plan                    | `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md`                  | Build order, `Should` tier, the carry reservation, gate-honesty constraint. Rewritten 07/09/2026 to {US002, US003} as the mirror of `../03-SPRINTS/SPRINT-02.md`; a full `16-sprint-plans` pass is still owed, and the record wins where the two disagree until it runs |
-| Feature map                    | `../01-FEATURE-MAPS/MAP-ABSENCE.md`                        | Slice `S-01`, nodes `N-008`, `N-009`, `N-018`                                                                                                                                                                                                                           |
+| Story                          | `../../02-STORIES/archive/US003.md`                                   | Eleven scenarios (nine when written; recounted 04/11/2026), the acceptance this plan implements                                                                                                                                                                         |
+| QA                             | `../../11-QA/PLANNING/QA-PLAN-US003-ABSENCE-GUIDE.md`         | Seven resolved AC-gaps and the scenario tables                                                                                                                                                                                                                          |
+| Sprint plan                    | `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md`                  | Build order, `Should` tier, the carry reservation, gate-honesty constraint. Rewritten 07/09/2026 to {US002, US003} as the mirror of `../../03-SPRINTS/SPRINT-02.md`; a full `16-sprint-plans` pass is still owed, and the record wins where the two disagree until it runs |
+| Feature map                    | `../../01-FEATURE-MAPS/MAP-ABSENCE.md`                        | Slice `S-01`, nodes `N-008`, `N-009`, `N-018`                                                                                                                                                                                                                           |
 
-<!-- The Sprint plan row named `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` from 02/09/2026,
-     `../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` from 05/09/2026, and names 02 again since
+<!-- The Sprint plan row named `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` from 02/09/2026,
+     `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` from 05/09/2026, and names 02 again since
      07/09/2026 — the two moves the notes under the header record. On 07/09/2026 this comment went
      on: "Neither plan on disk describes this story's sprint as it stands: 03-SPRINT-PLAN-03.md was
      written for US005 and this story and is superseded in every section, 02-SPRINT-PLAN-02.md for
@@ -151,13 +151,13 @@ the HTMX contract, `S-04` the optional-surface remainders, `S-05` tiers and mech
      03-SPRINT-PLAN-03.md to US004 plus this story's reserved carry — so neither lags now, and the
      cell above says what is still owed instead. The 07/09/2026 cell read: "Build order, `Should`
      tier, gate-honesty constraint — **owed a `16-sprint-plans` rewrite**; on 07/09/2026 it
-     describes US004 alone, and `../03-SPRINTS/SPRINT-02.md` is authoritative until it runs".
+     describes US004 alone, and `../../03-SPRINTS/SPRINT-02.md` is authoritative until it runs".
      This comment sat BETWEEN the two rows above from 07/09/2026 until 08/09/2026, severing the
      Feature map row from its table; moved below the body so the table renders whole. -->
 
-**Not applicable, and why:** `../04-DATABASE/`, `../05-USER-FLOW/`, `../06-BRAND-GUIDE/`,
-`../07-COMPONENTS/`, `../08-WIREFRAMES/`, `../09-GDPR/`, `../10-SECURITY/`, `../12-SEO/`,
-`../13-API-DESIGN/`, `../14-LOGGING/` — the story's corresponding flags all read `N/A`. It ships
+**Not applicable, and why:** `../../04-DATABASE/`, `../../05-USER-FLOW/`, `../../06-BRAND-GUIDE/`,
+`../../07-COMPONENTS/`, `../../08-WIREFRAMES/`, `../../09-GDPR/`, `../../10-SECURITY/`, `../../12-SEO/`,
+`../../13-API-DESIGN/`, `../../14-LOGGING/` — the story's corresponding flags all read `N/A`. It ships
 Markdown: no model, endpoint, screen, personal-data path, log line or public page.
 
 ## Architecture Decision
@@ -253,12 +253,12 @@ Codd's marks, claiming no derivation (Key Decisions Q3).
 **Since 07/09/2026 this section applies only in the carry case.** This story is worked in
 SPRINT-02, **ahead** of US004 (now SPRINT-03), so in SPRINT-02 the story's own procedure is the
 main path and not the fallback: the `doc-references.sh` baseline is captured by identity before
-any file is edited, recorded in `../18-TESTS/MANUAL/US003-MANUAL-TESTING.md`, and the gate is read as a
+any file is edited, recorded in `../../18-TESTS/MANUAL/US003-MANUAL-TESTING.md`, and the gate is read as a
 diff against it, never as a pass while the baseline stands
-(`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`, superseded 30/09/2026 by
-`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
+(`../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`, superseded 30/09/2026 by
+`../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
 which restates it unchanged and is the record that names that path;
-`../03-SPRINTS/SPRINT-02.md` → _Verification Checks_). <!-- UPDATED 30/09/2026: successor added beside the superseded record,
+`../../03-SPRINTS/SPRINT-02.md` → _Verification Checks_). <!-- UPDATED 30/09/2026: successor added beside the superseded record,
 which the 18-TESTS split superseded for the manual testing guide's path alone (settled 30/09/2026,
 16-sprint-plans grilling round 6 Q17; settled 30/09/2026, 16-sprint-plans grilling round 7 Q18). -->
 The `code/docs/ABSENCE.md` forward references — 18 identities, 65 findings at the 04/11/2026
@@ -304,7 +304,7 @@ written) still clear when P1 lands.
      08/09/2026 :156 is the heading _Option and Result, never sentinels_ in
      `code/docs/data-structures/TYPES-RUST.md`, and :270 sits in the guard paragraph under _Row
      locking_ in `code/docs/rls/MIDDLEWARE-AND-NINJA.md`. A section name survives an edit above
-     it; a line number does not. `../02-STORIES/US003.md` took the same de-numbering the same
+     it; a line number does not. `../../02-STORIES/archive/US003.md` took the same de-numbering the same
      day. -->
 
 **Settled at a pre-build grilling, 04/11/2026** (Sam, at the start of the build). Recorded here
@@ -312,7 +312,7 @@ because the measurements this plan was written against have moved, and the build
 from this table before the re-cut runs.
 
 Measured 04/11/2026 on `us003/absence-guide` at `5baaac2`, working tree clean, against the figures
-above (captures: `../18-TESTS/MANUAL/US003-MANUAL-TESTING.md` → _Recorded during the build_):
+above (captures: `../../18-TESTS/MANUAL/US003-MANUAL-TESTING.md` → _Recorded during the build_):
 
 | Fact                                                                                                | Plan / story says                              | Measured                                                                                  |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------- |
@@ -366,7 +366,7 @@ targeted re-review raised against the first fix round; `code/docs/ABSENCE.md` ca
      blocker before, on the reading `06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` records, and
      is `Open` with none now. -->
 
-- **Blocks:** slices `S-02` to `S-06` on `../01-FEATURE-MAPS/MAP-ABSENCE.md`. Three of them —
+- **Blocks:** slices `S-02` to `S-06` on `../../01-FEATURE-MAPS/MAP-ABSENCE.md`. Three of them —
   `S-02`, `S-03`, `S-04` — inherit an obligation from this story: each retro-fits its surface's
   crib back-link in the change that writes the clause it points at. **The map's slice rows need
   that clause adding to their acceptance — a map edit this story does not own and does not make.**
@@ -424,7 +424,7 @@ a reason rather than a skipped box. Five gates and two human checks stand in for
 | Human read-across      | No rule stated in two homes across the six `TYPES-*` guides — **the script cannot do this** |
 | Cold-read walk         | A developer names which of six kinds a given `return None` means, without a second file     |
 
-The rows a person walks for these checks are in `../18-TESTS/MANUAL/US003-MANUAL-TESTING.md`,
+The rows a person walks for these checks are in `../../18-TESTS/MANUAL/US003-MANUAL-TESTING.md`,
 authored from this plan before code (backfilled 30/09/2026) and walked at `22`.
 
 **`doctrine-drift.sh` reads fenced code only.** It runs here as a regression guard and is **never
@@ -434,13 +434,13 @@ reported as having checked this guide's prose** — `ADR-US001-PROSE-DOCTRINE-VE
 ## Documentation Write-Ups (Implementation Records)
 
 `22-implementation-documentation` owns the records: it writes
-`../18-TESTS/AUTOMATED/US003-TEST-STATUS.md` and walks `../18-TESTS/MANUAL/US003-MANUAL-TESTING.md`,
+`../../18-TESTS/AUTOMATED/US003-TEST-STATUS.md` and walks `../../18-TESTS/MANUAL/US003-MANUAL-TESTING.md`,
 which was authored before code from this plan (backfilled 30/09/2026).
 
 <!-- 30/09/2026: read "writes ../18-TESTS/US003-TEST-STATUS.md and
      ../18-TESTS/US003-MANUAL-TESTING.md" until the 18-TESTS folder split into MANUAL/ and
      AUTOMATED/ and the manual guide's authorship moved to 17-story-plans Step 7.2
-     (../18-TESTS/CLAUDE.md -> The record lifecycle). -->
+     (../../18-TESTS/CLAUDE.md -> The record lifecycle). -->
 
 ## CONTEXT.md & Index Updates
 
@@ -451,7 +451,7 @@ which was authored before code from this plan (backfilled 30/09/2026).
 | `code/docs/CONTEXT.md`                    | Index row and directory-tree entry                                                                                                                                                  |
 | `code/CONTEXT.md`                         | **No row** — deliberate, recorded in P2                                                                                                                                             |
 | `README.md`                               | One _Influences_ row (Harper), licence-checked, same commit; no Codd row — convergence, the guide's parallels sentence instead (Q3)                                                 |
-| `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` | This plan's row in _Story Plans — the code master_ — Status cell kept in step with this plan's header; the reserved-carry row in `../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` likewise |
+| `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` | This plan's row in _Story Plans — the code master_ — Status cell kept in step with this plan's header; the reserved-carry row in `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` likewise |
 
 <!-- RE-CUT 04/11/2026 at the close of the build (Key Decisions Q3): the README.md row above read "Two _Influences_ rows, licence-checked, same commit". -->
 
@@ -495,23 +495,23 @@ which was authored before code from this plan (backfilled 30/09/2026).
       when written; re-cut 04/11/2026), the 33 heading lines inventoried
 - [ ] The attribution row (Harper) lands in the same commit as the rule it credits, licence
       checked first; the Codd parallels sentence stands in for a row (Q3)
-- [ ] This plan's row in `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` → _Story Plans — the code
+- [ ] This plan's row in `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` → _Story Plans — the code
       master_ mirrors the final status; story cross-references this plan
-- [ ] Reviewed and approved; merged; `../02-STORIES/US003.md` status set to **Completed**
+- [ ] Reviewed and approved; merged; `../../02-STORIES/archive/US003.md` status set to **Completed**
 
 <!-- RE-CUT 04/11/2026 at the close of the build (Key Decisions Q3): the attribution item above read "Attribution rows land in the same commit as the rules they credit, licences checked first". -->
 
 <!-- 08/09/2026, later the same day: the two "Plans Index" sites in this plan were rewritten to
      describe what exists. Superseded text, preserved rather than deleted — the CONTEXT.md & Index
-     Updates table carried a row for `../17-STORY-PLANS/CONTEXT.md` reading "Plans Index row for
+     Updates table carried a row for `../CONTEXT.md` reading "Plans Index row for
      this plan"; the Definition of Done read "Plans Index row added; story cross-references this
-     plan". Both pre-date today. Why: no Plans Index exists — `../17-STORY-PLANS/CONTEXT.md` →
+     plan". Both pre-date today. Why: no Plans Index exists — `../CONTEXT.md` →
      _The plans index_ records its absence as a decision, because that file ships and an index row
      would put a per-project citation in it — so both sites sent a reader to a table that is not
      there. The job each did is re-pointed at where a plan is indexed today: its sprint plan's
-     _Story Plans — the code master_ table, which for this plan is `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md`.
-     The `17-story-plans` workflow files and `../17-STORY-PLANS/CLAUDE.md` were re-pointed the same
+     _Story Plans — the code master_ table, which for this plan is `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md`.
+     The `17-story-plans` workflow files and `../CLAUDE.md` were re-pointed the same
      way earlier on 08/09/2026; the folder-level index is deferred to the register-index work
-     charted in `../01-FEATURE-MAPS/`, which names its own file when it lands. -->
+     charted in `../../01-FEATURE-MAPS/`, which names its own file when it lands. -->
 
 <!-- CORRECTED 09/10/2026 after adversarial review: The prose mutation uses the human oracle already required by the accepted ADR. -->

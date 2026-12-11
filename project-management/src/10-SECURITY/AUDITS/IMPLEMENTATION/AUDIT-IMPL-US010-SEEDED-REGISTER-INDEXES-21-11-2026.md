@@ -124,7 +124,7 @@ Section 2).
 
 ## 5. Plan constraints closed
 
-The threat-model plan's Section 4b constraints, as re-cut 19/11/2026 (`../../../02-STORIES/US010.md`
+The threat-model plan's Section 4b constraints, as re-cut 19/11/2026 (`../../../02-STORIES/archive/US010.md`
 → _Security Acceptance Criteria_, the re-cut block). No audit plan exists.
 
 | Plan constraint                                                 | Status                | Evidence                                                                                                                                                                                                                                                   |
@@ -144,7 +144,7 @@ The threat-model plan's Section 4b constraints, as re-cut 19/11/2026 (`../../../
 - **`GAPS.md` entries owed by this gate** (`22-implementation-documentation`, the sole writer),
   none present at `7d54df26`, all written 21/11/2026 (F-019 to F-023): TM-10's window (absorbed from US011, round 2 Q1), TM-14's
   seed-if-absent migration, TM-18's existing-target guard, the memory-survival blind case (F-008),
-  and the sprint-plan prerequisites entry (`../../../02-STORIES/US010.md` → _Re-cut Tasks_).
+  and the sprint-plan prerequisites entry (`../../../02-STORIES/archive/US010.md` → _Re-cut Tasks_).
 - **TM-09's presence half** — US012 (`Pending`).
 - **The 72-case generation matrix** —
   `../../../01-FEATURE-MAPS/MAP-GENERATION-COVERAGE.md` S-01, uncut (re-cut round 4 Q1).
@@ -199,7 +199,7 @@ This record has had no independent peer audit; `23-pr-and-review`'s re-run is wh
 - `../../THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US010-SEEDED-REGISTER-INDEXES-21-11-2026.md` — every planned threat re-assessed
 - `../../ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US010-SEEDED-REGISTER-INDEXES-21-11-2026.md` — 7.1 to 7.15 closed
 - `../../VULNERABILITIES/IMPLEMENTATION/` — nothing escalated
-- `../../../02-STORIES/US010.md` — the story audited
+- `../../../02-STORIES/archive/US010.md` — the story audited
 - `../../../18-TESTS/MANUAL/US010-MANUAL-TESTING.md` — the fix-round records quoted
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP / NIST CSF reference
 - `project-management/workflows/22-implementation-documentation/` — where this record is written

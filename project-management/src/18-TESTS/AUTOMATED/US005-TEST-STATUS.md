@@ -4,8 +4,8 @@ _The automated-test record for US005: what each automated test checks and whethe
 
 **Last Updated**: 12/11/2026 · **Story**: US005 · **Status**: Partial
 
-- **Story:** `../../02-STORIES/US005.md` — exactly one layer decides to retry, and every budget says how long it may take
-- **Story plan:** `../../17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` — the code master this record closes the loop on
+- **Story:** `../../02-STORIES/archive/US005.md` — exactly one layer decides to retry, and every budget says how long it may take
+- **Story plan:** `../../17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` — the code master this record closes the loop on
 - **Branch:** `us005/retry-ownership-and-budgets`
 
 > **Half this file is generated.** Everything between the `BEGIN GENERATED` and `END GENERATED`
@@ -90,7 +90,7 @@ bash code/src/scripts/tests/test-record.sh US005
 `code/src/scripts/tests/reports`. The block above is its output, unedited.
 
 The story's stand-in checks are the three documentation gates its QA flag names
-(`../../02-STORIES/US005.md` FLAGS, the `QA` row; _Verification Checks_), run through their
+(`../../02-STORIES/archive/US005.md` FLAGS, the `QA` row; _Verification Checks_), run through their
 project scripts:
 
 ```bash
@@ -104,12 +104,12 @@ bash code/src/scripts/audits/doctrine-drift.sh
 unstaged, `HEAD` `eb902ea`). They were not re-run by this records pass; they are transcribed here
 with the scope each gate actually has:
 
-| Gate                            | Result                                                       | What it proves — and what it does not                                                                                                                                                                                                                                                                                                                                                         |
-| ------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `docs-length.sh`                | Exit 0                                                       | Every instructional file is within the 300-code-line limit and the 270 ratchet. As the gate counts them: `code/docs/TASK-AUTHORING.md` 245 before the first edit and 263 after; `code/docs/reliability/RETRIES.md` 216; `code/docs/reliability/BUDGETS.md` 127. Proves length only, nothing about content                                                                                     |
-| `doc-references.sh --self-test` | Exit 0, 229 probes (228 before the QA-01 probe of `1349a18`) | The detector still separates its `broken/` and `clean/` fixtures, including the tightened `[template artefact]` class this branch added (plan, _Added 12/11/2026_). Proves the gate, not the tree                                                                                                                                                                                             |
-| `doc-references.sh`             | **Exit 1**, 28 `[dangling path]` (29 before the F-001 fix)   | 0 `[template artefact]` and 0 of every other class. Before the first edit (11/11/2026, clean index, `eb902ea`): exit 1 on 28 `[dangling path]`. **This is not the gate passing** (`code/docs/GATE-REPORTING.md`): it exits 1, and the one finding added is this story's own (Section 3)                                                                                                       |
-| `doctrine-drift.sh`             | Exit 0, 4 claims                                             | No registered claim is restated outside its owner, unowned or reintroduced after retirement. **It reads fenced code only** (`code/src/scripts/audits/CONTEXT.md`, the `doctrine-drift.sh` row), so it checked the doctrine's examples and **never its prose**; the prose read-across is manual work (`../../02-STORIES/US005.md` _QA Tasks — Manual_), recorded in the manual guide, not here |
+| Gate                            | Result                                                       | What it proves — and what it does not                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docs-length.sh`                | Exit 0                                                       | Every instructional file is within the 300-code-line limit and the 270 ratchet. As the gate counts them: `code/docs/TASK-AUTHORING.md` 245 before the first edit and 263 after; `code/docs/reliability/RETRIES.md` 216; `code/docs/reliability/BUDGETS.md` 127. Proves length only, nothing about content                                                                                             |
+| `doc-references.sh --self-test` | Exit 0, 229 probes (228 before the QA-01 probe of `1349a18`) | The detector still separates its `broken/` and `clean/` fixtures, including the tightened `[template artefact]` class this branch added (plan, _Added 12/11/2026_). Proves the gate, not the tree                                                                                                                                                                                                     |
+| `doc-references.sh`             | **Exit 1**, 28 `[dangling path]` (29 before the F-001 fix)   | 0 `[template artefact]` and 0 of every other class. Before the first edit (11/11/2026, clean index, `eb902ea`): exit 1 on 28 `[dangling path]`. **This is not the gate passing** (`code/docs/GATE-REPORTING.md`): it exits 1, and the one finding added is this story's own (Section 3)                                                                                                               |
+| `doctrine-drift.sh`             | Exit 0, 4 claims                                             | No registered claim is restated outside its owner, unowned or reintroduced after retirement. **It reads fenced code only** (`code/src/scripts/audits/CONTEXT.md`, the `doctrine-drift.sh` row), so it checked the doctrine's examples and **never its prose**; the prose read-across is manual work (`../../02-STORIES/archive/US005.md` _QA Tasks — Manual_), recorded in the manual guide, not here |
 
 The walk's own gate runs, the hand recomputation of the worst-case column and the before/after
 budget inventory are rows in `../MANUAL/US005-MANUAL-TESTING.md`, not figures in this record.
@@ -142,7 +142,7 @@ artefact]`, 0 of every other class.
 | "project-management/src/21-BUGS/BUG-INDEX.md" | 2        | US010        | Carried from the baseline, unchanged                                                                                                                                                                                               |
 
 The plan expected the register's survivors to be named with `S-09`, not cleared
-(`../../17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`, the
+(`../../17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`, the
 `doc-references.sh` row of its verification table, and the _Forward-looking claims_ row, "a
 dangling path is fixed, not marked"). The one a **shipped** guide added at the first run is gone: Sam ruled it
 prose (F-001), so no shipped guide carries a survivor.
@@ -162,8 +162,8 @@ because the story wrote none.
 
 ## Cross-references
 
-- `../../02-STORIES/US005.md` — the story under test
-- `../../17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` — the implementation plan this record closes
+- `../../02-STORIES/archive/US005.md` — the story under test
+- `../../17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` — the implementation plan this record closes
 - `../MANUAL/US005-MANUAL-TESTING.md` — the paired manual testing guide, authored before code and walked after it; it carries the walk's gate runs and the budget inventory
 - `../../11-QA/PLANNING/QA-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` — the scenarios the QA record closes
 - `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US005-RETRY-AMPLIFICATION.md` — the threat model the doctrine's wording answers

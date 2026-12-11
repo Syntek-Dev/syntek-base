@@ -417,7 +417,7 @@ ruling of 01/11/2026 (R3-Q4); it changes no field and no line Django's `LOGGING`
 
 ## Cross-references
 
-- `project-management/src/02-STORIES/US014.md` — the story this plan specifies
+- `project-management/src/02-STORIES/archive/US014.md` — the story this plan specifies
 - `project-management/src/09-GDPR/PLANNING/GDPR-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — retention, lawful basis and rights, as surfaced
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US014-JSON-LOGGING-REQUEST-ID.md` — request paths, `str(exc)`, inbound `X-Request-ID`
 - `project-management/src/11-QA/PLANNING/QA-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the pinned `timestamp` form and the tests

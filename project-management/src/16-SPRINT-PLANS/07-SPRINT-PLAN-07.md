@@ -70,7 +70,7 @@
 | Area                      | Source                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Sprint definition         | `../03-SPRINTS/SPRINT-07.md`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| User stories              | `../02-STORIES/US012.md` and `../02-STORIES/archive/US011.md`, in build order                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| User stories              | `../02-STORIES/archive/US012.md` and `../02-STORIES/archive/US011.md`, in build order                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | Feature maps              | `../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md` slice `S-02` (US012) and `../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` slice `S-05` (US011)                                                                                                                                                                                                                                                                                                                                                                                |
 | Upstream sprint           | `../03-SPRINTS/SPRINT-06.md`, planned by `../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` — its member US010 creates the four index files US011 fills, and grows the `SEEDED` array US012's loop reads                                                                                                                                                                                                                                                                                                                     |
 | Database                  | **N/A** — both read `DB: N/A`; no model, migration or RLS policy in scope                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -84,7 +84,7 @@
 | API design                | **N/A** — both read `API: N/A`; no Django Ninja surface and no MCP tool                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | Logging                   | **N/A** — both read `Logging: N/A`; no log line. Check 4's finding prints to the `[3/4]` job's output, which is a report and not a log                                                                                                                                                                                                                                                                                                                                                                              |
 | Decisions                 | **Two records bind, one inherited and one US010's; neither member authors one.** Listed under _Sprint-wide Constraints_                                                                                                                                                                                                                                                                                                                                                                                             |
-| **Story plans**           | **Both exist.** `../17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` and `../17-STORY-PLANS/archive/12-STORY-PLAN-US011-REGISTER-INDEX-BACKFILL.md`, each written 03/10/2026 by `17-story-plans` under its reserved prefix, US011's once US010's plan was committed — see _Story Plans — the code master_                                                                                                                                                                                                  |
+| **Story plans**           | **Both exist.** `../17-STORY-PLANS/archive/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` and `../17-STORY-PLANS/archive/12-STORY-PLAN-US011-REGISTER-INDEX-BACKFILL.md`, each written 03/10/2026 by `17-story-plans` under its reserved prefix, US011's once US010's plan was committed — see _Story Plans — the code master_                                                                                                                                                                                          |
 | **Manual testing guides** | **Both exist.** `../18-TESTS/MANUAL/US012-MANUAL-TESTING.md` and `../18-TESTS/MANUAL/US011-MANUAL-TESTING.md`, each authored 03/10/2026 by `17-story-plans` Step 7.2 from the specs and before any code, straight after its story plan and committed with it (settled 03/10/2026, 16-sprint-plans grilling round 9 Q21 and Q22). The automated record under `../18-TESTS/AUTOMATED/` is written at `22-implementation-documentation`                                                                                |
 
 **Every `N/A` above is a flag reading `N/A` in both stories, not a gate anyone forgot** — the
@@ -112,9 +112,9 @@ preceding it.
 
 ### Must
 
-| ID    | Title                                                                                | Phases touched                          | SP  | Story plan                                                    | Git branch                 |
-| ----- | ------------------------------------------------------------------------------------ | --------------------------------------- | --- | ------------------------------------------------------------- | -------------------------- |
-| US012 | A seeded file that never lands is reported, and the gate's header claim becomes true | Script + header contract — no code lane | 2   | `../17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` | `us012/seed-presence-gate` |
+| ID    | Title                                                                                | Phases touched                          | SP  | Story plan                                                            | Git branch                 |
+| ----- | ------------------------------------------------------------------------------------ | --------------------------------------- | --- | --------------------------------------------------------------------- | -------------------------- |
+| US012 | A seeded file that never lands is reported, and the gate's header claim becomes true | Script + header contract — no code lane | 2   | `../17-STORY-PLANS/archive/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` | `us012/seed-presence-gate` |
 
 ### Should
 
@@ -237,7 +237,7 @@ US010 designed. The record carries that check as a Definition of Done row and so
 reads it and the `--self-test` probe that proves the loop. Neither blocks the other in either order
 (settled 21/09/2026, MAP-SCRIPT-GUARDS interview round, Q1), but **one region is shared by
 design**: the comment above `SEEDED`, which both stories rewrite, and whichever lands second
-extends the other's wording rather than contradicting it (`../02-STORIES/US010.md` ->
+extends the other's wording rather than contradicting it (`../02-STORIES/archive/US010.md` ->
 _Dependencies_, as amended 27/09/2026; `../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` -> _Build
 order_). Build order expects US010's array first, then this sprint's loop, but the landing order is
 not fixed: `../02-STORIES/CUT-PLAN.md` P9 (27/09/2026) lifted the two sessions' holds and fixed no
@@ -262,7 +262,7 @@ instruction own `In Progress` after due pre-edit captures and before the first s
 documentation-only stories reuse Step 1 with code phases N/A. A configured board adapter
 publishes that same event. Earlier comments describing these rows as `Not started` record the old state,
 not an instruction to retain it. Exhaustive generation evidence for these stories follows the
-72-case matrix in `project-management/src/17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` -> _Every valid offered configuration — approved 09/10/2026_; mobile-only evidence cannot close their generation criteria.
+72-case matrix in `project-management/src/17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` -> _Every valid offered configuration — approved 09/10/2026_; mobile-only evidence cannot close their generation criteria.
 
 Per-story implementation depth lives in `../17-STORY-PLANS/`, **not** here. **Both plans exist.**
 `17-story-plans` wrote US012's on 03/10/2026, after this plan, because its Step 1 gathers the sprint
@@ -271,7 +271,7 @@ repointed at its file by that workflow's Step 10. Neither prefix was assigned by
 
 | Story | Story plan (`../17-STORY-PLANS/`)                                          |
 | ----- | -------------------------------------------------------------------------- |
-| US012 | `../17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md`              |
+| US012 | `../17-STORY-PLANS/archive/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md`      |
 | US011 | `../17-STORY-PLANS/archive/12-STORY-PLAN-US011-REGISTER-INDEX-BACKFILL.md` |
 
 <!-- STATUS COLUMN DROPPED 23/11/2026 under Sam's ruling on US012's manual-test row REMEDY-02: a plan
@@ -318,7 +318,7 @@ US010's is recorded in its own story by its own story-plan change. All three num
      shape ../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md uses. Until a plan exists its cell reads "_no plan
      to mirror_", the no-file convention ../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md set for US007 on
      07/09/2026 and ../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md followed for US006 on 08/09/2026. When `17-story-plans` writes a plan, its Step 10 repoints the row at the file and
-     the cell takes "Not started": a value in no status set, held pending ../02-STORIES/US007.md
+     the cell takes "Not started": a value in no status set, held pending ../02-STORIES/archive/US007.md
      Scenario 8, on the reasoning 05-SPRINT-PLAN-05.md's own Status comment records. The plan's
      own `| Status |` header row is NOT mirrored here.
 
@@ -332,13 +332,13 @@ US010's is recorded in its own story by its own story-plan change. All three num
      ninth, 06-SPRINT-PLAN-06.md's US009 reserved-carry row, which that plan records as the ninth
      and the second to point at US009's plan. Each row here joins the population when its plan is
      written before US007 ships; the pass that writes it re-counts immediately before its edit rather than inheriting this
-     figure, as Scenario 8 already says. ../02-STORIES/US007.md is NOT edited by this pass. -->
+     figure, as Scenario 8 already says. ../02-STORIES/archive/US007.md is NOT edited by this pass. -->
 
 <!-- 03/10/2026, later the same day, `17-story-plans` Step 10 for US012 — THE US012 ROW JOINS THE
      POPULATION, the condition the comment above named having been met: its plan was written before
      US007 shipped. The plan carries `Open` in its own `| Status |` header row, and that value is
      NOT mirrored here; the cell takes "Not started" as the comment above defines the column, a
-     value in no status set, held pending ../02-STORIES/US007.md Scenario 8.
+     value in no status set, held pending ../02-STORIES/archive/US007.md Scenario 8.
 
      RE-COUNTED 03/10/2026 across the seven live sprint plans, 01- to 07-: NINE "Not started"
      cells as committed at 282ec0b (C4) — exactly the nine the comment above names — and TEN in the
@@ -347,7 +347,7 @@ US010's is recorded in its own story by its own story-plan change. All three num
      commits immediately before this one (settled 03/10/2026, 16-sprint-plans grilling round 9 Q22).
      This cell is the ELEVENTH. Flagged so neither addition is silent. The US011 row is still a
      no-file row and adds nothing until its plan is written; that pass re-counts before its own edit
-     rather than inheriting this figure. ../02-STORIES/US007.md is NOT edited by this pass. -->
+     rather than inheriting this figure. ../02-STORIES/archive/US007.md is NOT edited by this pass. -->
 
 <!-- 03/10/2026, later the same day, `17-story-plans` Step 10 for US011 — THE RESERVATION TAKEN UP,
      AND THE US011 ROW JOINS THE POPULATION. The section's opening read "**US012's plan exists;
@@ -364,7 +364,7 @@ US010's is recorded in its own story by its own story-plan change. All three num
      US011 twelfth in build order.
 
      THE STATUS CELL reads "Not started" as the comment above defines the column, a value in no
-     status set, held pending ../02-STORIES/US007.md Scenario 8. The plan's own `| Status |` header
+     status set, held pending ../02-STORIES/archive/US007.md Scenario 8. The plan's own `| Status |` header
      reads `Blocked`, because the four files it fills exist only once US010 is built, and that value
      is NOT mirrored here — the house shape ../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md set on 08/09/2026
      for US005, whose plan also reads `Blocked` beside a "Not started" cell.
@@ -376,7 +376,7 @@ US010's is recorded in its own story by its own story-plan change. All three num
      ../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md, US010 and the US009 reserved-carry row in
      ../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md, and US012 here — exactly the eleven the comment above
      reaches. This cell is the TWELFTH. Flagged so the addition is not silent.
-     ../02-STORIES/US007.md is NOT edited by this pass, and its owner re-counts before the edit. -->
+     ../02-STORIES/archive/US007.md is NOT edited by this pass, and its owner re-counts before the edit. -->
 
 **Each story plan is followed by its manual testing guide, in the same `17-story-plans` run and the
 same commit** (settled 03/10/2026, 16-sprint-plans grilling round 9 Q22). Step 7.2 authors the
@@ -632,7 +632,7 @@ Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `py
 ## Sprint Definition of Done
 
 - [ ] **The `Must` story is Completed — US012.** Its plan's own DoD complete and verified by a
-      reviewer — `../17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md`
+      reviewer — `../17-STORY-PLANS/archive/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md`
 - [ ] **US011 is disposed of in writing, on exactly one branch.** **Delivered:** it is Completed,
       and every row below headed _deliver branch_ binds as written. **Dropped:** the drop and its
       reason are recorded in the record, in US011's story and in the backlog register in every
@@ -722,7 +722,7 @@ row, which read "_not yet set — the `Branch` row of US012's story plan, once w
 was filled on 03/10/2026 from its plan's `Branch` row, and US011's, which read the same of its own
 plan, was filled from its plan's `Branch` row later that day. US012's red run
 is a deliberately red commit pushed to its `us012/` branch, so that CI's `[3/4]` job runs it
-(`../02-STORIES/US012.md` -> _QA Tasks — Automated_).
+(`../02-STORIES/archive/US012.md` -> _QA Tasks — Automated_).
 
 **Both branches are cut from `main`, and not yet**, on the reasoning
 `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` recorded on 02/09/2026. Every planning artefact these

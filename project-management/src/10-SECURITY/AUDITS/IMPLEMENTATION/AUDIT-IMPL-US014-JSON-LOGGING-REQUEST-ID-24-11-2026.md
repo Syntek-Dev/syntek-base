@@ -100,6 +100,6 @@ Section 6: fourteen Closed, none Deferred.
 - `../../THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US014-JSON-LOGGING-REQUEST-ID.md` — the surface and constraints walked
 - `../../ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US014-JSON-LOGGING-REQUEST-ID-24-11-2026.md` — the fourteen constraints evidenced
 - `../../THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US014-JSON-LOGGING-REQUEST-ID-24-11-2026.md` — the re-assessed STRIDE model
-- `../../../02-STORIES/US014.md` — the story audited
+- `../../../02-STORIES/archive/US014.md` — the story audited
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP / NIST CSF reference
 - `code/docs/SECURITY.md` — the code-side controls these findings must stay consistent with

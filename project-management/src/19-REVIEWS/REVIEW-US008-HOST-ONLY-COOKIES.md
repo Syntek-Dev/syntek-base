@@ -11,9 +11,9 @@
 | **Date**     | 16/11/2026                                                                                                                                                           |
 | **Verdict**  | Approve-with-nits                                                                                                                                                    |
 
-**Codes from:** `../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the implementation
+**Codes from:** `../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the implementation
 master this review closes the loop on.
-**Story:** `../02-STORIES/US008.md` — the acceptance criteria the code must satisfy.
+**Story:** `../02-STORIES/archive/US008.md` — the acceptance criteria the code must satisfy.
 
 ---
 
@@ -126,8 +126,8 @@ Accepted` is Sam's, after CI and his approval.
 
 ## Cross-references
 
-- `../02-STORIES/US008.md` — the story under review
-- `../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the plan this code was written from
+- `../02-STORIES/archive/US008.md` — the story under review
+- `../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the plan this code was written from
 - `../18-TESTS/AUTOMATED/US008-TEST-STATUS.md` · `../18-TESTS/MANUAL/US008-MANUAL-TESTING.md` — the
   test records this review reads against
 - `../11-QA/IMPLEMENTATION/QA-IMPL-US008-HOST-ONLY-COOKIES-16-11-2026.md` — the paired QA review

@@ -84,7 +84,7 @@
 ## 1. Acceptance criteria gaps
 
 **Nine gaps found — five material, four minor, none blocking. All nine are
-`[RESOLVED] 21/09/2026`:** each was fed back into `project-management/src/02-STORIES/US012.md` as
+`[RESOLVED] 21/09/2026`:** each was fed back into `project-management/src/02-STORIES/archive/US012.md` as
 a Gherkin line, a QA criterion or a task, in the same pass, before `16-sprint-plans` could read the
 story. The story's premise survives intact: on the fixture, deleting the seed from a generated tree
 produced **zero findings and exit 0** from both the full run and `--self-test` (Section 7). What
@@ -226,7 +226,7 @@ transitions only where that integration is enabled. These are future workflow re
 not a build-start transition performed by this documentation correction.
 
 **Approved remediation 09/10/2026 (grill-with-docs, Q4).** Every valid offered configuration
-means the 72 named cases in `project-management/src/17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` -> _Every valid offered configuration — approved 09/10/2026_. All applicable generated-tree gates run for each case,
+means the 72 named cases in `project-management/src/17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` -> _Every valid offered configuration — approved 09/10/2026_. All applicable generated-tree gates run for each case,
 with its answers, source SHA, run ID and gate outcomes recorded separately. A mobile-only run or
 reduced `shipped-ai` fixture cannot establish this criterion. US010 owns the workflow expansion;
 US011 and US012 consume its exhaustive runs and add no CI implementation. If US012 lands before
@@ -368,7 +368,7 @@ and require it tracked at the landing HEAD when the enabled hook owes it.
 ## 7. Gate readings, measured 21/09/2026 — indicative, not baselines
 
 Taken on `pm/story-creation` at `71a32d7`, with three modified PM files and
-`project-management/src/02-STORIES/US012.md` untracked. The fixture rows are a minimal tree, not a
+`project-management/src/02-STORIES/archive/US012.md` untracked. The fixture rows are a minimal tree, not a
 generation.
 
 <!-- AMENDED 30/09/2026 at the sign-off (call made 30/09/2026 while applying 16-sprint-plans grilling
@@ -417,11 +417,11 @@ five probes still sit at `:269`, `:274`, `:279`, `:284` and `:293`.
 
 ## Cross-references
 
-- `project-management/src/02-STORIES/US012.md` — the story this plan tests; all nine gaps above are `[RESOLVED] 21/09/2026` in it
+- `project-management/src/02-STORIES/archive/US012.md` — the story this plan tests; all nine gaps above are `[RESOLVED] 21/09/2026` in it
 - `project-management/src/11-QA/IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies this plan against the shipped change
 - `project-management/src/03-SPRINTS/SPRINT-07.md` — the record this story is admitted to as its `Must`
 - `project-management/src/01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md` — slice `S-02`, node `N-005`
-- `project-management/src/02-STORIES/US010.md` — grows `SEEDED` to eight; the last-entry probe is written for that
+- `project-management/src/02-STORIES/archive/US010.md` — grows `SEEDED` to eight; the last-entry probe is written for that
 - `project-management/src/11-QA/PLANNING/QA-PLAN-US004-CITATION-GATE-GIT-INDEX.md` — the measure-by-executing precedent
 - `.github/scripts/shipped-artefacts.sh` · `.github/workflows/audit-template.yml` — the script and the job that runs it
 - `code/docs/GATE-REPORTING.md` — the rule behind the `N/A` sections, the ShellCheck reading and ES-05

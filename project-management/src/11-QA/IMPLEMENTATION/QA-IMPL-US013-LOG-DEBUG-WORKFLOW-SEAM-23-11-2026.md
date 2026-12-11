@@ -23,7 +23,7 @@ one reference-stack marker each, and the fix and regression test cut from 09 and
 `MAP-RULE-OWNERSHIP.md`. Build commits `9afc4e44` (P1 to P5), `552c3fc4` (review F-1, F-4),
 `58f3c78e` (QA 1, QA 2).
 
-**Added at build — graphify beside code-review-graph** (`../../02-STORIES/US013.md` WIDENED
+**Added at build — graphify beside code-review-graph** (`../../02-STORIES/archive/US013.md` WIDENED
 comment; F-023): spec `f1a79ec5`, QA addendum `4837e2af`, P7 inventory `83aafd23`, red probe suite
 `e6f18b76` (P8), build `b04b278b` (P9 to P13: `.claude/hooks/graph-update.sh`, lefthook's
 `graphify` step, the two MCP declarations, the doctrine and the 122-file sweep), review fixes
@@ -231,8 +231,8 @@ are all N/A for this story, so no other IMPLEMENTATION record is written for it.
 ## Cross-references
 
 - `../PLANNING/QA-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` — the pre-development plan verified here, with its graphify addendum
-- `../../02-STORIES/US013.md` — the story under review
-- `../../17-STORY-PLANS/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` — the plan, its CORRECTED 23/11/2026 blocks first
+- `../../02-STORIES/archive/US013.md` — the story under review
+- `../../17-STORY-PLANS/archive/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` — the plan, its CORRECTED 23/11/2026 blocks first
 - `../../18-TESTS/MANUAL/US013-MANUAL-TESTING.md` · `../../18-TESTS/AUTOMATED/US013-TEST-STATUS.md` — the walked guide and the automated record
 - `../../20-FINDINGS/archive/FINDING-US013-LOG-DEBUG-WORKFLOW-SEAM-23-11-2026.md` — the findings whose IDs Section 5 cites
 - `../../21-BUGS/archive/BUG-US013-GRAPHIFY-HOOK-HUNG-RUN-SILENT-23-11-2026.md` — the hung-run bug (F-017)

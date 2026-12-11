@@ -186,7 +186,7 @@ one **Supersedes** filename and one driving story to each ADR (D).
 - **Follow-on:** US003's implementation reads this record, not the superseded one. Its baseline
   goes in `project-management/src/18-TESTS/MANUAL/US003-MANUAL-TESTING.md`, whose
   `## Recorded during the build` section already carries the slot (`:61`, `:74`, `:79`), and the
-  story's own scenario already names that path (`project-management/src/02-STORIES/US003.md:310-311`).
+  story's own scenario already names that path (`project-management/src/02-STORIES/archive/US003.md:310-311`).
 
 **Carried unchanged from the superseded record**, so that they stay in force:
 

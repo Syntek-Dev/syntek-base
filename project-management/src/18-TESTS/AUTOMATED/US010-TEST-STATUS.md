@@ -4,8 +4,8 @@ _The automated-test record for US010: what each automated check proves and wheth
 
 **Last Updated**: 21/11/2026 · **Story**: US010 · **Status**: Green
 
-- **Story:** `../../02-STORIES/US010.md` — the seven register indexes are born seeded, and the map index leaves the file that ships
-- **Story plan:** `../../17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the code master this record closes the loop on
+- **Story:** `../../02-STORIES/archive/US010.md` — the seven register indexes are born seeded, and the map index leaves the file that ships
+- **Story plan:** `../../17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the code master this record closes the loop on
 - **Branch:** `us010/seeded-register-indexes` (merged into `testing` by PR 38 at `7e88b9b3`; this record's runs are on `testing` at `7d54df26`)
 
 > **Half this file is generated.** Everything between the `BEGIN GENERATED` and `END GENERATED`
@@ -201,8 +201,8 @@ resolve red on 18 pre-existing findings, not this story's; actionlint unmeasured
 
 ## Cross-references
 
-- `../../02-STORIES/US010.md` — the story under test
-- `../../17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the implementation plan this record closes
+- `../../02-STORIES/archive/US010.md` — the story under test
+- `../../17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the implementation plan this record closes
 - `../MANUAL/US010-MANUAL-TESTING.md` — the paired manual testing guide, with every fix round's red-then-green table; a manual `Fail` beside a green suite is a missing test
 - `../../11-QA/PLANNING/QA-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — owns the scenario IDs the guide cites
 - `../../15-DECISIONS/ADR-US010-REGISTER-INDEXES-ARE-GENERATED-BOARDS-19-11-2026.md` — the re-cut decision the boards implement

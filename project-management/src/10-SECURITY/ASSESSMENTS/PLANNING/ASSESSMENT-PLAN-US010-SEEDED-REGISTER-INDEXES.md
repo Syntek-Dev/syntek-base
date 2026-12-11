@@ -82,7 +82,7 @@
 >   2's Decisions row and the Cross-references entry.
 > - **The Security flag's widened value is written back.** Section 2 said the replacement text
 >   is returned to the story as data because a concurrent session holds uncommitted edits to it;
->   the hold lifted, and gate 10's edits landed in `project-management/src/02-STORIES/US010.md`
+>   the hold lifted, and gate 10's edits landed in `project-management/src/02-STORIES/archive/US010.md`
 >   on 27/09/2026 (its Security row, at `:225` in the story as corrected at this gate), committed
 >   at 0c5e635.
 > - **7.12's 21/09/2026 citation of US011** named the bare file, which the citation audit cannot
@@ -109,7 +109,7 @@
 > Copier reading is a measurement 7.7's self-test owes, not a decision this sign-off settles.
 
 > **Corrected in place, 19/11/2026, at US010's re-cut, and kept signed off — a developer decision
-> of 19/11/2026** (re-cut grilling rounds 1 to 4 with <%DEVELOPER_NAME%>; `../../../02-STORIES/US010.md`
+> of 19/11/2026** (re-cut grilling rounds 1 to 4 with <%DEVELOPER_NAME%>; `../../../02-STORIES/archive/US010.md`
 > -> _Re-cut — 19/11/2026_ and its Security Acceptance Criteria re-cut note;
 > `../../../15-DECISIONS/ADR-US010-REGISTER-INDEXES-ARE-GENERATED-BOARDS-19-11-2026.md`). Section 6's
 > counts do not move. Section 7's constraints are re-mapped, the text below kept as the record:
@@ -204,7 +204,7 @@ template guides instead. Step 1's grilling pass and Step 4's independent pass **
 **Why this story has a Security flag at all, restated because it is unusual.** The slice manifest
 for `S-01` names QA only, with Security recorded as added at `02-story-creation`
 (`project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:350`). The story fills the flag on
-the US006 rule it quotes (`project-management/src/02-STORIES/US010.md:102-112`, as read
+the US006 rule it quotes (`project-management/src/02-STORIES/archive/US010.md:102-112`, as read
 21/09/2026): _"a manifest written for one kind of slice must not skip the only gate able to check
 what the story actually ships. QA proves the states it was told to prove; Security asks whether
 the state list is right."_
@@ -213,7 +213,7 @@ negation leak (TM-02), the unfailable probe (TM-04) and both corrected rationale
 are outside that list, and none would have surfaced from `11-qa-checks` alone. The flag's value
 **widens** at this gate — the replacement text was returned to the story as data while a
 concurrent session held uncommitted edits to it, and was written back on 27/09/2026 once that
-hold lifted (`project-management/src/02-STORIES/US010.md:176-180`; the widened value is the
+hold lifted (`project-management/src/02-STORIES/archive/US010.md:176-180`; the widened value is the
 Security row at `:225`).
 
 <!-- AMENDED 28/09/2026 at the 16-sprint-plans sign-off. The last sentence above read "The flag's
@@ -315,7 +315,7 @@ admitted by this exception. The adapter publishes the same local transition when
 export regeneration does not grant authority to change story status.
 
 **Approved remediation 09/10/2026 (grill-with-docs, Q4).** Every valid offered configuration
-means the 72 named cases in `project-management/src/17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` -> _Every valid offered configuration — approved 09/10/2026_. All applicable generated-tree gates run for each case,
+means the 72 named cases in `project-management/src/17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` -> _Every valid offered configuration — approved 09/10/2026_. All applicable generated-tree gates run for each case,
 with its answers, source SHA, run ID and gate outcomes recorded separately. A mobile-only run or
 reduced `shipped-ai` fixture cannot establish this criterion. US010 owns the workflow expansion;
 US011 and US012 consume its exhaustive runs and add no CI implementation. If US012 lands before
@@ -355,7 +355,7 @@ its one permitted row settled, `ST05` 7.5 with its allowlist widened. `ST06`–`
       one finding. More than one new family plus its probes sends US010 to 13 SP and back to
       `01-feature-map` (settled 21/09/2026, grilling round 2 Q12); the seed-row clause is a clause
       in this family, not a second family, so that trigger is not reached. ST03 as it now stands is
-      at `project-management/src/02-STORIES/US010.md:787-803` (A08, TM-03, TM-04, TM-08) —
+      at `project-management/src/02-STORIES/archive/US010.md:787-803` (A08, TM-03, TM-04, TM-08) —
       _`ST03`_
 - [ ] **7.4** No seed names a syntek-base map, story, sprint, decision, plan, finding or bug, and
       none carries the `Backfill owed` line. The one permitted literal is the map-index seed's row
@@ -364,7 +364,7 @@ its one permitted row settled, `ST05` 7.5 with its allowlist widened. `ST06`–`
       (settled 21/09/2026, grilling round 1 Q4). **Host**: 7.3's family checks row shape, and the
       one row's `Status` below, so a literal in seed **prose** — a worked example in a reading
       rule, the debt line — is caught by the QA generated-tree grep for `US###`, `SPRINT-##`,
-      `ADR-US###` and `MAP-<FEATURE>` (`project-management/src/02-STORIES/US010.md:427-428`, as
+      `ADR-US###` and `MAP-<FEATURE>` (`project-management/src/02-STORIES/archive/US010.md:427-428`, as
       read 21/09/2026), and anything those four patterns miss is checked at review. **The row's
       `Status`, settled 27/09/2026** (grilling round 7 Q34, option 1): it string-equals, under the
       read rule, the scale-planning seed's own `**Status**` header
@@ -374,7 +374,7 @@ its one permitted row settled, `ST05` 7.5 with its allowlist widened. `ST06`–`
       family, so round 2 Q12's trigger is not reached. This resolves the QA plan's AC-GAP-2, which
       proposed that host for this criterion, and HP-03's Status agreement is automated by it
       rather than read by hand in a generated tree. It lands at
-      `project-management/src/02-STORIES/US010.md:795-803` (ST03), `:666-667` (the seed-family
+      `project-management/src/02-STORIES/archive/US010.md:795-803` (ST03), `:666-667` (the seed-family
       scenario), `:638` (the generated-project scenario) and `:1193-1204` (the Security Task).
       AMENDED 27/09/2026 at the final pass: this criterion had read that 7.3's family "checks row
       shape only" (A08, TM-08) — _`ST04`_
@@ -430,7 +430,7 @@ its one permitted row settled, `ST05` 7.5 with its allowlist widened. `ST06`–`
       (A08, TM-05, TM-06) — _`ST08`, new_
 
 <!-- AMENDED 28/09/2026 at the 16-sprint-plans sign-off, and re-measured 30/09/2026. Until then
-     7.3 cited ST03 at `project-management/src/02-STORIES/US010.md` :757-773, and 7.4 cited
+     7.3 cited ST03 at `project-management/src/02-STORIES/archive/US010.md` :757-773, and 7.4 cited
      :765-773 (ST03), :636-637 (the seed-family scenario), :608 (the generated-project scenario)
      and :1118-1129 (the Security Task). Each located its text at 1edb2c4. The same gate's
      correction of US010 moves them to :787-803, :795-803, :666-667, :638 and :1193-1204; the text
@@ -460,13 +460,13 @@ Four further constraints are carried by other instruments and are **not** `ST` c
       grilling round 3 Q18). The overlap Q18 left is resolved — `Blockers clear` wins, so a charted
       map with nothing resolved and `Blocking open` 0 reads `Blockers clear — stories may start`
       (settled 27/09/2026, grilling round 6 Q31). The derivation criterion, Q31 included, is at
-      `project-management/src/02-STORIES/US010.md:614` (re-measured 30/09/2026 against the story
+      `project-management/src/02-STORIES/archive/US010.md:614` (re-measured 30/09/2026 against the story
       as corrected at this gate). AMENDED 27/09/2026 at the final pass: the one writer US010
       instructs to move a map out of `Not started`, wayfinder's chart step (settled 27/09/2026,
       grilling round 3 Q24), fills `Charted` and writes the value the counts give — `Charting`
       while `Blocking open` is above 0, otherwise `Blockers clear — stories may start` — and never
       asserts `Charting` (the Q24 x Q31 reconciliation, call recorded 27/09/2026;
-      `project-management/src/02-STORIES/US010.md:721-725` and `:1048-1057`) (A08, TM-12)
+      `project-management/src/02-STORIES/archive/US010.md:721-725` and `:1048-1057`) (A08, TM-12)
 - [ ] **7.11** The window in which the four backfilled indexes read complete with no gate runs
       from US011 shipping until S-03 is cut, and S-03 is unscheduled (CUT-PLAN.md P8, map-order
       row 10). TM-10 stays `LOW`, and the window is tracked in `GAPS.md`, routed through gate 22
@@ -546,12 +546,12 @@ not a decision:
    the other six for the story's write-back to confirm. The call settles it: Q14 covers the 24
    index sites and all seven count sites, the `--trust` disclosure among the seven, not the 24.
    US010 carries the seven in its own scenario and task
-   (`project-management/src/02-STORIES/US010.md:706-712` and `:1085-1095`, re-measured 30/09/2026
+   (`project-management/src/02-STORIES/archive/US010.md:706-712` and `:1085-1095`, re-measured 30/09/2026
    against the story as corrected at this gate).
 2. **TM-14 — projects generated before US010.** `[RESOLVED] 27/09/2026` The cheap answer is a
    sentence in the updating guide, which depended on item 1. The complete answer is a
    seed-if-absent update migration, which is a second `copier.yml` decision and meets the story's
-   own 13 SP trigger (`project-management/src/02-STORIES/US010.md:207-209`, as read 21/09/2026).
+   own 13 SP trigger (`project-management/src/02-STORIES/archive/US010.md:207-209`, as read 21/09/2026).
    **Settled 27/09/2026, grilling round 3 Q15:** the cheap answer — US010 documents TM-14 in
    `how-to/src/TEMPLATE-GUIDE/14-UPDATING.md`, inside the allowlist item 1 widened. The migration
    is routed to `GAPS.md` through gate 22
@@ -584,7 +584,7 @@ question it never asked is worse than one that says it did not ask. The answers 
 <%DEVELOPER_NAME%>'s, from grilling round 3, not this gate's.
 
 <!-- AMENDED 28/09/2026 at the 16-sprint-plans sign-off, and re-measured 30/09/2026. Item 1 cited
-     US010's own scenario and task at `project-management/src/02-STORIES/US010.md` :676-682 and
+     US010's own scenario and task at `project-management/src/02-STORIES/archive/US010.md` :676-682 and
      :1055-1065, "re-measured 27/09/2026 against the final pre-commit text", until then. Both
      located their text at 1edb2c4. The same gate's correction of US010 moves them to :706-712 and
      :1085-1095; the text is unchanged. -->
@@ -596,7 +596,7 @@ question it never asked is worse than one that says it did not ask. The answers 
 - `project-management/src/10-SECURITY/ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US000-TEMPLATE.md` — the post-implementation record that verifies this baseline
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the STRIDE model this assessment synthesises, and its Sections 3b, 4a and 4d
 - `project-management/src/10-SECURITY/AUDITS/PLANNING/` · `project-management/src/10-SECURITY/VULNERABILITIES/PLANNING/` — the sibling code audit and the escalated findings; this story writes to neither, and Section 6 states why
-- `project-management/src/02-STORIES/US010.md` — the story being assessed, whose `ST01`–`ST05` Section 7 carries
+- `project-management/src/02-STORIES/archive/US010.md` — the story being assessed, whose `ST01`–`ST05` Section 7 carries
 - `project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` — `S-01`'s manifest, and `S-03`, which this story precedes
 - `project-management/src/15-DECISIONS/archive/ADR-US010-MAP-STATUS-IS-AN-ENUM-PREFIX-21-09-2026.md` · `project-management/src/15-DECISIONS/archive/ADR-US010-INDEX-STATUS-READ-RULE-21-09-2026.md` — the two records behind 7.10 and 7.9, both `Accepted` (each record's :3), accepted in the 27/09/2026 write-back pass after an independent review and before the US010 commit (grilling round 4 Q27), and committed Accepted at 0c5e635
 - `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US009-HOOK-ARMING.md` — the shape precedent for carrying a story's `ST` numbers into Section 7

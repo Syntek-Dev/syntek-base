@@ -4,11 +4,11 @@ _The manual testing guide for US008 — the checks and the one browser journey a
 
 **Last Updated**: 16/11/2026 · **Story**: US008 · **Status**: Walked 16/11/2026 at `43acdf5` — 50 Pass, 1 Fail, 3 Unmeasured
 
-- **Story:** `../../02-STORIES/US008.md` — cookies go host-only under `__Host-` names, the CSRF cookie goes httpOnly, and one guide owns the rule
-- **Story plan:** `../../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the code master this guide was authored beside
+- **Story:** `../../02-STORIES/archive/US008.md` — cookies go host-only under `__Host-` names, the CSRF cookie goes httpOnly, and one guide owns the rule
+- **Story plan:** `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the code master this guide was authored beside
 - **Branch:** `us008/host-only-cookies`
 - **Surface:** CLI — the gates, the advisory dry run and the preview proof are commands run in a terminal, their outcome what they print. One journey, _Dev-stack cookie walk_, is Browser and uses that vocabulary
-- **Authored from:** `../../02-STORIES/US008.md` (Acceptance Criteria and its seven scenarios, Backend and Security Acceptance Criteria, QA Acceptance Criteria — Manual, QA Tasks — Manual, Verification Checks, Definition of Done); `../../11-QA/PLANNING/QA-PLAN-US008-HOST-ONLY-COOKIES.md` (Sections 1 to 8); `../../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` (Approach P0 to P5, the three gate clauses, the owner and its deferrals, the edge precondition, the preview repair, the two migration entries and the key, Quality Gates, Testing); `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US008-HOST-ONLY-COOKIES.md` (Section 7); `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US008-HOST-ONLY-COOKIES.md` (TM-04); `../../15-DECISIONS/ADR-US008-FORWARDED-PROTO-IS-A-PRECONDITION-17-09-2026.md` (Options, Decision, Consequences); `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` (Decision); `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` (the lane, Phase 4, Sprint Verification Checklist); `../../03-SPRINTS/SPRINT-05.md` (QA Acceptance Criteria — Manual, QA Tasks — Manual). No `04`–`09`, `12`–`14` artefact exists for this story: those flags read `N/A`. Never code.
+- **Authored from:** `../../02-STORIES/archive/US008.md` (Acceptance Criteria and its seven scenarios, Backend and Security Acceptance Criteria, QA Acceptance Criteria — Manual, QA Tasks — Manual, Verification Checks, Definition of Done); `../../11-QA/PLANNING/QA-PLAN-US008-HOST-ONLY-COOKIES.md` (Sections 1 to 8); `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` (Approach P0 to P5, the three gate clauses, the owner and its deferrals, the edge precondition, the preview repair, the two migration entries and the key, Quality Gates, Testing); `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US008-HOST-ONLY-COOKIES.md` (Section 7); `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US008-HOST-ONLY-COOKIES.md` (TM-04); `../../15-DECISIONS/ADR-US008-FORWARDED-PROTO-IS-A-PRECONDITION-17-09-2026.md` (Options, Decision, Consequences); `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` (Decision); `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` (the lane, Phase 4, Sprint Verification Checklist); `../../03-SPRINTS/SPRINT-05.md` (QA Acceptance Criteria — Manual, QA Tasks — Manual). No `04`–`09`, `12`–`14` artefact exists for this story: those flags read `N/A`. Never code.
 
 > **Authored before code, walked after it.** Which workflow writes which part of this file, and
 > when, is `../CLAUDE.md` → _The record lifecycle_. Every rule for filling it — authoring, open
@@ -103,10 +103,10 @@ all `dangling path` in PM artefacts of other stories. Set by identity `(file | k
 line dropped, multiplicity kept:
 
 ```text
-project-management/src/02-STORIES/US014.md | dangling path | code/src/django/apps/core/observability.py
-project-management/src/02-STORIES/US014.md | dangling path | code/src/django/apps/core/observability.py
-project-management/src/02-STORIES/US014.md | dangling path | code/src/django/apps/core/tests/unit/test_observability.py
-project-management/src/02-STORIES/US014.md | dangling path | code/src/django/apps/core/tests/unit/test_observability.py
+project-management/src/02-STORIES/archive/US014.md | dangling path | code/src/django/apps/core/observability.py
+project-management/src/02-STORIES/archive/US014.md | dangling path | code/src/django/apps/core/observability.py
+project-management/src/02-STORIES/archive/US014.md | dangling path | code/src/django/apps/core/tests/unit/test_observability.py
+project-management/src/02-STORIES/archive/US014.md | dangling path | code/src/django/apps/core/tests/unit/test_observability.py
 project-management/src/03-SPRINTS/SPRINT-03.md | dangling path | how-to/src/OUTBOUND-TIMEOUTS.md
 project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US014-JSON-LOGGING-REQUEST-ID.md | dangling path | code/src/django/apps/core/observability.py
 project-management/src/11-QA/PLANNING/QA-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md | dangling path | how-to/src/OUTBOUND-TIMEOUTS.md
@@ -118,9 +118,9 @@ project-management/src/11-QA/PLANNING/QA-PLAN-US014-STRUCTURED-JSON-LOGGING.md |
 project-management/src/15-DECISIONS/ADR-US005-ONE-LAYER-DECIDES-TO-RETRY-04-09-2026.md | dangling path | how-to/src/OUTBOUND-TIMEOUTS.md
 project-management/src/16-SPRINT-PLANS/03-SPRINT-PLAN-03.md | dangling path | how-to/src/OUTBOUND-TIMEOUTS.md
 project-management/src/16-SPRINT-PLANS/03-SPRINT-PLAN-03.md | dangling path | how-to/src/OUTBOUND-TIMEOUTS.md
-project-management/src/17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md | dangling path | how-to/src/OUTBOUND-TIMEOUTS.md
-project-management/src/17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md | dangling path | how-to/src/OUTBOUND-TIMEOUTS.md
-project-management/src/17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md | dangling path | how-to/src/OUTBOUND-TIMEOUTS.md
+project-management/src/17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md | dangling path | how-to/src/OUTBOUND-TIMEOUTS.md
+project-management/src/17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md | dangling path | how-to/src/OUTBOUND-TIMEOUTS.md
+project-management/src/17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md | dangling path | how-to/src/OUTBOUND-TIMEOUTS.md
 ```
 
 **The plan's inherited 253/259 are not comparable** — the detector has changed since
@@ -406,8 +406,8 @@ Filled at the walk.
 
 ## Cross-references
 
-- `../../02-STORIES/US008.md` — the story under test; its _QA Acceptance Criteria — Manual_ is the bar this guide is judged against
-- `../../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the implementation plan this guide was authored beside
+- `../../02-STORIES/archive/US008.md` — the story under test; its _QA Acceptance Criteria — Manual_ is the bar this guide is judged against
+- `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — the implementation plan this guide was authored beside
 - `../AUTOMATED/US008-TEST-STATUS.md` — the paired automated-test record; it does not exist until `22-implementation-documentation` writes it
 - `../../11-QA/PLANNING/QA-PLAN-US008-HOST-ONLY-COOKIES.md` — where the `QA` column's scenario IDs are defined
 - `../../11-QA/IMPLEMENTATION/` — whether the specified scenarios were met, recorded at the closeout

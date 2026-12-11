@@ -18,7 +18,7 @@
      a per-sprint counter, so US004 is fifth, SPRINT-03's sole member. It is RENUMBERED whenever
      build order changes, which is the OPPOSITE of the sibling rule for the sprint plans: a sprint
      plan carries two numbers and a mismatch between them is information, while a story plan
-     carries one, so its prefix must track build order or it says nothing. `./CLAUDE.md` owns the
+     carries one, so its prefix must track build order or it says nothing. `../CLAUDE.md` owns the
      rule. Every story-plan citation in this file was repointed the same day. The `| Date |` row
      above is this plan's authoring date and is not bumped for a rename; the `| Sprint |` row is
      untouched — the prefix records build order, the row records the sprint, and the two are
@@ -37,7 +37,7 @@
 > and its content are unchanged — only the sprint moved. **Two ordering facts turn round with it.**
 > The US004-before-US003 order settled 02/09/2026 is REVERSED: US003 is worked in SPRINT-02, ahead
 > of this story, so its three `code/docs/ABSENCE.md` forward references clear before this story is
-> worked — the order `../02-STORIES/US004.md` → _Dependencies_ provided for at cutting, "whichever
+> worked — the order `../../02-STORIES/archive/US004.md` → _Dependencies_ provided for at cutting, "whichever
 > lands second reads the other's disposition". And US002, which shrinks
 > `code/src/scripts/audits/CONTEXT.md` to 230 counted lines, now lands in SPRINT-02 rather than SPRINT-01 —
 > still before this sprint, so P5's never-add-a-line constraint stands only if US002 has not
@@ -45,7 +45,7 @@
 > (AC-GAP-3). The Dependencies rows for US002 and US003 are corrected in place below. The
 > `Sprint plan` row names `03-SPRINT-PLAN-03.md`, rewritten the same day to this story alone at
 > 8 / 11 with US003's reserved carry, as the sprint-plan half of the six-artefact discipline — it
-> indexes this plan and mirrors `../03-SPRINTS/SPRINT-03.md`. A full `16-sprint-plans` pass, with
+> indexes this plan and mirrors `../../03-SPRINTS/SPRINT-03.md`. A full `16-sprint-plans` pass, with
 > its own grilling, is the one thing still owed; where plan and record disagree before it runs,
 > the record wins. If US003 carries into SPRINT-03 at SPRINT-02's
 > close, it lands behind this story — the original order — and its 5 SP takes the sprint to
@@ -54,18 +54,18 @@
 
 <!-- The note's sprint-plan sentence read, from 07/09/2026 until 08/09/2026: "The `Sprint plan`
      row names `03-SPRINT-PLAN-03.md`, which on 07/09/2026 still describes US005 and US003 and is
-     owed a rewrite by `16-sprint-plans`; until it runs, `../03-SPRINTS/SPRINT-03.md` is the
+     owed a rewrite by `16-sprint-plans`; until it runs, `../../03-SPRINTS/SPRINT-03.md` is the
      authoritative statement of this sprint." Written while a sibling agent was rewriting that
      plan in the same pass; it described the file's 05/09/2026 state and was false by the time the
      change was committed. Corrected against the plan as it stands on disk. -->
 
-Implements `../15-DECISIONS/archive/ADR-US004-INSTANCE-ARTEFACT-CITER-TEST-02-09-2026.md` (Check 2 reads
+Implements `../../15-DECISIONS/archive/ADR-US004-INSTANCE-ARTEFACT-CITER-TEST-02-09-2026.md` (Check 2 reads
 the citing file's name, never `is_template_only()`) and
-`../15-DECISIONS/archive/ADR-US004-REGISTER-ROWS-MAY-BIND-A-CLASS-02-09-2026.md` (a registered path may
+`../../15-DECISIONS/archive/ADR-US004-REGISTER-ROWS-MAY-BIND-A-CLASS-02-09-2026.md` (a registered path may
 name a class, with `###` translated to three digits exactly). Both were superseded on 30/09/2026,
 for the 18-TESTS split, by
-`../15-DECISIONS/archive/ADR-US004-INSTANCE-ARTEFACT-CITER-TEST-AFTER-TESTS-SPLIT-30-09-2026.md` and
-`../15-DECISIONS/archive/ADR-US004-REGISTER-ROWS-MAY-BIND-A-CLASS-AFTER-TESTS-SPLIT-30-09-2026.md`,
+`../../15-DECISIONS/archive/ADR-US004-INSTANCE-ARTEFACT-CITER-TEST-AFTER-TESTS-SPLIT-30-09-2026.md` and
+`../../15-DECISIONS/archive/ADR-US004-REGISTER-ROWS-MAY-BIND-A-CLASS-AFTER-TESTS-SPLIT-30-09-2026.md`,
 which restate them unchanged but for the 18-TESTS paths; this plan implements the two decisions
 as those successors state them. <!-- UPDATED 30/09/2026: the successors are added beside the two
 superseded records (settled 30/09/2026, 16-sprint-plans grilling round 6 Q17; settled 30/09/2026,
@@ -73,12 +73,12 @@ superseded records (settled 30/09/2026, 16-sprint-plans grilling round 6 Q17; se
 repointed. -->
 
 **Remediation accepted 09/10/2026:** registration now follows
-`../15-DECISIONS/ADR-US004-PATTERNED-REGISTRATION-PRESERVES-SHIPPED-TEMPLATES-09-10-2026.md`,
+`../../15-DECISIONS/ADR-US004-PATTERNED-REGISTRATION-PRESERVES-SHIPPED-TEMPLATES-09-10-2026.md`,
 which supersedes the 30/09/2026 registration record without rewriting its decision. The citer
 record remains in force. Literal shipped-template presence is checked separately from citer
 exemption; exactly-three-digit class registration cannot admit `US000` or `*TEMPLATE*` targets.
 
-> **Source authority.** Where this plan and `../02-STORIES/US004.md` differ on a **measurement**,
+> **Source authority.** Where this plan and `../../02-STORIES/archive/US004.md` differ on a **measurement**,
 > **this plan wins** — its figures were produced by executing a patched copy of the script, and
 > the story's two reading-derived claims were both wrong. Where they differ on **what must be
 > true**, the story wins. On how a gate's result is reported, `code/docs/GATE-REPORTING.md` wins
@@ -95,7 +95,7 @@ which returns tracked only. An uncommitted PM artefact therefore never enters `T
 `file_ships` computes `true` for a file that will never ship, and Check 3 fires on every citation
 it makes to a committed, copier-excluded sibling.
 
-Measured on `../02-STORIES/US003.md`, byte-identical between runs:
+Measured on `../../02-STORIES/archive/US003.md`, byte-identical between runs:
 
 | State                     | `[template-only citation]` | `[dangling path]` |
 | ------------------------- | -------------------------- | ----------------- |
@@ -122,9 +122,9 @@ Three further defects compound it, all measured at `7a82095` plus the working tr
      comment heading, which survives an edit above it. -->
 
 The cost is live and recorded: every story since 01/09/2026 carries a written disposition for this
-script's output, and `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` —
+script's output, and `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` —
 superseded 30/09/2026 by
-`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
+`../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
 which restates it unchanged, retirement terms included — binds
 the whole backlog to reading a red gate as a diff against a baseline **until the gate is green**,
 not merely until US004's owned repairs land (clarified 09/10/2026). <!-- UPDATED 30/09/2026: successor added beside the superseded record,
@@ -142,27 +142,27 @@ tests.
 | The register itself            | `how-to/src/PROJECT-PATHS.md`                                | Two new rows; its rule against answering a question in passing                                                                                                                                                                                                                      |
 | Length limit and the ratchet   | `code/docs/DOCUMENTATION-LENGTH.md`                          | `audits/CONTEXT.md` is not grown, as `docs-length.sh` measures it                                                                                                                                                                                                                   |
 | The audit register's own rules | `code/src/scripts/audits/CLAUDE.md`                          | Row conventions for the file whose `doc-references.sh` entry is refreshed                                                                                                                                                                                                           |
-| Story                          | `../02-STORIES/US004.md`                                     | Eight scenarios, the acceptance this plan implements                                                                                                                                                                                                                                |
-| QA                             | `../11-QA/PLANNING/QA-PLAN-US004-CITATION-GATE-GIT-INDEX.md` | Nine resolved AC-gaps, the scenario tables, and the measurement method                                                                                                                                                                                                              |
-| Sprint plan                    | `../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`                    | Build order, phase disposition, gate-honesty constraint. Rewritten 07/09/2026 to this story alone plus US003's reserved carry, as the mirror of `../03-SPRINTS/SPRINT-03.md`; a full `16-sprint-plans` pass is still owed, and the record wins where the two disagree until it runs |
-| Feature map                    | `../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md`                   | Slice `S-06`, nodes `N-009` and `N-010`, and Batch D's measurements                                                                                                                                                                                                                 |
+| Story                          | `../../02-STORIES/archive/US004.md`                                     | Eight scenarios, the acceptance this plan implements                                                                                                                                                                                                                                |
+| QA                             | `../../11-QA/PLANNING/QA-PLAN-US004-CITATION-GATE-GIT-INDEX.md` | Nine resolved AC-gaps, the scenario tables, and the measurement method                                                                                                                                                                                                              |
+| Sprint plan                    | `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`                    | Build order, phase disposition, gate-honesty constraint. Rewritten 07/09/2026 to this story alone plus US003's reserved carry, as the mirror of `../../03-SPRINTS/SPRINT-03.md`; a full `16-sprint-plans` pass is still owed, and the record wins where the two disagree until it runs |
+| Feature map                    | `../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md`                   | Slice `S-06`, nodes `N-009` and `N-010`, and Batch D's measurements                                                                                                                                                                                                                 |
 
-<!-- The Sprint plan row named `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` from 02/09/2026 until
+<!-- The Sprint plan row named `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` from 02/09/2026 until
      07/09/2026, when this story moved to SPRINT-03. On 07/09/2026 this comment went on: "That plan
      still describes this story alone at 8 / 11 and is itself stale against
-     ../03-SPRINTS/SPRINT-02.md. The row names the plan of the sprint the `| Sprint |` row names,
+     ../../03-SPRINTS/SPRINT-02.md. The row names the plan of the sprint the `| Sprint |` row names,
      and says in its own cell that the file on disk lags." CORRECTED 08/09/2026: 02-SPRINT-PLAN-02.md
      was rewritten to {US002, US003} in the same pass, and 03-SPRINT-PLAN-03.md to this story plus
      the carry reservation; neither lags now, and the cell above says what is still owed instead.
      The 07/09/2026 cell read: "Build order, phase disposition, gate-honesty constraint — **owed a
      `16-sprint-plans` rewrite**; on 07/09/2026 it describes US005 and US003, and
-     `../03-SPRINTS/SPRINT-03.md` is authoritative until it runs". This comment sat BETWEEN the two
+     `../../03-SPRINTS/SPRINT-03.md` is authoritative until it runs". This comment sat BETWEEN the two
      rows above from 07/09/2026 until 08/09/2026, severing the Feature map row from its table;
      moved below the body so the table renders whole. -->
 
-**Not applicable, and why:** `../04-DATABASE/`, `../05-USER-FLOW/`, `../06-BRAND-GUIDE/`,
-`../07-COMPONENTS/`, `../08-WIREFRAMES/`, `../09-GDPR/`, `../10-SECURITY/`, `../12-SEO/`,
-`../13-API-DESIGN/`, `../14-LOGGING/` — the story's corresponding flags all read `N/A`. It edits
+**Not applicable, and why:** `../../04-DATABASE/`, `../../05-USER-FLOW/`, `../../06-BRAND-GUIDE/`,
+`../../07-COMPONENTS/`, `../../08-WIREFRAMES/`, `../../09-GDPR/`, `../../10-SECURITY/`, `../../12-SEO/`,
+`../../13-API-DESIGN/`, `../../14-LOGGING/` — the story's corresponding flags all read `N/A`. It edits
 one bash script, its fixtures, one register and four Markdown files: no model, endpoint, screen,
 personal-data path, log line or public page.
 
@@ -227,7 +227,7 @@ carries are dropped because the story touches none of them, not to dodge a gate.
 **Every phase writes its failing proof first**, per `code/workflows/02-tdd-cycle/` applied to a
 bash gate. The reason is structural, not stylistic: once five repairs are in, the pre-change
 script no longer exists to test a fixture against without stashing, and
-`../11-QA/PLANNING/QA-PLAN-US004-CITATION-GATE-GIT-INDEX.md` makes "fails against the pre-change
+`../../11-QA/PLANNING/QA-PLAN-US004-CITATION-GATE-GIT-INDEX.md` makes "fails against the pre-change
 script" a named criterion.
 
 | Phase | Deliverable                                | Proof mode             | Blocked by |
@@ -360,7 +360,7 @@ left `GAPS.md` on 01/11/2026, carried by US004, so nothing is closed or correcte
 - **Blocked by:** nothing. `MAP-RULE-OWNERSHIP`'s frontier is empty and its `Gate to stories`
   records `02-story-creation` as unblocked. `GAPS.md`'s claim that `S-06` is blocked on that map's
   RESOLVE sitting is **stale** — the sitting closed 28/08/2026.
-- **Blocks:** slice `S-01` on `../01-FEATURE-MAPS/MAP-NAVIGATION.md`, which changes the same
+- **Blocks:** slice `S-01` on `../../01-FEATURE-MAPS/MAP-NAVIGATION.md`, which changes the same
   script's citation emit; and the retirement of the baseline-diff regime for the whole backlog.
 - **Can be done now:** all five phases. Nothing waits on another story.
 
@@ -414,13 +414,13 @@ edited script is this story's own expectation, and no project script satisfies i
 legs are ruff, markdownlint-cli2, ESLint and clippy (`code/src/scripts/syntax/CONTEXT.md`), and
 as of 08/09/2026 no script under `code/src/scripts/`, no CI job and no lefthook entry runs
 ShellCheck — only `# shellcheck source=` and `# shellcheck disable=` directives exist. It is run
-by hand and recorded in `../18-TESTS/MANUAL/US004-MANUAL-TESTING.md` as run or as not run, never as a
+by hand and recorded in `../../18-TESTS/MANUAL/US004-MANUAL-TESTING.md` as run or as not run, never as a
 `lint.sh` pass (`code/docs/GATE-REPORTING.md`).
 
 <!-- Until 08/09/2026 this read "ShellCheck via `syntax/lint.sh` covers the edited script", and the
      Definition of Done row read "`syntax/lint.sh` passes, including ShellCheck over the edited
      script" — a pass promised through a script with no ShellCheck leg. Both corrected the same
-     day, as `../03-SPRINTS/SPRINT-03.md` -> _Verification Checks_ was. -->
+     day, as `../../03-SPRINTS/SPRINT-03.md` -> _Verification Checks_ was. -->
 
 ## Testing
 
@@ -437,7 +437,7 @@ script's own `--self-test`, which carries both modes this story needs.
 | Manual              | The tracked/untracked A/B reproduced before and after, index restored each time                                                  |
 | Missing targets     | Manual and automated US000 targets removed separately with class rows present, then restored; separate from template citer tests |
 
-The rows a person walks are in `../18-TESTS/MANUAL/US004-MANUAL-TESTING.md`, authored from this
+The rows a person walks are in `../../18-TESTS/MANUAL/US004-MANUAL-TESTING.md`, authored from this
 plan before code (backfilled 30/09/2026) and walked at `22`.
 
 **Two rules from the QA plan bind every case:** a fixture that passes both scripts proves nothing,
@@ -454,15 +454,15 @@ Record every addition rather than require the historical 16-to-38 totals (QA HP-
 ## Documentation Write-Ups (Implementation Records)
 
 `22-implementation-documentation` owns the records: it writes
-`../18-TESTS/AUTOMATED/US004-TEST-STATUS.md` — **which this story's own P4 register rows make
+`../../18-TESTS/AUTOMATED/US004-TEST-STATUS.md` — **which this story's own P4 register rows make
 citable in advance**, the story demonstrating its own deliverable — and walks
-`../18-TESTS/MANUAL/US004-MANUAL-TESTING.md`, authored before code from this plan (backfilled
+`../../18-TESTS/MANUAL/US004-MANUAL-TESTING.md`, authored before code from this plan (backfilled
 30/09/2026).
 
 <!-- 30/09/2026: read "writes ../18-TESTS/US004-TEST-STATUS.md and
      ../18-TESTS/US004-MANUAL-TESTING.md — both of which this story's own P4 register rows make
      citable in advance" until the 18-TESTS folder split into MANUAL/ and AUTOMATED/ and the manual
-     guide's authorship moved to 17-story-plans Step 7.2 (../18-TESTS/CLAUDE.md -> The record
+     guide's authorship moved to 17-story-plans Step 7.2 (../../18-TESTS/CLAUDE.md -> The record
      lifecycle). The P4 register row for the manual guide still carries every later story's guide,
      authored at 17 after the story that cites it is written. -->
 
@@ -473,9 +473,9 @@ citable in advance**, the story demonstrating its own deliverable — and walks
 | `code/src/scripts/audits/CONTEXT.md`       | `doc-references.sh` row text replaced **within** the row — no new line                                |
 | `how-to/src/PROJECT-PATHS.md`              | Two rows, plus the header note that a row may be patterned                                            |
 | `code/docs/FORWARD-VOICE.md`               | Section 3 gains the pattern form and the duty to add a row                                            |
-| `../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` | `S-06`'s `Story` cell already reads `US004`; N-009's overturned claim recorded                        |
+| `../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` | `S-06`'s `Story` cell already reads `US004`; N-009's overturned claim recorded                        |
 | `GAPS.md`                                  | none — the 02/09/2026 entry left it on 01/11/2026, carried by US004                                   |
-| `../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`  | This plan's row in _Story Plans — the code master_ — Status cell kept in step with this plan's header |
+| `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`  | This plan's row in _Story Plans — the code master_ — Status cell kept in step with this plan's header |
 
 ## Deferred Items
 
@@ -508,25 +508,25 @@ citable in advance**, the story demonstrating its own deliverable — and walks
       restoration; citer exemption remains a distinct proof and three-digit bounds are retained
 - [ ] The 02/09/2026 entry's three retirement conditions recorded as met (it left `GAPS.md`
       on 01/11/2026)
-- [ ] N-009's overturned claim recorded on `../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md`
+- [ ] N-009's overturned claim recorded on `../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md`
 - [ ] `syntax/lint.sh` passes over what it reads — the Markdown leg, over the documents touched
 - [ ] ShellCheck clean over the edited script, run by hand and recorded as run or as not run —
       no project script carries it (_Standards gates_)
 - [ ] Every applicable check has evidence; N/A retains its reason, unavailable required checks
       block sign-off, and whole-tree survivors retain owners without being reported as a pass
-- [ ] This plan's row in `../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` → _Story Plans — the code
+- [ ] This plan's row in `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` → _Story Plans — the code
       master_ mirrors the final status; story cross-references this plan
-- [ ] Reviewed and approved; merged; `../02-STORIES/US004.md` status set to **Completed**
+- [ ] Reviewed and approved; merged; `../../02-STORIES/archive/US004.md` status set to **Completed**
 
 <!-- 08/09/2026, later the same day: the two "Plans Index" sites in this plan were rewritten to
      describe what exists. Superseded text, preserved rather than deleted — the CONTEXT.md & Index
-     Updates table carried a row for `../17-STORY-PLANS/CONTEXT.md` reading "Plans Index row for
+     Updates table carried a row for `../CONTEXT.md` reading "Plans Index row for
      this plan"; the Definition of Done read "Plans Index row added; story cross-references this
-     plan". Both pre-date today. Why: no Plans Index exists — `../17-STORY-PLANS/CONTEXT.md` →
+     plan". Both pre-date today. Why: no Plans Index exists — `../CONTEXT.md` →
      _The plans index_ records its absence as a decision, because that file ships and an index row
      would put a per-project citation in it — so both sites sent a reader to a table that is not
      there. The job each did is re-pointed at where a plan is indexed today: its sprint plan's
-     _Story Plans — the code master_ table, which for this plan is `../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`.
-     The `17-story-plans` workflow files and `../17-STORY-PLANS/CLAUDE.md` were re-pointed the same
+     _Story Plans — the code master_ table, which for this plan is `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`.
+     The `17-story-plans` workflow files and `../CLAUDE.md` were re-pointed the same
      way earlier on 08/09/2026; the folder-level index is deferred to the register-index work
-     charted in `../01-FEATURE-MAPS/`, which names its own file when it lands. -->
+     charted in `../../01-FEATURE-MAPS/`, which names its own file when it lands. -->

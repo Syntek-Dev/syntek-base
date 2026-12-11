@@ -191,7 +191,7 @@ carries `X-Request-ID` (`DOCS-04`). Both are in
 ## Cross-references
 
 - `../PLANNING/QA-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the pre-development plan verified here
-- `../../02-STORIES/US014.md` — the story under review
+- `../../02-STORIES/archive/US014.md` — the story under review
 - `../../18-TESTS/AUTOMATED/US014-TEST-STATUS.md` · `../../18-TESTS/MANUAL/US014-MANUAL-TESTING.md`
   — downstream test records
 - `../../20-FINDINGS/archive/FINDING-US014-STRUCTURED-JSON-LOGGING-24-11-2026.md` — the findings this review routes

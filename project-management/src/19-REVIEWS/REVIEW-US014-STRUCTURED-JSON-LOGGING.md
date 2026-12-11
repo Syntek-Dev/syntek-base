@@ -11,9 +11,9 @@
 | **Date**     | 24/11/2026                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | **Verdict**  | **Approve-with-nits.** No Critical or High. Two Medium (R-001, R-002) fixed test-first in the build commit; every Low fixed or ruled; two Nits left open as cosmetic or out of scope                                                                                                                                                                                                                                                                           |
 
-**Codes from:** `../17-STORY-PLANS/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the
+**Codes from:** `../17-STORY-PLANS/archive/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the
 implementation master this review closes the loop on.
-**Story:** `../02-STORIES/US014.md` — the acceptance criteria the code must satisfy.
+**Story:** `../02-STORIES/archive/US014.md` — the acceptance criteria the code must satisfy.
 
 ---
 
@@ -208,8 +208,8 @@ re-review. The PR has already merged; there is nothing to block.
 
 ## Cross-references
 
-- `../02-STORIES/US014.md` — the story under review
-- `../17-STORY-PLANS/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the plan; Key Decisions 20 and 21 are the two rulings
+- `../02-STORIES/archive/US014.md` — the story under review
+- `../17-STORY-PLANS/archive/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the plan; Key Decisions 20 and 21 are the two rulings
 - `../18-TESTS/AUTOMATED/US014-TEST-STATUS.md` · `../18-TESTS/MANUAL/US014-MANUAL-TESTING.md` — the
   test records this review reads against
 - `../11-QA/IMPLEMENTATION/QA-IMPL-US014-STRUCTURED-JSON-LOGGING-24-11-2026.md` — the paired QA review from the same PR

@@ -15,7 +15,7 @@
 
 > **Corrected in place, 05/09/2026, at the `17-story-plans` gate.** Two counts here contradicted
 > the threat model they claim to adopt unchanged, and both had propagated into
-> `project-management/src/02-STORIES/US005.md` and the sprint and story plans before they were
+> `project-management/src/02-STORIES/archive/US005.md` and the sprint and story plans before they were
 > caught:
 >
 > - **"four HIGHs (TM-01, TM-02, TM-04 and TM-02's early-wiring case)"** counted TM-02 twice. The
@@ -202,7 +202,7 @@ constraints on **the doctrine's wording**, because that is all this story ships.
 **None of the above is a sprint-planning blocker**, because none is CRITICAL or HIGH today. All
 twelve are `MEDIUM`-and-below developer constraints in the sense
 `project-management/docs/SECURITY-GUIDE.md` means: documented, explicit, testable, and carried
-into `project-management/src/02-STORIES/US005.md` and SPRINT-03's Security Acceptance Criteria
+into `project-management/src/02-STORIES/archive/US005.md` and SPRINT-03's Security Acceptance Criteria
 rather than left in this file.
 
 ---
@@ -212,7 +212,7 @@ rather than left in this file.
 - `project-management/src/10-SECURITY/ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US000-TEMPLATE.md` — the post-implementation record that verifies this baseline
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US005-RETRY-AMPLIFICATION.md` — the STRIDE model this assessment synthesises
 - `project-management/src/10-SECURITY/AUDITS/PLANNING/` · `project-management/src/10-SECURITY/VULNERABILITIES/PLANNING/` — neither fires for this story; Section 6 records why for both
-- `project-management/src/02-STORIES/US005.md` — the story being assessed
+- `project-management/src/02-STORIES/archive/US005.md` — the story being assessed
 - `project-management/src/03-SPRINTS/SPRINT-03.md` — the sprint whose Security Acceptance Criteria these constraints populate
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE, OWASP Top 10 (2025), and NIST CSF 2.0 standards
 - `project-management/workflows/10-security-checks/` — the workflow that produces this

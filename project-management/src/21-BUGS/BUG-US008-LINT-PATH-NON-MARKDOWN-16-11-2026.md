@@ -3,8 +3,8 @@
 | Field            | Value                                                                                                 |
 | ---------------- | ----------------------------------------------------------------------------------------------------- |
 | **Story**        | US008 — host-only `__Host-` cookies (surfaced during its build; **not caused by it**)                 |
-| **Story doc**    | `../02-STORIES/US008.md`                                                                              |
-| **Story plan**   | `../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md`                                          |
+| **Story doc**    | `../02-STORIES/archive/US008.md`                                                                      |
+| **Story plan**   | `../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md`                                  |
 | **Severity**     | Low — a false red on a scoped run; the unscoped run is unaffected                                     |
 | **Date found**   | 16/11/2026                                                                                            |
 | **Last Updated** | 10/12/2026                                                                                            |

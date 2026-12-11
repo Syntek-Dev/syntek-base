@@ -39,7 +39,7 @@ are **owed** once every member has cleared the specify tier. See Notes.
 <!-- FLAGS — the union of the member stories' flags. Recompute this table on every story admitted,
      never edit it directly.
      Computed 31/10/2026 on US013's admission at opening — the union over one member is that
-     member's table, copied verbatim from project-management/src/02-STORIES/US013.md, including the
+     member's table, copied verbatim from project-management/src/02-STORIES/archive/US013.md, including the
      reasoning its GDPR row carries in place of a bare N/A. One row carries a value: QA names the
      manual type, the four doc gates and the generated-project check. Twelve rows read N/A. Nothing
      in either row is substituted or reworded.
@@ -135,14 +135,14 @@ are **owed** once every member has cleared the specify tier. See Notes.
 <!-- US013 admitted 31/10/2026 at 03-sprint-planning, cut the same day from
      project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md slice `S-01` (nodes N-001, N-012
      and N-013). The row reads Must Have at 3 SP, matching
-     project-management/src/02-STORIES/US013.md: the `Must` was settled 21/09/2026 (CUT-PLAN.md,
+     project-management/src/02-STORIES/archive/US013.md: the `Must` was settled 21/09/2026 (CUT-PLAN.md,
      MAP-RULE-OWNERSHIP round, Q6) and the 3 SP the same day, confirmed at cut. This record derives
      its tiers FROM its stories and edits neither figure. Its `**Status:**` reads `Open` and this
      record moves it nowhere. US013 sits in no other record's table.
 
      US014 admitted 01/11/2026 at 03-sprint-planning (grilling round 1 Q1), cut 31/10/2026 from
      MAP-RULE-OWNERSHIP.md slice `S-07` (node N-020). Must Have at 8 SP, matching
-     project-management/src/02-STORIES/US014.md: the `Must` settled 21/09/2026 (CUT-PLAN.md Q6 = 2)
+     project-management/src/02-STORIES/archive/US014.md: the `Must` settled 21/09/2026 (CUT-PLAN.md Q6 = 2)
      and the 8 SP the same day, confirmed at cut. Its `**Status:**` reads `Open`; this record moves
      it nowhere. US014 sits in no other record's table. -->
 
@@ -150,7 +150,7 @@ are **owed** once every member has cleared the specify tier. See Notes.
 
 - **US013 has no upstream dependency.** `MAP-RULE-OWNERSHIP.md` has an empty frontier and an
   unblocked gate to stories; N-001, N-012 and N-013 are settled, and no open story edits the 09
-  folder or the `code/src/logs/` pair (`project-management/src/02-STORIES/US013.md` ->
+  folder or the `code/src/logs/` pair (`project-management/src/02-STORIES/archive/US013.md` ->
   Dependencies). `SPRINT-01` to `SPRINT-07` are all closed, so this record is the only one that
   could receive it.
 - **US013 unblocks four slices by merge order, not by a blocking edge.** `S-07` (US014,
@@ -165,7 +165,7 @@ are **owed** once every member has cleared the specify tier. See Notes.
   under it unless US004 has landed and the gate is green, and US014's doc-gate row does the same
   (added 01/11/2026 on its admission).
 - **US014 merges after US013 inside this record**, rebasing onto its edits to 09 Step 4, 09
-  `CONTEXT.md` and the `code/src/logs/` pair (`project-management/src/02-STORIES/US014.md` ->
+  `CONTEXT.md` and the `code/src/logs/` pair (`project-management/src/02-STORIES/archive/US014.md` ->
   Dependencies).
 - **US014 merges after US008, which sits in the closed `SPRINT-05` and still reads `Open`** — a
   merge-order dependency, not a block on admission (settled 01/11/2026, 03-sprint-planning grilling
@@ -332,7 +332,7 @@ call and no unmarked vendor literal; their vendor names render from the project'
 09 ends at the root cause, with a verification step that runs nothing it does not own. The four
 documentation gates and the generated-project check in the QA flag run against it, each under the
 regime the Verification Checks give it. The seven Gherkin scenarios are US013's own and are not
-restated here (`project-management/src/02-STORIES/US013.md` -> Acceptance Criteria).
+restated here (`project-management/src/02-STORIES/archive/US013.md` -> Acceptance Criteria).
 
 <!-- AMENDED 31/10/2026 after 11-qa-checks grilling round 3: "six" until then. Q14 added a seventh
      scenario to US013 — a dev fault rooted at Step 2 is routed to 10-debug. -->
@@ -344,7 +344,7 @@ US014's outcome: in staging and production every log line is one valid JSON obje
 field set and a `request_id`; dev logs wide and to a mounted host path; test stays console-only;
 every handler in every environment carries the filter; and the documents describing the pipeline
 describe this one. Its scenarios and per-discipline criteria — Backend, GDPR, Security, Logging and
-QA — are its own and are not restated here (`project-management/src/02-STORIES/US014.md` ->
+QA — are its own and are not restated here (`project-management/src/02-STORIES/archive/US014.md` ->
 Acceptance Criteria).
 
 ### Backend Acceptance Criteria
@@ -357,7 +357,7 @@ Acceptance Criteria).
       source file exceeds 750 lines
 - [x] No service method, endpoint, signal, Celery task or audit write is introduced this sprint —
       the template's transaction, IDOR, idempotence and audit criteria have nothing to bind
-- [x] Every Backend criterion in `project-management/src/02-STORIES/US014.md` is met
+- [x] Every Backend criterion in `project-management/src/02-STORIES/archive/US014.md` is met
 
 ### GDPR Acceptance Criteria
 
@@ -424,8 +424,8 @@ Acceptance Criteria).
 ## Tasks
 
 All tasks below are sprint-level rollups. Detailed task lists live in the story file —
-`project-management/src/02-STORIES/US013.md` -> Tasks carries seventeen documentation tasks and
-`project-management/src/02-STORIES/US014.md` -> Tasks its Backend, GDPR, Security, Logging,
+`project-management/src/02-STORIES/archive/US013.md` -> Tasks carries seventeen documentation tasks and
+`project-management/src/02-STORIES/archive/US014.md` -> Tasks its Backend, GDPR, Security, Logging,
 Documentation and QA tasks; neither is restated here.
 
 <!-- AMENDED 31/10/2026 at 11-qa-checks: "twelve" until then. The gate added two tasks to the story

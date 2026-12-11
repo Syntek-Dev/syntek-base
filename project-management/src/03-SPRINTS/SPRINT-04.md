@@ -95,7 +95,7 @@ weakness, and it is worse than when the record opened**; see Notes.
 - **Build order is US005 then US006, and it was settled on 07/09/2026 rather than derived here.**
   The two members share no file and neither blocks the other, so the order is a decision about
   which outcome the sprint reaches first, not a constraint either story imposes.
-- **US005 is blocked by `project-management/src/02-STORIES/US001.md`** — a SPRINT-01 member, still
+- **US005 is blocked by `project-management/src/02-STORIES/archive/US001.md`** — a SPRINT-01 member, still
   `Open`, in a sprint that is `Planned`. US005's four rules are stated **inside** the
   `code/docs/reliability/` family, and that family is US001's deliverable; it exists in no branch
   and no commit today. This constraint travelled with the story from SPRINT-03 on 07/09/2026, and
@@ -174,7 +174,7 @@ weakness, and it is worse than when the record opened**; see Notes.
      cost two rows in that file, and the proof went to" until 08/09/2026. Two was the count used
      at slice selection; `project-management/src/11-QA/PLANNING/QA-PLAN-US002-AUDITS-REGISTER-HEADROOM.md`
      AC-GAP-6 (02/09/2026) measured a registration at three counted lines — a Directory Tree row,
-     an inventory row and a Dependencies row — and `project-management/src/02-STORIES/US006.md`
+     an inventory row and a Dependencies row — and `project-management/src/02-STORIES/archive/US006.md`
      -> _Dependencies_ took the corrected wording on 08/09/2026, naming this bullet as the one it
      mirrors; SPRINT-01's US002 bullet took it the same day. The decision the figure argued for
      is unchanged. -->
@@ -395,7 +395,7 @@ that SPRINT-02's Definition of Done reserves" — but SPRINT-02 exercised that r
 day, moving US003 to SPRINT-03, and the live reservation became SPRINT-03's. Caught at
 `11-qa-checks` as `QA-PLAN-US006-POSTURE-GUARD` AC-GAP-16 and corrected in place in the story,
 superseded text preserved. The cascade then turned the reservation round again, and
-`project-management/src/02-STORIES/US006.md` -> Dependencies now agrees with this record: it names
+`project-management/src/02-STORIES/archive/US006.md` -> Dependencies now agrees with this record: it names
 the story as SPRINT-04's **second** member, behind US005 in build order; names SPRINT-02's
 _Definition of Done_, second row, as the clause reserving US003's carry into SPRINT-03; and states
 that the carry reaches this record under no branch — with the 05/09/2026 text kept beneath as
@@ -447,10 +447,10 @@ derives the exec-order segment rather than copying it, and both segments of its 
 every blocker of every member sits in an earlier-numbered sprint, so sprint number and build order
 agree here, as this record said they would; and where it and this record disagree, the record
 wins, which the plan states itself. On the story-plan side, US005's plan is
-`project-management/src/17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`,
+`project-management/src/17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`,
 written 05/09/2026 as a SPRINT-03 member and repointed on 07/09/2026 — its `| Sprint |` row reads
 "SPRINT-04 · Wave 1 · build order 1" — and US006's is
-`project-management/src/17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md`, written by a
+`project-management/src/17-STORY-PLANS/archive/07-STORY-PLAN-US006-POSTURE-GUARD.md`, written by a
 `17-story-plans` run under the `07-` prefix reserved for it that morning and landed in commit
 `22ca640` (08/09/2026), the earlier of the two commits. Its `| Sprint |` row reads
 "SPRINT-04 · Wave 1 · build order 2", its `| Branch |` row `us006/posture-guard` and its
@@ -465,7 +465,7 @@ plan now, not a reservation, and this record cites it as one.
      08/09/2026; authoring it is a separate `16-sprint-plans` run with its own grilling pass and
      its own prerequisite gate, not a side-effect of this re-plan. On the story-plan side, US005's
      plan exists
-     (project-management/src/17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md,
+     (project-management/src/17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md,
      written 05/09/2026 as a SPRINT-03 member and repointed on 07/09/2026 — its `| Sprint |` row
      reads "SPRINT-04 · Wave 1 · build order 1") and **US006's does not** (re-checked
      08/09/2026); `17-story-plans` owns writing it and has its own gate. Its **number** is
@@ -500,7 +500,7 @@ plan now, not a reservation, and this record cites it as one.
 
 <!-- 08/09/2026 — STORY-PLAN FILENAMES GAINED AN `<exec-order>-` PREFIX, and this record's one
      live story-plan citation was repointed the same day: US005's plan is
-     `project-management/src/17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`.
+     `project-management/src/17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`.
      The form is `<exec-order>-STORY-PLAN-US###-<SCREAMING-KEBAB-DESC>.md`, the prefix 2-digit
      zero-padded, `00-` the template. The prefix is the story's position in the settled build order
      ACROSS THE WHOLE BACKLOG — not its sprint, and not a per-sprint counter: this sprint's two
@@ -578,7 +578,7 @@ through `migrate.sh --self-test` over twenty-one fixture cases with the stack do
 - [ ] **US005** — `DEFERRED.md` records the unenforced window at ship — the rule exists and
       `retry-discipline.sh` does not — naming slice `S-05` as owner and the first client-wiring
       story as its deadline (TM-02, the one non-`INFO` finding)
-- [ ] **US006** — the **twelve** developer constraints in `project-management/src/02-STORIES/US006.md`
+- [ ] **US006** — the **twelve** developer constraints in `project-management/src/02-STORIES/archive/US006.md`
       Section 7.1 to Section 7.12 are satisfied, each checkable by reading the shipped helper and
       its six callers. **Eleven of the twelve are Section 7 of
       `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md`;

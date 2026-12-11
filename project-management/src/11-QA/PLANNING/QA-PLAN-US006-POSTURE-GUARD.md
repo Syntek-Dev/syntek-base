@@ -9,7 +9,7 @@
 | **Status**    | Signed off                                                                                           |
 
 <!-- Signed off 05/09/2026. Twenty-two gaps found, all twenty-two resolved into
-     project-management/src/02-STORIES/US006.md the same day. No [OPEN] gap remains, so
+     project-management/src/02-STORIES/archive/US006.md the same day. No [OPEN] gap remains, so
      16-sprint-plans is unblocked and 03-sprint-planning may open SPRINT-04.
 
      METHOD, recorded because the gap count is unusual and a reader is entitled to know how it
@@ -33,7 +33,7 @@
 ## 1. Acceptance criteria gaps
 
 **Twenty-two gaps found — eight blocking, thirteen material, one minor. All twenty-two were
-resolved into `project-management/src/02-STORIES/US006.md` on 05/09/2026. Nothing blocks
+resolved into `project-management/src/02-STORIES/archive/US006.md` on 05/09/2026. Nothing blocks
 `16-sprint-plans`.**
 
 <!-- AC-GAP-1 to 18 came from the gap hunt over the story. AC-GAP-19 to 22 came from a SECOND,
@@ -577,7 +577,7 @@ kept because the next reader will otherwise raise them again.
 ## Cross-references
 
 - `project-management/src/11-QA/IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies this plan against the shipped change
-- `project-management/src/02-STORIES/US006.md` — the story this plan tests, and which took all twenty-two gaps on 05/09/2026
+- `project-management/src/02-STORIES/archive/US006.md` — the story this plan tests, and which took all twenty-two gaps on 05/09/2026
 - `project-management/src/03-SPRINTS/SPRINT-04.md` — the sprint this story opens, whose Notes carry AC-GAP-16's carry-over contingency
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US006-POSTURE-GUARD.md` · `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md` — the security gate whose Section 7 this plan amends at 7.5, 7.6, 7.7 and 7.12
 - `project-management/src/15-DECISIONS/ADR-US006-POSTURE-CARRIER-FAILS-CLOSED-05-09-2026.md` · `project-management/src/15-DECISIONS/ADR-US006-OVERRIDE-NAMES-THE-LIVE-POSTURE-05-09-2026.md` — the two records AC-GAP-17 corrected before they were written

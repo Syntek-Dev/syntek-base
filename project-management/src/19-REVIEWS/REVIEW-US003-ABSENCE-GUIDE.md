@@ -11,10 +11,10 @@
 | **Date**     | 05/11/2026                                                                                                                                                                                                                                                                                     |
 | **Verdict**  | Round 1 (at `e1afd7b`): one High (raised by both passes), nine Medium · round 2 (at `8a9e245`): one High, eleven Medium · round 3 (at `ed76236`): three Medium · workflow 23 (at `426986d`): one High, in the records — every fix landed on the branch; the residue is findings, none blocking |
 
-**Codes from:** `../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` → _Key Decisions_ — the
+**Codes from:** `../17-STORY-PLANS/archive/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` → _Key Decisions_ — the
 pre-build grilling Q1 to Q4 (04/11/2026) and the review-fix grilling D1 and D2 (05/11/2026), which
 settled two of round 2's findings.
-**Story:** `../02-STORIES/US003.md` — the acceptance criteria this review judges against.
+**Story:** `../02-STORIES/archive/US003.md` — the acceptance criteria this review judges against.
 
 ---
 
@@ -258,8 +258,8 @@ of its own (finding F-025).
 
 ## Cross-references
 
-- `../02-STORIES/US003.md` — the story under review
-- `../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` — the plan, its pre-build Key Decisions (Q1 to Q4) and review-fix decisions (D1, D2)
+- `../02-STORIES/archive/US003.md` — the story under review
+- `../17-STORY-PLANS/archive/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` — the plan, its pre-build Key Decisions (Q1 to Q4) and review-fix decisions (D1, D2)
 - `../18-TESTS/AUTOMATED/US003-TEST-STATUS.md` · `../18-TESTS/MANUAL/US003-MANUAL-TESTING.md` — the test records
 - `../11-QA/IMPLEMENTATION/QA-IMPL-US003-ABSENCE-GUIDE-05-11-2026.md` — the paired QA review
 - `../20-FINDINGS/archive/FINDING-US003-ABSENCE-GUIDE-05-11-2026.md` — the findings

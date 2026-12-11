@@ -26,7 +26,7 @@ recorded here rather than left as empty cells that would read as "reviewed, noth
 
 - **User flow(s):** none — flag `N/A`. Not a skipped read; the artefact does not exist and is not owed.
 - **Wireframe(s):** none — flag `N/A`. Same.
-- **Read instead:** `project-management/src/02-STORIES/US005.md` (its nine Gherkin scenarios),
+- **Read instead:** `project-management/src/02-STORIES/archive/US005.md` (its nine Gherkin scenarios),
   `project-management/src/15-DECISIONS/ADR-US005-ONE-LAYER-DECIDES-TO-RETRY-04-09-2026.md`,
   `project-management/src/01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md` nodes `N-008`–`N-011`,
   and the guides the boundaries below were derived from — `code/docs/TASK-AUTHORING.md`,
@@ -162,7 +162,7 @@ wires a client — the same trigger as TM-01.
       states the opposite of the doctrine at the MCP boundary, and nothing repairs it. This is not
       escalated to a vulnerability record; it becomes an acceptance-criterion question in
       `project-management/src/11-QA/PLANNING/QA-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` and is
-      resolved into `project-management/src/02-STORIES/US005.md` before sprint planning. A story
+      resolved into `project-management/src/02-STORIES/archive/US005.md` before sprint planning. A story
       that ships doctrine while leaving a guide stating its inverse has not repaired the fence.
 
 ## 4a. Developer constraints carried forward
@@ -222,7 +222,7 @@ doctrine's wording**, because that is all this story ships.
 - `project-management/src/10-SECURITY/THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US000-TEMPLATE.md` — the post-implementation review that re-assesses this model
 - `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US005-RETRY-AMPLIFICATION.md` — the posture assessment that consumes this model
 - `project-management/src/10-SECURITY/VULNERABILITIES/PLANNING/` — where blocking CRITICAL/HIGH findings would be escalated; nothing from this model qualifies, and Section 4 records why
-- `project-management/src/02-STORIES/US005.md` — the story being modelled
+- `project-management/src/02-STORIES/archive/US005.md` — the story being modelled
 - `project-management/src/15-DECISIONS/ADR-US005-ONE-LAYER-DECIDES-TO-RETRY-04-09-2026.md` — the single-owner decision this model threatens
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP Top 10 (2025) / NIST CSF 2.0 reference
 - `project-management/workflows/10-security-checks/` — the workflow that produces this model

@@ -15,7 +15,7 @@
 ## 1. Scope
 
 **What shipped:** Markdown only, the five residue edits of the re-cut
-(`../../02-STORIES/US007.md` → _Re-cut criteria — 02/11/2026_, RC-1 to RC-5), checked against
+(`../../02-STORIES/archive/US007.md` → _Re-cut criteria — 02/11/2026_, RC-1 to RC-5), checked against
 RC-6's no-regression bar:
 
 - **RC-1:** status boxes in the `23-pr-and-review` and `24-release` checklists.
@@ -43,7 +43,7 @@ what three of them protect.
 | AC-GAP-4 — two citations into the sprint-plan template falsified | Resolved | Resolved in the plan. The re-cut edits that template in one line only (TEMPLATE-02)                                                                                               |
 | AC-GAP-5 — the capture names two gates, the criteria four        | Resolved | Five gates captured before the first edit, under `/tmp/us007-baseline/` (manual guide → _Recorded during the build_)                                                              |
 | AC-GAP-6 — the closing grep walks the filesystem                 | Resolved | Moot: the casing grep (CASING-01) was retired by the re-cut, and RC-4 is a one-line read (CASING-03)                                                                              |
-| AC-GAP-7 — the one movable field moves twice                     | Resolved | The story's status moves are recorded by `completion` in `../../02-STORIES/US007.md` → _Status history_; not a re-cut criterion                                                   |
+| AC-GAP-7 — the one movable field moves twice                     | Resolved | The story's status moves are recorded by `completion` in `../../02-STORIES/archive/US007.md` → _Status history_; not a re-cut criterion                                           |
 
 ## 3. Scenario verification
 
@@ -99,7 +99,7 @@ reflects that row's re-walk of 02/11/2026 at the `23-pr-and-review` final pass.
 | EC-07 | An artefact is created between today and the first edit             | N/A    | Superseded (SOURCE rows retired)                                                                        |
 | EC-08 | `STORIES.md` and `SPRINTS.md` read different counts                 | N/A    | Superseded: neither file is edited                                                                      |
 | EC-09 | `docs-length.sh --limit 1` always non-zero                          | N/A    | Superseded: Q4 dropped the per-file readings                                                            |
-| EC-10 | Pre-existing findings inside `../../02-STORIES/US007.md`            | Pass   | DOCREF-08: four stand unchanged                                                                         |
+| EC-10 | Pre-existing findings inside `../../02-STORIES/archive/US007.md`    | Pass   | DOCREF-08: four stand unchanged                                                                         |
 | EC-11 | The `template-only` marker used to clear a `>` line                 | Pass   | DOCREF-09: no marker added                                                                              |
 
 ### Permission and Access
@@ -167,8 +167,8 @@ for each.
 ## Cross-references
 
 - `../PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — the pre-development plan verified here
-- `../../02-STORIES/US007.md` — the story under review; _Re-cut criteria — 02/11/2026_ is the bar
-- `../../17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — the plan and its _Re-cut — 02/11/2026_
+- `../../02-STORIES/archive/US007.md` — the story under review; _Re-cut criteria — 02/11/2026_ is the bar
+- `../../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — the plan and its _Re-cut — 02/11/2026_
 - `../../18-TESTS/AUTOMATED/US007-TEST-STATUS.md` · `../../18-TESTS/MANUAL/US007-MANUAL-TESTING.md`
   — downstream test records
 - `../../20-FINDINGS/archive/FINDING-US007-STATUS-VOCABULARY-ONE-OWNER-02-11-2026.md` — the findings this review cites

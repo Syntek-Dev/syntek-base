@@ -30,7 +30,7 @@ story in this backlog until the gate is green", and it retires when slice `S-06`
 `project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` lands **and the gate goes green**
 — a conjunction, not one event
 (`project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md:119`).
-That slice is carried by US004, and `project-management/src/02-STORIES/US004.md:4` reads `Open` —
+That slice is carried by US004, and `project-management/src/02-STORIES/archive/US004.md:4` reads `Open` —
 SPRINT-03's sole `Must Have` (`project-management/src/03-SPRINTS/SPRINT-03.md:87`), with SPRINT-03
 itself still `Planned` (`:20`). The retirement condition is unmet. **US008 is on that record's
 baseline-diff branch, not its plain-pass branch.** Both of its supersession fields read `—`, and
@@ -63,7 +63,7 @@ was 22 when the baseline record was written on 02/09/2026
 it is 253 now, more than eleven times that, and the detector itself moved on 08/09/2026
 (`project-management/src/15-DECISIONS/ADR-US004-CITED-PLAN-PREFIX-IS-OPTIONAL-08-09-2026.md`), so
 a whole-tree figure is comparable only under one detector — the reason
-`project-management/src/02-STORIES/US007.md` records each baseline's detector by content hash.
+`project-management/src/02-STORIES/archive/US007.md` records each baseline's detector by content hash.
 
 **Nine of the 253 are `GAPS.md`'s own**, every one a `[template-only citation]` against a
 `project-management/src/` artefact the register names by full path and without the
@@ -74,10 +74,10 @@ marker on every per-project path they cite, so the register's count does not mov
 rows. The 02/09/2026 entry in `GAPS.md` is that defect's own record.
 
 **Two precedents for citing the binding record without touching it.**
-`project-management/src/02-STORIES/US006.md:329-332` carries it as a plain Decisions bullet — "it
+`project-management/src/02-STORIES/archive/US006.md:329-332` carries it as a plain Decisions bullet — "it
 binds every story in the backlog, not US003 alone" — and its Verification Checks (`:981-991`) name
 the regime as contingent on US004, recording the whole-tree figure beside the count on the story
-file itself. `project-management/src/02-STORIES/US007.md:269-273` does the same — "binds this
+file itself. `project-management/src/02-STORIES/archive/US007.md:269-273` does the same — "binds this
 story, not only US003" — and its criterion (`:1231-1235`) reads the diff by identity under a
 recorded detector hash. Neither amends the record. That is the shape this one takes.
 

@@ -184,8 +184,8 @@ plan's 7.1-7.14 are closed in the assessment record's Section 6.
 - `../../THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US009-HOOK-ARMING-17-11-2026.md` — the re-assessed STRIDE model
 - `../../ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US009-HOOK-ARMING-17-11-2026.md` — the posture assessment this audit feeds
 - `../../VULNERABILITIES/IMPLEMENTATION/` — where new CRITICAL/HIGH would be escalated; none
-- `../../../02-STORIES/US009.md` — the story audited
-- `../../../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md` — the rulings on each review round (closing answer sections)
+- `../../../02-STORIES/archive/US009.md` — the story audited
+- `../../../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` — the rulings on each review round (closing answer sections)
 - `../../../18-TESTS/AUTOMATED/US009-TEST-STATUS.md` — the automated record that owns the probe run
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP / NIST CSF reference
 - `project-management/workflows/22-implementation-documentation/` — where this record is written

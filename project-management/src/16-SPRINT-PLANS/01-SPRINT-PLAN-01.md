@@ -67,7 +67,7 @@
 | Area               | Source                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Sprint definition  | `../03-SPRINTS/SPRINT-01.md` <!-- doc-references: template-only -->                                                                                                                                                                                                                                                                                                                    |
-| User stories       | `../02-STORIES/US007.md` <!-- doc-references: template-only --> · `../02-STORIES/US001.md`                                                                                                                                                                                                                                                                                             |
+| User stories       | `../02-STORIES/archive/US007.md` <!-- doc-references: template-only --> · `../02-STORIES/archive/US001.md`                                                                                                                                                                                                                                                                             |
 | Database           | **N/A** — both stories read `DB: N/A`; no model, migration or RLS policy in scope                                                                                                                                                                                                                                                                                                      |
 | User flows         | **N/A** — both stories read `User Flow: N/A`; no user journey in scope                                                                                                                                                                                                                                                                                                                 |
 | Brand & components | **N/A** — both read `Brand: N/A` and `Components: N/A`; no rendered surface                                                                                                                                                                                                                                                                                                            |
@@ -79,7 +79,7 @@
 | API design         | **N/A** — both read `API: N/A`; no Django Ninja surface                                                                                                                                                                                                                                                                                                                                |
 | Logging            | **N/A** — both read `Logging: N/A`; no log line                                                                                                                                                                                                                                                                                                                                        |
 | Decisions          | `../15-DECISIONS/ADR-US001-INSTANCE-CITATION-UNVERIFIED-02-09-2026.md` <!-- doc-references: template-only --> · `ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` · `ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md` · `ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`, superseded 30/09/2026 by `ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` |
-| **Story plans**    | `../17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — written 08/09/2026, taking up the reserved `01-` · `../17-STORY-PLANS/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — written 02/09/2026                                                                                                                                                                  |
+| **Story plans**    | `../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — written 08/09/2026, taking up the reserved `01-` · `../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — written 02/09/2026                                                                                                                                                  |
 
 <!-- UPDATED 30/09/2026: the Decisions row gains the successor of the baseline-diff record, beside the
      record it superseded that day for the 18-TESTS split. The successor restates the regime
@@ -94,7 +94,7 @@
      from this re-plan on. The Decisions row is unchanged in its list: US007's own Decisions
      section rests on exactly these four records.
      08/09/2026: the story-plan path above is the pre-rename name and is kept as this comment
-     wrote it; that file is now ../17-STORY-PLANS/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md.
+     wrote it; that file is now ../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md.
      See the prefix note under _Story Plans — the code master_. -->
 
 **Every `N/A` above is a flag reading `N/A` in both stories, not a gate anyone forgot** — the
@@ -134,10 +134,10 @@ which the 18-TESTS split superseded for the manual testing guide's path alone (s
 
 ### Must
 
-| ID    | Title                                                                                                          | Phases touched           | SP  | Story plan                                                             | Git branch                          |
-| ----- | -------------------------------------------------------------------------------------------------------------- | ------------------------ | --- | ---------------------------------------------------------------------- | ----------------------------------- |
-| US007 | The story status vocabulary gets one owner, and every instruction that writes it uses a value the owner admits | Docs only — no code lane | 5   | `../17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` | `us007/status-vocabulary-one-owner` |
-| US001 | Reliability doctrine gets an owning guide, and every pointer reaches it                                        | Docs only — no code lane | 5   | `../17-STORY-PLANS/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`   | `us001/reliability-doctrine-home`   |
+| ID    | Title                                                                                                          | Phases touched           | SP  | Story plan                                                                     | Git branch                          |
+| ----- | -------------------------------------------------------------------------------------------------------------- | ------------------------ | --- | ------------------------------------------------------------------------------ | ----------------------------------- |
+| US007 | The story status vocabulary gets one owner, and every instruction that writes it uses a value the owner admits | Docs only — no code lane | 5   | `../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` | `us007/status-vocabulary-one-owner` |
+| US001 | Reliability doctrine gets an owning guide, and every pointer reaches it                                        | Docs only — no code lane | 5   | `../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`   | `us001/reliability-doctrine-home`   |
 
 **Total: 10 SP against a capacity of 11.** The sprint is closed at two members by decision rather
 than by fill (07/09/2026) — `../03-SPRINTS/SPRINT-01.md` <!-- doc-references: template-only --> → _Notes_ carries the reasoning, and
@@ -171,7 +171,7 @@ _None._
   a reorder. Recorded here as a `Won't` rather than left absent, because a story this plan carried
   must stay findable from it — the precedent `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` set for
   US003 on 05/09/2026. Its story plan, QA plan and branch are indexed from that plan from this
-  re-plan on; its nine-registration unblocking table is in `../02-STORIES/US002.md`.
+  re-plan on; its nine-registration unblocking table is in `../02-STORIES/archive/US002.md`.
 - **US003** — the absence guide, `../01-FEATURE-MAPS/MAP-ABSENCE.md` <!-- doc-references: template-only --> slice `S-01`. Deferred from
   here to SPRINT-02 on 02/09/2026 rather than admitted: at 5 SP it would have taken this sprint to
   the grace ceiling rather than its capacity, and grace exists for a story that would split badly,
@@ -200,7 +200,7 @@ both are wave 0 of their cutting orders.
 is a sequencing call, not a dependency inside this sprint: US007 must ship before US002, which now
 opens SPRINT-02, because US002 unblocks `MAP-REGISTER-INDEXES.md` slice `S-03` — <!-- doc-references: template-only -->
 `register-indexes.sh`, whose `broken/` + `clean/` status fixtures are built against whichever
-vocabulary is canonical on the day they are written (`../02-STORIES/US007.md` → _Dependencies_).
+vocabulary is canonical on the day they are written (`../02-STORIES/archive/US007.md` → _Dependencies_).
 Putting US007 first in this sprint means the vocabulary is settled before anything in this sprint
 or the next writes a `**Status:**` value against it. That constraint is why US007 came here rather
 than to SPRINT-04, and it makes SPRINT-01 → SPRINT-02 an execution order and not only a numbering
@@ -245,19 +245,19 @@ supply is therefore supplied.
 
 **The Status column is a mirror of the story plan's own `Status` field — and both cells below
 read `Not started`, which neither plan carries.** That is the column's current state, not a
-reading of either file, and correcting it is `../02-STORIES/US007.md` Scenario 8's own work: it
+reading of either file, and correcting it is `../02-STORIES/archive/US007.md` Scenario 8's own work: it
 names every `Not started` cell across the four sprint plans as the live mirror cells it changes,
 in one pass, to the value each named plan holds. US007's cell was filled at that value rather than
 at its plan's `Open` for exactly that reason — the precedent
-`../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md` set at its own Step 10 on 08/09/2026,
+`../17-STORY-PLANS/archive/07-STORY-PLAN-US006-POSTURE-GUARD.md` set at its own Step 10 on 08/09/2026,
 and the reading this plan's dated comment below already calls "the settled reading for every
 sprint plan". A cell written correct in a column of wrong ones would split the population that
 story corrects in a single pass.
 
-| Story | Story plan (`../17-STORY-PLANS/`)                                      |
-| ----- | ---------------------------------------------------------------------- |
-| US007 | `../17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` |
-| US001 | `../17-STORY-PLANS/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`   |
+| Story | Story plan (`../17-STORY-PLANS/`)                                              |
+| ----- | ------------------------------------------------------------------------------ |
+| US007 | `../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` |
+| US001 | `../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`   |
 
 <!-- STATUS COLUMN DROPPED 23/11/2026 under Sam's ruling on US012's manual-test row REMEDY-02: a plan
      carries no status, so this table has no status cell (`CLAUDE.md` here -> "No status line, no
@@ -301,7 +301,7 @@ story corrects in a single pass.
 
      WHAT THIS PASS DID NOT TOUCH, deliberately: membership, capacity, the goal, build order, the
      flag union, and the Sprint Definition of Done — including its surviving "Sprint closed on the
-     board" clause, which ../02-STORIES/US007.md -> Dependencies names as left alone with its
+     board" clause, which ../02-STORIES/archive/US007.md -> Dependencies names as left alone with its
      owner. Three cells elsewhere in this file took the same pass: the QA and Story-plans rows
      under _Sprint Reference Documents_, the Stories table's Story-plan and Git-branch cells, and
      the _Branch Naming Reference_ row. -->
@@ -320,7 +320,7 @@ story corrects in a single pass.
         Five is the live figure, six once this plan's own US007 row is counted.
 
      Both are recorded under _Measured divergences_ in
-     ../17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md with their owners. -->
+     ../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md with their owners. -->
 
 <!-- US002's row — ../17-STORY-PLANS/STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md, Not started —
      sat first in this table until 07/09/2026, when the story moved to SPRINT-02; its plan is
@@ -348,7 +348,7 @@ story corrects in a single pass.
 
      08/09/2026, the rename: the US002 path at the head of this comment is the pre-rename name and
      is kept as written; that plan is now
-     ../17-STORY-PLANS/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md. -->
+     ../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md. -->
 
 <!-- 08/09/2026 — STORY-PLAN FILENAMES GAINED AN `<exec-order>-` PREFIX. Every story plan is now
      `<exec-order>-STORY-PLAN-US###-<SCREAMING-KEBAB-DESC>.md`, the prefix 2-digit zero-padded,
@@ -418,7 +418,7 @@ carried by US007 (`.claude/CLAUDE.md` Section 9), so there is nothing for it to 
      already on the record twice over. Corrected in the 17-story-plans Step 10 pass of that day.
      ../03-SPRINTS/SPRINT-01.md carries the same two-row order and owes the same correction; that
      is the sprint record's own next pass, recorded as a divergence in
-     ../17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md. -->
+     ../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md. -->
 
 <!-- Read "Stories: US002, US001" and "Two of the four gates a story of this shape would normally
      name cannot see this work" until 07/09/2026. The union had four gates; US007 brought the
@@ -458,7 +458,7 @@ carried by US007 (`.claude/CLAUDE.md` Section 9), so there is nothing for it to 
      — that US007's QA plan "does not yet exist and is written when its 11-qa-checks gate runs" —
      and owes "seven found, seven resolved" beside US001's figure. That is the sprint record's own
      next pass; it is recorded as a divergence in
-     ../17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md. -->
+     ../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md. -->
 
 - **SEO:** **N/A** — no public page in either story.
 
@@ -577,7 +577,7 @@ bash code/src/scripts/syntax/format.sh --file-type markdown
 - [ ] Retrospective notes captured in `../03-SPRINTS/SPRINT-01.md` <!-- doc-references: template-only --> (optional)
 
 <!-- "Sprint closed on the board" is the template's clause, surviving here beside the Status row
-     two lines below it. It is LEFT STANDING BY DESIGN: ../02-STORIES/US007.md -> Dependencies
+     two lines below it. It is LEFT STANDING BY DESIGN: ../02-STORIES/archive/US007.md -> Dependencies
      names this plan's board clause as left alone, owned by the sprint's own close under
      24-release, because the Status row already carries the repository-side condition and US007's
      board-neutrality work is scoped to what travels. It is not this re-plan's to fix either — a
@@ -589,10 +589,10 @@ bash code/src/scripts/syntax/format.sh --file-type markdown
 
 ## Branch Naming Reference
 
-| Story ID | Branch name                         | Pattern                                                                                                                                                         |
-| -------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| US007    | `us007/status-vocabulary-one-owner` | as below — taken from the `Branch` row of `../17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md`, written 08/09/2026, rather than invented here |
-| US001    | `us001/reliability-doctrine-home`   | `us` + 3-digit ID + `/` + title lowercased, kebab-cased, ≤ 5 words                                                                                              |
+| Story ID | Branch name                         | Pattern                                                                                                                                                                 |
+| -------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| US007    | `us007/status-vocabulary-one-owner` | as below — taken from the `Branch` row of `../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md`, written 08/09/2026, rather than invented here |
+| US001    | `us001/reliability-doctrine-home`   | `us` + 3-digit ID + `/` + title lowercased, kebab-cased, ≤ 5 words                                                                                                      |
 
 <!-- US002's row — us002/audits-register-headroom — moved with the story to
      ../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md on 07/09/2026. -->

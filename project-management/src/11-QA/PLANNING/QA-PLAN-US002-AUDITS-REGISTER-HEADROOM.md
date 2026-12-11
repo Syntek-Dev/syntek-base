@@ -18,7 +18,7 @@ raised, 13 refuted, 11 upheld**. Four of the upheld set were contested between l
 settled here by direct measurement — **three of the four refuters were wrong**, and those
 measurements are given inline below rather than cited to the agent that made them.
 
-**All eleven were resolved into `project-management/src/02-STORIES/US002.md` on 02/09/2026**, in
+**All eleven were resolved into `project-management/src/02-STORIES/archive/US002.md` on 02/09/2026**, in
 the same pass, before the sprint plan locks scope. Sign-off is <%DEVELOPER_NAME%>'s.
 
 - **AC-GAP-1** `[RESOLVED]` — **`doctrine-drift.sh` cannot open either file this story edits.** Its
@@ -171,7 +171,7 @@ field, no store and no code path that could carry personal data.
 
 - `../IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies
   this plan against the shipped change
-- `project-management/src/02-STORIES/US002.md` — the story this plan tests and feeds its gaps into
+- `project-management/src/02-STORIES/archive/US002.md` — the story this plan tests and feeds its gaps into
 - `project-management/src/15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` <!-- doc-references: template-only --> — why a
   human read-across, not a gate, closes a prose-doctrine check
 - `code/docs/GATE-REPORTING.md` — the rule that a skip is never reported as a pass

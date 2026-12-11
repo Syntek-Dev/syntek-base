@@ -4,8 +4,8 @@ _The automated-test record for US014: what each automated check proves and wheth
 
 **Last Updated**: 24/11/2026 · **Story**: US014 · **Status**: Green — 160 US014 test cases pass, listed by the generator
 
-- **Story:** `../../02-STORIES/US014.md` — Structured JSON logging with a `request_id` on every entry, queried by Compose service label
-- **Story plan:** `../../17-STORY-PLANS/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the code master this record closes the loop on
+- **Story:** `../../02-STORIES/archive/US014.md` — Structured JSON logging with a `request_id` on every entry, queried by Compose service label
+- **Story plan:** `../../17-STORY-PLANS/archive/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the code master this record closes the loop on
 - **Manual guide:** `../MANUAL/US014-MANUAL-TESTING.md` — authored at `17`, its build slots filled; **walked 24/11/2026 — Outcome Pass**, 41 of 41 walked by independent testers (DOCS-04 and CLOSE-03 re-walked at `2a849997`; CLOSE-04 retired)
 - **QA record:** `../../11-QA/IMPLEMENTATION/QA-IMPL-US014-STRUCTURED-JSON-LOGGING-24-11-2026.md` — scenario by scenario, with test names
 - **Branch:** `us014/structured-json-logging`, cut from `dev` at `b1705408`
@@ -382,8 +382,8 @@ met · verified 24/11/2026.
 
 ## Cross-references
 
-- `../../02-STORIES/US014.md` — the story under test
-- `../../17-STORY-PLANS/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the implementation plan this record closes
+- `../../02-STORIES/archive/US014.md` — the story under test
+- `../../17-STORY-PLANS/archive/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the implementation plan this record closes
 - `../MANUAL/US014-MANUAL-TESTING.md` — the paired manual testing guide, authored before code and walked after it; a manual `Fail` beside a green suite is a missing test
 - `../../11-QA/IMPLEMENTATION/QA-IMPL-US014-STRUCTURED-JSON-LOGGING-24-11-2026.md` — whether the specified scenarios were met
 - `../../20-FINDINGS/archive/FINDING-US014-STRUCTURED-JSON-LOGGING-24-11-2026.md` — F-001, the story-map overwrite

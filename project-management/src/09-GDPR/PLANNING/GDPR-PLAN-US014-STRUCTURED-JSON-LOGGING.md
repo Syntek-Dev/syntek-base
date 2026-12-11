@@ -386,7 +386,7 @@ each one with evidence.
 
 ## Cross-references
 
-- `../../02-STORIES/US014.md` — the story analysed; its GDPR flag, ACs and tasks <!-- doc-references: template-only -->
+- `../../02-STORIES/archive/US014.md` — the story analysed; its GDPR flag, ACs and tasks <!-- doc-references: template-only -->
 - `../IMPLEMENTATION/GDPR-IMPL-US000-TEMPLATE.md` — the template for the record that closes
   Section 10
 - `../DATA-INVENTORY.md` (15a) · `../CONSENT-LAWFUL-BASIS.md` · `../RETENTION-DELETION.md` ·

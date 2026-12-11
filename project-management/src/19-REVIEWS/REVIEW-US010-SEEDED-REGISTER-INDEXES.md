@@ -11,9 +11,9 @@
 | **Date**     | 22/11/2026                                                                                                                                                                                                              |
 | **Verdict**  | **Changes-requested — on the records, not the code.** The merged code is not reopened. Two blockers stand before `Accepted` (R-001, R-002), and two records go back to `22-implementation-documentation` (R-003, R-004) |
 
-**Codes from:** `../17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the
+**Codes from:** `../17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the
 implementation master this review closes the loop on.
-**Story:** `../02-STORIES/US010.md` — the acceptance criteria the code must satisfy.
+**Story:** `../02-STORIES/archive/US010.md` — the acceptance criteria the code must satisfy.
 
 ---
 
@@ -370,8 +370,8 @@ No suite or self-test was re-run. No live env file was read.
 
 ## Cross-references
 
-- `../02-STORIES/US010.md` — the story under review
-- `../17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the plan this code was written from
+- `../02-STORIES/archive/US010.md` — the story under review
+- `../17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the plan this code was written from
 - `../18-TESTS/AUTOMATED/US010-TEST-STATUS.md` · `../18-TESTS/MANUAL/US010-MANUAL-TESTING.md` — the
   test records this review reads against
 - `../11-QA/IMPLEMENTATION/QA-IMPL-US010-SEEDED-REGISTER-INDEXES-21-11-2026.md` — the paired QA review, returned to `22` (R-003)

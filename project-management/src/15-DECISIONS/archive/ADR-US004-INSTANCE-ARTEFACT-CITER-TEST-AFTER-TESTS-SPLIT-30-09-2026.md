@@ -79,7 +79,7 @@ B and C on how Check 2 decides whether a citer ships — stands unchanged and is
 - **Pros:** the change is visible on the record itself; no second record to keep in step.
 - **Cons:** that precedent justifies itself by the record not yet having reached a commit, so no
   reader could have relied on it. This record was committed on 02/09/2026 (`7f978a9`) and is cited
-  as a decision, among others at `project-management/src/02-STORIES/US004.md:149`. Rejected
+  as a decision, among others at `project-management/src/02-STORIES/archive/US004.md:149`. Rejected
   (settled 30/09/2026, 16-sprint-plans grilling round 6 Q17).
 
 ### Option 3 — supersede with a successor that restates the decision unchanged

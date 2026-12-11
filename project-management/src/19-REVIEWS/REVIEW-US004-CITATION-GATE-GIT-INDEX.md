@@ -11,10 +11,10 @@
 | **Date**     | 05/11/2026                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | **Verdict**  | Phase 9: no blocker; one major and seven minor or nit confirmed by the review, ten by QA; three rejected. Every confirmed finding fixed (16 in `5c24c12`, QA-US004-02 at `74b9892`), and QA-US004-05 too on 06/11/2026 (F-022). **The walk failed 12 rows**, 7 after Sam's rulings of 05/11/2026 and 06/11/2026 (Section 4). Workflow 23's two passes: 27 findings, every one fixed or, for DR-004, handled at the PR; the third pair: 15 more, all but three fixed; F-051 then fixed on Sam's ruling, 09/11/2026, and its round 4 pair: 16 items, 14 confirmed and fixed or documented, two refuted (Section 2.5). Final verdict: Section 5 |
 
-**Codes from:** `../17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` → _Key Decisions_
+**Codes from:** `../17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` → _Key Decisions_
 — every row dated 05/11/2026 is Sam's: the build grilling (Q1 to Q4), round 2, round 4, the phase 9
 round (Q1 to Q3) and the phase 9 fix round (Q1, Q2).
-**Story:** `../02-STORIES/US004.md` — the acceptance criteria this review judges against.
+**Story:** `../02-STORIES/archive/US004.md` — the acceptance criteria this review judges against.
 
 > **Who writes this record.** `CLAUDE.md` in this folder places reviews in
 > `23-pr-and-review` and `code/workflows/07-review/`. The phase 9 passes recorded here are the
@@ -372,8 +372,8 @@ self-test exits 2, 186 run and passed, 13 sets needing the contract. Evidence
 
 ## Cross-references
 
-- `../02-STORIES/US004.md` — the story under review
-- `../17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` — the plan and its _Key Decisions_
+- `../02-STORIES/archive/US004.md` — the story under review
+- `../17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` — the plan and its _Key Decisions_
 - `../18-TESTS/AUTOMATED/US004-TEST-STATUS.md` · `../18-TESTS/MANUAL/US004-MANUAL-TESTING.md` — the test records
 - `../11-QA/IMPLEMENTATION/QA-IMPL-US004-CITATION-GATE-GIT-INDEX-05-11-2026.md` — the paired QA review
 - `../20-FINDINGS/archive/FINDING-US004-CITATION-GATE-GIT-INDEX-05-11-2026.md` — the findings

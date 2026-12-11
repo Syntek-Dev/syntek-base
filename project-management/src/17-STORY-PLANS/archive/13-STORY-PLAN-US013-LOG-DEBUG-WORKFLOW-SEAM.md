@@ -9,23 +9,23 @@
 | Board  | No status of its own — `STORY-PLANS-BOARD.md` shows this plan under its `US###`'s `**Status:**`; it moves to `archive/` with the story |
 
 <!-- BORN WITH ITS PREFIX, 01/11/2026. The number "13-" was reserved for this story on 31/10/2026
-     and is recorded in ../02-STORIES/US013.md -> Dependencies (the sprint-membership bullet, "a
+     and is recorded in ../../02-STORIES/archive/US013.md -> Dependencies (the sprint-membership bullet, "a
      reserved `13-`, a number and not a plan until `17-story-plans` writes it"), in
-     ../03-SPRINTS/SPRINT-08.md -> Dependencies, and, until 17-story-plans Step 10 repoints it, as a
-     no-file row in ../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Story Plans — the code master. The
+     ../../03-SPRINTS/SPRINT-08.md -> Dependencies, and, until 17-story-plans Step 10 repoints it, as a
+     no-file row in ../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Story Plans — the code master. The
      prefix is the story's position in the settled build order across the WHOLE backlog — US007,
      US001, US002, US003, US004, US005, US006, US008, US009, US010, US012, US011, US013, US014 — not
      its sprint and not a per-sprint counter. It is RENUMBERED whenever build order changes, the
-     OPPOSITE of the sibling rule for sprint plans; ./CLAUDE.md owns the rule.
+     OPPOSITE of the sibling rule for sprint plans; ../CLAUDE.md owns the rule.
 
      Derived 01/11/2026 at HEAD 5234a27. The sprint plans in their own exec-order sequence are 01- to
      08-, each name agreeing with its sprint number, and neither archive/ holds a plan. Plan 08 builds
-     US013 then US014 (../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Build order). The tracked run is
+     US013 then US014 (../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Build order). The tracked run is
      contiguous 00- to 12-, so this plan is the thirteenth file; US014 holds 14-, which this plan
      leaves alone. The descriptor LOG-DEBUG-WORKFLOW-SEAM matches the story's QA plan, as every
      existing pair does. Wave 1 is the story's place in its map's cutting order — slice S-01 of
-     ../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md, order 1 of the RULE-OWNERSHIP section of
-     ../02-STORIES/CUT-PLAN.md — and does not move with the sprint; build order 1 is first of {US013,
+     ../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md, order 1 of the RULE-OWNERSHIP section of
+     ../../02-STORIES/CUT-PLAN.md — and does not move with the sprint; build order 1 is first of {US013,
      US014}. -->
 
 <!-- CARRIED 23/11/2026 from US012's findings (F-001, F-002, F-007,
@@ -62,7 +62,7 @@
        build_.
      - BUILD NOTE, 23/11/2026 (review F-1). 09 `STEPS.md` Step 4's browser-errors sentence writes
        both tokens bare, without backticks. The PM artefacts quote every token in backticks as an
-       identifier; the AC gherkin (`../02-STORIES/US013.md`:264) and READ-02's and EC-01's render
+       identifier; the AC gherkin (`../../02-STORIES/archive/US013.md`:264) and READ-02's and EC-01's render
        expectations ("… forwards them to Bugsink (Step 3), never to Fluent Bit.") fix the target as
        bare, so READ-02's "exactly" source half is read with its backticks as quotation, not text. -->
 
@@ -114,7 +114,7 @@
      ROUND 2 (17-story-plans grilling round 2, answered by <%DEVELOPER_NAME%> 01/11/2026) settled
      three more, from the Step 9 review:
        - Q1 = 1: 09 STEPS.md:42 "If the issue only occurs in staging/prod, skip to Step 3" does NOT
-         breach the AC at ../02-STORIES/US013.md:293 — its Given is a dev-stack fault, and the skip
+         breach the AC at ../../02-STORIES/archive/US013.md:293 — its Given is a dev-stack fault, and the skip
          fires only for a staging/prod-only fault. STEPS.md:42 is not edited; the guide's WALK-06
          records the reading as decided. Key Decision 12.
        - Q2 = 1: a manual row that cannot be run is Result Fail, Notes "Unmeasured — <reason>", a
@@ -122,35 +122,35 @@
          never Pass, never blank. Key Decision 13; the guide's Unmeasured rows bullet.
        - Q3 = 2: US013 and US008 are HARD START GATES for US014 — none of US014's work starts until
          both have merged, and its branch is cut from main after both land. That supersedes, for
-         US014's start, the merge-order-only reading in ../03-SPRINTS/SPRINT-08.md -> Dependencies
-         and ../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Build order. Key Decision 14; Dependencies.
+         US014's start, the merge-order-only reading in ../../03-SPRINTS/SPRINT-08.md -> Dependencies
+         and ../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Build order. Key Decision 14; Dependencies.
        Q4 (slot E / P5R) and Q5 (hosts-story-add.sh) concern US014's and US008's plans only.
 
      FOUR FACTS ARE RECORDED, NOT ASKED (each one line under Measured divergences below):
        - how-to/src/TEMPLATE-TOKENS.md moved 4 lines in facc337 (31/10/2026, after the QA sign-off):
          the reach paragraph the story cites at :134-137 is now :138-141 and the LOG_AGGREGATOR row
          the QA plan cites at :121 is now :125, text unchanged. The inventory task re-measures it.
-       - The S-01 Acceptance cell at ../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md:1080 predates the
+       - The S-01 Acceptance cell at ../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md:1080 predates the
          11-qa rounds and is stale; it is routed to 01-feature-map, not edited here.
-       - ../02-STORIES/US013.md:260 and :374 (also the FLAGS comment at :80) say a marker already
+       - ../../02-STORIES/archive/US013.md:260 and :374 (also the FLAGS comment at :80) say a marker already
          exists ("existing reference-stack marker", "their file's existing marker"); no marker exists
          at HEAD. It is the marker this story writes — a wording slip only. (The settled line cited
          :272, which says "a reference-stack marker introduces"; the cite is corrected here.)
        - "Every render path" here means US013's own definition (QA plan Q2, Q13, EC-04: the two CI
          default paths plus EC-04's recorded reason), not US010's 72-case matrix. -->
 
-**Implements no ADR, and the absence is the story's own reading.** `../02-STORIES/US013.md` →
+**Implements no ADR, and the absence is the story's own reading.** `../../02-STORIES/archive/US013.md` →
 _Decisions_ records none, confirmed at `15-decisions` on 31/10/2026: every decision is a settled map
 node or reversible documentation. Its citation criterion is read under
-`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` (`Accepted`,
+`../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` (`Accepted`,
 measured 01/11/2026): while `doc-references.sh` is red, the criterion is a baseline captured before
 the first edit and read as a diff, the baseline kept in the manual testing guide. US004 reads
 `Open`, so the regime applies.
 
-> **Source authority.** Where this plan and `../02-STORIES/US013.md` differ on **what must be true**,
+> **Source authority.** Where this plan and `../../02-STORIES/archive/US013.md` differ on **what must be true**,
 > the story wins. Where they differ on **how a scenario is tested** — counts, method, render paths —
-> `../11-QA/PLANNING/QA-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` wins. Sprint facts are
-> `../03-SPRINTS/SPRINT-08.md`'s. How any gate's result is reported is `code/docs/GATE-REPORTING.md`'s.
+> `../../11-QA/PLANNING/QA-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` wins. Sprint facts are
+> `../../03-SPRINTS/SPRINT-08.md`'s. How any gate's result is reported is `code/docs/GATE-REPORTING.md`'s.
 > This plan records the engineering route, not the requirement.
 
 Three template sections are dropped: the **Table of Contents** (no sibling plan carries one, and this
@@ -163,13 +163,13 @@ The four per-layer sections are dropped under _Approach_, each with its reason.
 
 ## Problem Statement
 
-**Why this story exists.** `../02-STORIES/US013.md` — a developer in a generated project debugging
+**Why this story exists.** `../../02-STORIES/archive/US013.md` — a developer in a generated project debugging
 an incident follows `code/workflows/09-debugging-with-logs/`, and the procedure fails them in three
 ways: six of its seven dev commands name a Compose service, `backend`, that does not exist (the
 service is `django`) and the seventh is a bare `up`; it names GlitchTip and Loki whatever the
 project answered for `ERROR_TRACKING` and `LOG_AGGREGATOR`; and it goes on to write a regression
 test and a fix that `code/workflows/10-debug/` owns. It is slice `S-01` of
-`../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` (nodes N-001, N-012, N-013, settled 27/08/2026), and the
+`../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` (nodes N-001, N-012, N-013, settled 27/08/2026), and the
 head of five slices that edit the 09 folder.
 
 **Current state / gap** (measured at cutting, 31/10/2026, re-checked 01/11/2026). Ten raw `docker`
@@ -264,7 +264,7 @@ site is tokenised, held or reworded, and where the markers sit. No choice passes
 ### Phase plan
 
 Two orderings are forced by the tasks: the inventory and baselines come before any edit
-(`project-management/src/02-STORIES/US013.md` task 1; QA plan Section 6), and the handoff is re-homed before Step 6 is deleted
+(`project-management/src/02-STORIES/archive/US013.md` task 1; QA plan Section 6), and the handoff is re-homed before Step 6 is deleted
 (task 9). Everything else follows the story's task order. Track every site by its anchor phrase,
 never by an inherited line number — every edit moves the lines below it.
 
@@ -313,8 +313,8 @@ backend` names `django`. Exit: no `docker` call left in 09 Steps 1-2 or the `cod
 
 | #   | Decision                                   | Chosen                                                                                                                                                           | Rejected / Alternative                                                                  | Reason                                                                                                                                                                                                    |
 | --- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Lane                                       | Documentation and `copier.yml` comment/help text only; no code lane; Backend, API, Frontend `N/A`                                                                | Entering `19-backend-code` as the US009 / US012 bash lanes did                          | No executable surface (`project-management/src/02-STORIES/US013.md` Story Points comment); the shape of `./02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`; sprint plan 08 leaves the lane to this plan |
-| 2   | ADR                                        | None; ADR-US003's baseline-diff regime applied to `doc-references.sh`                                                                                            | Raising an ADR; reading the gate as a bare pass                                         | `15-decisions`, 31/10/2026 (`project-management/src/02-STORIES/US013.md` → Decisions); US004 still `Open`                                                                                                 |
+| 1   | Lane                                       | Documentation and `copier.yml` comment/help text only; no code lane; Backend, API, Frontend `N/A`                                                                | Entering `19-backend-code` as the US009 / US012 bash lanes did                          | No executable surface (`project-management/src/02-STORIES/archive/US013.md` Story Points comment); the shape of `archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`; sprint plan 08 leaves the lane to this plan |
+| 2   | ADR                                        | None; ADR-US003's baseline-diff regime applied to `doc-references.sh`                                                                                            | Raising an ADR; reading the gate as a bare pass                                         | `15-decisions`, 31/10/2026 (`project-management/src/02-STORIES/archive/US013.md` → Decisions); US004 still `Open`                                                                                                 |
 | 3   | The enumeration of token reach             | Deleted from `copier.yml` and `TEMPLATE-TOKENS.md`; `copier.yml` cites the register                                                                              | Correcting it to five tokens                                                            | A list of reach drifts the day a guide gains a token (cutting round, Q3, Q6)                                                                                                                              |
 | 4   | Which sites are tokenised                  | 18 `<%ERROR_TRACKING%>`, 12 `<%LOG_AGGREGATOR%>`; Sentry SDK protocol name literal; `:94`, `:98`, 09 `CONTEXT.md`:37, `CLAUDE.md`:28 held; `:176` reworded       | Tokenising every `Loki` (a substituted name above a LogQL query it cannot run)          | 11-qa round 1, Q7, Q8; round 2, Q10, Q11                                                                                                                                                                  |
 | 5   | What a reference-stack marker names        | The reference stack literally — Grafana Alloy shipping to Loki, LogQL in Grafana, Prometheus — `Loki` once, citing `PLATFORM-PROVIDERS.md`; counts by position   | No aggregator; the `OBSERVABILITY.md`:109 token form                                    | Only a marker naming Loki explains the held sites; positional counts keep 12 exact (11-qa round 3, Q12)                                                                                                   |
@@ -324,7 +324,7 @@ backend` names `django`. Exit: no `docker` call left in 09 Steps 1-2 or the `cod
 | 9   | How EC-01's Sentry reading is produced     | A second `/tmp` `sed` render of 09 `STEPS.md` only, `ERROR_TRACKING=Sentry`, other answers at default, recorded as that guide row's check                        | Reading the source sentence and substituting by eye; folding it into the Bugsink render | Only option that exercises the Sentry case; scoped to one row so Q3 and Q13 stand (17-story-plans grilling round 1, 01/11/2026, Q1, option 1)                                                             |
 | 10  | Walk and sign-off                          | A live walk on this host's dev stack, the in-container truncate included; signed by <%DEVELOPER_NAME%>; a fresh `general-purpose` agent may walk mechanical rows | A text-only check of the commands; the author signing                                   | Posture `development`, the dev log disposable (11-qa round 1, Q4, Q5)                                                                                                                                     |
 | 11  | "Every render path"                        | US013's own definition — the two CI default paths plus EC-04's recorded reason                                                                                   | US010's 72-case matrix                                                                  | The six files carry no Jinja block and no `_exclude` entry, so every flag combination renders them alike (QA plan Q2, Q13, EC-04, Section 8)                                                              |
-| 12  | 09 `STEPS.md`:42's staging/prod skip       | Not a breach of the dev-fault AC (`project-management/src/02-STORIES/US013.md`:293); `STEPS.md`:42 unedited; WALK-06 records the reading as decided              | Editing `:42`; leaving the reading to the walker                                        | The AC's Given is a dev-stack fault; the skip fires only for a staging/prod-only fault (17-story-plans grilling round 2, 01/11/2026, Q1)                                                                  |
+| 12  | 09 `STEPS.md`:42's staging/prod skip       | Not a breach of the dev-fault AC (`project-management/src/02-STORIES/archive/US013.md`:293); `STEPS.md`:42 unedited; WALK-06 records the reading as decided              | Editing `:42`; leaving the reading to the walker                                        | The AC's Given is a dev-stack fault; the skip fires only for a staging/prod-only fault (17-story-plans grilling round 2, 01/11/2026, Q1)                                                                  |
 | 13  | A manual row that cannot be run            | `Result` `Fail`, `Notes` `Unmeasured — <reason>`, a _Failures_ row per `code/docs/GATE-REPORTING.md`; sign-off _Outcome_ `Blocked`                               | `Pass`; a blank `Result`                                                                | "Could not look" is never "looked, and it was clean" (17-story-plans grilling round 2, 01/11/2026, Q2)                                                                                                    |
 | 14  | US013's hold on US014                      | A **hard start gate**: US014 starts only once US013 and US008 have merged, its branch cut from `main` after both                                                 | Merge order only, US014's P0-P4 startable once its branch exists (the draft's option a) | Supersedes, for US014's start, `project-management/src/03-SPRINTS/SPRINT-08.md` → Dependencies and plan 08 → _Build order_ (17-story-plans grilling round 2, 01/11/2026, Q3)                              |
 
@@ -341,13 +341,13 @@ backend` names `django`. Exit: no `docker` call left in 09 Steps 1-2 or the `cod
 | `pm/story-creation` → `main`           | Every planning artefact this story rests on       | Cutting `us013/` from `main`                           | Unmerged           |
 
 **Blocked by:** none. The map frontier is empty, no open story edits the 09 folder or the
-`code/src/logs/` pair (`project-management/src/02-STORIES/US013.md` → Dependencies), and the citation regime sequences nothing.
+`code/src/logs/` pair (`project-management/src/02-STORIES/archive/US013.md` → Dependencies), and the citation regime sequences nothing.
 **Blocks:** `S-07` (US014) by a **hard start gate** — US014's work, P0 and its before-first-edit
 baselines included, does not start until US013 **and** US008 have merged, and its branch is cut
 from `main` after both land; at `17-story-plans` Step 10 US014 moves `Open` → `Blocked`
 (`completion`'s call) and to `Pending` once both have merged (17-story-plans grilling round 2,
 01/11/2026, Q3). **This supersedes, for US014's start, the merge-order-only reading** in
-`../03-SPRINTS/SPRINT-08.md` → Dependencies (`:154`) and `../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`
+`../../03-SPRINTS/SPRINT-08.md` → Dependencies (`:154`) and `../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`
 → _Build order_. `S-03`, `S-04`, `S-08` stay merge order only, never an edge. After US013 merges,
 the Row D marker counts in `CUT-PLAN.md` move; `S-03` and `S-05` re-measure.
 **Can be done now:** nothing in a worktree until `pm/story-creation` merges to `main`; then
@@ -382,7 +382,7 @@ script (Section 6) — the only raw tools are the read-only ones under _Quality 
 ## Performance, Rendering, Responsive & Accessibility
 
 **N/A** — no query, page, layout or interactive component; the output is Markdown read in an editor
-(QA plan Sections 3-4; `project-management/src/02-STORIES/US013.md` Definition of Done, WCAG row).
+(QA plan Sections 3-4; `project-management/src/02-STORIES/archive/US013.md` Definition of Done, WCAG row).
 
 ---
 
@@ -391,7 +391,7 @@ script (Section 6) — the only raw tools are the read-only ones under _Quality 
 ### PM workflow chain (in order)
 
 `02-story-creation` ✅ → `03-sprint-planning` ✅ → `11-qa-checks` ✅ (`Signed off` 31/10/2026) →
-`15-decisions` ✅ (no ADR) → `16-sprint-plans` ✅ (`../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`,
+`15-decisions` ✅ (no ADR) → `16-sprint-plans` ✅ (`../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`,
 01/11/2026) → `17-story-plans` **(this plan and its guide)** → the Markdown build lane (P0-P6) →
 `22-implementation-documentation` → `23-pr-and-review` → `24-release` when a version is cut.
 
@@ -413,7 +413,7 @@ applies — the diff is Markdown and YAML comments.
 | `audits/docs-pairing.sh`                     | **Yes** — both pairs keep their four H2s                                                                    |
 | `audits/doctrine-drift.sh`                   | **Yes, regression only** — it reads fenced code; the prose half is the read-across                          |
 | `syntax/lint.sh`                             | **Yes** — Markdown lint and formatting                                                                      |
-| `syntax/check.sh`, `tests/all.sh --coverage` | `N/A` — no code path (`project-management/src/02-STORIES/US013.md` → Verification Checks)                   |
+| `syntax/check.sh`, `tests/all.sh --coverage` | `N/A` — no code path (`project-management/src/02-STORIES/archive/US013.md` → Verification Checks)                   |
 | `database/migrate.sh check`                  | `N/A` — no model                                                                                            |
 
 ---
@@ -518,16 +518,16 @@ instruments), no `migrate.sh check` (no model), no Bruno, no e2e (no page). Reco
 
 | Record                                        | Destination                                                                   | Produced by                     | This story                                                               |
 | --------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------------------------ |
-| This plan                                     | `../17-STORY-PLANS/`                                                          | `17-story-plans`                | Always                                                                   |
-| Manual testing guide                          | `../18-TESTS/MANUAL/US013-MANUAL-TESTING.md`                                  | `17` (authored), walked at `22` | Always                                                                   |
-| Automated test record                         | "../18-TESTS/AUTOMATED/US013-TEST-STATUS.md"                                  | `22`                            | Always — every suite `N/A` with its reason; the CI run IDs               |
+| This plan                                     | `../../17-STORY-PLANS/`                                                          | `17-story-plans`                | Always                                                                   |
+| Manual testing guide                          | `../../18-TESTS/MANUAL/US013-MANUAL-TESTING.md`                                  | `17` (authored), walked at `22` | Always                                                                   |
+| Automated test record                         | "../../18-TESTS/AUTOMATED/US013-TEST-STATUS.md"                                  | `22`                            | Always — every suite `N/A` with its reason; the CI run IDs               |
 | QA implementation review                      | "../11-QA/IMPLEMENTATION/QA-IMPL-US013-LOG-DEBUG-WORKFLOW-SEAM-DD-MM-YYYY.md" | `22`, verified at `23`          | Always                                                                   |
-| Code review record                            | `../19-REVIEWS/`                                                              | `23` / code `07-review`         | Always                                                                   |
+| Code review record                            | `../../19-REVIEWS/`                                                              | `23` / code `07-review`         | Always                                                                   |
 | `DEFERRED.md` entry                           | repo root                                                                     | `22`                            | Always — the out-of-scope literals and the two "proven alternates" lists |
 | `GAPS.md` 17/09/2026 items 1-2                | repo root                                                                     | none                            | Left the register 01/11/2026 — nothing to close                          |
 | GDPR / Security / SEO / API / Logging records | `09`-`14`                                                                     | —                               | Not required — every flag `N/A`                                          |
-| ADR                                           | `../15-DECISIONS/`                                                            | —                               | Not required (Key Decision 2)                                            |
-| Bug report                                    | `../21-BUGS/`                                                                 | code `10-debug`                 | Conditional — only if the walk finds a defect beyond the story           |
+| ADR                                           | `../../15-DECISIONS/`                                                            | —                               | Not required (Key Decision 2)                                            |
+| Bug report                                    | `../../21-BUGS/`                                                                 | code `10-debug`                 | Conditional — only if the walk finds a defect beyond the story           |
 
 ---
 
@@ -535,8 +535,8 @@ instruments), no `migrate.sh check` (no model), no Bruno, no e2e (no page). Reco
 
 | File                                        | Change required                                                                                                                                                                             |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`   | At Step 10: the US013 _Story plan_ and _Git branch_ cells in _Stories → Must_, the _Story Plans — the code master_ row, and the _Branch Naming Reference_ row point at this file and branch |
-| `../02-STORIES/US013.md`                    | At Step 10: reference this plan                                                                                                                                                             |
+| `../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`   | At Step 10: the US013 _Story plan_ and _Git branch_ cells in _Stories → Must_, the _Story Plans — the code master_ row, and the _Branch Naming Reference_ row point at this file and branch |
+| `../../02-STORIES/archive/US013.md`                    | At Step 10: reference this plan                                                                                                                                                             |
 | `STORY-PLANS-BOARD.md` and the other boards | `bash project-management/src/00-ASSETS/scripts/pm-board.sh --write` — never hand-edited                                                                                                     |
 | 09 and `code/src/logs/` pairs               | Content edited by the story; their directory trees do not change (no file added or removed)                                                                                                 |
 | `how-to/src/TEMPLATE-GUIDE/05-ANSWERS.md`   | Bump **Last Updated** with the P5 edit; the 09 and logs-pair `CONTEXT.md` files carry no date line                                                                                          |
@@ -574,7 +574,7 @@ The ClickUp export is regenerated by the `precommit-clickup.sh` lefthook wheneve
 - **`CHECKLIST.md`:39, :56 and any dev-path handoff box** — `S-04` (US020, provisional).
 - **The 7 literals in `code/workflows/CONTEXT.md`** — `S-02`.
 - **The "Prometheus + Grafana dashboards" cell** — scheduled nowhere; a candidate for
-  `<%OBSERVABILITY_STACK%>` (`project-management/src/02-STORIES/US013.md` → Out of Scope; N-012, Q11). `22` names it in the same
+  `<%OBSERVABILITY_STACK%>` (`project-management/src/02-STORIES/archive/US013.md` → Out of Scope; N-012, Q11). `22` names it in the same
   `DEFERRED.md` entry, as "scheduled nowhere", so it is recorded after close.
 - **Row D marker counts** — re-measured by `S-03` and `S-05` after merge.
 - **The stale S-01 Acceptance cell** (`MAP-RULE-OWNERSHIP.md`:1080) — routed to `01-feature-map`.
@@ -607,10 +607,10 @@ Recorded 01/11/2026 at `5234a27`, one line each; none reopens a settled answer.
   logs-pair cite still hold.
 - **Stale map cell.** The S-01 Acceptance cell at `MAP-RULE-OWNERSHIP.md`:1080 predates the 11-qa rounds
   (29 + 6 literals, one check on every path); routed to `01-feature-map`, not edited here.
-- **Wording slip.** `project-management/src/02-STORIES/US013.md`:260 and :374 (also the FLAGS comment at :80) say the marker already
+- **Wording slip.** `project-management/src/02-STORIES/archive/US013.md`:260 and :374 (also the FLAGS comment at :80) say the marker already
   exists; none exists at HEAD — it is the marker this story writes (task :414).
 - **"Every render path".** US013's own definition (QA plan Q2, Q13, EC-04), not US010's 72-case
-  matrix in `./10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md`; CI still renders `INCLUDE_MOBILE`
+  matrix in `archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md`; CI still renders `INCLUDE_MOBILE`
   false and true only.
 
 ---
@@ -625,7 +625,7 @@ in the tracked tree (`git grep`, 01/11/2026).
 | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | "code/src/docker/docker-compose.us013.dev.yml"  | Dev override — from `code/src/docker/docker-compose.usXXX.dev.yml.example`; nginx on `127.0.0.13:3080:80`; subnet `10.13.1.0/24`             |
 | "code/src/docker/docker-compose.us013.test.yml" | Test override — from `code/src/docker/docker-compose.usXXX.test.yml.example`; `127.0.0.13:3081:80`; subnet `10.13.0.0/24`                    |
-| "code/src/docker/nginx/dev-us013.conf"          | Named per `./CLAUDE.md`'s four-file rule — **not generated**: `dev.conf` is a `server_name _` catch-all (`code/src/docker/nginx/CONTEXT.md`) |
+| "code/src/docker/nginx/dev-us013.conf"          | Named per `../CLAUDE.md`'s four-file rule — **not generated**: `dev.conf` is a `server_name _` catch-all (`code/src/docker/nginx/CONTEXT.md`) |
 | "code/src/docker/nginx/test-us013.conf"         | Same                                                                                                                                         |
 
 **Unlike the precedent documentation plans, this story does start the stack** — the live walk (Key
@@ -658,7 +658,7 @@ number, never `us013`.
 
 ## Definition of Done
 
-- [ ] Every acceptance criterion in `../02-STORIES/US013.md` met and demonstrated by its guide row
+- [ ] Every acceptance criterion in `../../02-STORIES/archive/US013.md` met and demonstrated by its guide row
 - [ ] All eighteen tasks checked off — the seventeen documentation tasks and the manual QA walk; nothing outside the edit set and the map's S-07 note changed
 - [ ] `07-review` complete; every gate recorded per `code/docs/GATE-REPORTING.md`, nothing skipped silently
 - [ ] Documentation hard gate satisfied before commit; the graph refreshed after staging

@@ -11,9 +11,9 @@
 | **Date**     | 02/11/2026                                                                                       |
 | **Verdict**  | Approve-with-nits                                                                                |
 
-**Codes from:** `../17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` →
+**Codes from:** `../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` →
 _Re-cut — 02/11/2026_.
-**Story:** `../02-STORIES/US007.md` → _Re-cut criteria — 02/11/2026_ (RC-1 to RC-6), the bar
+**Story:** `../02-STORIES/archive/US007.md` → _Re-cut criteria — 02/11/2026_ (RC-1 to RC-6), the bar
 this review judges against; the original criteria are superseded.
 
 ---
@@ -141,8 +141,8 @@ PR #19 (`a9378ec`), which landed between capture and close, moved no finding.
 
 ## Cross-references
 
-- `../02-STORIES/US007.md` — the story under review
-- `../17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — the plan
+- `../02-STORIES/archive/US007.md` — the story under review
+- `../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — the plan
 - `../18-TESTS/AUTOMATED/US007-TEST-STATUS.md` · `../18-TESTS/MANUAL/US007-MANUAL-TESTING.md` — the test records
 - `../11-QA/IMPLEMENTATION/QA-IMPL-US007-STATUS-VOCABULARY-ONE-OWNER-02-11-2026.md` — the paired QA review
 - `../20-FINDINGS/archive/FINDING-US007-STATUS-VOCABULARY-ONE-OWNER-02-11-2026.md` — the findings

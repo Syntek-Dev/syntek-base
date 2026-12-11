@@ -190,7 +190,7 @@ left Open, now carry shipped controls.
 - `../../THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US006-POSTURE-GUARD-15-11-2026.md` — the threat review consumed here (TM-N1 = F-001, TM-N2 = F-002, TM-N3 = F-020, TM-N4 = F-021)
 - `../../AUDITS/IMPLEMENTATION/` — no US006 audit; Section 1 says why
 - `../../VULNERABILITIES/IMPLEMENTATION/` — nothing escalated
-- `../../../02-STORIES/US006.md` — the source story
+- `../../../02-STORIES/archive/US006.md` — the source story
 - `../../../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md` — F-001, F-002, F-018, and the workflow 23 review's F-020 to F-026 (its F-020 and F-021 are this record's, same numbers)
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE, OWASP, and NIST CSF standards
 - `code/docs/SECURITY.md` — the enforcement side these claims must stay consistent with

@@ -12,10 +12,10 @@
 | **Assessed against** | `code/docs/DOCUMENTATION-PAIRING.md` · `code/docs/DOCUMENTATION-LENGTH.md` · `code/docs/FORWARD-VOICE.md` · `code/docs/GATE-REPORTING.md` · ADR-US001-PROSE-DOCTRINE-VERIFICATION · ADR-US003 as restated 30/09/2026 · `code/docs/DATABASE.md` (no data-layer work) |
 | **Outcome**          | 11 findings · 0 expensive-to-retrofit                                                                                                                                                                                                                               |
 
-**Codes from:** `../../17-STORY-PLANS/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`
+**Codes from:** `../../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`
 — the implementation master this story was built from, with its _Key Decisions_ Q1 to Q3 of
 03/11/2026.
-**Story:** `../../02-STORIES/US001.md` — the acceptance criteria the work satisfied.
+**Story:** `../../02-STORIES/archive/US001.md` — the acceptance criteria the work satisfied.
 
 ---
 
@@ -103,13 +103,13 @@ or primary key.
 
 ## Cross-references
 
-- `../../02-STORIES/US001.md` — the story these findings came from
-- `../../17-STORY-PLANS/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — the plan this closes the loop on
+- `../../02-STORIES/archive/US001.md` — the story these findings came from
+- `../../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — the plan this closes the loop on
 - `../../19-REVIEWS/REVIEW-US001-RELIABILITY-DOCTRINE-HOME.md` — the code review and QA breaker pass
 - `../../18-TESTS/MANUAL/US001-MANUAL-TESTING.md` — the walked guide; INVENTORY-05 (F-001), FAMILY-02 (F-002) and MONITOR-02 (F-003) amended there, RETRY-01 noted (F-004)
 - `../../18-TESTS/AUTOMATED/US001-TEST-STATUS.md` — the no-suite record (F-009)
 - `../../11-QA/IMPLEMENTATION/QA-IMPL-US001-RELIABILITY-DOCTRINE-HOME-03-11-2026.md` — the scenario verification
-- `../../02-STORIES/US005.md` — the target of the carried rows
+- `../../02-STORIES/archive/US005.md` — the target of the carried rows
 - `DEFERRED.md` — the US001 rows (F-004, F-005, F-006, F-008, F-010, F-012) and the US007 row F-011 closed
 - `code/docs/DATABASE.md` — read; no data-layer work to assess
 - `project-management/workflows/22-implementation-documentation/` — where this is written

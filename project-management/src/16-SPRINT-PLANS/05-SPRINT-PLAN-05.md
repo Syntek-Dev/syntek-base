@@ -55,7 +55,7 @@
 | Area               | Source                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Sprint definition  | `../03-SPRINTS/SPRINT-05.md`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| User stories       | `../02-STORIES/US008.md` · `../02-STORIES/US009.md`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| User stories       | `../02-STORIES/archive/US008.md` · `../02-STORIES/archive/US009.md`                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Feature maps       | `../01-FEATURE-MAPS/MAP-SUBDOMAIN-ROUTING.md` slice `S-02` (US008) · `../01-FEATURE-MAPS/MAP-GATE-PARITY.md` slice `S-11` (US009)                                                                                                                                                                                                                                                                                                                                                                                                    |
 | Database           | **N/A** — both stories read `DB: N/A`; no model, migration or RLS policy in scope                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | User flows         | **N/A** — both read `User Flow: N/A`; no user journey in scope                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -68,7 +68,7 @@
 | API design         | **N/A** — both read `API: N/A`; no Django Ninja surface and no MCP tool                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | Logging            | **N/A** — both read `Logging: N/A`; no log line. The advisory prints to a terminal, which is a report and not a log                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Decisions          | **Six ADRs bind this sprint** — three authored by US008 at `15-decisions` on 17/09/2026, one by US009 the same day, one by US008 on 09/09/2026, one inherited. A seventh is superseded. Listed under _Sprint-wide Constraints_                                                                                                                                                                                                                                                                                                       |
-| **Story plans**    | **Both exist.** `../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — written 18/09/2026 under the reserved `08-` · `../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md` — written the same day under the reserved `09-`, after a three-reviewer adversarial pass at Step 9. Both indexed here by that workflow's Step 10                                                                                                                                                                                                 |
+| **Story plans**    | **Both exist.** `../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — written 18/09/2026 under the reserved `08-` · `../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` — written the same day under the reserved `09-`, after a three-reviewer adversarial pass at Step 9. Both indexed here by that workflow's Step 10                                                                                                                                                                                 |
 
 <!-- AMENDED 28/09/2026, at gate 10's sign-off. The Security row opened "**Live, both members, two
      artefacts each.**" until then and named no status, although all four artefacts read Draft,
@@ -114,15 +114,15 @@ the plan.
 
 ### Must
 
-| ID    | Title                                                                                                  | Phases touched                          | SP  | Story plan                                                   | Git branch                |
-| ----- | ------------------------------------------------------------------------------------------------------ | --------------------------------------- | --- | ------------------------------------------------------------ | ------------------------- |
-| US008 | Cookies go host-only under `__Host-` names, the CSRF cookie goes httpOnly, and one guide owns the rule | **Backend** + scripts, docs, migrations | 8   | `../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` | `us008/host-only-cookies` |
+| ID    | Title                                                                                                  | Phases touched                          | SP  | Story plan                                                           | Git branch                |
+| ----- | ------------------------------------------------------------------------------------------------------ | --------------------------------------- | --- | -------------------------------------------------------------------- | ------------------------- |
+| US008 | Cookies go host-only under `__Host-` names, the CSRF cookie goes httpOnly, and one guide owns the rule | **Backend** + scripts, docs, migrations | 8   | `../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` | `us008/host-only-cookies` |
 
 ### Should
 
-| ID    | Title                                                                                           | Phases touched                   | SP  | Story plan                                             | Git branch          |
-| ----- | ----------------------------------------------------------------------------------------------- | -------------------------------- | --- | ------------------------------------------------------ | ------------------- |
-| US009 | The git hooks arm on purpose at install, and the README claim that they already do becomes true | Script + manifest — no code lane | 8   | `../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md` | `us009/hook-arming` |
+| ID    | Title                                                                                           | Phases touched                   | SP  | Story plan                                                     | Git branch          |
+| ----- | ----------------------------------------------------------------------------------------------- | -------------------------------- | --- | -------------------------------------------------------------- | ------------------- |
+| US009 | The git hooks arm on purpose at install, and the README claim that they already do becomes true | Script + manifest — no code lane | 8   | `../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` | `us009/hook-arming` |
 
 <!-- 17/11/2026: US009's SP cell read 5 from 17/09/2026 until that day, when it was re-estimated
      to 8 during implementation (settled with <%DEVELOPER_NAME%>, /implement-story grilling round
@@ -273,10 +273,10 @@ after a three-reviewer adversarial pass at Step 9 that returned six blocking fin
 resolved. This table was repointed at each by that workflow's Step 10, in the order they were
 written.
 
-| Story | Story plan (`../17-STORY-PLANS/`)                            |
-| ----- | ------------------------------------------------------------ |
-| US008 | `../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` |
-| US009 | `../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md`       |
+| Story | Story plan (`../17-STORY-PLANS/`)                                    |
+| ----- | -------------------------------------------------------------------- |
+| US008 | `../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` |
+| US009 | `../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`       |
 
 <!-- STATUS COLUMN DROPPED 23/11/2026 under Sam's ruling on US012's manual-test row REMEDY-02: a plan
      carries no status, so this table has no status cell (`CLAUDE.md` here -> "No status line, no
@@ -317,7 +317,7 @@ that rule.
      THE US008 CELL READS "Not started" BY DESIGN, and the value is KNOWINGLY FALSE: it is a value
      in no status set anywhere in this repository, and the plan it points at carries `Open` in its
      own `| Status |` header row, which is NOT mirrored here. It takes that value on the rule
-     ../02-STORIES/US007.md Scenario 8 already states — "re-counted immediately before the edit, a
+     ../02-STORIES/archive/US007.md Scenario 8 already states — "re-counted immediately before the edit, a
      plan written between now and then joining the population and taking the same rule" — and on
      the precedent ../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md set for US006 on 08/09/2026. Correcting
      the value is US007 Scenario 8's OWN ACCEPTANCE CRITERION: US007 is scheduled in SPRINT-01 and
@@ -332,7 +332,7 @@ that rule.
      edit: SIX `Not started` cells — US007 and US001 in ../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md,
      US002 and US003 in ../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md, US005 and US006 in
      ../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md — which makes this cell the SEVENTH. Six is exactly
-     what ../02-STORIES/US007.md anticipated at its 08/09/2026 re-count ("SIX once the plan's own
+     what ../02-STORIES/archive/US007.md anticipated at its 08/09/2026 re-count ("SIX once the plan's own
      row lands in the first"), and that row has since landed.
 
      AND THE US009 ROW IS THE EIGHTH, added later the same day at that story's own Step 10. The
@@ -345,7 +345,7 @@ that rule.
 
      The story owner re-counts immediately before their own edit rather than inheriting this
      figure — Scenario 8 already says so, and this plan added two cells to it in one day.
-     ../02-STORIES/US007.md is NOT edited by this pass. -->
+     ../02-STORIES/archive/US007.md is NOT edited by this pass. -->
 
 **That is the opposite of the rule governing this file's own name.** `./CLAUDE.md` says a sprint
 plan is `<exec-order>-SPRINT-PLAN-<sprint-number>.md`, two numbers, and that a mismatch between
@@ -626,7 +626,7 @@ Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `py
 ## Sprint Definition of Done
 
 - [ ] **The `Must` story is Completed — US008.** Its plan's own DoD complete and verified by a
-      reviewer — `../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md`, written 18/09/2026
+      reviewer — `../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md`, written 18/09/2026
 - [ ] **US009 is Completed in this sprint, in full** — settled 17/11/2026 ("Keep all of US009 on
       SPRINT-05 as we are implementing"), the SPRINT-06 carry released. Until then the row read
       "US009 is Completed, or is dropped with its reason recorded in both records. It is the

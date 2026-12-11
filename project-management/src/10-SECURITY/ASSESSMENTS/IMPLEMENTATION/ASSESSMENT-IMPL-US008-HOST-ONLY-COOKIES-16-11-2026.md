@@ -148,7 +148,7 @@ and recorded as such, never as passes (`code/docs/GATE-REPORTING.md`).
 - `../../THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US008-HOST-ONLY-COOKIES-16-11-2026.md` — the re-assessed STRIDE model consumed here
 - `../../AUDITS/IMPLEMENTATION/AUDIT-IMPL-US008-HOST-ONLY-COOKIES-16-11-2026.md` — the post-build audit and the review-round bypasses
 - `../../VULNERABILITIES/IMPLEMENTATION/` — any newly found CRITICAL/HIGH escalated here; none
-- `../../../02-STORIES/US008.md` — the source story
+- `../../../02-STORIES/archive/US008.md` — the source story
 - `../../../18-TESTS/MANUAL/US008-MANUAL-TESTING.md` · `../../../18-TESTS/AUTOMATED/US008-TEST-STATUS.md` — row IDs and automated captures cited above
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE, OWASP, and NIST CSF standards
 - `project-management/workflows/22-implementation-documentation/` — where this record is written

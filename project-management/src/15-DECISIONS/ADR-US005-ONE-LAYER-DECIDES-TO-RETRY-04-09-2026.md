@@ -131,7 +131,7 @@ application never set — which makes the rule "every client constructor passes 
 precedence over that route.
 
 Found by the QA gate as `AC-GAP-1` (`project-management/src/11-QA/PLANNING/QA-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`)
-and corrected in the same pass across this record, `project-management/src/02-STORIES/US005.md`
+and corrected in the same pass across this record, `project-management/src/02-STORIES/archive/US005.md`
 and `project-management/src/01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md` node `N-008`.
 
 ## Consequences

@@ -12,7 +12,7 @@
 
 ## 1. Acceptance criteria gaps
 
-Six gaps found. All six were resolved into `project-management/src/02-STORIES/US001.md` on 01/09/2026 in the
+Six gaps found. All six were resolved into `project-management/src/02-STORIES/archive/US001.md` on 01/09/2026 in the
 same pass, before the sprint plan locks scope.
 
 - **AC-GAP-1** `[RESOLVED]` — **a named gate cannot check what the story asks of it.**
@@ -23,33 +23,33 @@ same pass, before the sprint plan locks scope.
   having examined nothing — the defect `code/docs/GATE-REPORTING.md` names, where a skip
   reaches a pass's verdict. Resolved: the check is re-scoped to **no new drift introduced**,
   and the duplicate-detection it was standing in for is now an explicit human read-across.
-  Added to `project-management/src/02-STORIES/US001.md` on 01/09/2026.
+  Added to `project-management/src/02-STORIES/archive/US001.md` on 01/09/2026.
 - **AC-GAP-2** `[RESOLVED]` — **nothing asserted the migration was lossless.** Scenarios 2–4
   name rules that must move and rules that must stay; a rule dropped in transit satisfies all
   six scenarios and both gates. Resolved: a rule-inventory criterion now requires every rule in
   the three source sections to be accounted for as moved, kept, or deliberately deleted.
-  Added to `project-management/src/02-STORIES/US001.md` on 01/09/2026.
-- **AC-GAP-3** `[RESOLVED]` — **an orphan task.** `project-management/src/02-STORIES/US001.md` states "All tasks below map
+  Added to `project-management/src/02-STORIES/archive/US001.md` on 01/09/2026.
+- **AC-GAP-3** `[RESOLVED]` — **an orphan task.** `project-management/src/02-STORIES/archive/US001.md` states "All tasks below map
   directly to an acceptance criterion above", but the routing-frontmatter task
   (`type: guide` · `skills:` · `model:`) had no criterion. Resolved: scenario 1 gained the
-  clause. Added to `project-management/src/02-STORIES/US001.md` on 01/09/2026.
+  clause. Added to `project-management/src/02-STORIES/archive/US001.md` on 01/09/2026.
 - **AC-GAP-4** `[RESOLVED]` — **an undefined destination.** Scenario 4 reduces the
   _Background Jobs and Queues_ section to failed-job visibility plus a pointer, and deletes what
   duplicates `code/docs/TASK-AUTHORING.md`. It said nothing about a rule there that is neither
   monitoring nor a duplicate — leaving the implementer to invent a destination mid-move.
-  Resolved: scenario 4 now routes any such rule to the reliability family. Added to `project-management/src/02-STORIES/US001.md`
+  Resolved: scenario 4 now routes any such rule to the reliability family. Added to `project-management/src/02-STORIES/archive/US001.md`
   on 01/09/2026.
 - **AC-GAP-5** `[RESOLVED]` — **an untestable criterion.** "The family's file names are decided
   in this story, not inherited from the map" describes an activity, not an observable end state,
   and no criterion set a floor for what a guide file must contain — a family of one near-empty
   file passed. Resolved: each guide file must now state at least one rule that migrated into it,
   and the family's `CONTEXT.md` must record why the split falls where it does. Added to
-  `project-management/src/02-STORIES/US001.md` on 01/09/2026.
+  `project-management/src/02-STORIES/archive/US001.md` on 01/09/2026.
 - **AC-GAP-6** `[RESOLVED]` — **the QA flag under-counted its own gates.** The FLAGS row named
   three scripts; the story's QA acceptance criteria named four. Per
   `project-management/docs/planning/CADENCE.md` the flag is a manifest and this gate may add to
   it. Resolved: the flag now names all four, and SPRINT-01's flag union was recomputed in the
-  same pass. Added to `project-management/src/02-STORIES/US001.md` on 01/09/2026.
+  same pass. Added to `project-management/src/02-STORIES/archive/US001.md` on 01/09/2026.
 
 ## 2. Test scenarios
 
@@ -118,7 +118,7 @@ introduces no field, no store, and no code path that could carry personal data.
   before reporting its result — a green run says the three API claims are undisturbed, and says
   nothing at all about retry doctrine appearing in two places.
 - **The four gates are the story's whole automated surface.** There is no pytest run, no
-  coverage figure, and no migration check to report; `project-management/src/02-STORIES/US001.md`'s Verification Checks mark each
+  coverage figure, and no migration check to report; `project-management/src/02-STORIES/archive/US001.md`'s Verification Checks mark each
   `N/A` with its reason, and the QA record must do the same rather than leave them blank.
 
 ---
@@ -127,7 +127,7 @@ introduces no field, no store, and no code path that could carry personal data.
 
 - `../IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies
   this plan against the shipped change
-- `project-management/src/02-STORIES/US001.md` — the story this plan tests and fed all six gaps back into
+- `project-management/src/02-STORIES/archive/US001.md` — the story this plan tests and fed all six gaps back into
 - `project-management/src/03-SPRINTS/SPRINT-01.md` — the sprint whose flag union this plan's AC-GAP-6 corrected
 - `project-management/docs/QA-GUIDE.md` — the governing QA guide
 - `project-management/workflows/11-qa-checks/` — the workflow that produced this plan

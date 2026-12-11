@@ -63,7 +63,7 @@ Notes.
 <!-- AMENDED 03/10/2026, later the same day, in US012's `17-story-plans` change. The capacity line
      closed "the sprint plan is written (03/10/2026), and the two story plans are not yet." until
      then. US012's plan and its manual testing guide were written that day,
-     project-management/src/17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md and
+     project-management/src/17-STORY-PLANS/archive/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md and
      project-management/src/18-TESTS/MANUAL/US012-MANUAL-TESTING.md; US011's follows once US010's
      plan is committed (settled 03/10/2026, 16-sprint-plans grilling round 9 Q22). The figure, the
      members and the admission posture did not move. -->
@@ -132,7 +132,7 @@ Notes.
      `.github/scripts/shipped-artefacts.sh`; US011's value says the same self-test runs "unchanged
      and green". That clause reads US011's OWN diff — it "adds no registration and must not need
      one" — and holds whichever of the two lands first, as
-     project-management/src/02-STORIES/US012.md -> Dependencies records from US012's side. It is
+     project-management/src/02-STORIES/archive/US012.md -> Dependencies records from US012's side. It is
      carried verbatim rather than reworded to say so, and the reading is stated here instead.
      WHAT IS NOT VERBATIM, and it is the whole list. Each member's value is prefixed with its ID
      in the Security and QA rows, so a reader can tell whose half is whose; the two Security halves
@@ -240,7 +240,7 @@ Notes.
 <!-- US012 admitted 21/09/2026 at 03-sprint-planning, cut the same day from
      project-management/src/01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md slice `S-02`. It is this record's
      first and only `Must`. The row reads Must Have at 2 SP, matching
-     project-management/src/02-STORIES/US012.md; both were <%DEVELOPER_NAME%>'s, settled in the
+     project-management/src/02-STORIES/archive/US012.md; both were <%DEVELOPER_NAME%>'s, settled in the
      MAP-SCRIPT-GUARDS interview round of that day (Q2). The warrant for the `Must` is the story's
      own and is written in its MoSCoW comment — the gate's header asserts a coverage check 4 does
      not have — and the story records its fit with this record as a consequence, not as the reason.
@@ -302,14 +302,14 @@ Notes.
   `project-management/src/01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md` slice `S-02`, node `N-005`,
   resolved 01/09/2026, on a map that reads `Frontier open: 0 · Blocking open: 0` and releases the
   slice because it "depends on nothing S-01 ships". `S-01` is US006, SPRINT-04's, and the two
-  stories share no file (`project-management/src/02-STORIES/US006.md` -> Dependencies).
+  stories share no file (`project-management/src/02-STORIES/archive/US006.md` -> Dependencies).
 - **US012 and US010 edit the same script, and neither blocks the other in either order.** US010
   grows `SEEDED` in `.github/scripts/shipped-artefacts.sh` from one entry to eight; US012 adds the
   check-4 loop that reads it and the `--self-test` probe that proves the loop. Growing `SEEDED`
   without the loop is harmless, and once the loop lands it covers every seeded file, US010's seven
   indexes included. One region is shared by design: the comment above `SEEDED`, which both stories
   rewrite, and whichever lands second extends the other's wording rather than contradicting it, so
-  it rebases rather than waits (`project-management/src/02-STORIES/US010.md` -> Dependencies).
+  it rebases rather than waits (`project-management/src/02-STORIES/archive/US010.md` -> Dependencies).
   Build order expects US010 first, SPRINT-06's array and then this record's loop, but the landing
   order is not fixed: CUT-PLAN.md P9 (27/09/2026) lifted the two sessions' holds and fixed no
   order. **The seeded-deletion probe moved from US010 to US012 on
@@ -320,7 +320,7 @@ Notes.
 - **US012 and US011 share this record and one script, and neither blocks the other.** US011 runs
   `shipped-artefacts.sh --self-test` and does not edit it; its "passes unchanged" criterion reads
   US011's own diff and holds whichever of the two lands first
-  (`project-management/src/02-STORIES/US012.md` -> Dependencies). Build order lands US012 first, so
+  (`project-management/src/02-STORIES/archive/US012.md` -> Dependencies). Build order lands US012 first, so
   US011 is exercised by the stronger check. US010 is the only other story of US001 to US011 that
   writes the script, measured at US012's cutting on 21/09/2026.
 - **Sprint numbering and build order agree, and the order inside this record is `Must` first.** The
@@ -526,7 +526,7 @@ closed by a call, not only by a ceiling. `SPRINT-03` and `SPRINT-06` are both cl
 could take it only by spending the grace their reserved 5 SP carries need: 8 + 2 + 5 is 15 / 11.
 This record was the one open record, and the one whose missing tier a `Must` repairs.
 <%DEVELOPER_NAME%> placed US012 here on 21/09/2026 (Q2), and
-`project-management/src/02-STORIES/US012.md` records `SPRINT-06` as closed to admission and not a
+`project-management/src/02-STORIES/archive/US012.md` records `SPRINT-06` as closed to admission and not a
 candidate.
 
 **The backlog register.** Every live record carries this table and the copies are identical; **this
@@ -1087,7 +1087,7 @@ blank, with no syntek-base literal in any of them and no leak reported by
      endpoint, and no control whose pass condition it loosens. Its one failure mode is silence, and
      silence is what its self-test probe proves against — a QA assertion rather than a security
      design. It does not follow the US006 and US010 divergence, both of which ship a fail-closed
-     control over a one-way door (project-management/src/02-STORIES/US012.md, Provenance block).
+     control over a one-way door (project-management/src/02-STORIES/archive/US012.md, Provenance block).
      The first sentence of this comment read "because its sole member's does" until that day.
 
      AMENDED 27/09/2026, on US011's gate write-back. The second paragraph read "43-odd real
@@ -1172,7 +1172,7 @@ blank, with no syntek-base literal in any of them and no leak reported by
      .github/scripts/shipped-artefacts.sh --self-test` passes **unchanged** — this sprint adds no
      registration and must not need one; a change here means an index moved or a seed was polluted"
      and was scoped to the sprint; US012 changes that script, so it is re-scoped to US011's diff,
-     which is what it always tested (project-management/src/02-STORIES/US012.md -> Dependencies).
+     which is what it always tested (project-management/src/02-STORIES/archive/US012.md -> Dependencies).
      The coverage row read "The member ships Markdown only". The generated-tree grep, doc-references
      and docs-length rows were unkeyed, and doc-references read "the 43-odd links this sprint
      writes"; all three are US011's alone, so they are keyed for the drop branch the Definition of
@@ -1544,7 +1544,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
      asserted present (US012), and" until then, which read as though the self-test ran over every
      generated tree. Measured 03/10/2026: .github/workflows/audit-template.yml:225 runs
      `--self-test` over the INCLUDE_MOBILE false tree alone, and :228 runs the full check over both.
-     The row now carries US012's own wording (project-management/src/02-STORIES/US012.md ->
+     The row now carries US012's own wording (project-management/src/02-STORIES/archive/US012.md ->
      Verification Checks) with the reach stated, and
      project-management/src/16-SPRINT-PLANS/07-SPRINT-PLAN-07.md reads the same. A citation is a
      fact looked up, not a call, so it is corrected here rather than asked. No obligation moved. -->

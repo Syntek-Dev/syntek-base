@@ -165,8 +165,8 @@ whole set unenforced until slice `S-05` ships.
 - `../../ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US005-RETRY-AMPLIFICATION-12-11-2026.md` — the posture record consuming this review
 - `../../AUDITS/IMPLEMENTATION/AUDIT-IMPL-US005-RETRY-AMPLIFICATION-12-11-2026.md` — the post-build audit
 - `../../VULNERABILITIES/IMPLEMENTATION/` — nothing escalated; Section 4 says what was checked
-- `../../../02-STORIES/US005.md` — the story reviewed
-- `../../../17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` — _Key Decisions_ and the 11/11 and 12/11/2026 sections
+- `../../../02-STORIES/archive/US005.md` — the story reviewed
+- `../../../17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` — _Key Decisions_ and the 11/11 and 12/11/2026 sections
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP Top 10 / NIST CSF 2.0 reference
 - `code/docs/GATE-REPORTING.md` — why "stated" and "enforced" are kept apart throughout
 - `code/docs/SECURITY.md` — the code-side enforcement these claims must stay consistent with

@@ -19,8 +19,8 @@ One row per story in `02-STORIES/` and `02-STORIES/archive/`, filed under its st
 | Rejected          | 0     |
 | Customer Rejected | 0     |
 | Blocked           | 0     |
-| Completed         | 13    |
-| Closed            | 1     |
+| Completed         | 0     |
+| Closed            | 14    |
 
 ## Open
 
@@ -64,24 +64,23 @@ _None._
 
 ## Completed
 
-| ID    | Title                                                                                                                      | Status    | File                 |
-| ----- | -------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------- |
-| US001 | Reliability doctrine gets an owning guide, and every pointer reaches it                                                    | Completed | [US001.md](US001.md) |
-| US002 | The audits register regains the headroom nine new gates need                                                               | Completed | [US002.md](US002.md) |
-| US003 | Absence gets an owning guide, born under 270 with every clause's tier stated                                               | Completed | [US003.md](US003.md) |
-| US004 | The citation gate stops depending on the git index, and the PM tree becomes checkable                                      | Completed | [US004.md](US004.md) |
-| US005 | Exactly one layer decides to retry, and every budget says how long it may take                                             | Completed | [US005.md](US005.md) |
-| US006 | The destructive dev scripts read the deployment posture, and refuse to run above development                               | Completed | [US006.md](US006.md) |
-| US007 | The story status vocabulary gets one owner, and every instruction that writes it uses a value the owner admits             | Completed | [US007.md](US007.md) |
-| US008 | Cookies go host-only under `__Host-` names, the CSRF cookie goes httpOnly, and one guide owns the rule                     | Completed | [US008.md](US008.md) |
-| US009 | The git hooks arm on purpose at install, and the README claim that they already do becomes true                            | Completed | [US009.md](US009.md) |
-| US010 | The seven register indexes are born seeded, and the map index leaves the file that ships                                   | Completed | [US010.md](US010.md) |
-| US012 | A seeded file that never lands is reported, and the gate's header claim becomes true                                       | Completed | [US012.md](US012.md) |
-| US013 | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Completed | [US013.md](US013.md) |
-| US014 | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | Completed | [US014.md](US014.md) |
+_None._
 
 ## Closed
 
-| ID    | Title                                                                                                    | Status | File                         |
-| ----- | -------------------------------------------------------------------------------------------------------- | ------ | ---------------------------- |
-| US011 | The four indexes that shipped blank get a row per instance, and each register stops claiming it is empty | Closed | [US011.md](archive/US011.md) |
+| ID    | Title                                                                                                                      | Status | File                         |
+| ----- | -------------------------------------------------------------------------------------------------------------------------- | ------ | ---------------------------- |
+| US001 | Reliability doctrine gets an owning guide, and every pointer reaches it                                                    | Closed | [US001.md](archive/US001.md) |
+| US002 | The audits register regains the headroom nine new gates need                                                               | Closed | [US002.md](archive/US002.md) |
+| US003 | Absence gets an owning guide, born under 270 with every clause's tier stated                                               | Closed | [US003.md](archive/US003.md) |
+| US004 | The citation gate stops depending on the git index, and the PM tree becomes checkable                                      | Closed | [US004.md](archive/US004.md) |
+| US005 | Exactly one layer decides to retry, and every budget says how long it may take                                             | Closed | [US005.md](archive/US005.md) |
+| US006 | The destructive dev scripts read the deployment posture, and refuse to run above development                               | Closed | [US006.md](archive/US006.md) |
+| US007 | The story status vocabulary gets one owner, and every instruction that writes it uses a value the owner admits             | Closed | [US007.md](archive/US007.md) |
+| US008 | Cookies go host-only under `__Host-` names, the CSRF cookie goes httpOnly, and one guide owns the rule                     | Closed | [US008.md](archive/US008.md) |
+| US009 | The git hooks arm on purpose at install, and the README claim that they already do becomes true                            | Closed | [US009.md](archive/US009.md) |
+| US010 | The seven register indexes are born seeded, and the map index leaves the file that ships                                   | Closed | [US010.md](archive/US010.md) |
+| US011 | The four indexes that shipped blank get a row per instance, and each register stops claiming it is empty                   | Closed | [US011.md](archive/US011.md) |
+| US012 | A seeded file that never lands is reported, and the gate's header claim becomes true                                       | Closed | [US012.md](archive/US012.md) |
+| US013 | The 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause | Closed | [US013.md](archive/US013.md) |
+| US014 | Structured JSON logging with a `request_id` on every entry, queried by Compose service label                               | Closed | [US014.md](archive/US014.md) |

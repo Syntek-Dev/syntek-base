@@ -6,7 +6,7 @@
 **Deciders:** <%DEVELOPER_NAME%>
 **Supersedes:** None
 **Superseded by:** `project-management/src/15-DECISIONS/ADR-US010-REGISTER-INDEXES-ARE-GENERATED-BOARDS-19-11-2026.md`
-**Related:** US010 · `project-management/src/02-STORIES/US010.md` · `project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` N-002, N-003 and slice S-03 · `project-management/src/15-DECISIONS/archive/ADR-US010-INDEX-STATUS-READ-RULE-21-09-2026.md` (the reader-side rule this format is read by)
+**Related:** US010 · `project-management/src/02-STORIES/archive/US010.md` · `project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` N-002, N-003 and slice S-03 · `project-management/src/15-DECISIONS/archive/ADR-US010-INDEX-STATUS-READ-RULE-21-09-2026.md` (the reader-side rule this format is read by)
 
 ---
 
@@ -64,10 +64,10 @@ format.
 project receives — moved into place at `copier.yml:979`, inside the copy-gated `_tasks` entry — its
 frontier is "every node below" (:5), and it is the only writer of that value anywhere. Against a
 four-value enum its index seed row has nothing legal to mirror: US010 as cut gives that row `TBD` in
-every column (`project-management/src/02-STORIES/US010.md:349`, as read 21/09/2026), which fails
+every column (`project-management/src/02-STORIES/archive/US010.md:349`, as read 21/09/2026), which fails
 N-003's status clause against `Not started` in every generated project on the day S-03 ships. The
 row now reads `Not started` in US010, written back 27/09/2026 (now at
-`project-management/src/02-STORIES/US010.md:607` and :976-980). From US010, as settled at the final pass of
+`project-management/src/02-STORIES/archive/US010.md:607` and :976-980). From US010, as settled at the final pass of
 27/09/2026, its agreement with the seeded map is asserted at template time, by the seed-row clause of the
 third `.github/scripts/shipped-registers.sh` family (the same story, :608 and :636-637; settled
 27/09/2026, grilling round 7 Q34).
@@ -76,8 +76,8 @@ third `.github/scripts/shipped-registers.sh` family (the same story, :608 and :6
 (20/09/2026) settled a leading enum value and first wrote the separator as an em-dash. The third
 value contains one, so "the text before the em-dash" is ambiguous for one value in four — and the
 map carrying that value is MAP-REGISTER-INDEXES itself. The middle dot replaced it before it was
-written down (`project-management/src/02-STORIES/US010.md:92-100` as read 21/09/2026, now at
-`project-management/src/02-STORIES/US010.md:101-115`, and the S-02 Acceptance cell at
+written down (`project-management/src/02-STORIES/archive/US010.md:92-100` as read 21/09/2026, now at
+`project-management/src/02-STORIES/archive/US010.md:101-115`, and the S-02 Acceptance cell at
 `project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:350`).
 
 **What makes this hard to reverse is a gate that does not exist yet.** Today nothing reads the
@@ -95,8 +95,8 @@ script in the same commit**" (`project-management/src/01-FEATURE-MAPS/MAP-REGIST
 reasoned at :562-566). The template ships into every generated project — `copier.yml:164`
 re-includes `**/*TEMPLATE*` — so the format reaches maps this repository will never see. US010
 already called the prefix hard to reverse on exactly that ground
-(`project-management/src/02-STORIES/US010.md:283-285` as read 21/09/2026, now at
-`project-management/src/02-STORIES/US010.md:471-473`).
+(`project-management/src/02-STORIES/archive/US010.md:283-285` as read 21/09/2026, now at
+`project-management/src/02-STORIES/archive/US010.md:471-473`).
 
 **Scope.** This record decides what a map **writes**. How an index **reads** any register's status,
 maps included, is the companion
@@ -104,7 +104,7 @@ maps included, is the companion
 separate records — writer format and reader rule — so either can be superseded without the other
 (settled 21/09/2026, grilling round 2, the consequential calls accepted with Q11).
 
-**Line numbers in `project-management/src/02-STORIES/US010.md`.** Every citation of that file in
+**Line numbers in `project-management/src/02-STORIES/archive/US010.md`.** Every citation of that file in
 this record was read on 21/09/2026 in the working copy, which includes a concurrent session's
 uncommitted edits. At HEAD the same line numbers point elsewhere. The feedback edits returned with
 this record lengthen that file's Decisions section, which moves every line below it again. Each
@@ -253,8 +253,8 @@ What the decision fixes:
    - `Resolving` — at least one node resolved, and Blocking open above 0.
    - `Blockers clear — stories may start` — Blocking open 0, and not `Complete`.
    - `Complete` — Frontier open 0 and Fog of war empty (`.claude/skills/wayfinder/SKILL.md:216`;
-     `project-management/src/02-STORIES/US010.md:328` as read 21/09/2026, now at
-     `project-management/src/02-STORIES/US010.md:584`).
+     `project-management/src/02-STORIES/archive/US010.md:328` as read 21/09/2026, now at
+     `project-management/src/02-STORIES/archive/US010.md:584`).
 
    A charted map with nothing resolved and Blocking open 0 is
    `Blockers clear — stories may start`.
@@ -263,8 +263,8 @@ What the decision fixes:
    criteria for the other three (grep, 21/09/2026), the template listed them without criteria, and
    wayfinder defined only when a map is done. The five are written here now, and US010 writes them
    into the template's :4 when it is built; this record does not edit the template. US010's
-   derivation for each map (`project-management/src/02-STORIES/US010.md:447-449` as read
-   21/09/2026, now at `project-management/src/02-STORIES/US010.md:876-883`) applies them rather
+   derivation for each map (`project-management/src/02-STORIES/archive/US010.md:447-449` as read
+   21/09/2026, now at `project-management/src/02-STORIES/archive/US010.md:876-883`) applies them rather
    than standing in for them, so two people reading the same counts place a map the same way.
    MAP-BUN-TOPOLOGY.md:4-5, with a drawn frontier of 29 open and 21 blocking, was the example of a
    map readable as either `Charting` or `Resolving`; it now turns on one count, whether any of its
@@ -279,7 +279,7 @@ What the decision fixes:
 4. **The template's :4 is the definition site**, and in US010 it gains the fifth value, a one-line
    statement of the format, and item 3's five criteria (settled 27/09/2026, grilling round 3 Q18;
    the `Charting` criterion as amended by round 6 Q31). That is where a set belongs:
-   `project-management/src/02-STORIES/US007.md:400-402` scopes a `Status` value "to the register
+   `project-management/src/02-STORIES/archive/US007.md:400-402` scopes a `Status` value "to the register
    whose template declares it". So `Not started` becomes a map value and nothing else. US007
    describes it as "a value in no set anywhere" (:572-573) in the sprint-plan story cells it
    corrects. Once this record is accepted, "anywhere" is no longer true, because the map register
@@ -303,8 +303,8 @@ What the decision fixes:
 - **Negative / trade-off:** all fifteen headers are re-derived, and at least thirteen change: the
   twelve that fail the format and MAP-PROGRESSIVE-ENHANCEMENT, whose header parses but whose value
   is wrong. Each derivation is recorded by hand
-  (`project-management/src/02-STORIES/US010.md:447-449` as read 21/09/2026, now at
-  `project-management/src/02-STORIES/US010.md:876-883`). The key's line varies from :4 to :19, so
+  (`project-management/src/02-STORIES/archive/US010.md:447-449` as read 21/09/2026, now at
+  `project-management/src/02-STORIES/archive/US010.md:876-883`). The key's line varies from :4 to :19, so
   the rewrite finds the key rather than a line number. The population is re-counted at
   implementation, because it moved from 14 to 15 on the day US010 was cut.
 - **Negative / trade-off:** the format is taught in one place. Neither wayfinder nor scale-planning
@@ -317,7 +317,7 @@ What the decision fixes:
   `.github/scripts/shipped-registers.sh` family checks at template time that the map-index seed's
   one row, read under the companion read rule, string-equals `.copier/MAP-SCALE-PLANNING.md:4`
   read the same way (settled 27/09/2026, grilling round 7 Q34;
-  `project-management/src/02-STORIES/US010.md:636-637` and :765-773). Like S-03's status clause,
+  `project-management/src/02-STORIES/archive/US010.md:636-637` and :765-773). Like S-03's status clause,
   it proves that the two agree, not that either holds one of the five values in the format. After
   S-03 ships, the status clause catches a malformed header only where the index row already holds
   a legal value. AMENDED 27/09/2026 at the final pass: this read "Until S-03 ships nothing catches
@@ -347,14 +347,14 @@ What the decision fixes:
   compatibility statement to say. Until S-03 ships every such change is still an edit; this record
   exists so that the change afterwards is a supersession rather than an edit.
 - **Follow-on** `[RESOLVED] 27/09/2026` — US010's own text said four when this record was written.
-  Its status scenario (`project-management/src/02-STORIES/US010.md:323-329`), its manual check
+  Its status scenario (`project-management/src/02-STORIES/archive/US010.md:323-329`), its manual check
   (:447-449) and its map task (:518-520) were to move to five values, written plain, the map task
   also re-deriving all fifteen headers, including the three that already parse; its seed row
   (:349), its seed task (:490-491) and `ST03`'s wording (:409-410) were to move from an all-`TBD`
   row to one reading `Not started`. Those lines are as read 21/09/2026, and the changes were
   returned as feedback because a concurrent session held that file. The write-back of 27/09/2026
   carried all of them: the status scenario is now at
-  `project-management/src/02-STORIES/US010.md:579-586`, the manual check at :876-883, the map tasks
+  `project-management/src/02-STORIES/archive/US010.md:579-586`, the manual check at :876-883, the map tasks
   at :1077-1095 (the template's :4 at :1077-1087, the fifteen headers at :1088-1095), the seed row
   at :607, the seed task at :976-980 and `ST03` at :757-758 (re-measured 27/09/2026 against the
   final pre-commit text).
@@ -363,8 +363,8 @@ What the decision fixes:
   cell (:349) gave MAP-INDEX.md's seed "one `TBD` row", which should read "one row reading
   `Not started`". S-02's cell (:350) said "four-value enum", which should say five. Both rows are
   US010's, and US010 is told to check them and not re-cut them
-  (`project-management/src/02-STORIES/US010.md:523-527` as read 21/09/2026, now at
-  `project-management/src/02-STORIES/US010.md:1103-1114`), so it would have checked them against the
+  (`project-management/src/02-STORIES/archive/US010.md:523-527` as read 21/09/2026, now at
+  `project-management/src/02-STORIES/archive/US010.md:1103-1114`), so it would have checked them against the
   stale wording. Neither this pass nor S-03's cutting could make the edit on its own authority.
   `02-story-creation` allows one edit to a map, the Story column
   (`project-management/workflows/02-story-creation/STEPS.md:94-96`), and the 20/09/2026 back-fill
@@ -389,7 +389,7 @@ What the decision fixes:
   Charted and moves the map out of `Not started` to the value item 3's counts give, `Charting`
   while Blocking open is above 0 and otherwise `Blockers clear — stories may start`, never
   asserting `Charting`. US010 carries that edit to `.claude/skills/wayfinder/SKILL.md` (now at
-  `project-management/src/02-STORIES/US010.md:1018-1027`, with its scenario at :691-695).
+  `project-management/src/02-STORIES/archive/US010.md:1018-1027`, with its scenario at :691-695).
   Scale-planning charts through wayfinder, so it gains no line (settled 27/09/2026, grilling round
   3 Q24; the value by the counts, round 6 Q31; the two reconciled by the call recorded 27/09/2026,
   where this read "moves a map out of `Not started`, to `Charting`"). Neither skill is edited by

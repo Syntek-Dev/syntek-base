@@ -9,25 +9,25 @@
 | Board  | No status of its own — `STORY-PLANS-BOARD.md` shows this plan under its `US###`'s `**Status:**`; it moves to `archive/` with the story |
 
 <!-- BORN WITH ITS PREFIX, 01/11/2026. The number "14-" was reserved for this story on 01/11/2026
-     at 03-sprint-planning (grilling round 1 Q3), and recorded in ../02-STORIES/US014.md ->
+     at 03-sprint-planning (grilling round 1 Q3), and recorded in ../../02-STORIES/archive/US014.md ->
      Dependencies (the sprint-membership bullet, "a reserved `14-`"), in
-     ../03-SPRINTS/SPRINT-08.md -> Dependencies, and as a no-file row in
-     ../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Story Plans — the code master, which this file
+     ../../03-SPRINTS/SPRINT-08.md -> Dependencies, and as a no-file row in
+     ../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Story Plans — the code master, which this file
      replaces at 17-story-plans Step 10. The prefix is the story's position in the settled build
      order across the WHOLE backlog — US007, US001, US002, US003, US004, US005, US006, US008,
      US009, US010, US012, US011, US013, US014 — not its sprint and not a per-sprint counter, so
      US014 is fourteenth, closing SPRINT-08 behind US013. It is RENUMBERED whenever build order
      changes, which is the OPPOSITE of the sibling rule for the sprint plans: a sprint plan carries
      two numbers and a mismatch between them is information, while a story plan carries one, so
-     its prefix must track build order or it says nothing. ./CLAUDE.md owns the rule.
+     its prefix must track build order or it says nothing. ../CLAUDE.md owns the rule.
 
      Re-derived 01/11/2026 at HEAD 5234a27. The sprint plans in their own exec-order sequence are
-     01- to 08-; ../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Build order builds US013 then US014.
+     01- to 08-; ../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Build order builds US013 then US014.
      The tracked run is contiguous 00- to 12- at 5234a27; US013's "13-" is reserved and not yet
      written, and this prefix does not depend on that file existing. The descriptor
      STRUCTURED-JSON-LOGGING matches the story's QA plan and GDPR plan, as every existing pair
      does. Wave 2 is the story's place in its map's cutting order — slice S-07 of
-     ../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md, order 2 of the RULE-OWNERSHIP section after S-01
+     ../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md, order 2 of the RULE-OWNERSHIP section after S-01
      (US013) — and build order 2 is second of {US013, US014}. -->
 
 <!-- STEP 1 DREW ITS ROUND FROM THE RECORDED ANSWERS (.claude/skills/grilling/SKILL.md -> A decision
@@ -61,14 +61,14 @@
 
      Measured on pm/story-creation at 5234a27, 01/11/2026. Every line cite into 09 STEPS.md, 09
      CONTEXT.md and the code/src/logs/ pair is that tree's and is re-measured after US013 merges,
-     never inherited (../02-STORIES/US014.md -> Dependencies); every cite into base.py, staging.py,
+     never inherited (../../02-STORIES/archive/US014.md -> Dependencies); every cite into base.py, staging.py,
      production.py, config/settings/CONTEXT.md and EDGE-REQUIREMENTS.md is likewise re-measured
      after US008 merges. Since round 2 Q3 both re-measurements happen once, at P0, on the branch's
      base commit (Approach -> P0); P5R re-measures again only for a later upstream merge.
 
      Step 9 review, 01/11/2026: the Table of Contents is kept (the template's own criterion — large,
      GDPR, multi-phase — is met); US013 was drafted as a merge-order dependency, not a start gate
-     (option (a) of the review finding, matching ../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Build
+     (option (a) of the review finding, matching ../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Build
      order). THAT READING IS REVERSED by round 2 Q3, below. -->
 
 <!-- 17-STORY-PLANS GRILLING ROUND 2, answered by <%DEVELOPER_NAME%> on 01/11/2026 (cited
@@ -84,26 +84,26 @@
        after both have landed. Step 10 moves US014 Open -> Blocked (completion's call), and to
        Pending once both have merged. This REVERSES the draft's option (a) (P0 to P4 startable once
        the branch exists), and for US014's START supersedes the merge-order-only reading in
-       ../03-SPRINTS/SPRINT-08.md -> Dependencies and ../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md ->
+       ../../03-SPRINTS/SPRINT-08.md -> Dependencies and ../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md ->
        Build order. Key Decision 13; Dependencies.
      - Q4 = 1: slot E (the four doc gates re-run on a checkout of an upstream merge commit, the
        commit recorded) is kept; ADR-US003's baseline-before-first-edit still binds the first edit.
        Under Q3 it applies only if a further upstream US014 depends on merges to main after the
        branch is cut. Key Decision 17; Approach -> P5R. -->
 
-Implements **`../15-DECISIONS/ADR-US014-STRUCTURED-LOG-CONTRACT-01-11-2026.md`** (the line
+Implements **`../../15-DECISIONS/ADR-US014-STRUCTURED-LOG-CONTRACT-01-11-2026.md`** (the line
 contract, the edge/collector contract, minimisation in place of redaction) — **Accepted
 01/11/2026**. Its citation criterion is read under
-`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` (a baseline
+`../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` (a baseline
 captured before the first edit, read as a diff, kept in the manual testing guide) unless US004 has
 landed and `doc-references.sh` is green.
 
-> **Source authority.** Where this plan and `../02-STORIES/US014.md` differ on **what must be
+> **Source authority.** Where this plan and `../../02-STORIES/archive/US014.md` differ on **what must be
 > true**, the story wins; where they differ on **the line or collector contract**,
-> `../15-DECISIONS/ADR-US014-STRUCTURED-LOG-CONTRACT-01-11-2026.md` wins over both until a decision
-> supersedes it by full filename. Where this plan and `../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`
-> differ on sprint facts, `../03-SPRINTS/SPRINT-08.md` wins. GDPR authority:
-> `../09-GDPR/PLANNING/GDPR-PLAN-US014-STRUCTURED-JSON-LOGGING.md`. On how any gate's result is
+> `../../15-DECISIONS/ADR-US014-STRUCTURED-LOG-CONTRACT-01-11-2026.md` wins over both until a decision
+> supersedes it by full filename. Where this plan and `../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`
+> differ on sprint facts, `../../03-SPRINTS/SPRINT-08.md` wins. GDPR authority:
+> `../../09-GDPR/PLANNING/GDPR-PLAN-US014-STRUCTURED-JSON-LOGGING.md`. On how any gate's result is
 > reported, `code/docs/GATE-REPORTING.md` wins over everything here. This plan records the
 > engineering route, not the requirement.
 
@@ -149,7 +149,7 @@ multi-phase and carries a mandatory GDPR section — the template's own criterio
 JSON object per line on stdout, and `code/docs/security/MONITORING-AND-INCIDENT.md`:42-43 requires a
 correlation identifier in every entry. Neither is true: the repository fails its own security
 guide, and every documented LogQL query returns nothing. Story:
-`project-management/src/02-STORIES/US014.md` (Must, 8 SP; map slice `project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` S-07,
+`project-management/src/02-STORIES/archive/US014.md` (Must, 8 SP; map slice `project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` S-07,
 node N-020).
 
 **Current state / gap** (measured at `5234a27`, the story's own re-measurement confirmed):
@@ -186,7 +186,7 @@ node N-020).
 - The dev logs bind mount.
 - `EDGE-REQUIREMENTS.md` entry 13's unconditional clause and position fix, plus a new
   log-collection section and summary row.
-- The documentation set `project-management/src/02-STORIES/US014.md` → _Documentation Tasks_ names.
+- The documentation set `project-management/src/02-STORIES/archive/US014.md` → _Documentation Tasks_ names.
 - `apps/core/tests/unit/test_observability.py` and an extended `test_middleware.py`.
 
 **Out of scope** (mirrored in _Deferred Items_): redaction, OTLP and metrics (`syntek-observability`);
@@ -199,7 +199,7 @@ dynamic extent; atomicity of lines over 4 KiB across workers.
 
 | Layer                         | In scope? | Notes                                                                                                                     |
 | ----------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Database / models / migration | —         | No model, field or migration (`project-management/src/02-STORIES/US014.md` Flags: DB N/A)                                 |
+| Database / models / migration | —         | No model, field or migration (`project-management/src/02-STORIES/archive/US014.md` Flags: DB N/A)                                 |
 | Service layer                 | —         | `observability.py` is logging infrastructure in `apps/core`, not a domain service                                         |
 | Django Ninja API              | —         | No router, endpoint, Schema or MCP tool (Flags: API N/A)                                                                  |
 | Frontend (templates)          | —         | No view, template, component or CSS (Flags: Frontend N/A)                                                                 |
@@ -238,7 +238,7 @@ dynamic extent; atomicity of lines over 4 KiB across workers.
 ## Architecture Decision
 
 The story makes a cross-cutting choice, and it is already recorded:
-`../15-DECISIONS/ADR-US014-STRUCTURED-LOG-CONTRACT-01-11-2026.md` takes **Options D, G, I and K**
+`../../15-DECISIONS/ADR-US014-STRUCTURED-LOG-CONTRACT-01-11-2026.md` takes **Options D, G, I and K**
 together.
 
 - **D — the formatter and filter are hand-written** in `apps/core/observability.py`. The
@@ -287,7 +287,7 @@ Section 3a, TM-01).
 - **Frontend** — no view, template, component or CSS, so `21-frontend-code` is N/A.
 
 The story runs in one PM lane, **`19-backend-code`**, with `code/workflows/01-implement-story/` as
-its spine and `02-tdd-cycle/` inside it (`../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md` → _Phase
+its spine and `02-tdd-cycle/` inside it (`../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md` → _Phase
 Breakdown_).
 
 ### Phase plan
@@ -300,8 +300,8 @@ The phases are this plan's sequencing; their content is the story's. Each lands 
     feature → `dev` → `testing` → `staging` → `main`). Both are **hard start
     gates**, not merge-order dependencies — nothing below runs before both have landed
     (17-story-plans grilling round 2, Q3, superseding for US014's start the merge-order-only
-    reading in `../03-SPRINTS/SPRINT-08.md` → _Dependencies_ and
-    `../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md` → _Build order_).
+    reading in `../../03-SPRINTS/SPRINT-08.md` → _Dependencies_ and
+    `../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md` → _Build order_).
   - **Baselines:** the four doc gates' findings by identity, with `HEAD` (the base commit, which
     contains both upstream merges), the detector hash and the index state, into the guide's
     _Recorded during the build_ slot A (`QA-PLAN-US014` Section 6; ADR-US003).
@@ -396,7 +396,7 @@ The phases are this plan's sequencing; their content is the story's. Each lands 
   - **Exit:** the rebase clean, the re-measured cites recorded, slot E filled for that commit. If
     no such merge occurs, slot E reads `None — no upstream merge after the branch was cut`, dated
     at P6.
-- **P5 — Documentation.** The Documentation, GDPR, Security and Logging tasks of `project-management/src/02-STORIES/US014.md`, at the
+- **P5 — Documentation.** The Documentation, GDPR, Security and Logging tasks of `project-management/src/02-STORIES/archive/US014.md`, at the
   lines measured at P0 (or re-measured at P5R): `DJANGO-LOGGING.md`, `OBSERVABILITY.md`, 09 `STEPS.md` and `CONTEXT.md`,
   `LOGGING.md`, the `code/src/logs/` pair, `EDGE-REQUIREMENTS.md` (entry 13 and the new section),
   `MONITORING-AND-INCIDENT.md`, the `apps/core` and `tests/unit` `CONTEXT.md` files,
@@ -445,8 +445,8 @@ else P6. P6 is last.
 | 11  | Dictionaries in `observability.py`            | The fixed field set a named type; the `json.dumps` payload and dynamic extras under `DICT-OK: <reason> — confined to <boundary>`                                              | Bare dicts throughout                                                                       | No US014 record names it; the doctrine settles it — `observability.py` is in `dict-discipline.sh`'s scan, and the payload is exception 3 (`TYPES-EXCEPTIONS.md`, the serialisation boundary)                                                                                               |
 | 12  | How the manual walk probes and parses         | Browser devtools Network panel at the base URL `server.sh up` prints for `X-Request-ID`; `jq .` on the host line; jq absent → unmeasured (as Key Decision 16)                 | `curl -si`; outcome-only rows; a new probe script                                           | **17-story-plans grilling round 1 Q2, 01/11/2026, <%DEVELOPER_NAME%>, option 1.** No raw interpreter; US008's Browser journey precedent; a new script would widen the edit set                                                                                                             |
 | 13  | Start and merge order                         | US013 and US008 are **hard start gates**: US014's branch is cut from `main` after both have merged, in whichever order they land; P0 onward waits on both                     | Option (a), P0 to P4 startable once the branch exists; land US014 first and rebase US008    | **17-story-plans grilling round 2 Q3, 01/11/2026, option 2**, tightening 16-sprint-plans grilling round 1 Q1; supersedes for US014's start `project-management/src/03-SPRINTS/SPRINT-08.md` _Dependencies_ and `project-management/src/16-SPRINT-PLANS/08-SPRINT-PLAN-08.md` _Build order_ |
-| 14  | Story points                                  | 8 SP, kept                                                                                                                                                                    | Split, or 13                                                                                | R3-Q5; the module, settings and docs are one claim false until all three land (`project-management/src/02-STORIES/US014.md` Story Points)                                                                                                                                                  |
-| 15  | Cites into the upstream-edited files          | Measured once at P0 on the base commit containing both merges; re-measured at P5R only for a later upstream merge                                                             | Measure at `5234a27` and re-measure on each upstream rebase                                 | Follows from Key Decision 13; `project-management/src/02-STORIES/US014.md` Dependencies ("re-measured after US013 merges, never inherited")                                                                                                                                                |
+| 14  | Story points                                  | 8 SP, kept                                                                                                                                                                    | Split, or 13                                                                                | R3-Q5; the module, settings and docs are one claim false until all three land (`project-management/src/02-STORIES/archive/US014.md` Story Points)                                                                                                                                                  |
+| 15  | Cites into the upstream-edited files          | Measured once at P0 on the base commit containing both merges; re-measured at P5R only for a later upstream merge                                                             | Measure at `5234a27` and re-measure on each upstream rebase                                 | Follows from Key Decision 13; `project-management/src/02-STORIES/archive/US014.md` Dependencies ("re-measured after US013 merges, never inherited")                                                                                                                                                |
 | 16  | A manual row that cannot be run               | `Result` `Fail`, `Notes` `Unmeasured — <reason>`, a _Failures_ row routed per `code/docs/GATE-REPORTING.md`; sign-off _Outcome_ Blocked                                       | `Pass`; a blank `Result`; an "unmeasured" mark outside `Pass`/`Fail`                        | **17-story-plans grilling round 2 Q2, 01/11/2026, option 1** — applies to the US013 and US014 guides alike                                                                                                                                                                                 |
 | 17  | Slot E, the upstream re-baseline              | Kept — the four doc gates on a checkout of a later upstream merge commit, the commit recorded; slot A still binds the first edit                                              | Delete slot E and P5R now that both upstreams precede the branch                            | **17-story-plans grilling round 2 Q4, 01/11/2026, option 1**; ADR-US003                                                                                                                                                                                                                    |
 | 18  | Clearing the citation gate                    | All 21 P0-baseline `doc-references` findings cleared on the branch: P0b quotes 12, P1 creates the files behind 6, removing the claimed `GAPS.md` entry clears 3               | Only the 6 US014's own files clear; a separate change; `PROJECT-PATHS.md` rows              | **Developer instruction 23/11/2026, grilling Q1–Q5:** Q1 quote OUTBOUND-TIMEOUTS as forward references — `S-09` is uncut, so no creator can be named; Q2 quote BUG-INDEX as historical; Q3 its own phase, P0b; Q4 a story acceptance criterion and this row; Q5 dated `UPDATED` notes      |
@@ -473,8 +473,8 @@ US014 **`Open` → `Blocked`**, and to `Pending` once both have merged. Before e
 `pm/story-creation` → `main` merge, without which no `us###/` branch exists.
 
 > **Supersession, recorded 01/11/2026.** For US014's **start**, this supersedes the merge-order-only
-> reading in `../03-SPRINTS/SPRINT-08.md` → _Dependencies_ and
-> `../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md` → _Build order_, which let US014's work begin before
+> reading in `../../03-SPRINTS/SPRINT-08.md` → _Dependencies_ and
+> `../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md` → _Build order_, which let US014's work begin before
 > either upstream merged. Their merge order (US014 after both) stands and now holds by
 > construction. Those two files are not edited by this change; where they and this plan differ on
 > when US014 starts, round 2 Q3 governs.
@@ -493,7 +493,7 @@ unless a later upstream merge triggers P5R.
 
 ## GDPR
 
-Carried from `../09-GDPR/PLANNING/GDPR-PLAN-US014-STRUCTURED-JSON-LOGGING.md` (Signed off
+Carried from `../../09-GDPR/PLANNING/GDPR-PLAN-US014-STRUCTURED-JSON-LOGGING.md` (Signed off
 01/11/2026), not re-derived.
 
 - **Personal data touched:** incidental only — no new field is collected. Request paths, remote
@@ -531,8 +531,8 @@ Carried from `../09-GDPR/PLANNING/GDPR-PLAN-US014-STRUCTURED-JSON-LOGGING.md` (S
 
 ## Security
 
-Carried from `../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US014-JSON-LOGGING-REQUEST-ID.md`
-and `../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US014-JSON-LOGGING-REQUEST-ID.md` (both
+Carried from `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US014-JSON-LOGGING-REQUEST-ID.md`
+and `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US014-JSON-LOGGING-REQUEST-ID.md` (both
 Signed off 01/11/2026). The surface is **OWASP A09:2025**.
 
 **Twenty findings: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 18 LOW, 2 INFO** (assessment, after round 3 added
@@ -575,7 +575,7 @@ pinned.
 
 ## Logging & Observability
 
-Carried from `../14-LOGGING/PLANNING/LOGGING-PLAN-US014-STRUCTURED-JSON-REQUEST-ID.md` (Signed off
+Carried from `../../14-LOGGING/PLANNING/LOGGING-PLAN-US014-STRUCTURED-JSON-REQUEST-ID.md` (Signed off
 01/11/2026). **The story is the pipeline**; it adds no event and names no logger.
 
 - **Levels** (logging plan 2.3): root `DEBUG` dev, `WARNING` elsewhere; `django` `INFO` in dev,
@@ -761,7 +761,7 @@ green code.
 
 ### Unit — `bash code/src/scripts/tests/backend.sh`, `tests/all.sh --coverage`
 
-Every automated scenario of `../11-QA/PLANNING/QA-PLAN-US014-STRUCTURED-JSON-LOGGING.md` Section 2 is
+Every automated scenario of `../../11-QA/PLANNING/QA-PLAN-US014-STRUCTURED-JSON-LOGGING.md` Section 2 is
 a unit test in "code/src/django/apps/core/tests/unit/test_observability.py" (module-level
 `pytestmark = pytest.mark.story("US014")`, no database), bar EC-16 in `test_middleware.py`
 (function-level marker, the module gaining no `pytestmark`). Scenario IDs are the QA plan's and are
@@ -810,9 +810,9 @@ manual guide's probe, which reads a header, not a UI.
 
 | Record                                   | Filename pattern                                                                       | Destination folder                                             | Produced by (workflow)                    | This story                                                                  |
 | ---------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------------- |
-| **This plan**                            | `project-management/src/17-STORY-PLANS/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` | `project-management/src/17-STORY-PLANS/`                       | `17-story-plans`                          | Always                                                                      |
+| **This plan**                            | `project-management/src/17-STORY-PLANS/archive/14-STORY-PLAN-US014-STRUCTURED-JSON-LOGGING.md` | `project-management/src/17-STORY-PLANS/`                       | `17-story-plans`                          | Always                                                                      |
 | ADR                                      | `ADR-US014-STRUCTURED-LOG-CONTRACT-01-11-2026.md`                                      | `…/src/15-DECISIONS/`                                          | `15-decisions`                            | Written — Accepted                                                          |
-| User story                               | `project-management/src/02-STORIES/US014.md`                                           | `…/src/02-STORIES/`                                            | `02-story-creation`                       | Always                                                                      |
+| User story                               | `project-management/src/02-STORIES/archive/US014.md`                                           | `…/src/02-STORIES/`                                            | `02-story-creation`                       | Always                                                                      |
 | Sprint plan                              | `project-management/src/16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`                          | `…/src/16-SPRINT-PLANS/`                                       | `16-sprint-plans`                         | Written                                                                     |
 | Schema / ERD / migration notes           | —                                                                                      | `…/src/04-DATABASE/`                                           | —                                         | Not required — no model                                                     |
 | GDPR implementation record               | `GDPR-IMPL-US014-*.md`                                                                 | `…/src/09-GDPR/IMPLEMENTATION/`                                | `22-implementation-documentation`         | Always — carries the Art. 11 position unchanged, flagged for legal sign-off |
@@ -856,12 +856,12 @@ The story's `**Status:**` line is the only status; this plan and the sprint plan
 start gates and both read `Open` — with its _Status history_ row and the boards regenerated; the
 SPRINT-08 Story Summary is ticked only on completion. It moves to **`Pending`** once both have merged,
 `completion`'s call, and to `In Progress` when the branch is cut and P0 starts (17-story-plans
-grilling round 2 Q3, superseding for US014's start `../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md` →
+grilling round 2 Q3, superseding for US014's start `../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md` →
 _Build order_). It never returns to `Blocked` for US013 or US008 once started.
 
 | #   | Artefact                        | Where it lives                                                      | Notes                                                               |
 | --- | ------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| 1   | **Story (source of truth)**     | `project-management/src/02-STORIES/US014.md` → `**Status:**` header | Edit here **first** — the only status anywhere                      |
+| 1   | **Story (source of truth)**     | `project-management/src/02-STORIES/archive/US014.md` → `**Status:**` header | Edit here **first** — the only status anywhere                      |
 | 2   | **Status history**              | the same story → `## Status history` table                          | One row per transition (date, from, to, note)                       |
 | 3   | **Sprint record**               | `…/src/03-SPRINTS/SPRINT-08.md` → Story Summary tick                | A tick, not a status                                                |
 | 4   | **Boards (generated)**          | `…/src/{01,02,03,16,17}-*/*-BOARD.md`                               | `bash project-management/src/00-ASSETS/scripts/pm-board.sh --write` |
@@ -991,7 +991,7 @@ bash code/src/scripts/audits/doctrine-drift.sh
 
 ## Definition of Done
 
-- [ ] Acceptance criteria in `project-management/src/02-STORIES/US014.md` met and demonstrated, every Gherkin scenario included
+- [ ] Acceptance criteria in `project-management/src/02-STORIES/archive/US014.md` met and demonstrated, every Gherkin scenario included
 - [ ] Code workflows `02-tdd-cycle` + `07-review` complete; `08-security-hardening` pass over the
       fourteen constraints
 - [ ] Behaviour verified on the running dev stack — the DEVLOG journey walked
@@ -1006,7 +1006,7 @@ bash code/src/scripts/audits/doctrine-drift.sh
       filled, else slot E reads `None`
 - [ ] Every unrunnable manual row recorded `Fail`, `Unmeasured — <reason>`, with a _Failures_ row
       (17-story-plans grilling round 2 Q2)
-- [ ] The manual testing guide walked by a tester other than the author (`project-management/src/02-STORIES/US014.md` QA Acceptance
+- [ ] The manual testing guide walked by a tester other than the author (`project-management/src/02-STORIES/archive/US014.md` QA Acceptance
       Criteria — Manual)
 - [ ] PR raised and promoted via PM `23-pr-and-review/`; review record in `19-REVIEWS/`
 - [ ] Story status advanced by the `completion` skill (history row appended, boards regenerated —

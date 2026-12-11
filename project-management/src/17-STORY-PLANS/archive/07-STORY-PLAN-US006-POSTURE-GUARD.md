@@ -11,53 +11,53 @@
 <!-- BORN WITH ITS PREFIX, 08/09/2026. The number `07-` was reserved for this story that morning,
      when the six plans in this folder were renamed by `git mv` to
      `<exec-order>-STORY-PLAN-US###-<SCREAMING-KEBAB-DESC>.md`; the reservation is recorded in
-     `../02-STORIES/US006.md` (its STORY-PLAN NUMBER RESERVED comment) and as a no-file row in
-     `../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` -> _Story Plans — the code master_. The prefix is
+     `../../02-STORIES/archive/US006.md` (its STORY-PLAN NUMBER RESERVED comment) and as a no-file row in
+     `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` -> _Story Plans — the code master_. The prefix is
      the story's position in the settled build order across the WHOLE backlog — US007, US001,
      US002, US003, US004, US005, US006 — not its sprint and not a per-sprint counter, so US006 is
      seventh and last, closing SPRINT-04 behind US005. It is RENUMBERED whenever build order
      changes, which is the OPPOSITE of the sibling rule for the sprint plans: a sprint plan
      carries two numbers and a mismatch between them is information, while a story plan carries
-     one, so its prefix must track build order or it says nothing. `./CLAUDE.md` owns the rule.
+     one, so its prefix must track build order or it says nothing. `../CLAUDE.md` owns the rule.
      The descriptor `POSTURE-GUARD` matches the story's QA plan, as every existing pair does.
      Wave 1 is the story's position in its map's cutting order — slice `S-01` of
-     `../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md`, the first cut — and does not move with the
+     `../../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md`, the first cut — and does not move with the
      sprint; build order 2 is second of {US005, US006}, the order
-     `../03-SPRINTS/SPRINT-04.md` settled on 07/09/2026. -->
+     `../../03-SPRINTS/SPRINT-04.md` settled on 07/09/2026. -->
 
-Implements `../15-DECISIONS/ADR-US006-POSTURE-CARRIER-FAILS-CLOSED-05-09-2026.md` (the guard
+Implements `../../15-DECISIONS/ADR-US006-POSTURE-CARRIER-FAILS-CLOSED-05-09-2026.md` (the guard
 reads `DEPLOYMENT_POSTURE` from `.copier-answers.yml` once per invocation and fails **closed** on
 every state but two — a rendered carrier naming `development`, or a template checkout proven by
 `copier.yml` at the root, tested only after the carrier holds no legal posture) and
-`../15-DECISIONS/ADR-US006-OVERRIDE-NAMES-THE-LIVE-POSTURE-05-09-2026.md` (the override is
+`../../15-DECISIONS/ADR-US006-OVERRIDE-NAMES-THE-LIVE-POSTURE-05-09-2026.md` (the override is
 `--force-posture <posture>`, space-separated, naming the posture the project is at now, buying
 nothing else, and a refusal exits `4`), under
-`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` (a red `doc-references.sh`
+`../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` (a red `doc-references.sh`
 is read as a diff against a recorded baseline until US004 retires the regime; superseded 30/09/2026
-by `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
+by `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
 which restates it unchanged but for the manual testing guide's path). <!-- UPDATED 30/09/2026: successor added beside the superseded record,
 which the 18-TESTS split superseded for the manual testing guide's path alone (settled 30/09/2026,
 16-sprint-plans grilling round 6 Q17; settled 30/09/2026, 16-sprint-plans grilling round 7 Q18). -->
 
-> **`Open` is literal, and it is not the `Blocked` next door.** `../17-STORY-PLANS/CLAUDE.md`
+> **`Open` is literal, and it is not the `Blocked` next door.** `../CLAUDE.md`
 > makes any value other than `Blocked` an assertion that the blockers are cleared, and this story
 > has none to clear: its map records `Frontier open: 0 · Blocking open: 0`, it shares no file with
 > any story in the backlog, and its one cross-sprint contingency — which reading of the citation
 > gate applies — names both branches and blocks on neither. What stands between this plan and the
 > first edit is a process gate every story here shares, not a story: the `us###/` branch is cut
-> from `main` once `pm/story-creation` lands (`../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` ->
-> _Branch Naming Reference_). `../17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`
+> from `main` once `pm/story-creation` lands (`../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` ->
+> _Branch Naming Reference_). `archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`
 > reads `Blocked` because its target directory exists in no branch; that is a different fact and
 > the two values are not drift from each other. The sprint plan says the same: "US006's plan, when
 > written, has no upstream and will not carry `Blocked` unless something changes."
 
-> **Source authority.** Where this plan and `../02-STORIES/US006.md` differ on **what must be
+> **Source authority.** Where this plan and `../../02-STORIES/archive/US006.md` differ on **what must be
 > true**, the story wins — its bound-set table and its enumerated proof-case list are stated once
 > there and every count here is derived from them. Where the story and
-> `../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md` Section 7 differ,
+> `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md` Section 7 differ,
 > the story is the corrected record (7.5, 7.6 and 7.7 amended and 7.12 added at `11-qa-checks`,
 > 05/09/2026) and the assessment is the one to update. Where this plan and the sprint plan differ
-> on sprint facts, `../03-SPRINTS/SPRINT-04.md` wins over both. On how a gate's result is reported,
+> on sprint facts, `../../03-SPRINTS/SPRINT-04.md` wins over both. On how a gate's result is reported,
 > `code/docs/GATE-REPORTING.md` wins over everything here. **The two security artefacts read
 > `Reviewed`, not `Signed off`** — quoted as found, and not upgraded; the record treats the gate as
 > closed on 05/09/2026 with 0 CRITICAL and 0 HIGH.
@@ -105,7 +105,7 @@ the posture register, the CLI guide, one script header and five call-site docume
 the map's one surviving divergence re-cut. **Out of scope, and owned elsewhere** (mirrored in
 _Deferred Items_): posture enforcement inside Django settings or CI itself; a general sanction for
 scripts reading the answers file; the seed presence gate (`S-02` on the same map); CLI-guide
-entries for `restore.sh` and `tests/server.sh` (`../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md`
+entries for `restore.sh` and `tests/server.sh` (`../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md`
 slice `S-03`).
 
 **Layer scope (drives which sections survive).**
@@ -146,25 +146,25 @@ each of the twenty-one proof cases is proved.
 | What the code must never allow    | `code/docs/NEGATIVE-SPACE.md`                                                                      | The guard clause shape — a refusal is a named enforcement point with one home, never an `assert`                                                                                                                                                                                                                                      |
 | Security doctrine                 | `code/docs/SECURITY.md`                                                                            | The A01 framing the threat model uses: the posture **is** the authorisation input                                                                                                                                                                                                                                                     |
 | Worktree isolation                | `how-to/docs/GIT-WORKTREES.md` · `code/src/docker/CONTEXT.md` · `code/src/docker/nginx/CONTEXT.md` | The `127.0.0.<story>` loopback rule, the two compose-override examples, and the measured absence of per-story Nginx variants                                                                                                                                                                                                          |
-| Story                             | `../02-STORIES/US006.md`                                                                           | Fourteen scenarios, Security 7.1 to 7.12, the bound-set table and the twenty-one-case proof list — the acceptance this plan implements                                                                                                                                                                                                |
-| Threat model                      | `../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US006-POSTURE-GUARD.md`                    | Eighteen threats over six trust boundaries; Section 3a's promotion triggers. Status `Reviewed`                                                                                                                                                                                                                                        |
-| Security assessment               | `../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md`                       | The OWASP and NIST baseline; **Section 7's constraints — carried in below, not re-derived**. Status `Reviewed`                                                                                                                                                                                                                        |
-| QA                                | `../11-QA/PLANNING/QA-PLAN-US006-POSTURE-GUARD.md`                                                 | Twenty-two resolved AC-gaps, the HP/ES/EC scenario tables, Section 7's measured baselines. Status `Signed off`                                                                                                                                                                                                                        |
-| Sprint plan                       | `../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md`                                                          | Build order, the `Must` tier, the phase assignment, the six gate-honesty rules. Written 08/09/2026; the record wins where they disagree                                                                                                                                                                                               |
-| Sprint record                     | `../03-SPRINTS/SPRINT-04.md`                                                                       | 5 + 8 = 13 / 11 SP at grace, taken deliberately 07/09/2026, all-`Must`, and **CLOSED** to further admission — the record's own `**Status:**` reads `Planned`                                                                                                                                                                          |
-| Feature map                       | `../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md`                                                          | Slice `S-01`, nodes `N-003` and `N-004`; the one surviving `S-01` edit and the _Register claimed_ posture row this story discharges                                                                                                                                                                                                   |
+| Story                             | `../../02-STORIES/archive/US006.md`                                                                           | Fourteen scenarios, Security 7.1 to 7.12, the bound-set table and the twenty-one-case proof list — the acceptance this plan implements                                                                                                                                                                                                |
+| Threat model                      | `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US006-POSTURE-GUARD.md`                    | Eighteen threats over six trust boundaries; Section 3a's promotion triggers. Status `Reviewed`                                                                                                                                                                                                                                        |
+| Security assessment               | `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md`                       | The OWASP and NIST baseline; **Section 7's constraints — carried in below, not re-derived**. Status `Reviewed`                                                                                                                                                                                                                        |
+| QA                                | `../../11-QA/PLANNING/QA-PLAN-US006-POSTURE-GUARD.md`                                                 | Twenty-two resolved AC-gaps, the HP/ES/EC scenario tables, Section 7's measured baselines. Status `Signed off`                                                                                                                                                                                                                        |
+| Sprint plan                       | `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md`                                                          | Build order, the `Must` tier, the phase assignment, the six gate-honesty rules. Written 08/09/2026; the record wins where they disagree                                                                                                                                                                                               |
+| Sprint record                     | `../../03-SPRINTS/SPRINT-04.md`                                                                       | 5 + 8 = 13 / 11 SP at grace, taken deliberately 07/09/2026, all-`Must`, and **CLOSED** to further admission — the record's own `**Status:**` reads `Planned`                                                                                                                                                                          |
+| Feature map                       | `../../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md`                                                          | Slice `S-01`, nodes `N-003` and `N-004`; the one surviving `S-01` edit and the _Register claimed_ posture row this story discharges                                                                                                                                                                                                   |
 
 <!-- 08/09/2026, Step 9 review (L4): the Sprint record cell read "5 + 8 = 13 / 11 SP at grace,
      taken deliberately 07/09/2026, all-`Must`, **CLOSED**". Unqualified, "CLOSED" reads as a
      claim the sprint is closed; the record qualifies it as "**CLOSED** to further admission"
      and its `**Status:**` is `Planned`. Matched to the record's wording. -->
 
-**Not applicable, and why:** `../04-DATABASE/`, `../05-USER-FLOW/`, `../06-BRAND-GUIDE/`,
-`../07-COMPONENTS/`, `../08-WIREFRAMES/`, `../09-GDPR/`, `../12-SEO/`, `../13-API-DESIGN/`,
-`../14-LOGGING/` — the story's corresponding flags all read `N/A`, and each is recorded here with
+**Not applicable, and why:** `../../04-DATABASE/`, `../../05-USER-FLOW/`, `../../06-BRAND-GUIDE/`,
+`../../07-COMPONENTS/`, `../../08-WIREFRAMES/`, `../../09-GDPR/`, `../../12-SEO/`, `../../13-API-DESIGN/`,
+`../../14-LOGGING/` — the story's corresponding flags all read `N/A`, and each is recorded here with
 its reason rather than omitted. It ships a bash helper, six shell callers, one workflow line and
 Markdown: no model, no screen, no personal-data path, no public page, no Django Ninja surface, no
-log line. `../10-SECURITY/` is **live** — the story ships a security control, and the control is
+log line. `../../10-SECURITY/` is **live** — the story ships a security control, and the control is
 threat-modelled against itself. The cross-layer guides that gate this plan are
 `project-management/docs/SECURITY-GUIDE.md`, `project-management/docs/QA-GUIDE.md`,
 `project-management/docs/GIT-GUIDE.md` and `project-management/docs/VERSIONING-GUIDE.md`; the SEO
@@ -246,7 +246,7 @@ alone, it prints `nope`. The shipped guard therefore treats both selectors set a
 **unknown** and fails the target check, whichever one the CLI honours. Both set and naming the same
 endpoint passes. So the control holds under either precedence, and the reference page and the CLI
 cannot pull it in different directions. Recorded in
-`../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md` (decided by <%DEVELOPER_NAME%>, 15/11/2026).
+`../../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md` (decided by <%DEVELOPER_NAME%>, 15/11/2026).
 
 A target passes only with one unambiguous `unix:///absolute/path` endpoint and with
 `COMPOSE_PROJECT_NAME` absent/empty or equal to the caller's last compose file's declared name.
@@ -261,7 +261,7 @@ declared `name:` (lower-cased, characters outside `a-z 0-9 _ -` dropped, leading
 but refuses an explicit `COMPOSE_PROJECT_NAME` not already in that form. So the guard compares
 `COMPOSE_PROJECT_NAME` with the **normalised** declared name, refuses one Compose would reject, and
 fails closed on a declared name that normalises to empty. Fixed on this branch, decided by
-<%DEVELOPER_NAME%>; `../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md` F-018.
+<%DEVELOPER_NAME%>; `../../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md` F-018.
 
 On success the helper supplies a `posture_`-prefixed validated endpoint and an explicit validity
 indicator, cleared at entry to prevent stale reuse. Each caller binds **every subsequent Docker
@@ -317,7 +317,7 @@ was measured in, because a baseline without its state is not a baseline (the QA 
 measured a 50-finding swing on this tree between two honest runs an hour apart):
 
 - `code/src/scripts/audits/doc-references.sh` over **every** file this story edits — not
-  `../02-STORIES/US006.md` alone — in the index state the closing run will use, with `HEAD` and the tree state
+  `../../02-STORIES/archive/US006.md` alone — in the index state the closing run will use, with `HEAD` and the tree state
   beside the figure (AC-GAP-15). Whether this is a baseline for a diff or a confirmation of a plain
   pass depends on US004; _The citation gate, as it stands for this story_ names both branches.
 - `code/src/scripts/audits/docs-length.sh` — `code/src/scripts/audits/CONTEXT.md` **as that gate
@@ -363,7 +363,7 @@ comment and its usage heredoc — twelve lines across six files. Per script:
 **Erratum 15/11/2026 — the `up --seed` guard is its own block, not inside the `--seed` branch
 (F-001).** It now runs, with its bind, in a block ahead of `compose up -d` on the `--seed` path, so
 no daemon call precedes it. Still bound on `--seed` only — case 21 unchanged. Decided by
-<%DEVELOPER_NAME%>; `../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md` F-001.
+<%DEVELOPER_NAME%>; `../../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md` F-001.
 
 "Before the first destructive command" is the firing point in the five refusing scripts; the two
 `server.sh` scripts have an env-file preflight but no container preflight, and the guard precedes
@@ -387,7 +387,7 @@ under _Key Decisions_.
 
 <!-- 08/09/2026, Step 9 review (L1): the second sentence read "The owner and the trigger are
      written as a comment beside the literal so they travel with the thing they govern
-     (AC-GAP-13)." — the identity dropped. Restored from `../02-STORIES/US006.md` 7.10. -->
+     (AC-GAP-13)." — the identity dropped. Restored from `../../02-STORIES/archive/US006.md` 7.10. -->
 
 **P4 — the documentation, the map, the assessment.** `how-to/src/DEPLOYMENT-POSTURE.md`'s
 sentence about `reset.sh` is rewritten to name the guard and the override, and its dead `GAPS.md`
@@ -397,7 +397,7 @@ citation goes with it; its `seed-dev.sh` call site gains the refusal and the ove
 the helper's and is never restated in a caller. `how-to/docs/CLI-TOOLING.md` documents
 `--force-posture` on the scripts it already lists — measured 08/09/2026: `development/server.sh`,
 `database/migrate.sh` and `database/reset.sh`; `restore.sh`, `tests/server.sh` and `seed-dev.sh`
-have no entry there, the first two belonging to `../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md`
+have no entry there, the first two belonging to `../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md`
 slice `S-03` and the third documented instead at the five call sites the story names:
 `.claude/skills/database/SKILL.md`, `.claude/skills/stack-django/SKILL.md`,
 `how-to/workflows/04-database-operations/STEPS.md`, `code/src/scripts/database/CONTEXT.md` (two
@@ -406,15 +406,15 @@ claiming "dev and staging environments" (AC-GAP-2). On the map, `S-01`'s Accepta
 to the six scripts this story binds and the five that refuse — the one edit of five that had not
 already landed in commit `3d149e9` (AC-GAP-19) — and the _Register claimed_ posture row is marked
 discharged; the `S-02` seed row stays claimed. And
-`../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md` Section 7 is
+`../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md` Section 7 is
 updated to the amended twelve, so the security record and the story stop disagreeing —
-`../03-SPRINTS/SPRINT-04.md` -> _Security Tasks_ assigns that edit to this story.
+`../../03-SPRINTS/SPRINT-04.md` -> _Security Tasks_ assigns that edit to this story.
 
 **What `22` owns, stated so this story does not write it twice.** `REFERENCES.md`'s ownership
 table gives every implementation record and every `GAPS.md` / `DEFERRED.md` write to
 `22-implementation-documentation`. So the two test records are `22`'s — it writes
 "project-management/src/18-TESTS/AUTOMATED/US006-TEST-STATUS.md" with all top-level and case-14-subcase observed exit
-codes and messages and the ShellCheck result, and walks `../18-TESTS/MANUAL/US006-MANUAL-TESTING.md`,
+codes and messages and the ShellCheck result, and walks `../../18-TESTS/MANUAL/US006-MANUAL-TESTING.md`,
 authored before code from this plan (backfilled 30/09/2026), recording the walk-throughs, the
 baselines and the second tester's sign-off. **`GAPS.md` holds nothing for this story to close**:
 the 31/08/2026 posture entry was removed from it at charting under the one-working-copy rule
@@ -467,7 +467,7 @@ container preflight and every guarded-path Docker/Compose call, including seed f
 
 **Erratum 15/11/2026 — four corrections from the workflow 23 review (F-020 to F-022, F-024).**
 Decided by <%DEVELOPER_NAME%>, who directed every review finding fixed on this branch; detail in
-`../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md`.
+`../../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md`.
 
 - **A sixth input, the env-file (F-020).** After the compose name and before the invocation, the
   caller hands the helper the file it passes Compose as `--env-file`, or empty — so the contract
@@ -592,9 +592,9 @@ report surviving findings as a diff, never a pass. A detector change confounds a
 is recorded as such, not hidden by a fresh baseline reconstructed after editing.
 
 **The story's own baseline, inherited rather than re-measured here:** 103 tree-wide and 9 on
-`../02-STORIES/US006.md`, at HEAD `c6df520` on a clean tree, 05/09/2026; 127 tree-wide with the story's five
+`../../02-STORIES/archive/US006.md`, at HEAD `c6df520` on a clean tree, 05/09/2026; 127 tree-wide with the story's five
 artefacts staged, every one of the 24 added being an instance citation of a PM artefact — the class
-`../15-DECISIONS/archive/ADR-US004-INSTANCE-ARTEFACT-CITER-TEST-02-09-2026.md` exempts once US004 lands —
+`../../15-DECISIONS/archive/ADR-US004-INSTANCE-ARTEFACT-CITER-TEST-02-09-2026.md` exempts once US004 lands —
 or a forward reference to "code/docs/ABSENCE.md" (US003), "code/docs/reliability/" (US001) or this
 story's own helper. None is of a class this story owns. The same tree gave 153 an hour earlier with
 a parallel session's two plan files untracked; **a figure without its index state is not a
@@ -627,9 +627,9 @@ reserves for a citation that is right and merely unprovable downstream.
 | The override's form                                   | `--force-posture <posture>`, space-separated, naming the live posture                                                                                                                   | Boolean `--force`; `=`-form as charted; an environment variable; `--yes` doubling as the override | It expires by construction; every value flag under `code/src/scripts/**` is space-separated; a second channel reopens what `N-003` closed; `--yes` conflates "are you sure" with "do you know where this is pointed"                                                                                                                        | `ADR-US006-OVERRIDE-NAMES-THE-LIVE-POSTURE`                           |
 | The override in a damaged carrier                     | Validated first, then **not honoured**; the refusal names the repair                                                                                                                    | Honoured against the literal set alone                                                            | There is no live posture to compare against, so `--force-posture development` would permit a destructive run on a `production` project in exactly the state a `copier update` produces                                                                                                                                                      | AC-GAP-4 · TM-07 · TM-08                                              |
 | The refusal's exit code                               | `4`                                                                                                                                                                                     | `2` as charted; `1`                                                                               | The house reserves 1 for a failed command and 2 for a script error; a correct command refused on policy is neither, and the fail-closed set is eight refusals, not one script error                                                                                                                                                         | Same ADR · the six scripts' `Exit codes:` headers                     |
-| Where the proof lives                                 | `database/migrate.sh --self-test`, dispatched at entry, no `docker`                                                                                                                     | A new `audits/` gate; an entry point in `_lib/`                                                   | A new audit cost three counted lines in a register at 298 of 300 on 08/09/2026, the wall US002 was cut to remove; `_lib/` bans entry points; the house pattern is the harness in the caller (`audits/conflict-markers.sh` proves `_lib/conflict-markers.sh`); `migrate.sh` is the one caller that destroys nothing                          | `../02-STORIES/US006.md` -> _Dependencies_ · AC-GAP-5                 |
+| Where the proof lives                                 | `database/migrate.sh --self-test`, dispatched at entry, no `docker`                                                                                                                     | A new `audits/` gate; an entry point in `_lib/`                                                   | A new audit cost three counted lines in a register at 298 of 300 on 08/09/2026, the wall US002 was cut to remove; `_lib/` bans entry points; the house pattern is the harness in the caller (`audits/conflict-markers.sh` proves `_lib/conflict-markers.sh`); `migrate.sh` is the one caller that destroys nothing                          | `../../02-STORIES/archive/US006.md` -> _Dependencies_ · AC-GAP-5                 |
 | The fixture seam                                      | The repository root as the entry point's first positional argument                                                                                                                      | An environment variable naming the root                                                           | 7.1 bans an environment channel, and a test seam that reuses the banned channel is the control's own bypass                                                                                                                                                                                                                                 | AC-GAP-12                                                             |
-| Where the no-tty refusal fires                        | At the **prompt**: the empty-read path in `reset.sh` and `restore.sh`, above `development`, terminates at `4` with the guard prefix; the entry point's verdict never reads the terminal | The entry point refusing whenever stdin is not a tty                                              | 7.6 binds the prompt, not the terminal, and a valid override satisfies the guard with or without one — a scripted caller that pipes its answer is an authorised run the terminal test would refuse, which is the path AC-GAP-1 exists to keep open. The hazard is the exit-0 abort, and that is where it is closed                          | `../02-STORIES/US006.md` 7.6 · AC-GAP-1 · TM-06                       |
+| Where the no-tty refusal fires                        | At the **prompt**: the empty-read path in `reset.sh` and `restore.sh`, above `development`, terminates at `4` with the guard prefix; the entry point's verdict never reads the terminal | The entry point refusing whenever stdin is not a tty                                              | 7.6 binds the prompt, not the terminal, and a valid override satisfies the guard with or without one — a scripted caller that pipes its answer is an authorised run the terminal test would refuse, which is the path AC-GAP-1 exists to keep open. The hazard is the exit-0 abort, and that is where it is closed                          | `../../02-STORIES/archive/US006.md` 7.6 · AC-GAP-1 · TM-06                       |
 | How cases 20 and 21 and the prompt path are proved    | Structurally in the self-test, by the 7.8 line-order technique, **and** by hand                                                                                                         | Dynamically, by running the scripts against a fixture                                             | The scripts resolve their own root from `BASH_SOURCE` and the self-test may invoke no `docker`, so a dynamic script-level case cannot be aimed at a fixture; the walk-through is the dynamic half and is signed off by a second tester                                                                                                      | _The proof-case list_ above                                           |
 | The compose-target allowlist's declared name          | The name of the **last** compose file in the caller's set — the worktree override where present                                                                                         | The base file's name only                                                                         | `docker-compose.usXXX.dev.yml.example` sets `name:` per story and `worktree-detect.sh` layers it in; comparing against the base name refuses every worktree stack whose operator has set `COMPOSE_PROJECT_NAME` to the right thing                                                                                                          | 7.12 · `code/src/docker/CONTEXT.md`                                   |
 | The committed CI literal's form                       | A hard literal, `development` in this template, hand-maintained, with the owner and trigger in a comment beside it                                                                      | Rendering the posture answer into the workflow through a Copier token at generation               | The template's own CI runs the same workflow unrendered, where a token is not a legal posture and step 1 of the helper would refuse the template's own teardown — the one checkout the `copier.yml` proof exists to keep unimpeded. A hand literal is the expiring form the override ADR chose, and the comment is what keeps it maintained | `ADR-US006-OVERRIDE-NAMES-THE-LIVE-POSTURE` -> _Consequences_ · TM-10 |
@@ -642,7 +642,7 @@ entry, with no `docker`. Its body moved at P2 to `code/src/scripts/database/_mig
 which `migrate.sh` sources only for that arm. Two reasons. Kept inline, `migrate.sh` would have
 reached about 680 of the 750-line source limit. And the structural checks would have read their own
 search strings back out of the file they inspect. Reported at P2 and approved by <%DEVELOPER_NAME%>
-with it, 15/11/2026; finding F-005 of `../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md`.
+with it, 15/11/2026; finding F-005 of `../../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md`.
 
 <!-- UPDATED 03/11/2026 (US002 QA L-1): the "Where the proof lives" row's Why read "in a file with almost no headroom that US002 owns", undated and false once US002 ships; the figure is now dated history. The rejection stands on the harness pattern, which holds at any headroom. -->
 
@@ -662,7 +662,7 @@ with it, 15/11/2026; finding F-005 of `../20-FINDINGS/archive/FINDING-US006-POST
 than a judgement call. US007's story and its QA plan are being edited in a parallel session as
 this plan is written; nothing here quotes a line of either.
 
-- **Blocked by:** **none.** `../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md` records
+- **Blocked by:** **none.** `../../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md` records
   `Frontier open: 0 · Blocking open: 0`, and this story writes into none of the three files the
   blocking populations at slice selection named. The only thing ahead of the first edit is the
   branch cut from `main` once `pm/story-creation` lands, which is every story's gate.
@@ -699,7 +699,7 @@ discharged.
 **Live, and it is the whole subject of the story: the control is threat-modelled against itself.**
 Eighteen findings across **all six** STRIDE categories over six trust boundaries — **0 CRITICAL,
 0 HIGH, 9 MEDIUM, 7 LOW, 2 INFO** — so nothing gated sprint planning and nothing escalated to
-`../10-SECURITY/VULNERABILITIES/PLANNING/`. Twelve of the eighteen have no adversary at all; the
+`../../10-SECURITY/VULNERABILITIES/PLANNING/`. Twelve of the eighteen have no adversary at all; the
 dominant threat class is the control mis-reading its own inputs, or standing down when it should
 not, and the single failure direction that matters is failing **open**. Both artefacts read
 `Reviewed`, quoted as found.
@@ -710,9 +710,9 @@ The authorisation boundary here is the shell, the subject is _which environment 
 command may reach_, and the posture **is** the authorisation input (A01:2025 is the dominant
 category in the assessment).
 
-**The twelve developer constraints are carried in from `../02-STORIES/US006.md` Security 7.1 to
+**The twelve developer constraints are carried in from `../../02-STORIES/archive/US006.md` Security 7.1 to
 7.12 and are not re-derived or restated here.** The twelve are Section 7 of
-`../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md`; 7.5, 7.6 and 7.7 were
+`../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md`; 7.5, 7.6 and 7.7 were
 amended and 7.12 added at `11-qa-checks` on 05/09/2026, and where the two disagree the story is the
 corrected record — P4 updates the assessment so they stop disagreeing. One row per constraint, in
 its order, naming the phase that discharges it and the proof case that shows it:
@@ -734,17 +734,17 @@ its order, naming the phase that discharges it and the proof case that shows it:
 
 <!-- 08/09/2026, Step 9 review (L1): the 7.10 cell read "P3 — no `\|\| true` on the guarded CI
      call; the owner and trigger written beside the literal". The owner and trigger are restored
-     in the wording of `../02-STORIES/US006.md` 7.10. -->
+     in the wording of `../../02-STORIES/archive/US006.md` 7.10. -->
 
 **Every severity above is a present-state reading of a tree with nothing deployed, and the plan
 must not be read as though they were stable.** Section 3a of
-`../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US006-POSTURE-GUARD.md` names the event
+`../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US006-POSTURE-GUARD.md` names the event
 that promotes each. **Six threats in four of its rows carry design-state `HIGH`**: TM-01 and TM-05
 at the first surface reaching `staging`; TM-02 and TM-08 at the first `copier update` against a
 project at `staging` or above; TM-12 at the first `migrate.sh fake` against a deployed database;
 and TM-03 at the first edit to a bound script by anyone who has not read the model. TM-04 and
 TM-11 promote to `MEDIUM`. **The promotion is not this story's to perform**; a finding whose
-trigger fires during the sprint is re-assessed in `../10-SECURITY/THREAT-MODEL/IMPLEMENTATION/`.
+trigger fires during the sprint is re-assessed in `../../10-SECURITY/THREAT-MODEL/IMPLEMENTATION/`.
 
 **The summaries of that table say five, and the table says six — verified row by row on
 08/09/2026.** Section 3a has five rows. Four carry `HIGH`: TM-01 and TM-05 (the first surface
@@ -754,9 +754,9 @@ first `migrate.sh fake` against a deployed database) and TM-03 (the first edit t
 "five"**, each counting the four with a deployment trigger plus TM-12 and omitting TM-03, whose
 trigger is an edit rather than a deployment: the threat model's **own Section 4** ("five of them
 promote to `HIGH`"); Section 1 of the assessment ("four at the first `staging` surface, one at the
-first `migrate.sh fake`"); the Security comment in `../02-STORIES/US006.md`;
-`../03-SPRINTS/SPRINT-04.md` -> _Security Acceptance Criteria_; and
-`../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` -> _Sprint-wide Constraints_.
+first `migrate.sh fake`"); the Security comment in `../../02-STORIES/archive/US006.md`;
+`../../03-SPRINTS/SPRINT-04.md` -> _Security Acceptance Criteria_; and
+`../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` -> _Sprint-wide Constraints_.
 
 **No edit in this story's scope corrects any of the five.** The one security-artefact edit the
 sprint record assigns this story is the assessment's **Section 7** — the amended twelve
@@ -773,7 +773,7 @@ the number; this plan carries **six** wherever it counts.
 
 <!-- 08/09/2026, Step 9 review (M1): the paragraph above read "**The summaries of that table say
      five, and the table says six.** The assessment's Section 1, the story's Security comment and
-     `../03-SPRINTS/SPRINT-04.md` each write "five promote to HIGH", counting the four with a
+     `../../03-SPRINTS/SPRINT-04.md` each write "five promote to HIGH", counting the four with a
      deployment trigger plus TM-12 and omitting TM-03, whose trigger is an edit rather than a
      deployment. Recorded here rather than propagated, on the precedent US005's plan set for its
      own four-versus-three on 08/09/2026, and left for the assessment's own gate to correct when
@@ -786,7 +786,7 @@ the number; this plan carries **six** wherever it counts.
 **Two baselines deliberately do not reach this story**, and the skip is recorded rather than the
 rows left blank: NIST SP 800-53 control depth and UK Cyber Essentials / CE+ both cover running
 infrastructure or an implemented runtime control, and this story ships a developer script guard
-with no runtime surface. `../10-SECURITY/AUDITS/` does not fire for the same reason — a code audit
+with no runtime surface. `../../10-SECURITY/AUDITS/` does not fire for the same reason — a code audit
 reads shipped runtime code — and the sprint plan records the skip. Both re-engage at the first
 story that wires a runtime surface.
 
@@ -831,11 +831,11 @@ and carries no repair procedure (AC-GAP-22). The manual half reads both as an op
 
 **No code lane.** `19-backend-code`, `20-api-code` and `21-frontend-code` all read `N/A`; the
 story's `Backend`, `API` and `Frontend` flags say so, and
-`../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` -> _Phase Breakdown_ records the three phases as `N/A`
+`../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` -> _Phase Breakdown_ records the three phases as `N/A`
 with their reasons. The lane the story runs in is the five-phase plan above.
 
 **`03-sprint-planning` was taken after `10`, `11` and `15`**, not before them — the precedent
-SPRINT-03 states and `../03-SPRINTS/SPRINT-04.md` -> _Notes_ records: a record opens when its
+SPRINT-03 states and `../../03-SPRINTS/SPRINT-04.md` -> _Notes_ records: a record opens when its
 member has cleared the specify tier, because gates `10` and `11` supply its Security and QA
 sections and gate `11` widened this story's QA flag value.
 
@@ -955,14 +955,14 @@ result as run or as not run.
 
 **The manual record carries the baselines too.** P0's three figures with their index state,
 `docs-length.sh`'s reading of `code/src/scripts/audits/CONTEXT.md` at close, and the walk-throughs
-go into `../18-TESTS/MANUAL/US006-MANUAL-TESTING.md` when `22` walks it. The guide's rows were
+go into `../../18-TESTS/MANUAL/US006-MANUAL-TESTING.md` when `22` walks it. The guide's rows were
 authored from this plan before code (backfilled 30/09/2026); `22` marks them, never writes them.
 
 <!-- 30/09/2026: the two paragraphs above, and the "What 22 owns" paragraph under P4, read that
      "project-management/src/18-TESTS/US006-MANUAL-TESTING.md" is "written by 22", and the
      Write-Ups line below read "writes both test records named above", until the 18-TESTS folder
      split into MANUAL/ and AUTOMATED/ and the manual guide's authorship moved to 17-story-plans
-     Step 7.2 (../18-TESTS/CLAUDE.md -> The record lifecycle). The automated record is still
+     Step 7.2 (../../18-TESTS/CLAUDE.md -> The record lifecycle). The automated record is still
      22's to write. -->
 
 ## Documentation Write-Ups (Implementation Records)
@@ -980,11 +980,11 @@ judgement is made rather than skipped.
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | This plan                          | Always — this file                                                                                                               |
 | ADRs                               | Two, both written at `15-decisions` and `Accepted`; the override record carries a dated erratum                                  |
-| User story · sprint plan · record  | `../02-STORIES/US006.md` · `../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` · `../03-SPRINTS/SPRINT-04.md`                              |
+| User story · sprint plan · record  | `../../02-STORIES/archive/US006.md` · `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` · `../../03-SPRINTS/SPRINT-04.md`                              |
 | Security threat model · assessment | Both `PLANNING/` artefacts exist and read `Reviewed`; the `IMPLEMENTATION/` counterparts re-assess against shipped code, by `22` |
-| QA plan · QA implementation review | `../11-QA/PLANNING/QA-PLAN-US006-POSTURE-GUARD.md` `Signed off`; the `IMPLEMENTATION/` review at `23-pr-and-review`              |
-| Test status · manual testing       | Test status written, manual guide walked, under `../18-TESTS/`, by `22` — the guide authored before code                         |
-| Code review record                 | `../19-REVIEWS/`, at `23-pr-and-review`                                                                                          |
+| QA plan · QA implementation review | `../../11-QA/PLANNING/QA-PLAN-US006-POSTURE-GUARD.md` `Signed off`; the `IMPLEMENTATION/` review at `23-pr-and-review`              |
+| Test status · manual testing       | Test status written, manual guide walked, under `../../18-TESTS/`, by `22` — the guide authored before code                         |
+| Code review record                 | `../../19-REVIEWS/`, at `23-pr-and-review`                                                                                          |
 | GDPR · SEO · API · Logging records | **Not required** — each flag reads `N/A`, with its reason under the matching section above                                       |
 | Schema / ERD                       | **Not required** — `DB: N/A`                                                                                                     |
 | Bug · refactoring records          | Conditional — only if the walk-through finds a defect, or P2 lifts duplication into the helper                                   |
@@ -997,10 +997,10 @@ judgement is made rather than skipped.
 | `code/src/scripts/_lib/CONTEXT.md`        | The helper in the tree **and** the Files table — the DoD is satisfiable while leaving one stale, so both are named                                                                                                                                                                                                                                                                                                                                                                                   |
 | `code/src/scripts/_lib/CLAUDE.md`         | The caller-side contract: the refuse-versus-warn policy is the helper's; 0 permit, 4 refuse, stderr, never `exit`; the root argument as the test seam                                                                                                                                                                                                                                                                                                                                                |
 | `code/src/scripts/database/CONTEXT.md`    | The two `seed-dev.sh` sites gain its refusal and its override                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md` | `S-01`'s Acceptance cell re-cut to six scripts and five refusing paths; the _Register claimed_ posture row discharged; the `S-02` row untouched                                                                                                                                                                                                                                                                                                                                                      |
-| `../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` | **Paid 08/09/2026 by `17-story-plans` Step 10.** Its _Story Plans — the code master_ row for US006 points at this file, its Status cell filled as that plan's own section defines the column — "Not started", the US005 cell's value, knowingly not this plan's `Open` because that column waits on US007 — and the reservation wording kept there in a dated comment after the table. Its `Git branch` and _Branch Naming Reference_ cells take `us006/posture-guard` from this plan's `Branch` row |
-| `../02-STORIES/US006.md`                  | **Paid 08/09/2026 by `17-story-plans` Step 10.** The story cites this plan under its _Decisions_ list in the form `../02-STORIES/US005.md` uses for its own plan; its STORY-PLAN NUMBER RESERVED comment gains a dated note that the reservation was taken up                                                                                                                                                                                                                                        |
-| `../17-STORY-PLANS/CONTEXT.md`            | **No row.** It ships, and its _The plans index_ section records that it holds no index by decision; the folder-level index is deferred to the register-index work charted in `../01-FEATURE-MAPS/`                                                                                                                                                                                                                                                                                                   |
+| `../../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md` | `S-01`'s Acceptance cell re-cut to six scripts and five refusing paths; the _Register claimed_ posture row discharged; the `S-02` row untouched                                                                                                                                                                                                                                                                                                                                                      |
+| `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` | **Paid 08/09/2026 by `17-story-plans` Step 10.** Its _Story Plans — the code master_ row for US006 points at this file, its Status cell filled as that plan's own section defines the column — "Not started", the US005 cell's value, knowingly not this plan's `Open` because that column waits on US007 — and the reservation wording kept there in a dated comment after the table. Its `Git branch` and _Branch Naming Reference_ cells take `us006/posture-guard` from this plan's `Branch` row |
+| `../../02-STORIES/archive/US006.md`                  | **Paid 08/09/2026 by `17-story-plans` Step 10.** The story cites this plan under its _Decisions_ list in the form `../../02-STORIES/archive/US005.md` uses for its own plan; its STORY-PLAN NUMBER RESERVED comment gains a dated note that the reservation was taken up                                                                                                                                                                                                                                        |
+| `../CONTEXT.md`            | **No row.** It ships, and its _The plans index_ section records that it holds no index by decision; the folder-level index is deferred to the register-index work charted in `../../01-FEATURE-MAPS/`                                                                                                                                                                                                                                                                                                   |
 | `GAPS.md` · `DEFERRED.md`                 | Nothing to close in the first (the entry left at charting); candidates for the second named under _Deferred Items_ — `22`'s judgement and `22`'s write                                                                                                                                                                                                                                                                                                                                               |
 
 <!-- 08/09/2026, Step 10: two rows above were rewritten when the debts they named were paid. The
@@ -1014,10 +1014,10 @@ judgement is made rather than skipped.
 
 ## Status Propagation & ClickUp Sync
 
-On every status transition the same value is set, in this order: `../02-STORIES/US006.md` →
+On every status transition the same value is set, in this order: `../../02-STORIES/archive/US006.md` →
 `**Status:**` first, the only file the ClickUp export reads; this plan's `Status` cell; the
 sprint plan's _Story Plans — the code master_ `Status` cell, once that plan carries this file;
-`../03-SPRINTS/SPRINT-04.md`'s Story Summary; then the export regenerated with
+`../../03-SPRINTS/SPRINT-04.md`'s Story Summary; then the export regenerated with
 `bash project-management/src/00-ASSETS/scripts/export-clickup-stories.sh US006`. The vocabulary
 this plan uses is the template's, and `Open` is also a value in the `completion` skill's story set
 (`.claude/skills/completion/SKILL.md` -> _The status vocabulary_); which set owns the column is
@@ -1040,7 +1040,7 @@ US007's to settle, and this plan does not pre-empt it.
 - **The override's audit trail** — written nowhere but shell history (TM-16). Accepted residual:
   the audit trail covers the application, not a developer script.
 - **CLI-guide entries for `restore.sh` and `tests/server.sh`** — neither has one today, and both
-  belong to `../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` slice `S-03`'s index re-cut. `seed-dev.sh`
+  belong to `../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` slice `S-03`'s index re-cut. `seed-dev.sh`
   has none either (measured 08/09/2026) and gains none here: the story's task binds the scripts the
   guide already lists, and `seed-dev.sh`'s refusal and override are documented at the five call
   sites instead. Named so the gap is read as known rather than found.
@@ -1082,7 +1082,7 @@ the story number, third octet 1 for dev and 0 for test.
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "code/src/docker/docker-compose.us006.dev.yml"  | Dev stack override — copied from `code/src/docker/docker-compose.usXXX.dev.yml.example`; `name:` `<%PROJECT_SLUG%>-dev-us006`; nginx published on `127.0.0.6:3080:80`; subnet `10.6.1.0/24` |
 | "code/src/docker/docker-compose.us006.test.yml" | Test stack override — from `code/src/docker/docker-compose.usXXX.test.yml.example`; `name:` `<%PROJECT_SLUG%>-test-us006`; `127.0.0.6:3081:80`; subnet `10.6.0.0/24`                        |
-| "code/src/docker/nginx/dev-us006.conf"          | Named per `../17-STORY-PLANS/CLAUDE.md`'s four-file rule — **and not generated**: see below                                                                                                 |
+| "code/src/docker/nginx/dev-us006.conf"          | Named per `../CLAUDE.md`'s four-file rule — **and not generated**: see below                                                                                                 |
 | "code/src/docker/nginx/test-us006.conf"         | Same                                                                                                                                                                                        |
 
 **The two Nginx files are named because the folder's rule names them, and the docker layer says
@@ -1091,7 +1091,7 @@ they do not exist.** `code/src/docker/nginx/CONTEXT.md` states that `dev.conf` a
 Nginx variants to generate"; `code/src/docker/CONTEXT.md` -> _Worktree stacks_ says the same. The
 two compose overrides are the files a worktree actually creates; the two Nginx names are recorded
 so the four-file convention is satisfied on paper and the reader is told which half is real. That
-disagreement between `../17-STORY-PLANS/CLAUDE.md` and the docker layer's own orientation is not
+disagreement between `../CLAUDE.md` and the docker layer's own orientation is not
 this story's to settle and is raised in this run's report rather than resolved here.
 
 Every path in the table is in quotes because none exists until the worktree does; the two example
@@ -1156,8 +1156,8 @@ bash project-management/src/00-ASSETS/scripts/export-clickup-stories.sh US006
 - [ ] All twelve security constraints signed off; the assessment's Section 7 updated to the amended
       twelve
 - [ ] Each design-state promotion trigger in Section 3a of
-      `../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US006-POSTURE-GUARD.md` names a surface
-      or event that can actually fire it — `../03-SPRINTS/SPRINT-04.md` -> _Security Tasks_, the
+      `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US006-POSTURE-GUARD.md` names a surface
+      or event that can actually fire it — `../../03-SPRINTS/SPRINT-04.md` -> _Security Tasks_, the
       fourth of US006's four rows, discharged here and nowhere else in this plan. Read 08/09/2026,
       to be re-read at close against the model as it then stands: the first surface reaching
       `staging` (TM-01, TM-05) is `DEPLOYMENT_POSTURE` rising in `.copier-answers.yml` and
@@ -1205,9 +1205,9 @@ bash project-management/src/00-ASSETS/scripts/export-clickup-stories.sh US006
 - [ ] `how-to/docs/CLI-TOOLING.md` documents `--force-posture` on the scripts it lists;
       `seed-dev.sh`'s header and heredoc no longer claim staging; the five call-site documents
       carry its refusal and override
-- [ ] `../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md` `S-01` names six scripts and five refusing paths,
+- [ ] `../../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md` `S-01` names six scripts and five refusing paths,
       and its _Register claimed_ posture row reads discharged; `S-02` untouched
-- [ ] `../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md` Section 7 reads
+- [ ] `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md` Section 7 reads
       the amended twelve
 - [ ] Every gate above run and recorded per `code/docs/GATE-REPORTING.md`; nothing skipped
       silently and nothing not-run reported as clean
@@ -1216,9 +1216,9 @@ bash project-management/src/00-ASSETS/scripts/export-clickup-stories.sh US006
 - [ ] Code reviewed and approved (minimum 1 reviewer); the security pass re-read 7.1 to 7.12
       against the shipped text
 - [ ] No TODO or FIXME introduced; no secret, debug flag or hardcoded ID
-- [ ] Status propagated to every artefact that carries it — `../02-STORIES/US006.md`, this plan's
+- [ ] Status propagated to every artefact that carries it — `../../02-STORIES/archive/US006.md`, this plan's
       own header, the sprint plan's _Story Plans — the code master_ row once it names this file,
-      and `../03-SPRINTS/SPRINT-04.md`'s Story Summary; the ClickUp export regenerated
+      and `../../03-SPRINTS/SPRINT-04.md`'s Story Summary; the ClickUp export regenerated
 - [ ] Reviewed and approved; merged
 
 <!-- CORRECTED 09/10/2026: US004 landing alone does not establish a green gate or retire

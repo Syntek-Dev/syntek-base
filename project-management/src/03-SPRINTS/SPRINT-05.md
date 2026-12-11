@@ -53,7 +53,7 @@ ceiling is wrong — this was the first to take it, and it is now the first to o
 <!-- FLAGS — the union of the member stories' flags. Recompute this table on every story
      admitted, never edit it directly.
      Computed 09/09/2026 on US008's admission at opening — the union over one member is that
-     member's table, copied verbatim from project-management/src/02-STORIES/US008.md including
+     member's table, copied verbatim from project-management/src/02-STORIES/archive/US008.md including
      its `.sh` spelling. Two rows carry values and one reads Yes: Security carries the five
      subjects the story set at cutting; QA names a unit type — `negative-space.sh --self-test`
      over a widened fixture pair — and four manual items; Backend reads Yes because the member
@@ -181,7 +181,7 @@ this record opened with on 09/09/2026 is repaired rather than inherited; see Not
 <!-- US009 admitted 17/09/2026 at 03-sprint-planning, cut the same day from
      project-management/src/01-FEATURE-MAPS/MAP-GATE-PARITY.md slice `S-11`. It is this record's
      first stretch tier and its only `Should`. The row reads Should Have at 3 SP, matching
-     project-management/src/02-STORIES/US009.md: its `Should` was settled at cutting on the
+     project-management/src/02-STORIES/archive/US009.md: its `Should` was settled at cutting on the
      ground that the hazard's trigger is conditional rather than certain, and that grounding is
      unchanged by the placement — the priority argument on the map (`:496`, the only defect that
      stops work once it fires) is an intra-epic slice ordering, not a MoSCoW tier. Its
@@ -239,10 +239,10 @@ this record opened with on 09/09/2026 is repaired rather than inherited; see Not
   `01-` US007, `02-` US001, `03-` US002, `04-` US003, `05-` US004, `06-` US005, `07-` US006, seven
   plans on disk on 09/09/2026 — and US008 builds eighth, behind SPRINT-04's last member, at `08-`.
   That prefix was reserved rather than a plan until `17-story-plans` wrote
-  `project-management/src/17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` on 18/09/2026
+  `project-management/src/17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` on 18/09/2026
   (SPRINT-04's rule for US006's `07-`, which has since been written). **US009 builds ninth, at
   `09-`**, behind US008 — settled 17/09/2026 at its admission, and written later on 18/09/2026 as
-  `project-management/src/17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md`. Nothing is
+  `project-management/src/17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`. Nothing is
   renumbered: `project-management/docs/planning/STORIES.md` makes the story plan's prefix the
   position in the settled build order across the whole backlog and renumbers it whenever that
   order changes, and appending US009 at the end changes no other story's position.
@@ -751,7 +751,7 @@ what the gate flags; the instance class is the bare name. None of the 6 is of a 
 owns. The criterion that must stay green is the scoped run, which this file does not touch:
 `--path code/docs` reads **Clean**, 174 files, exit `0`, untouched by all of this. With the whole
 change staged, the tree measured **259** — 140 instance, 107 dangling, 12 template-only, 0
-plan-prefix — a rise of 6 that is this file alone: `project-management/src/02-STORIES/US008.md`
+plan-prefix — a rise of 6 that is this file alone: `project-management/src/02-STORIES/archive/US008.md`
 and its two ADRs under `project-management/src/15-DECISIONS/` measure 0 each; `GAPS.md` measures
 9, unchanged from HEAD; SPRINT-03 and SPRINT-04 still measure 20 and 19 after the dated comments
 this change adds to them. Reported as the number it is, with its delta, and never as a pass.
@@ -783,7 +783,7 @@ so the hook is never armed as a package-manager side effect; and `.copier/README
 existing claim that `install.sh` runs `lefthook install` becomes true **without that sentence
 being edited**, while the file's `pnpm prepare` line, dead once `prepare` is removed, is
 rewritten to `bash install.sh` and its Development-scripts table gains an "install-hooks.sh" row
-(`project-management/src/17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md`, P3).
+(`project-management/src/17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`, P3).
 
 <!-- AMENDED 28/09/2026 at gate 10's sign-off. The paragraph above read "an explicit, reported
      step after the JavaScript-dependency step, guarded on `.git`" and "`package.json`'s
@@ -797,7 +797,7 @@ rewritten to `bash install.sh` and its Development-scripts table gains an "insta
      CORRECTED 30/09/2026: the paragraph cited "`.copier/README.md:441`'s existing claim" until
      then. `:441` is a blank line; `f045aac` moved the sentence to `:442` on 18/09/2026, the text
      unchanged, as the manual QA rows below record. The story still cites `:441` in its Gherkin
-     only (project-management/src/02-STORIES/US009.md:272), by the decision recorded beneath that
+     only (project-management/src/02-STORIES/archive/US009.md:272), by the decision recorded beneath that
      scenario; its Documentation Task cites `:442`.
      CORRECTED 30/09/2026: the paragraph ended "becomes true **without that file being edited**"
      until then. The story plan's P3 rewrites the file's dead `pnpm prepare` line and gives its
@@ -966,7 +966,7 @@ rewritten to `bash install.sh` and its Development-scripts table gains an "insta
      project-management/src/11-QA/PLANNING/QA-PLAN-US009-HOOK-ARMING.md; both had read Reviewed
      since 17/09/2026, their nineteen gaps resolved into the stories that day. The rows below, the
      manual rows after them and both QA task lists are each member's QA criteria and tasks as
-     project-management/src/02-STORIES/US008.md and project-management/src/02-STORIES/US009.md now
+     project-management/src/02-STORIES/archive/US008.md and project-management/src/02-STORIES/archive/US009.md now
      state them, keyed by member. They cite the plans by scenario and gap ID, never by line, and
      where a plan has no scenario for a row they cite the story instead. Nothing is numbered or
      renumbered here. The gate-level checks US008's criteria also carry — lint.sh, check.sh,
@@ -1035,14 +1035,14 @@ rewritten to `bash install.sh` and its Development-scripts table gains an "insta
       not silence; the case runs through the same `postinstall` probe (QA-PLAN-US009 ES-06)
 - [ ] **US009 — the four probes run in a job of their own**, ".github/workflows/audit-hook-arming.yml"
       calling "code/src/scripts/tests/hook-arming.sh", both named by
-      `project-management/src/17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md` under _P4_ and
+      `project-management/src/17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` under _P4_ and
       neither yet written — and never in `[3/4] Template Generation`, which never executes the
       generated `install.sh` (QA-PLAN-US009 AC-GAP-6; assessment 7.9)
 - [ ] US009 — the existing `template-integrity` pre-commit leg still passes
 - [ ] Coverage floors — **not marked N/A here, and no floor claim is made.** US008 ships Python —
       settings assignments — and makes no floor claim on the three edited modules, which are
       configuration with no branch to cover: `bash code/src/scripts/tests/all.sh --coverage` is
-      read as a regression, as `project-management/src/02-STORIES/US008.md` -> Verification Checks
+      read as a regression, as `project-management/src/02-STORIES/archive/US008.md` -> Verification Checks
       has stated since 09/09/2026 and its QA plan, written 17/09/2026, does not revisit. US009
       ships bash, which the floor does not reach, and its QA plan records no coverage figure
 
@@ -1402,7 +1402,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
      Q9 and Q10). The doctrine-drift row read "regression only, unless the story registers a
      claims row for the cookie rule, which is the story's and gate `11`'s to state" until then.
      Gate 11 has closed, and neither it nor
-     project-management/src/02-STORIES/US008.md -> Verification Checks registers one; the story
+     project-management/src/02-STORIES/archive/US008.md -> Verification Checks registers one; the story
      states why the audit cannot see the settings blocks, and the row now says so. The probe-job
      row is new the same day: the four probes are US009's QA criteria, and
      project-management/src/16-SPRINT-PLANS/05-SPRINT-PLAN-05.md -> Sprint Verification Checklist

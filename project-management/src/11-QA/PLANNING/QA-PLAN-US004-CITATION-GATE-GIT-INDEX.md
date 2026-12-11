@@ -17,7 +17,7 @@
 candidate was tested by executing the script rather than by reading it — the standing lesson from
 `project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` Batch D, whose own proposed glob
 was measured and rejected. Two candidates were refuted and are not listed. **All nine were
-resolved into `project-management/src/02-STORIES/US004.md` on 02/09/2026**, in the same pass,
+resolved into `project-management/src/02-STORIES/archive/US004.md` on 02/09/2026**, in the same pass,
 before the sprint plan locks scope. Sign-off is <%DEVELOPER_NAME%>'s.
 
 - **AC-GAP-1** `[RESOLVED]` — **Check 1 already has a naming-row guard, so the story's proposed
@@ -246,7 +246,7 @@ uses, so a screen reader and a terminal pager read them identically to today's.
 
 ## Cross-references
 
-- `project-management/src/02-STORIES/US004.md` — the story these gaps were resolved into
+- `project-management/src/02-STORIES/archive/US004.md` — the story these gaps were resolved into
 - `project-management/src/03-SPRINTS/SPRINT-03.md` — the sprint after the 07/09/2026 cascade; corrected 09/10/2026
 - `project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` — slice `S-06`, nodes `N-009` and `N-010`
 - `project-management/src/11-QA/PLANNING/QA-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` — AC-GAP-2 there is AC-GAP-3 here

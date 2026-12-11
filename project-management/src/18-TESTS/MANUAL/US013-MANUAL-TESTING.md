@@ -4,11 +4,11 @@ _The manual testing guide for US013 — the reads, renders, gate runs and the on
 
 **Last Updated**: 23/11/2026 · **Story**: US013 · **Status**: Passed — walked 23/11/2026, every row Pass (55 Pass, 0 Fail; 2 rows amended, GRAPH-06 F-020 and GRAPH-08 F-021); was: Authored — not yet walked
 
-- **Story:** `../../02-STORIES/US013.md` — the 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause
-- **Story plan:** `../../17-STORY-PLANS/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` — the code master this guide was authored beside
+- **Story:** `../../02-STORIES/archive/US013.md` — the 09 debugging workflow runs through the scripts, renders its vendor names from the answers, and stops at the root cause
+- **Story plan:** `../../17-STORY-PLANS/archive/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` — the code master this guide was authored beside
 - **Branch:** `us013/log-debug-workflow-seam`
 - **Surface:** CLI — every row is a `code/src/scripts/**/*.sh` command, a read-only tool over a file or a `/tmp` render (`mktemp -d` and `cp` into `/tmp`, `sed`, `grep -oi … | wc -l`, `git grep`, `git status`, `git diff --name-only` — the story plan's _Quality Gates_ exceptions), a read of a passage, or a read of a CI run; the outcome is what the command prints or the passage says. The _Live walk_ section types commands inside a `shell.sh` session on a running dev stack. No rendered page
-- **Authored from:** `../../02-STORIES/US013.md` (Acceptance Criteria and its seven scenarios, QA Acceptance Criteria — Manual, Out of Scope, Tasks, Verification Checks, Definition of Done, Dependencies, the FLAGS provenance comment); `../../11-QA/PLANNING/QA-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` (Sections 1 to 8); `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`; `../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`; `../../03-SPRINTS/SPRINT-08.md`; `../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` (slices `S-01` and `S-07`); `../../17-STORY-PLANS/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` (Approach P0 to P6, Key Decisions, Testing, Quality Gates, Measured divergences). No 04-08 design and no 09, 10, 12, 13 or 14 plan exists — every one of those flags reads `N/A`. Never code
+- **Authored from:** `../../02-STORIES/archive/US013.md` (Acceptance Criteria and its seven scenarios, QA Acceptance Criteria — Manual, Out of Scope, Tasks, Verification Checks, Definition of Done, Dependencies, the FLAGS provenance comment); `../../11-QA/PLANNING/QA-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` (Sections 1 to 8); `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`; `../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`; `../../03-SPRINTS/SPRINT-08.md`; `../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` (slices `S-01` and `S-07`); `../../17-STORY-PLANS/archive/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` (Approach P0 to P6, Key Decisions, Testing, Quality Gates, Measured divergences). No 04-08 design and no 09, 10, 12, 13 or 14 plan exists — every one of those flags reads `N/A`. Never code
 
 > **Authored before code, walked after it.** Which workflow writes which part of this file, and
 > when, is `../CLAUDE.md` → _The record lifecycle_. Every rule for filling it — authoring, open
@@ -475,8 +475,8 @@ agent may walk the mechanical rows (the gate runs and the counts), its record re
 
 ## Cross-references
 
-- `../../02-STORIES/US013.md` — the story under test; its _QA Acceptance Criteria — Manual_ is the bar this guide is judged against
-- `../../17-STORY-PLANS/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` — the implementation plan this guide was authored beside
+- `../../02-STORIES/archive/US013.md` — the story under test; its _QA Acceptance Criteria — Manual_ is the bar this guide is judged against
+- `../../17-STORY-PLANS/archive/13-STORY-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` — the implementation plan this guide was authored beside
 - "../AUTOMATED/US013-TEST-STATUS.md" — the paired automated-test record, written by `22`; every suite `N/A` with its reason, and the CI run IDs
 - `../../11-QA/PLANNING/QA-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` — where the `QA` column's scenario IDs, the expected counts and the method are defined
 - `../../11-QA/IMPLEMENTATION/` — whether the specified scenarios were met, recorded at the closeout

@@ -3,8 +3,8 @@
 | Field            | Value                                                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | **Story**        | US008 — host-only `__Host-` cookies (surfaced by its walk; **not caused by it** — no Django setting was changed by US008) |
-| **Story doc**    | `../../02-STORIES/US008.md`                                                                                               |
-| **Story plan**   | `../../17-STORY-PLANS/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md`                                                           |
+| **Story doc**    | `../../02-STORIES/archive/US008.md`                                                                                               |
+| **Story plan**   | `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md`                                                           |
 | **Severity**     | Medium — every state-changing request on every worktree dev stack fails; dev-only                                         |
 | **Date found**   | 16/11/2026                                                                                                                |
 | **Last Updated** | 16/11/2026                                                                                                                |

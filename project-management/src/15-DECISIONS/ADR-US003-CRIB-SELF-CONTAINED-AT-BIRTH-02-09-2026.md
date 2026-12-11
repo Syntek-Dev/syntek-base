@@ -105,6 +105,6 @@ rule it credits. A slice that writes its clause without its back-link has not fi
   wayfinder artefact's acceptance is outside every workflow that has run for US003 —
   `02-story-creation` may write only the `Story` column, and `11-qa-checks` and `15-decisions`
   touch no map at all. **Until those three rows are amended, this decision is recorded here and
-  in `project-management/src/02-STORIES/US003.md`'s Dependencies and nowhere the slices will be
+  in `project-management/src/02-STORIES/archive/US003.md`'s Dependencies and nowhere the slices will be
   read from.** The amendment needs an owner before `S-02` is cut, or the obligation is lost at
   exactly the moment it first falls due.

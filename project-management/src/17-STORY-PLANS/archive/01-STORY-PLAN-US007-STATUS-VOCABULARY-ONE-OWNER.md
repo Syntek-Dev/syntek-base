@@ -11,8 +11,8 @@
 <!-- BORN WITH ITS PREFIX, 08/09/2026. The number `01-` was reserved for this story earlier that
      day, when the six plans in this folder were renamed by `git mv` to
      `<exec-order>-STORY-PLAN-US###-<SCREAMING-KEBAB-DESC>.md`. The reservation is recorded in
-     `../02-STORIES/US007.md` (its STORY-PLAN RENAME comment, point 3) and as a no-file row in
-     `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Story Plans — the code master_. The prefix is
+     `../../02-STORIES/archive/US007.md` (its STORY-PLAN RENAME comment, point 3) and as a no-file row in
+     `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Story Plans — the code master_. The prefix is
      the story's position in the settled build order across the WHOLE backlog — US007, US001,
      US002, US003, US004, US005, US006 — not its sprint and not a per-sprint counter, so US007 is
      FIRST, ahead of US001. Derived rather than inherited: the sprint plans read in their own
@@ -22,51 +22,51 @@
      It is RENUMBERED whenever build order changes, which is the OPPOSITE of the sibling rule for
      the sprint plans: a sprint plan carries two numbers and a mismatch between them is
      information, while a story plan carries one, so its prefix must track build order or it says
-     nothing. `./CLAUDE.md` owns the rule. The descriptor `STATUS-VOCABULARY-ONE-OWNER` matches
+     nothing. `../CLAUDE.md` owns the rule. The descriptor `STATUS-VOCABULARY-ONE-OWNER` matches
      the story's QA plan, as every existing pair does. Wave 0 is the story's position in its
      cutting order — it waits on nothing — and build order 1 is first of {US007, US001}, the order
-     `../03-SPRINTS/SPRINT-01.md` settled on 07/09/2026. -->
+     `../../03-SPRINTS/SPRINT-01.md` settled on 07/09/2026. -->
 
-Rests on `../15-DECISIONS/ADR-US001-INSTANCE-CITATION-UNVERIFIED-02-09-2026.md` (no gate verifies
+Rests on `../../15-DECISIONS/ADR-US001-INSTANCE-CITATION-UNVERIFIED-02-09-2026.md` (no gate verifies
 a PM `src/` citation in either form, so every citation here is human-checked),
-`../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` (prose doctrine is verified
+`../../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` (prose doctrine is verified
 by a human read-across; `doctrine-drift.sh` is a regression guard only),
-`../15-DECISIONS/ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md` (a gate that reads the files
+`../../15-DECISIONS/ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md` (a gate that reads the files
 under test but decides none of the question stays in the manifest, narrowed) and
-`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` (a red `doc-references.sh`
+`../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` (a red `doc-references.sh`
 is read as an identity diff against a recorded baseline until US004 retires the regime; superseded
 30/09/2026 by
-`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
+`../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
 which restates it unchanged but for the manual testing guide's path). <!-- UPDATED 30/09/2026: successor added beside the superseded record,
 which the 18-TESTS split superseded for the manual testing guide's path alone (settled 30/09/2026,
 16-sprint-plans grilling round 6 Q17; settled 30/09/2026, 16-sprint-plans grilling round 7 Q18). -->
 
 **No new ADR, and that is on the record rather than an omission.**
-`../02-STORIES/US007.md` -> _Decisions_ closes with "No record is written at this gate": each of
+`../../02-STORIES/archive/US007.md` -> _Decisions_ closes with "No record is written at this gate": each of
 the twelve decisions the grilling pass settled is an edit to a document that can be edited back,
-which is the reversibility test `../15-DECISIONS/`'s own template applies. The `15-decisions` pass
+which is the reversibility test `../../15-DECISIONS/`'s own template applies. The `15-decisions` pass
 of 08/09/2026 ran as a coherence gate over the four records above, found no clash, and authored
-nothing for US007. `../15-DECISIONS/ADR-US004-CITED-PLAN-PREFIX-IS-OPTIONAL-08-09-2026.md` was
+nothing for US007. `../../15-DECISIONS/ADR-US004-CITED-PLAN-PREFIX-IS-OPTIONAL-08-09-2026.md` was
 written the same day and is `Proposed`; it is US004's and binds nothing here.
 
-> **`Open` is literal.** `./CLAUDE.md` makes any value other than `Blocked` an assertion that the
+> **`Open` is literal.** `../CLAUDE.md` makes any value other than `Blocked` an assertion that the
 > blockers are cleared, and this story has none: it is wave 0, it waits on nothing, and
-> `../03-SPRINTS/SPRINT-01.md` -> _Dependencies_ says so in terms. What stands between this plan
+> `../../03-SPRINTS/SPRINT-01.md` -> _Dependencies_ says so in terms. What stands between this plan
 > and the first edit is the process gate every story in this backlog shares — the `us###/` branch
 > is cut from `main` once `pm/story-creation` lands
-> (`../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Branch Naming Reference_) — not a story.
-> `../17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` reads `Blocked` because
+> (`../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Branch Naming Reference_) — not a story.
+> `archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` reads `Blocked` because
 > its target directory exists in no branch; that is a different fact and the two values are not
 > drift from each other.
 
-> **Source authority.** Where this plan and `../02-STORIES/US007.md` differ on **what must be
+> **Source authority.** Where this plan and `../../02-STORIES/archive/US007.md` differ on **what must be
 > true**, the story wins — its thirteen scenarios are the requirement and this plan records the
 > engineering route. Where the story and
-> `../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` differ, the QA plan is the
+> `../../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` differ, the QA plan is the
 > later measurement and its Section 1 says which of its own readings the story superseded. Where
 > either differs from what is **on disk today**, the disk wins and this plan records the
 > divergence under _Measured divergences_ rather than propagating it. On sprint facts
-> `../03-SPRINTS/SPRINT-01.md` wins over both plans. On how a gate's result is reported,
+> `../../03-SPRINTS/SPRINT-01.md` wins over both plans. On how a gate's result is reported,
 > `code/docs/GATE-REPORTING.md` wins over everything here.
 
 **No Table of Contents, and no As-Built Summary.** The template marks the first optional — keep
@@ -83,7 +83,7 @@ no sibling plan in this folder carries one (measured 08/09/2026).
 
 ## Re-cut — 02/11/2026
 
-**Phases 0 to 6 and the edit set below are superseded by `../02-STORIES/US007.md` -> _Re-cut
+**Phases 0 to 6 and the edit set below are superseded by `../../02-STORIES/archive/US007.md` -> _Re-cut
 criteria — 02/11/2026_.** The 7.7.0 PM-boards change made `.claude/skills/completion/SKILL.md` ->
 _The status vocabulary_ the owner of the twelve story, four sprint and five map statuses, which
 landed most of what this plan was written to do. The re-cut's _Measured as already true_ list
@@ -96,9 +96,9 @@ plan and the manual guide).
 | Scenario | File                                                                                                                                              | Edit                                                                                                                                                        |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | RC-1     | `project-management/workflows/23-pr-and-review/CHECKLIST.md` · `project-management/workflows/24-release/CHECKLIST.md`                             | A box per transition its `STEPS.md` orders, recorded through `completion`; `24` reads `pm-board.sh --warn`, commits what it names, closes no story          |
-| RC-2     | `../16-SPRINT-PLANS/00-SPRINT-PLAN-00-TEMPLATE.md`                                                                                                | The _Sprint Definition of Done_ line names the sprint record's `Status` as `Done`, recorded by `completion`; no other line changes                          |
-| RC-3     | `../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md`                                                                                                      | The ownership paragraph ending at `:228` gains a pointer, and a dated **end note** carries the correction — over 40 citations point past `:228`, none moves |
-| RC-4     | `../18-TESTS/MANUAL/US000-MANUAL-TESTING.md:5`                                                                                                    | `In progress` -> `In Progress`; nothing else on the line                                                                                                    |
+| RC-2     | `../../16-SPRINT-PLANS/00-SPRINT-PLAN-00-TEMPLATE.md`                                                                                                | The _Sprint Definition of Done_ line names the sprint record's `Status` as `Done`, recorded by `completion`; no other line changes                          |
+| RC-3     | `../../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md`                                                                                                      | The ownership paragraph ending at `:228` gains a pointer, and a dated **end note** carries the correction — over 40 citations point past `:228`, none moves |
+| RC-4     | `../../18-TESTS/MANUAL/US000-MANUAL-TESTING.md:5`                                                                                                    | `In progress` -> `In Progress`; nothing else on the line                                                                                                    |
 | RC-5     | `project-management/workflows/23-pr-and-review/STEPS.md` · `project-management/workflows/24-release/STEPS.md` · `00-STORY-PLAN-US000-TEMPLATE.md` | Every sentence ordering a ClickUp step marked clickup-only, one line for one line, so the template stays 822 lines                                          |
 
 **Phase 0 is proportionate (Q4).** ADR-US003's identity diff of `doc-references.sh` against a
@@ -137,7 +137,7 @@ steps — `23-pr-and-review` Step 5 and `24-release` Step 5 — order three valu
 cannot express, while a third, `23-pr-and-review` Step 3, orders `In Review`, which it can. A
 fourth vocabulary, `{Draft / Ready / In Progress / Done}`, sits in the sprint-plan template as the
 legend of the story-plan `Status` column, and none of its four values appears in any live plan.
-The story is `../02-STORIES/US007.md`.
+The story is `../../02-STORIES/archive/US007.md`.
 
 **Current state / gap.** Nothing has broken yet, because no story has reached any of the disputed
 states — measured, not assumed: a field-scoped `git log --all -S` over the three registers returns
@@ -163,7 +163,7 @@ renamed and no live source value changes.
 | The folder-level plans index and the sites that once gated on it                   | US002's line of work — `MAP-REGISTER-INDEXES.md` `S-01` creates the file, `S-03` the gate over it |
 | `.claude/skills/pm-tool-sync/SKILL.md` `:59-68` and `:98` — the board-side mapping | Whoever configures a board; excluded from this story's population on the record                   |
 | `MAP-REGISTER-INDEXES.md` `:213`, `:456-469` and `:556`                            | A `wayfinder` RESOLVE session                                                                     |
-| `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`'s surviving board clause in its own DoD  | The sprint's own close under `24-release`                                                         |
+| `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`'s surviving board clause in its own DoD  | The sprint's own close under `24-release`                                                         |
 | `doc-references.sh`'s findings, and any edit to that script                        | `MAP-RULE-OWNERSHIP.md` `S-06`, carried by US004                                                  |
 | The US005 plan-versus-story status divergence                                      | Whoever owns US005's plan — recorded, not resolved                                                |
 
@@ -199,14 +199,14 @@ requires.
 | The pair that assigns them                   | `project-management/docs/planning/CONTEXT.md` · `project-management/docs/planning/CLAUDE.md`            | ✓       |
 | The thin index that must not become an owner | `project-management/docs/PLANNING-GUIDE.md`                                                             | ✓       |
 | The skill being rewritten                    | `.claude/skills/completion/SKILL.md`                                                                    | ✓       |
-| Story                                        | `../02-STORIES/US007.md` — thirteen scenarios, the QA criteria, the Tasks table                         | ✓       |
-| QA                                           | `../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — seven resolved gaps; **Section 6**   | ✓       |
-| Sprint plan                                  | `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` — build order, phase disposition, the gate-honesty constraint | ✓       |
-| Sprint record                                | `../03-SPRINTS/SPRINT-01.md` — membership, capacity, the cascade re-plan                                | ✓       |
+| Story                                        | `../../02-STORIES/archive/US007.md` — thirteen scenarios, the QA criteria, the Tasks table                         | ✓       |
+| QA                                           | `../../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — seven resolved gaps; **Section 6**   | ✓       |
+| Sprint plan                                  | `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` — build order, phase disposition, the gate-honesty constraint | ✓       |
+| Sprint record                                | `../../03-SPRINTS/SPRINT-01.md` — membership, capacity, the cascade re-plan                                | ✓       |
 | Worktree isolation                           | `how-to/docs/GIT-WORKTREES.md` · `code/src/docker/CONTEXT.md` · `code/src/docker/nginx/CONTEXT.md`      | ✓       |
 
-**Not applicable, and why:** `../04-DATABASE/` through `../10-SECURITY/`, `../12-SEO/`,
-`../13-API-DESIGN/` and `../14-LOGGING/` — the story's corresponding flags all read `N/A`, and it
+**Not applicable, and why:** `../../04-DATABASE/` through `../../10-SECURITY/`, `../../12-SEO/`,
+`../../13-API-DESIGN/` and `../../14-LOGGING/` — the story's corresponding flags all read `N/A`, and it
 ships Markdown only. `code/docs/SECURITY.md`, `TESTING.md`, `API-DESIGN.md`, `URL-STRATEGY.md`,
 `ACCESSIBILITY.md`, `DESIGN-TOKENS.md`, `RENDERING.md`, `RESPONSIVE-DESIGN.md`, `RLS-GUIDE.md`,
 `ENCRYPTION-GUIDE.md`, `LOGGING.md` and `PERFORMANCE.md` gate code this story does not write.
@@ -220,7 +220,7 @@ that says the row was checked and does not apply read very differently.
 **No ADR is raised, and the reason is the reversibility test, not the absence of a choice.**
 Twelve decisions were settled at the grilling pass, and every one is an edit to a Markdown
 document that can be edited back: which set is canonical, which document owns it, which values the
-skill may write, whether the defining sentence names a board. `../15-DECISIONS/`'s own template
+skill may write, whether the defining sentence names a board. `../../15-DECISIONS/`'s own template
 applies reversibility as the test for a record, and none of the twelve fails it. The one decision
 that was genuinely hard — whether the register-indexes feature map owns the story lifecycle — the
 map settled for itself at `:556` under what it will **not** do, and this story leaves that row
@@ -286,7 +286,7 @@ there.
 2. Record the pre-edit tree: `git rev-parse HEAD`, the `git status --porcelain` count, and a
    `git stash create` SHA where the tree is dirty. **The porcelain count is a reading, never a
    fingerprint** — 75, 84 and 85 in
-   `../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` and 87 in this plan's own
+   `../../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` and 87 in this plan's own
    reading (_Measured divergences_): four figures on one unchanged HEAD.
 3. Record **every gate by content**: `git hash-object` of all five audit scripts, re-asserted at
    close. A differing hash makes that gate's diff **detector-confounded**, reported as such and
@@ -298,7 +298,7 @@ there.
    story or from this plan.
 
 **The capture procedure — the normalising pipes, the `sed` identity rewrite and the `/tmp` set
-files — is `../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` Section 6 and is not
+files — is `../../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` Section 6 and is not
 reproduced in this plan.** Two of its steps recur at close by Section 6's own instruction and are
 repeated under _Sprint Verification Checklist_ so that block runs as written: the detector-hash
 loop and the `docs-length --limit 1` rulers. Nothing else is copied across, and if Section 6
@@ -375,12 +375,12 @@ Statuses`, a section that does not exist:
   heading is `## Story statuses`, lower-case `s` on `statuses`; the three stale routes all
   capitalise it, and the story's own repair row already carries the correct form. All three files
   are working-tree clean, so their line numbers hold at HEAD.
-- `../19-REVIEWS/REVIEW-US000-TEMPLATE.md`'s citation of `PLANNING-GUIDE.md` **without** naming a
+- `../../19-REVIEWS/REVIEW-US000-TEMPLATE.md`'s citation of `PLANNING-GUIDE.md` **without** naming a
   section is left alone: it resolves through that guide's own routing line in one hop and is not
   stale.
 - **The five ownership comments** — the byte-identical two-line block beneath each
-  `**Status:** Planned` line in `SPRINT-00-TEMPLATE.md` and in `../03-SPRINTS/SPRINT-01.md` to
-  `../03-SPRINTS/SPRINT-04.md` — route to `SPRINTS.md` -> _Sprint statuses_ instead of to the
+  `**Status:** Planned` line in `SPRINT-00-TEMPLATE.md` and in `../../03-SPRINTS/SPRINT-01.md` to
+  `../../03-SPRINTS/SPRINT-04.md` — route to `SPRINTS.md` -> _Sprint statuses_ instead of to the
   skill, so no comment points at a section that no longer states the set. **This is the only edit
   the live sprint records take from this story.**
   <!-- 20/09/2026: read "the four live sprint records" until SPRINT-06 and SPRINT-07 were opened,
@@ -412,9 +412,9 @@ its own step rather than as a tail on Phase 3.
 
 | File                                                | Edit                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `../03-SPRINTS/SPRINT-00-TEMPLATE.md`               | `:344` "marked **Done**" → `Completed`; its DoD gains "Sprint `**Status:**` set to `Done`" in place of the board clause at `:350`; the ownership comment repointed (Phase 3)                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `../16-SPRINT-PLANS/00-SPRINT-PLAN-00-TEMPLATE.md`  | The `{Draft / Ready / In Progress / Done}` legend under _Story Plans — the code master_ → a route; the "Sprint closed on the board" clause under _Sprint Definition of Done_ → the sprint-record `Status` wording                                                                                                                                                                                                                                                                                                                                                                                |
-| `../17-STORY-PLANS/00-STORY-PLAN-US000-TEMPLATE.md` | `:24-30` → a route; `:248` → a route, dropping the board attribution; `:633-638` renamed and reworded board-neutrally; the ClickUp export row and the regenerate block marked; `:773` → the final **canonical** value; **`:9`, the header `Status` pick-list, is left standing** — the field's legend, the shape `../15-DECISIONS/ADR-US000-TEMPLATE.md:10` uses, and a pick-list beside a field is not a definition. It is the third of the three sites the story's read-across counts for this file, the other two being `:24-30` and `:248`, and it is confirmed unchanged rather than edited |
+| `../../03-SPRINTS/SPRINT-00-TEMPLATE.md`               | `:344` "marked **Done**" → `Completed`; its DoD gains "Sprint `**Status:**` set to `Done`" in place of the board clause at `:350`; the ownership comment repointed (Phase 3)                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `../../16-SPRINT-PLANS/00-SPRINT-PLAN-00-TEMPLATE.md`  | The `{Draft / Ready / In Progress / Done}` legend under _Story Plans — the code master_ → a route; the "Sprint closed on the board" clause under _Sprint Definition of Done_ → the sprint-record `Status` wording                                                                                                                                                                                                                                                                                                                                                                                |
+| `../00-STORY-PLAN-US000-TEMPLATE.md` | `:24-30` → a route; `:248` → a route, dropping the board attribution; `:633-638` renamed and reworded board-neutrally; the ClickUp export row and the regenerate block marked; `:773` → the final **canonical** value; **`:9`, the header `Status` pick-list, is left standing** — the field's legend, the shape `../../15-DECISIONS/ADR-US000-TEMPLATE.md:10` uses, and a pick-list beside a field is not a definition. It is the third of the three sites the story's read-across counts for this file, the other two being `:24-30` and `:248`, and it is confirmed unchanged rather than edited |
 | `.copier/README.md`                                 | `:568-570` stop attributing the values to ClickUp and route to `STORIES.md`; the `:566` heading is left as it is                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 **Two citation families take the volatility rule, not the number.** The sprint-plan template is
@@ -438,14 +438,14 @@ excluded:
 
 | Cell                           | Plan                                      | Mirrors   |
 | ------------------------------ | ----------------------------------------- | --------- |
-| US001                          | `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` | `Open`    |
-| US002                          | `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` | `Open`    |
-| US003                          | `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` | `Open`    |
-| US005                          | `../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` | `Blocked` |
-| US006                          | `../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` | `Open`    |
-| **US007 — added by this plan** | `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` | `Open`    |
+| US001                          | `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` | `Open`    |
+| US002                          | `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` | `Open`    |
+| US003                          | `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` | `Open`    |
+| US005                          | `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` | `Blocked` |
+| US006                          | `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` | `Open`    |
+| **US007 — added by this plan** | `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` | `Open`    |
 
-`../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` holds none — its two rows already mirror verbatim, and
+`../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` holds none — its two rows already mirror verbatim, and
 they are **backticked** (`` `Open` ``) where all six cells above are bare. The story states no
 rule on the backticks; the implementer picks one, applies it to all six, and records the choice.
 The recommendation here is to backtick, matching the plans' own `| Status |` header rows and the
@@ -455,17 +455,17 @@ already-correct third plan.
 legend in the sprint-plan template's column header routes to `STORIES.md` -> _Story statuses_,
 which ratifies the third plan's position.
 
-**The casing touch.** `../18-TESTS/MANUAL/US000-MANUAL-TESTING.md:5` is normalised `In progress` →
+**The casing touch.** `../../18-TESTS/MANUAL/US000-MANUAL-TESTING.md:5` is normalised `In progress` →
 `In Progress` as a casing correction inside that register's own five-value set; no word changes.
 The other two lowercase sites — the skill's `:42` and the map's `:217` — clear as consequences of
 Phases 2 and 5 rather than as extra edits. Measured 08/09/2026:
 `git grep -nw "In progress" -- '*.md' '*.sh' '*.yml'` returns **11 hits**, of which **3 are
-outside `../02-STORIES/US007.md`** and are exactly those three sites; the remaining 8 are inside
+outside `../../02-STORIES/archive/US007.md`** and are exactly those three sites; the remaining 8 are inside
 the story, whose subject is the casing and which is excluded by pathspec. The untracked QA plan
 carries a further five and is excluded for the same reason.
 
 **One map edit, as a stated exception.**
-`../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:218-222` asserts that the skill "owns both"
+`../../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:218-222` asserts that the skill "owns both"
 vocabularies — the clause this story falsifies. It is corrected to the fact, as an **exception**
 to that folder's wayfinder-only routing rule and not under a licence it grants: a false ownership
 assertion on a live map row must not survive the change that falsifies it, and the map's own
@@ -480,13 +480,13 @@ baseline: repoint it to the on-disk prefixed name, or, where a superseded name i
 being quoted, move it from backticks to "double quotes"** (QA plan ES-11). Then build the Scenario
 1 named-site inventory with its role column; run the casing `git grep` with its stated pathspecs;
 take the before/after list of the source fields; perform the human read-acrosses; and write all of
-it into `../18-TESTS/MANUAL/US007-MANUAL-TESTING.md` as the walk's results. The guide itself is
+it into `../../18-TESTS/MANUAL/US007-MANUAL-TESTING.md` as the walk's results. The guide itself is
 not created here: it was authored before code from this plan (backfilled 30/09/2026) and is walked
 and marked at `22`.
 
 <!-- That path is in double quotes, not backticks, deliberately: the file does not exist, and
      `doc-references.sh` reads backticked tokens as paths. The same rule governs every
-     work-yet-to-create name in this plan. `../02-STORIES/US001.md`'s plan backticks its own
+     work-yet-to-create name in this plan. `../../02-STORIES/archive/US001.md`'s plan backticks its own
      equivalent and is a live forward reference no gate catches — named in
      ADR-US001-INSTANCE-CITATION-UNVERIFIED and not repeated here. -->
 
@@ -523,10 +523,10 @@ this story waits on another story.
 | What the skill states                                 | Two routes plus a writer table, declared as **authority, not definition** | A trimmed enumeration                           | An enumeration of eleven values in a non-owning file is read as a second canonical list however it is captioned                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Story Scenarios 1 and 4                                                                  |
 | The sibling-register list                             | Illustrative and explicitly non-exhaustive                                | A closed, counted set                           | A closed set goes stale the day a register is added, and the rule has to hold for the register nobody has written yet                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Story Scenario 2                                                                         |
 | Board attribution                                     | Removed from the defining sentence; export and push marked clickup-only   | A Jinja-conditional sentence                    | Ruled out, not merely rejected: no file in this template ever has templated contents, and CI diffs two generations for byte-identity                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Story Scenario 6                                                                         |
-| **The `Status` cell this plan's own row takes**       | **`Not started`, matching its sibling**                                   | `Open`, the value this plan carries             | US006's Step 10 pass took exactly this call on 08/09/2026 — fill with the column's current value, because correcting the column is US007's own Scenario 8. `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Story Plans — the code master_ says so in its own dated comment, "this is the settled reading for every sprint plan", `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` having moved its cells to `Open` on 07/09/2026 and reverted them on 08/09/2026; and Scenario 8 provides for it — "a plan written between now and then joining the population and taking the same rule". **That section's live sentence "The Status column mirrors the story plan's own `Status` field, so a story with no plan has no value to mirror" is rewritten by the same Step 10 change**, not left contradicted — see _CONTEXT.md & Index Updates_ | `../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md` -> _CONTEXT.md & Index Updates_ |
+| **The `Status` cell this plan's own row takes**       | **`Not started`, matching its sibling**                                   | `Open`, the value this plan carries             | US006's Step 10 pass took exactly this call on 08/09/2026 — fill with the column's current value, because correcting the column is US007's own Scenario 8. `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Story Plans — the code master_ says so in its own dated comment, "this is the settled reading for every sprint plan", `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` having moved its cells to `Open` on 07/09/2026 and reverted them on 08/09/2026; and Scenario 8 provides for it — "a plan written between now and then joining the population and taking the same rule". **That section's live sentence "The Status column mirrors the story plan's own `Status` field, so a story with no plan has no value to mirror" is rewritten by the same Step 10 change**, not left contradicted — see _CONTEXT.md & Index Updates_ | `archive/07-STORY-PLAN-US006-POSTURE-GUARD.md` -> _CONTEXT.md & Index Updates_ |
 | How `doc-references.sh` is read                       | Identity diff — `(file, kind, token)`, line dropped, multiplicity kept    | Exit code; a count; a read-by-eye               | The story edits multiple files carrying pre-existing findings, so an edit above one shifts its line and a `file:line` diff reports a false pair for each                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | `ADR-US003` · QA plan AC-GAP-2                                                           |
 | When the baseline is captured                         | **After staging the untracked artefacts**                                 | On the tree as it stands                        | Untracked citing files are read as shipping, inflating template-only from 12 to 226; unstaged, their clearance appears as 214 unexplained `<` lines at close                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | QA plan Section 1, _Correction to Section 7_                                             |
-| Whether the story's four-cell count is corrected here | **No — measured, named, and left to the implementer's re-count**          | Editing `../02-STORIES/US007.md` from this plan | A plan does not edit the story it plans; the story already requires the population to be re-counted immediately before the edit, which is the mechanism that catches it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | _Measured divergences_ below                                                             |
+| Whether the story's four-cell count is corrected here | **No — measured, named, and left to the implementer's re-count**          | Editing `../../02-STORIES/archive/US007.md` from this plan | A plan does not edit the story it plans; the story already requires the population to be re-counted immediately before the edit, which is the mechanism that catches it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | _Measured divergences_ below                                                             |
 
 ---
 
@@ -607,7 +607,7 @@ recorded as skipped.
 
 **No code lane.** `19-backend-code`, `20-api-code` and `21-frontend-code` all read `N/A` — the
 story's `Backend`, `API` and `Frontend` flags say so, and
-`../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Phase Breakdown_ records the matching Phases 1–3 as
+`../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Phase Breakdown_ records the matching Phases 1–3 as
 `N/A` with their reasons rather than deleting them, because the emptiness is the information, with
 Phase 4 (PR & review) the only one carrying content. `18-consolidate-design-work` is `N/A` on the
 same ground: gates `04`–`08` never ran, so there is no per-story design artefact to consolidate.
@@ -741,7 +741,7 @@ scripts this story runs are host-side shell over Markdown and have no container 
 `lint.sh` and `format.sh` do — **unscoped, their default leg set is `python markdown javascript
 typescript rust`, and the Python leg executes against the toolchain rather than over Markdown.**
 Both are therefore invoked `--file-type markdown`, matching
-`../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Sprint Verification Checklist_ — a scoping so that
+`../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Sprint Verification Checklist_ — a scoping so that
 the result reads only on what this story ships, **not a workaround for an observed failure**.
 Measured 08/09/2026 on this tree: the unscoped `format.sh --fix` and `lint.sh --fix` both exit
 **0** with every leg running and no file changed — ruff, markdownlint over 930 files, ESLint on
@@ -759,7 +759,7 @@ contract or browser test. `code/docs/TESTING.md`'s floors — 75% line and branc
 code, and none is added. Recorded rather than left to be inferred as a pass.
 
 **Every criterion closes by a recorded human read-across** in
-`../18-TESTS/MANUAL/US007-MANUAL-TESTING.md`, because **no gate in this repository
+`../../18-TESTS/MANUAL/US007-MANUAL-TESTING.md`, because **no gate in this repository
 reads a status value or a doctrine claim expressed in prose or a table**: `doctrine-drift.sh` logs
 its scope as fenced code only, and the only two extraction sites accept any string.
 
@@ -787,43 +787,43 @@ code (backfilled 30/09/2026) and walked at `22`.
 ## Documentation Write-Ups (Implementation Records)
 
 Owned by `22-implementation-documentation`. Of the records below, this story authors **no new one
-at implementation** — the manual testing guide in `../18-TESTS/MANUAL/` was authored before code
+at implementation** — the manual testing guide in `../../18-TESTS/MANUAL/` was authored before code
 (backfilled 30/09/2026) and is walked, not written, at `22`. The QA implementation review and the
 code review record follow at `23-pr-and-review`, as they do for every story.
 
 <!-- 30/09/2026: the paragraph above read "this story authors one new one at implementation — the
-     manual-testing walk-through in ../18-TESTS/", and the manual row below read "created by this
+     manual-testing walk-through in ../../18-TESTS/", and the manual row below read "created by this
      story at Phase 6", until the 18-TESTS folder split into MANUAL/ and AUTOMATED/ and the manual
-     guide's authorship moved to 17-story-plans Step 7.2 (../18-TESTS/CLAUDE.md -> The record
+     guide's authorship moved to 17-story-plans Step 7.2 (../../18-TESTS/CLAUDE.md -> The record
      lifecycle). -->
 
 | Record                                                 | Destination                                                      | This story                                                                                                                                                                                                                                                                                                                                |
 | ------------------------------------------------------ | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **This plan**                                          | `../17-STORY-PLANS/`                                             | Always — written 08/09/2026                                                                                                                                                                                                                                                                                                               |
-| User story                                             | `../02-STORIES/US007.md`                                         | Always — exists, `Open`                                                                                                                                                                                                                                                                                                                   |
-| QA plan (pre-dev)                                      | `../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` | Always — exists, `Signed off`                                                                                                                                                                                                                                                                                                             |
-| QA implementation review                               | `../11-QA/IMPLEMENTATION/`                                       | Always — written at `23-pr-and-review`                                                                                                                                                                                                                                                                                                    |
-| **Manual testing guide**                               | `../18-TESTS/MANUAL/`                                            | Always — `../18-TESTS/MANUAL/US007-MANUAL-TESTING.md`, authored before code from this plan (backfilled 30/09/2026); **walked and marked at `22`**, Phase 6 writing its results into it — never created at implementation                                                                                                                  |
-| **Automated test status**                              | `../18-TESTS/AUTOMATED/`                                         | **Always** — "../18-TESTS/AUTOMATED/US007-TEST-STATUS.md", written at `22` with the generator's no-test block and Section 3 giving the reason: no code path, so no suite and no coverage figure (`../18-TESTS/AUTOMATED/CLAUDE.md` → _Guardrails_; corrected 30/09/2026 — this cell read "Not required, and decided rather than omitted") |
-| Code review record                                     | `../19-REVIEWS/`                                                 | Always — written at `23-pr-and-review`                                                                                                                                                                                                                                                                                                    |
-| Sprint plan                                            | `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`                        | Always — exists; takes this plan's path and branch                                                                                                                                                                                                                                                                                        |
-| ADR                                                    | `../15-DECISIONS/`                                               | **Not required** — the reversibility test, argued under _Architecture Decision_                                                                                                                                                                                                                                                           |
-| Schema · GDPR · security · SEO · API · logging records | `../04-DATABASE/` … `../14-LOGGING/`                             | **Not required** — the matching flags read `N/A`                                                                                                                                                                                                                                                                                          |
-| Bug · refactoring · release                            | `../21-BUGS/` · `../22-REFACTORING/` · repo root                 | **Not required** — no bug, no restructure, no version bump                                                                                                                                                                                                                                                                                |
+| **This plan**                                          | `../../17-STORY-PLANS/`                                             | Always — written 08/09/2026                                                                                                                                                                                                                                                                                                               |
+| User story                                             | `../../02-STORIES/archive/US007.md`                                         | Always — exists, `Open`                                                                                                                                                                                                                                                                                                                   |
+| QA plan (pre-dev)                                      | `../../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` | Always — exists, `Signed off`                                                                                                                                                                                                                                                                                                             |
+| QA implementation review                               | `../../11-QA/IMPLEMENTATION/`                                       | Always — written at `23-pr-and-review`                                                                                                                                                                                                                                                                                                    |
+| **Manual testing guide**                               | `../../18-TESTS/MANUAL/`                                            | Always — `../../18-TESTS/MANUAL/US007-MANUAL-TESTING.md`, authored before code from this plan (backfilled 30/09/2026); **walked and marked at `22`**, Phase 6 writing its results into it — never created at implementation                                                                                                                  |
+| **Automated test status**                              | `../../18-TESTS/AUTOMATED/`                                         | **Always** — "../../18-TESTS/AUTOMATED/US007-TEST-STATUS.md", written at `22` with the generator's no-test block and Section 3 giving the reason: no code path, so no suite and no coverage figure (`../../18-TESTS/AUTOMATED/CLAUDE.md` → _Guardrails_; corrected 30/09/2026 — this cell read "Not required, and decided rather than omitted") |
+| Code review record                                     | `../../19-REVIEWS/`                                                 | Always — written at `23-pr-and-review`                                                                                                                                                                                                                                                                                                    |
+| Sprint plan                                            | `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`                        | Always — exists; takes this plan's path and branch                                                                                                                                                                                                                                                                                        |
+| ADR                                                    | `../../15-DECISIONS/`                                               | **Not required** — the reversibility test, argued under _Architecture Decision_                                                                                                                                                                                                                                                           |
+| Schema · GDPR · security · SEO · API · logging records | `../../04-DATABASE/` … `../../14-LOGGING/`                             | **Not required** — the matching flags read `N/A`                                                                                                                                                                                                                                                                                          |
+| Bug · refactoring · release                            | `../../21-BUGS/` · `../../22-REFACTORING/` · repo root                 | **Not required** — no bug, no restructure, no version bump                                                                                                                                                                                                                                                                                |
 
 **What is forward-referenced today, measured 08/09/2026.**
-"project-management/src/18-TESTS/US007-MANUAL-TESTING.md" is named by `../02-STORIES/US007.md`,
-the QA plan and `../03-SPRINTS/SPRINT-01.md`; `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` names the
+"project-management/src/18-TESTS/US007-MANUAL-TESTING.md" is named by `../../02-STORIES/archive/US007.md`,
+the QA plan and `../../03-SPRINTS/SPRINT-01.md`; `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` names the
 pattern `../18-TESTS/US###-MANUAL-TESTING.md` only, not the instance.
 "project-management/src/18-TESTS/US007-TEST-STATUS.md" is named **nowhere in the tree**. The folder
 holds only its pair and the two `US000-` templates.
 
 <!-- 30/09/2026: the paragraph above is the 08/09/2026 measurement and is left as measured. Since
      then the folder split into MANUAL/ and AUTOMATED/, each with its own pair, and the guide was
-     backfilled at ../18-TESTS/MANUAL/US007-MANUAL-TESTING.md, so it is no longer a forward
+     backfilled at ../../18-TESTS/MANUAL/US007-MANUAL-TESTING.md, so it is no longer a forward
      reference. The same day the developer settled that every story gets an automated record,
-     a plan unable to decide it away (../18-TESTS/AUTOMATED/CLAUDE.md -> Guardrails), so
-     "../18-TESTS/AUTOMATED/US007-TEST-STATUS.md" is a forward reference written at 22. -->
+     a plan unable to decide it away (../../18-TESTS/AUTOMATED/CLAUDE.md -> Guardrails), so
+     "../../18-TESTS/AUTOMATED/US007-TEST-STATUS.md" is a forward reference written at 22. -->
 
 ---
 
@@ -831,9 +831,9 @@ holds only its pair and the two `US000-` templates.
 
 | File                                          | Change required                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`     | **Paid by `17-story-plans` Step 10, in the same change as this plan.** Its _Story Plans — the code master_ row for US007 points at this file with its Status cell filled `Not started` (the column's current value — see _Key Decisions_), **and the section's opening paragraph is rewritten to what is then true**: the clauses asserting absence and reservation — "US007's does not", "`17-story-plans` has not run for it, and it is a prerequisite of implementation this plan cannot supply", "What US007 has is a reserved **number**, `01-`", "the row below records the reservation and not a file" and "so a story with no plan has no value to mirror" — go, superseded wording kept in a dated comment after the table as `../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` does. Its _Sprint Reference Documents_ **Story plans** and **QA** rows, its _Stories_ table Story-plan and Git-branch cells, and its _Branch Naming Reference_ row take this plan's path and `Branch` value |
-| `../02-STORIES/US007.md`                      | **Paid by Step 10.** The STORY-PLAN RENAME comment's point (3) gains a dated note that the reservation was taken up; the story cites this plan in the form `../02-STORIES/US006.md` uses for its own                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `../17-STORY-PLANS/CONTEXT.md`                | **No row.** It ships, and its _The plans index_ section records that it holds no index by decision; the folder-level index is deferred to the register-index work charted in `../01-FEATURE-MAPS/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`     | **Paid by `17-story-plans` Step 10, in the same change as this plan.** Its _Story Plans — the code master_ row for US007 points at this file with its Status cell filled `Not started` (the column's current value — see _Key Decisions_), **and the section's opening paragraph is rewritten to what is then true**: the clauses asserting absence and reservation — "US007's does not", "`17-story-plans` has not run for it, and it is a prerequisite of implementation this plan cannot supply", "What US007 has is a reserved **number**, `01-`", "the row below records the reservation and not a file" and "so a story with no plan has no value to mirror" — go, superseded wording kept in a dated comment after the table as `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` does. Its _Sprint Reference Documents_ **Story plans** and **QA** rows, its _Stories_ table Story-plan and Git-branch cells, and its _Branch Naming Reference_ row take this plan's path and `Branch` value |
+| `../../02-STORIES/archive/US007.md`                      | **Paid by Step 10.** The STORY-PLAN RENAME comment's point (3) gains a dated note that the reservation was taken up; the story cites this plan in the form `../../02-STORIES/archive/US006.md` uses for its own                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `../CONTEXT.md`                | **No row.** It ships, and its _The plans index_ section records that it holds no index by decision; the folder-level index is deferred to the register-index work charted in `../../01-FEATURE-MAPS/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `project-management/docs/planning/CONTEXT.md` | Only if `SPRINTS.md`'s new section changes what that pair says the three sub-documents own — checked, not assumed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `.claude/skills/CONTEXT.md`                   | No change — the skill's remit and description do not move; only its vocabulary section is rewritten                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `GAPS.md`                                     | None — the entry of 01/09/2026 left the register on 01/11/2026, carried by US007; its `MAP-RULE-OWNERSHIP.md` charting-home suggestion recorded as **untested and not required**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
@@ -853,10 +853,10 @@ On every status transition, the same value is set in this order:
 
 | #   | Artefact                         | Where the status lives                                                                                                                                              |
 | --- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Story — the source of truth**  | `../02-STORIES/US007.md` → `**Status:**` header. Edit here **first**; the only file the export reads                                                                |
+| 1   | **Story — the source of truth**  | `../../02-STORIES/archive/US007.md` → `**Status:**` header. Edit here **first**; the only file the export reads                                                                |
 | 2   | **This plan**                    | The `Status` cell of the metadata table above                                                                                                                       |
-| 3   | **Sprint plan — story-plan row** | `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Story Plans — the code master_ `Status` cell                                                                           |
-| 4   | **Sprint record**                | `../03-SPRINTS/SPRINT-01.md` → _Story Summary_ — **which carries no status column today**, four columns only, so there is nothing to set until the record grows one |
+| 3   | **Sprint plan — story-plan row** | `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Story Plans — the code master_ `Status` cell                                                                           |
+| 4   | **Sprint record**                | `../../03-SPRINTS/SPRINT-01.md` → _Story Summary_ — **which carries no status column today**, four columns only, so there is nothing to set until the record grows one |
 | 5   | **ClickUp export (generated)**   | `project-management/export/clickup/` — **clickup-only**; never hand-edited, regenerated                                                                             |
 
 Then, **clickup-only**, regenerate the export from the updated source story with
@@ -884,14 +884,14 @@ its owner so it is read as known rather than found.
 
 | #   | Divergence                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Owner                                                                                                                    |
 | --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| 1   | **The mirror-cell count.** `../02-STORIES/US007.md` Scenario 8 states **five** and its `Then` clause lists values for four, omitting `Open` for US006; the Tasks table row states **four** and omits the US006 cell entirely. Five is correct today, six once this plan lands                                                                                                                                                                                                                                                                                                                                                                                                                         | The story's own re-count immediately before the edit, which the criterion already requires                               |
-| 2   | **`../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` says "three live mirror cells" in live prose**, not in a dated comment. Superseded by the cascade and by the fourth plan                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | That plan's next `16-sprint-plans` pass                                                                                  |
-| 3   | **`../03-SPRINTS/SPRINT-01.md` says US007's QA plan "does not yet exist"** — it exists, is `Signed off`, and the record contains zero occurrences of its filename. The record also owes "seven found, seven resolved" beside US001's "six found, six resolved"                                                                                                                                                                                                                                                                                                                                                                                                                                        | The sprint record's next pass. `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`'s matching cell is fixed by this plan's Step 10 |
-| 4   | **The branch-name formula's home.** **Three** sprint plans — `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md`, `03-SPRINT-PLAN-03.md` and `04-SPRINT-PLAN-04.md` — attribute "`us###/<kebab-descriptor>`, five words or fewer" to `project-management/docs/GIT-GUIDE.md`; that guide and its sub-guides state only the shape `us###/<short-desc>`, with no case, word-count or digit rule. The formula lives in `../16-SPRINT-PLANS/00-SPRINT-PLAN-00-TEMPLATE.md` and `01-SPRINT-PLAN-01.md`                                                                                                                                                                                                                | `MAP-RULE-OWNERSHIP.md`'s line of work — a rule with two homes and neither the guide                                     |
-| 5   | **`../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:216`** asserts `SPRINT-00-TEMPLATE.md` has no `**Status:**` field; it carries one at `:10`, committed. The story already elects to leave `:216` standing                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | A `wayfinder` RESOLVE session                                                                                            |
-| 6   | **The four-file worktree rule versus the docker layer.** `./CLAUDE.md` and `./CONTEXT.md` require two per-story Nginx confs; `code/src/docker/nginx/CONTEXT.md` states there are none to generate. `../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md` named all four and marked the two confs not-generated rather than re-deciding it — this plan copies that treatment                                                                                                                                                                                                                                                                                                                        | Not this story's; raised, not resolved                                                                                   |
+| 1   | **The mirror-cell count.** `../../02-STORIES/archive/US007.md` Scenario 8 states **five** and its `Then` clause lists values for four, omitting `Open` for US006; the Tasks table row states **four** and omits the US006 cell entirely. Five is correct today, six once this plan lands                                                                                                                                                                                                                                                                                                                                                                                                                         | The story's own re-count immediately before the edit, which the criterion already requires                               |
+| 2   | **`../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` says "three live mirror cells" in live prose**, not in a dated comment. Superseded by the cascade and by the fourth plan                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | That plan's next `16-sprint-plans` pass                                                                                  |
+| 3   | **`../../03-SPRINTS/SPRINT-01.md` says US007's QA plan "does not yet exist"** — it exists, is `Signed off`, and the record contains zero occurrences of its filename. The record also owes "seven found, seven resolved" beside US001's "six found, six resolved"                                                                                                                                                                                                                                                                                                                                                                                                                                        | The sprint record's next pass. `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`'s matching cell is fixed by this plan's Step 10 |
+| 4   | **The branch-name formula's home.** **Three** sprint plans — `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md`, `03-SPRINT-PLAN-03.md` and `04-SPRINT-PLAN-04.md` — attribute "`us###/<kebab-descriptor>`, five words or fewer" to `project-management/docs/GIT-GUIDE.md`; that guide and its sub-guides state only the shape `us###/<short-desc>`, with no case, word-count or digit rule. The formula lives in `../../16-SPRINT-PLANS/00-SPRINT-PLAN-00-TEMPLATE.md` and `01-SPRINT-PLAN-01.md`                                                                                                                                                                                                                | `MAP-RULE-OWNERSHIP.md`'s line of work — a rule with two homes and neither the guide                                     |
+| 5   | **`../../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:216`** asserts `SPRINT-00-TEMPLATE.md` has no `**Status:**` field; it carries one at `:10`, committed. The story already elects to leave `:216` standing                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | A `wayfinder` RESOLVE session                                                                                            |
+| 6   | **The four-file worktree rule versus the docker layer.** `../CLAUDE.md` and `../CONTEXT.md` require two per-story Nginx confs; `code/src/docker/nginx/CONTEXT.md` states there are none to generate. `archive/07-STORY-PLAN-US006-POSTURE-GUARD.md` named all four and marked the two confs not-generated rather than re-deciding it — this plan copies that treatment                                                                                                                                                                                                                                                                                                                        | Not this story's; raised, not resolved                                                                                   |
 | 7   | **Two `.md` files under `project-management/docs/planning/` moved on 08/09/2026** — `STORIES.md` 97 → 104 counted, `SPRINTS.md` 88 → 93 — against the figures the story quotes from 07/09/2026. The story says "re-measured at implementation", so this is evidence for reading every figure as a method, not a gap                                                                                                                                                                                                                                                                                                                                                                                   | The implementer's re-measurement                                                                                         |
-| 8   | **The `DEFERRED.md` row count.** `../03-SPRINTS/SPRINT-01.md` orders **two** US007 `DEFERRED.md` rows "as US007's own Definition of Done provides". That Definition of Done provides **one** — the sprint value `In Progress` — with the propagation-table row-3 hand-off recorded as **N/A**, the 08/09/2026 Plans-Index rewrite having left this story consuming no such site (QA plan R1). `DEFERRED.md` carries no US007 row today, so a second would be authored against the story's own `N/A`. `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` carried the same order at two sites and **was corrected in this plan's own Step 10 pass**, which is the writer of that file; the sprint record was not | The sprint record's next pass                                                                                            |
+| 8   | **The `DEFERRED.md` row count.** `../../03-SPRINTS/SPRINT-01.md` orders **two** US007 `DEFERRED.md` rows "as US007's own Definition of Done provides". That Definition of Done provides **one** — the sprint value `In Progress` — with the propagation-table row-3 hand-off recorded as **N/A**, the 08/09/2026 Plans-Index rewrite having left this story consuming no such site (QA plan R1). `DEFERRED.md` carries no US007 row today, so a second would be authored against the story's own `N/A`. `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` carried the same order at two sites and **was corrected in this plan's own Step 10 pass**, which is the writer of that file; the sprint record was not | The sprint record's next pass                                                                                            |
 | 9   | **The source-`**Status:**` field count.** Scenario 12 counts **seventeen** — seven stories, four sprint records, six story plans (`Open` ×5, `Blocked` ×1), re-counted the evening of 08/09/2026 — and this plan's own metadata `Status` cell makes **eighteen**. The same case Scenario 12 already anticipates ("a story, sprint or plan added between now and then joins it") and the same one its evening comment records for US006's plan                                                                                                                                                                                                                                                         | The implementer's re-count at Phase 0, which supersedes both figures                                                     |
 
 ---
@@ -901,7 +901,7 @@ its owner so it is read as known rather than found.
 - **The folder-level plans index.** Not this story's — `MAP-REGISTER-INDEXES.md` slice `S-01`
   creates the file and `S-03` the gate over it, and `S-01` re-measures its population from the
   tree as it stands rather than inheriting any earlier count. The index's absence is already a
-  recorded decision at `./CONTEXT.md` -> _The plans index_. **No `DEFERRED.md` row** — recorded as
+  recorded decision at `../CONTEXT.md` -> _The plans index_. **No `DEFERRED.md` row** — recorded as
   `N/A` with this reason, because the deferral is already on the record twice over.
 - **The sprint value `In Progress`, which nothing writes.** `SPRINTS.md` will define it with a
   meaning and no instruction in this repository writes it into a record. Declared writer-less in
@@ -918,7 +918,7 @@ its owner so it is read as known rather than found.
   deferred.
 - **`doc-references.sh`'s own repair** — `MAP-RULE-OWNERSHIP.md` slice `S-06`, carried by US004.
   **Nothing in that script is edited by this story.**
-- **`../03-SPRINTS/SPRINT-01.md`'s two stale QA sentences and its two-row `DEFERRED.md` order**
+- **`../../03-SPRINTS/SPRINT-01.md`'s two stale QA sentences and its two-row `DEFERRED.md` order**
   (divergences 3 and 8) — the record's own next pass. Named here so the debt is visible from the
   plan. The sprint **plan**'s matching claims were corrected by this plan's Step 10 pass, which
   is that file's writer; the sprint **record** is not this pass's file and is left to its own.
@@ -957,7 +957,7 @@ octet 1 for dev and 0 for test.
 | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "code/src/docker/docker-compose.us007.dev.yml"  | Dev stack override — copied from `code/src/docker/docker-compose.usXXX.dev.yml.example`; `name:` `<%PROJECT_SLUG%>-dev-us007`; nginx published on `127.0.0.7:3080:80`; subnet `10.7.1.0/24` |
 | "code/src/docker/docker-compose.us007.test.yml" | Test stack override — from `code/src/docker/docker-compose.usXXX.test.yml.example`; `name:` `<%PROJECT_SLUG%>-test-us007`; `127.0.0.7:3081:80`; subnet `10.7.0.0/24`                        |
-| "code/src/docker/nginx/dev-us007.conf"          | Named per `./CLAUDE.md`'s four-file rule — **and not generated**: see below                                                                                                                 |
+| "code/src/docker/nginx/dev-us007.conf"          | Named per `../CLAUDE.md`'s four-file rule — **and not generated**: see below                                                                                                                 |
 | "code/src/docker/nginx/test-us007.conf"         | Same                                                                                                                                                                                        |
 
 **The two Nginx files are named because the folder's rule names them, and the docker layer says
@@ -966,8 +966,8 @@ they do not exist.** `code/src/docker/nginx/CONTEXT.md` states that `dev.conf` a
 Nginx variants to generate"; `code/src/docker/CONTEXT.md` -> _Worktree stacks_ says the same. The
 two compose overrides are the files a worktree actually creates; the two Nginx names are recorded
 so the four-file convention is satisfied on paper and the reader is told which half is real. That
-disagreement between `./CLAUDE.md` and the docker layer's own orientation is **not this story's to
-settle** — it is divergence 6 above, and `../17-STORY-PLANS/07-STORY-PLAN-US006-POSTURE-GUARD.md` set this treatment
+disagreement between `../CLAUDE.md` and the docker layer's own orientation is **not this story's to
+settle** — it is divergence 6 above, and `archive/07-STORY-PLAN-US006-POSTURE-GUARD.md` set this treatment
 on 08/09/2026.
 
 Every path in the table is in quotes because none exists until the worktree does; the two example
@@ -1021,10 +1021,10 @@ done
 # The closing casing check, with its stated pathspecs
 git grep -nw "In progress" -- '*.md' '*.sh' '*.yml' \
   ':!handoffs/' \
-  ':!project-management/src/02-STORIES/US007.md' \
+  ':!project-management/src/02-STORIES/archive/US007.md' \
   ':!project-management/src/11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md' \
   ':!project-management/src/18-TESTS/MANUAL/US007-MANUAL-TESTING.md' \
-  ':!project-management/src/17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md'
+  ':!project-management/src/17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md'
 ```
 
 - [ ] Every detector hash matches the value recorded at capture — otherwise the diff is
@@ -1079,28 +1079,28 @@ git grep -nw "In progress" -- '*.md' '*.sh' '*.yml' \
       this plan lands, re-counted from the live tables immediately before the edit — reads the
       value its named plan carries in its `| Status |` header row, backticked consistently; and
       **no story plan's own `Status` field is edited**
-- [ ] `../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:218-222` is corrected as a **stated exception**; `:216`,
+- [ ] `../../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:218-222` is corrected as a **stated exception**; `:216`,
       `:505-518` and `:610` stand, and the one edit and three non-edits are recorded with reasons
-- [ ] `../18-TESTS/MANUAL/US000-MANUAL-TESTING.md` is normalised to `In Progress`, casing only
+- [ ] `../../18-TESTS/MANUAL/US000-MANUAL-TESTING.md` is normalised to `In Progress`, casing only
 - [ ] The closing `git grep -nw "In progress"` returns zero over its stated population and
       pathspecs, recorded verbatim
 - [ ] Zero live source `**Status:**` values change but this story's own, whose trajectory is
       `Open` → `In Progress` → `In Review` → `Completed` — three writes on one moving field
 - [ ] The named-site inventory exists with a **role** column, and shows exactly one definition row
       per set
-- [ ] `../18-TESTS/MANUAL/US007-MANUAL-TESTING.md` is walked, every row marked, and carries the
+- [ ] `../../18-TESTS/MANUAL/US007-MANUAL-TESTING.md` is walked, every row marked, and carries the
       baselines, the detector hashes, the four identity diffs, the before/after source list, the six mirror
       cells, the read-acrosses and the casing grep — every figure with its date
-- [ ] "../18-TESTS/AUTOMATED/US007-TEST-STATUS.md" is written at `22` — the generator's no-test
+- [ ] "../../18-TESTS/AUTOMATED/US007-TEST-STATUS.md" is written at `22` — the generator's no-test
       block, and Section 3 giving the reason: no code path, so no suite and no coverage figure
 - [ ] A tester other than the author has signed the walk-through off
 - [ ] All five gates recorded under their stated regimes, with **no plain pass reported where the
       gate could not decide the question**
 - [ ] Story `**Status:**` moved to `Completed`; this plan's `Status` cell and its row in
-      `../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Story Plans — the code master_ mirror it
+      `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` -> _Story Plans — the code master_ mirror it
 - [ ] `DEFERRED.md`'s **one** row written by `22-implementation-documentation` (`GAPS.md`'s entry
       of 01/09/2026 left the register on 01/11/2026, carried by US007 — nothing to close)
-- [ ] PR raised and promoted via `23-pr-and-review/`; review record in `../19-REVIEWS/`
+- [ ] PR raised and promoted via `23-pr-and-review/`; review record in `../../19-REVIEWS/`
 
 <!-- CORRECTED 09/10/2026 after adversarial review: the casing-check population excludes
      the story plan as well as the story, QA plan and manual guide. All four deliberately

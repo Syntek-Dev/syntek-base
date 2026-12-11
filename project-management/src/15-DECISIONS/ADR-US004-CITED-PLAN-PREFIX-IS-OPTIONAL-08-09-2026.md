@@ -63,9 +63,9 @@ carried by US004, owns the first edit to it:
 `project-management/src/15-DECISIONS/ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md` and
 `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`. The
 third states that "the baseline is captured before the first edit, never reconstructed
-afterwards"; `project-management/src/02-STORIES/US004.md` schedules the whole-tree baseline before
+afterwards"; `project-management/src/02-STORIES/archive/US004.md` schedules the whole-tree baseline before
 any file is edited, and
-`project-management/src/17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` records the
+`project-management/src/17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` records the
 before/after counts. That property is gone for this file: **US004's before/after measurement now
 starts from a moved detector**, whose "before" already contains this correction. This record
 states the fact; what US004 does with it is decided at US004's own `15-decisions` pass, where this

@@ -8,46 +8,46 @@
 | Author | <%ORG_NAME%>                       |
 
 <!-- REMOVED 19/11/2026 at the re-cut: the metadata table's last row read "| Status | `Open` |".
-     A plan carries no status since 7.7.0 (./CLAUDE.md -> Guardrails); the story's own **Status:**
+     A plan carries no status since 7.7.0 (../CLAUDE.md -> Guardrails); the story's own **Status:**
      line is the only one, and STORY-PLANS-BOARD.md files this plan under it. -->
 
 <!-- BORN WITH ITS PREFIX, 03/10/2026. The number "10-" was reserved for this story on 20/09/2026,
-     at 03-sprint-planning, in ../03-SPRINTS/SPRINT-06.md -> Dependencies ("The next free prefix is
+     at 03-sprint-planning, in ../../03-SPRINTS/SPRINT-06.md -> Dependencies ("The next free prefix is
      10-, and that number is reserved, not a plan"), and carried as a no-file row in
-     ../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md -> Story Plans — the code master from 03/10/2026. The
+     ../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md -> Story Plans — the code master from 03/10/2026. The
      owning story did not record it until this plan's own commit (settled 03/10/2026,
-     16-sprint-plans grilling round 9 Q20), which records it in ../02-STORIES/US010.md beside the
+     16-sprint-plans grilling round 9 Q20), which records it in ../../02-STORIES/archive/US010.md beside the
      reference to this plan. The prefix is the story's position in the settled build order across
      the WHOLE backlog — US007, US001, US002, US003, US004, US005, US006, US008, US009, US010 — not
      its sprint and not a per-sprint counter, so US010 is tenth, the sole member of SPRINT-06
      behind SPRINT-05's last member. It is RENUMBERED whenever build order changes, which is the
      OPPOSITE of the sibling rule for the sprint plans: a sprint plan carries two numbers and a
      mismatch between them is information, while a story plan carries one, so its prefix must
-     track build order or it says nothing. ./CLAUDE.md owns the rule. Re-derived 03/10/2026 at
+     track build order or it says nothing. ../CLAUDE.md owns the rule. Re-derived 03/10/2026 at
      HEAD 282ec0b against the run on disk, contiguous 00- to 09-, and against the sprint plans
      01- to 07- in their own exec-order sequence, and confirmed still current at save. US009's
-     reserved carry has NOT landed, so the carry case ../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md ->
+     reserved carry has NOT landed, so the carry case ../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md ->
      Build order describes — US010 at "09-", US009 renumbered to "10-" — does not apply; if that
      carry ever lands, this file is renamed in the change that admits it. The descriptor
      SEEDED-REGISTER-INDEXES matches the story's QA plan, threat model and assessment, as every
      existing pair does. Wave 1 is the story's place in its map's cutting order: slices S-01 and
      the narrowed S-02 ship together as US010, first in
-     ../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md's order sentence (:417-418). Build order 1 is
+     ../../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md's order sentence (:417-418). Build order 1 is
      first of one: the sprint has no other member. -->
 
-Implements `../15-DECISIONS/archive/ADR-US010-MAP-STATUS-IS-AN-ENUM-PREFIX-21-09-2026.md` (a map's
+Implements `../../15-DECISIONS/archive/ADR-US010-MAP-STATUS-IS-AN-ENUM-PREFIX-21-09-2026.md` (a map's
 `**Status**` header is one of five plain values — `Charting`, `Resolving`,
 `Blockers clear — stories may start`, `Complete`, `Not started` — with any prose after the first
 middle dot, each value derived from the map's own counts, `Blockers clear` winning the one overlap)
-and `../15-DECISIONS/archive/ADR-US010-INDEX-STATUS-READ-RULE-21-09-2026.md` (an index reads every
+and `../../15-DECISIONS/archive/ADR-US010-INDEX-STATUS-READ-RULE-21-09-2026.md` (an index reads every
 register's Status by one rule: the carrier value with the trailing HTML comment, bold markers,
 backticks and everything from the first space-middle-dot-space removed, then trimmed, applied to
 the value after the key), under
-`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` (while
+`../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` (while
 `doc-references.sh` is red, this story's citation criterion is a baseline captured before the first
 edit and read as a diff, the baseline recorded in the manual testing guide). All three read
 `Accepted`, measured 03/10/2026. Nothing else binds:
-`../15-DECISIONS/ADR-US004-CITED-PLAN-PREFIX-IS-OPTIONAL-08-09-2026.md` reads `Proposed`, its
+`../../15-DECISIONS/ADR-US004-CITED-PLAN-PREFIX-IS-OPTIONAL-08-09-2026.md` reads `Proposed`, its
 sign-off is the read-rule record's Follow-on, and this story does not edit it. **Amended 19/11/2026
 (review CR-M1):** that reading is of 03/10/2026 and was stale before the build — Sam accepted the
 ADR on 05/11/2026, and it read `Accepted` at P0; the story edits only its header shape.
@@ -55,19 +55,19 @@ ADR on 05/11/2026, and it read `Accepted` at P0; the story edits only its header
 > **Superseded 19/11/2026 — a plan carries no status since 7.7.0** (the row is removed above); the
 > paragraph is kept as the record.
 >
-> **`Open` is literal, and it asserts something.** `./CLAUDE.md` makes any value other than
+> **`Open` is literal, and it asserts something.** `../CLAUDE.md` makes any value other than
 > `Blocked` an assertion that the blockers are cleared, and this story has **none**: its map's
 > frontier is empty (`Frontier open: 0 · Blocking open: 0`), every node it carries is settled, and
-> no unshipped story creates a file it needs (`../02-STORIES/US010.md` -> Dependencies, re-measured
+> no unshipped story creates a file it needs (`../../02-STORIES/archive/US010.md` -> Dependencies, re-measured
 > there 27/09/2026). What stands between this plan and the first edit is the process gate every
 > story here shares — the `us010/` branch is cut from `main` once `pm/story-creation` lands
-> (`../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` -> Branch Naming Reference).
+> (`../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` -> Branch Naming Reference).
 
-> **Source authority.** Where this plan and `../02-STORIES/US010.md` differ on **what must be
+> **Source authority.** Where this plan and `../../02-STORIES/archive/US010.md` differ on **what must be
 > true**, the story wins. Where the story and the assessment or the QA plan differ on a
 > **mechanism**, the story's settled wording and the two US010 records are the corrected record —
 > every gap the QA plan raised is `[RESOLVED]` into the story. Where this plan and the sprint plan
-> differ on sprint facts, `../03-SPRINTS/SPRINT-06.md` wins over both. On how any gate's result is
+> differ on sprint facts, `../../03-SPRINTS/SPRINT-06.md` wins over both. On how any gate's result is
 > reported, `code/docs/GATE-REPORTING.md` wins over everything here. All three gate artefacts read
 > `Signed off`: the threat model and the assessment from 28/09/2026, the QA plan from 30/09/2026,
 > corrected in place 03/10/2026 on this workflow's grilling round 2 (Q4 and Q5; Key Decisions 13
@@ -90,10 +90,10 @@ this folder, `01-` to `09-`, carries one (re-measured 03/10/2026, all nine at ze
 The 03/10/2026 statement below is kept as the record; where it disagrees, this block is current.
 The story's _Re-cut — 19/11/2026_ section holds the settled design (grilling rounds 1 to 4 with
 Sam), and the new ADR,
-`../15-DECISIONS/ADR-US010-REGISTER-INDEXES-ARE-GENERATED-BOARDS-19-11-2026.md`, argues it.
+`../../15-DECISIONS/ADR-US010-REGISTER-INDEXES-ARE-GENERATED-BOARDS-19-11-2026.md`, argues it.
 
 - **7.7.0 (31/10/2026) built five of the eight indexes as generated boards** — `01`, `02`, `03`,
-  `16` and `17` — by `../00-ASSETS/scripts/pm-board.sh` over `pm-lib.sh`'s `KINDS`, seeded by five
+  `16` and `17` — by `../../00-ASSETS/scripts/pm-board.sh` over `pm-lib.sh`'s `KINDS`, seeded by five
   `mv` lines in the copy-gated `_tasks` entry (`copier.yml`, ahead of `rmdir .copier`), each seed
   proved byte-identical to the seed-only render by `.github/scripts/shipped-boards.sh` (five
   checks), and gated for staleness by `pm-board.sh --check`. Every map's status line is already a
@@ -106,7 +106,7 @@ Sam), and the new ADR,
   probe.
 - **The shipped prose still carries the retired instructions**: the map template's and every map's
   "Index row" checkbox, `Umbrella ADRs` rows asserting the retired no-ADR rule,
-  `../15-DECISIONS/CLAUDE.md`'s "There is no index", the programme-plan permission in the three
+  `../../15-DECISIONS/CLAUDE.md`'s "There is no index", the programme-plan permission in the three
   shipped `17-STORY-PLANS` files, and seed counts in the template guide.
 - **P0 is taken** (19/11/2026, the manual guide's _Recorded during the build_), and stands: the
   re-cut changes what is built, not the baseline it is diffed against.
@@ -120,20 +120,20 @@ the content repairs and the map commit; the joined-line instruction search, last
 now:** the 72-case matrix (MAP-GENERATION-COVERAGE S-01, charted 19/11/2026, uncut), any hand-written index file, the
 third `shipped-registers.sh` family, the literal grep and the link check.
 
-**Why this story exists.** `../02-STORIES/US010.md` is SPRINT-06's sole `Must`, cut from
-`../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` slices `S-01` and the narrowed `S-02`. The shipped
-feature-map index at `../01-FEATURE-MAPS/CONTEXT.md:43-51` reads "None charted yet" beside fifteen
+**Why this story exists.** `../../02-STORIES/archive/US010.md` is SPRINT-06's sole `Must`, cut from
+`../../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` slices `S-01` and the narrowed `S-02`. The shipped
+feature-map index at `../../01-FEATURE-MAPS/CONTEXT.md:43-51` reads "None charted yet" beside fifteen
 tracked maps, and the instruction that produced it — add a row to `CONTEXT.md` — is repeated at
-twenty-four live sites in thirteen shipped files (`../11-QA/PLANNING/QA-PLAN-US010-SEEDED-REGISTER-INDEXES.md`
+twenty-four live sites in thirteen shipped files (`../../11-QA/PLANNING/QA-PLAN-US010-SEEDED-REGISTER-INDEXES.md`
 AC-GAP-1). Six of the seven registers that accumulate instances have no index at all, and
-`./CONTEXT.md:86-96` records that absence as a decision deferred to exactly this work. Six maps
+`../CONTEXT.md:86-96` records that absence as a decision deferred to exactly this work. Six maps
 carried an unticked index-row box when the QA plan measured on 21/09/2026, five of them parked on
 this slice shipping — the deadlock the map's own gate names.
 
 **Current state, measured 03/10/2026 at HEAD `282ec0b`.**
 
 - **No index file exists in any of the seven registers.** The only index in
-  `project-management/src/` is `../23-INCIDENTS/INCIDENT-INDEX.md`, which ships by a `_exclude`
+  `project-management/src/` is `../../23-INCIDENTS/INCIDENT-INDEX.md`, which ships by a `_exclude`
   negation (`copier.yml:188`) — the shape precedent and never the mechanism precedent.
 - **The seed-once chain is one task**: nine `mv .copier/...` lines and `rmdir .copier` (`:1004`),
   joined by `&&` at `copier.yml:994-1005`, gated on the copy operation by its `when:` key (`:1005`).
@@ -178,7 +178,7 @@ this slice shipping — the deadlock the map's own gate names.
   ship declaring their debt (slice `S-05`, US011, SPRINT-07).
 - **The index gate** — `S-03`, `N-003` and `N-004` — unscheduled, and never between US010 and US011
   (settled 21/09/2026, grilling round 1 Q1; CUT-PLAN.md P8).
-  `../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:421-422`'s "may run once `S-02` has landed"
+  `../../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:421-422`'s "may run once `S-02` has landed"
   contradicts `N-003`'s presence clause and is left for `S-03`'s own cutting gate.
 - **US012's check-4 `SEEDED` loop and its deletion probe** — this story grows the array and nothing
   else in check 4.
@@ -205,7 +205,7 @@ this slice shipping — the deadlock the map's own gate names.
 
 **`Backend: N/A` and a Python edit are not in tension.** The one Python file this story edits,
 `.github/scripts/shipped-ai.py`, is a template-only CI probe outside `code/src/django/`; `Backend`
-governs application code (`../03-SPRINTS/SPRINT-06.md` FLAGS comment).
+governs application code (`../../03-SPRINTS/SPRINT-06.md` FLAGS comment).
 
 ---
 
@@ -242,19 +242,19 @@ Cross-layer compliance guides that also gate this plan: `project-management/docs
 
 **Re-cut 19/11/2026.** The table below records the design as settled up to 27/09/2026; the
 re-cut of 19/11/2026 replaces its first, second, fourth and fifth rows with the boards design
-(`../15-DECISIONS/ADR-US010-REGISTER-INDEXES-ARE-GENERATED-BOARDS-19-11-2026.md`, superseding both
+(`../../15-DECISIONS/ADR-US010-REGISTER-INDEXES-ARE-GENERATED-BOARDS-19-11-2026.md`, superseding both
 US010 records of 21/09/2026), and Key Decisions 15 to 22 below carry it. The phase order the
 developer chose on 03/10/2026 — mechanism, content repairs, map commit — survives as R1 to R8.
 
 **The register-index design is not decided here and is not re-opened.** It was argued on
-`../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` (nodes `N-001`, `N-002`, `N-005`, `N-006`, frontier
+`../../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` (nodes `N-001`, `N-002`, `N-005`, `N-006`, frontier
 empty since 31/08/2026), sharpened by gates `10`, `11` and `15`, and settled in seven grilling
 rounds between 21/09/2026 and 27/09/2026. What is fixed before this plan:
 
 | Decided                                                                                                            | By                                                                                    | What it fixes                                                                          |
 | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| A map's Status is `<enum> · <prose>`, five plain values, each derived from the map's own counts                    | `../15-DECISIONS/archive/ADR-US010-MAP-STATUS-IS-AN-ENUM-PREFIX-21-09-2026.md`        | The one register value nothing could read as a value                                   |
-| One read rule for all seven carriers                                                                               | `../15-DECISIONS/archive/ADR-US010-INDEX-STATUS-READ-RULE-21-09-2026.md`              | Three different answers to "what is a row's Status", and two carriers nobody had asked |
+| A map's Status is `<enum> · <prose>`, five plain values, each derived from the map's own counts                    | `../../15-DECISIONS/archive/ADR-US010-MAP-STATUS-IS-AN-ENUM-PREFIX-21-09-2026.md`        | The one register value nothing could read as a value                                   |
+| One read rule for all seven carriers                                                                               | `../../15-DECISIONS/archive/ADR-US010-INDEX-STATUS-READ-RULE-21-09-2026.md`              | Three different answers to "what is a row's Status", and two carriers nobody had asked |
 | Seven lines inside the one copy-gated chain, ahead of `rmdir`, in the one-line form; no second task, no `mkdir -p` | ST01, ST02, ST08 (settled 21/09/2026, grilling round 1 Q3)                            | Seed-once, and the three parsers that read the line                                    |
 | A third `shipped-registers.sh` family holding its own constant list of seven, plus one seed-row clause             | ST03, ST06 (settled 21/09/2026, grilling round 1 Q2; settled 27/09/2026, round 7 Q34) | Emptiness proved, never trusted; the negation leak the generated-tree check cannot see |
 | An update probe that changes every seed, asserts byte-identity, and goes red with the gate removed                 | ST07 (settled 27/09/2026, grilling round 3 Q16)                                       | A probe that could otherwise pass whether or not the gate exists                       |
@@ -276,7 +276,7 @@ the joined-line search step, which touches no map (Key Decision 13).
 
 The template's four layer sections are dropped. This story adds no model, migration, service,
 endpoint, `Schema`, template or component, and its `DB`, `API`, `Backend` and `Frontend` flags read
-`N/A`. `../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` -> _Phase Breakdown_ records phases 1 to 3 as `N/A`
+`N/A`. `../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` -> _Phase Breakdown_ records phases 1 to 3 as `N/A`
 with their reasons. The work is planned per phase below.
 
 **Pre-existing bug fixes — dropped too:** the pre-existing defects this story repairs, the stale
@@ -321,7 +321,7 @@ new CI job step is the joined-line search inside the existing `[3/4]` job.
 builds the controls behind the three threats whose design state is `HIGH` (TM-01, TM-03, TM-04;
 threat model Section 3a, where each promotes on a later event, never on P1): the red-before-green
 evidence is cleanest on a branch that holds nothing else yet. **P3 is the last content phase
-because `Updated` is a last-commit date** (`../02-STORIES/US010.md:587`, the spine scenario's "And Updated is the instance
+because `Updated` is a last-commit date** (`../../02-STORIES/archive/US010.md:587`, the spine scenario's "And Updated is the instance
 file's last commit date"): every map this story edits takes the map commit's date,
 so the map edits and the rows that mirror them land in one commit, and no later commit on the branch
 touches a map — P4's one commit, the joined-line search step, included.
@@ -342,7 +342,7 @@ reads; P4 by the search step's first `[3/4]` run and the diff against P0.
 
 Captured on the story branch before its first edit, and pasted into the manual guide's _Recorded
 during the build_ at capture — never reconstructed afterwards
-(`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`).
+(`../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`).
 
 | Baseline                               | How it is taken                                                                                                                                                                                                                                                                                                                                                                |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -385,7 +385,7 @@ landed. Folders without seeds change no existing result: `exercise()`, `exercise
 `self_test()` all build through `fixture()` (confirmed by the code-review-graph, `callers_of`
 `fixture`, 03/10/2026), so all three callers get the folders and none gets a seed it did not have.
 
-**The seeds — what each holds.** Each seed takes the `../23-INCIDENTS/INCIDENT-INDEX.md` shape —
+**The seeds — what each holds.** Each seed takes the `../../23-INCIDENTS/INCIDENT-INDEX.md` shape —
 title, metadata line, reading rule, `## The register` table, `## How to read a row` — with its
 register's spine, tail and ordering sentence, and the read rule in the same words every time.
 
@@ -414,7 +414,7 @@ reads — paths a `_task` seeds, admitted as not leaked — and **never** as pro
 which is US012's check-4 loop (assessment 7.12). Build order expects this story first, so the
 wording is left for US012 to extend to both reads; **if US012 lands first** — read at P0, and again
 at the rebase before the landing commit — this story extends US012's comment to cover the seven
-index seeds and never replaces its account of check 4's presence read (`../02-STORIES/US010.md` ->
+index seeds and never replaces its account of check 4's presence read (`../../02-STORIES/archive/US010.md` ->
 Dependencies; CUT-PLAN.md P9).
 
 **The third family — six clauses, numbered from 10, append-never-renumber.** The order inside the
@@ -472,7 +472,7 @@ clause and its probe (TM-03, TM-08).
 ### The link check — two halves, landing with the files they read — superseded 19/11/2026
 
 Every Markdown link target in the seven in-tree indexes and the seven generated ones resolves from
-the file's own folder (`../02-STORIES/US010.md` -> QA Acceptance Criteria — Automated) — the check
+the file's own folder (`../../02-STORIES/archive/US010.md` -> QA Acceptance Criteria — Automated) — the check
 `doc-references.sh` cannot make, because it reads backticked tokens only. The **generated half**
 lands in P1.2 with the seeds it reads; the **in-tree half** lands in P3's commit, where the last
 in-tree index arrives. A check never lands before the file it reads.
@@ -485,7 +485,7 @@ reads the generated tree's Markdown as paragraphs, not lines, skipping dated his
 The story requires a search, run over joined lines, of "the files a generated project receives"
 for an instruction naming `CONTEXT.md` as a register's index or a statement that a register has no
 index or that its index is deferred, its pattern and output recorded
-(`../02-STORIES/US010.md` -> the site scenario and the third manual criterion). **US010 adds it to
+(`../../02-STORIES/archive/US010.md` -> the site scenario and the third manual criterion). **US010 adds it to
 the `[3/4]` job as a step of its own** (settled 03/10/2026, 17-story-plans grilling round 2 Q4;
 Key Decision 13):
 
@@ -526,7 +526,7 @@ its own.
   story's (EC-16).
 
 **Tails and ordering, per register.** The tail columns are designed at build
-(`../02-STORIES/US010.md` -> Index Tasks), with two fixed obligations: the decision register's
+(`../../02-STORIES/archive/US010.md` -> Index Tasks), with two fixed obligations: the decision register's
 `Supersedes` / `Superseded by` pair, read by the same strips as Status (EC-10), and each event
 register's creation date, which its ordering reads.
 
@@ -547,13 +547,13 @@ holding a same-date supersession chain (counted 03/10/2026; the QA plan's EC-11 
 21/09/2026). Count again at implementation; the sentence states the rule whatever the count.
 
 **The register `CONTEXT.md` files.** `02-STORIES`, `03-SPRINTS`, `15-DECISIONS`, `20-FINDINGS` and
-`21-BUGS` gain a `## The index` H2 on the `../23-INCIDENTS/CONTEXT.md:58-63` shape, linking the
+`21-BUGS` gain a `## The index` H2 on the `../../23-INCIDENTS/CONTEXT.md:58-63` shape, linking the
 index and stating how to read a row; `21-BUGS` cites its index by full path, never the bare
-filename in backticks (ES-15). `./CONTEXT.md:86-96` — this folder's _The plans index_ — is
+filename in backticks (ES-15). `../CONTEXT.md:86-96` — this folder's _The plans index_ — is
 **rewritten** to describe the index's presence. `23-INCIDENTS/CONTEXT.md` is not touched. Each
 touched directory tree gains its index file. **The `**Last Updated**` field keeps the copier date
 token in every shipped `CONTEXT.md`, and the date goes in a dated comment** (settled 03/10/2026,
-17-story-plans grilling round 2 Q7; Key Decision 9), on the precedent of `./CONTEXT.md`'s comment of
+17-story-plans grilling round 2 Q7; Key Decision 9), on the precedent of `../CONTEXT.md`'s comment of
 08/09/2026: a hard-coded date would ship into every project generated afterwards. Each touched
 file gains one comment dating its edit, which, like that precedent's, names no story, map or plan of
 this repository, because the file ships. The story's Documentation Task carries the same answer.
@@ -561,9 +561,9 @@ this repository, because the file ships. The story's Documentation Task carries 
 **The thirteen register-index sites outside the map folder** (QA plan AC-GAP-1, re-measured
 03/10/2026, every one's text unchanged since 30/09/2026):
 
-- `../15-DECISIONS/CLAUDE.md:47` — the retired `ADR-###` counter has no index, and the decision
+- `../../15-DECISIONS/CLAUDE.md:47` — the retired `ADR-###` counter has no index, and the decision
   index is the register's index.
-- `./CLAUDE.md:64-68` and `:74`; `./00-STORY-PLAN-US000-TEMPLATE.md:16` and `:626` — name the
+- `../CLAUDE.md:64-68` and `:74`; `../00-STORY-PLAN-US000-TEMPLATE.md:16` and `:626` — name the
   story-plan index rather than saying the folder holds none.
 - `project-management/workflows/17-story-plans/CLAUDE.md:97-101`;
   `project-management/workflows/17-story-plans/STEPS.md:43`, `:106-107` and `:240-243`;
@@ -571,8 +571,8 @@ this repository, because the file ships. The story's Documentation Task carries 
   `project-management/workflows/17-story-plans/CONTEXT.md:63-64`, `:95-96` and `:104-106` — name the
   story-plan index rather than deferring to work that has landed.
 
-**The seven programme-plan sites** — `./CLAUDE.md:11`, `:72` and `:81-82`; `./CONTEXT.md:18` and
-`:25`; `./00-STORY-PLAN-US000-TEMPLATE.md:254` and `:714-715` — lose their permission for a
+**The seven programme-plan sites** — `../CLAUDE.md:11`, `:72` and `:81-82`; `../CONTEXT.md:18` and
+`:25`; `../00-STORY-PLAN-US000-TEMPLATE.md:254` and `:714-715` — lose their permission for a
 cross-cutting programme plan. One instance pattern remains, `[0-9]{2}-STORY-PLAN-US[0-9]{3}-*.md`
 (settled 27/09/2026, grilling round 6 Q32 and Q33).
 
@@ -605,7 +605,7 @@ template line is re-pointed in the same change.
 17-story-plans grilling round 1 Q1). In it:
 
 1. **Superseded 31/10/2026 by 7.7.0** (map vocabulary owned by `.claude/skills/completion/SKILL.md`;
-   re-cut at the build's first step). Was: **`../01-FEATURE-MAPS/MAP-000-TEMPLATE.md:4`** gains the fifth value, a one-line statement of
+   re-cut at the build's first step). Was: **`../../01-FEATURE-MAPS/MAP-000-TEMPLATE.md:4`** gains the fifth value, a one-line statement of
    the `<enum> · <prose>` format with the value plain, and each value's test from the map's own
    counts, `Blockers clear` winning the one overlap (settled 27/09/2026, grilling round 3 Q18 and
    round 6 Q31). `:8` and its checklist line `:159` name the map index.
@@ -619,7 +619,7 @@ template line is re-pointed in the same change.
    `N-001`. **All three decline rationales** recorded in `GAPS.md`'s entry of 01/09/2026
    (re-measured 17/09/2026) are disposed of, not only the one with an owner.
 4. **Every map's `Umbrella ADRs` header row**, re-measured now, stops asserting the retired no-ADR
-   rule and routes to `../15-DECISIONS/CLAUDE.md`.
+   rule and routes to `../../15-DECISIONS/CLAUDE.md`.
 5. **The in-tree map index**, one row per map, **re-counted at this commit** under the positive
    test: tracked `MAP-*.md`, the template and the index excluded by exact filename (QA plan Section
    6). Each row's Status is the read rule applied to the header this same commit writes; its
@@ -627,9 +627,9 @@ template line is re-pointed in the same change.
    written with the intended date and **re-checked once the commit exists** (EC-03); each tail count
    equals its source; each Summary is one line of plain English for someone who has not read the
    map. Rows descend by `**Charted**`.
-6. **`../01-FEATURE-MAPS/CONTEXT.md`** — `## Map index` (`:43-51`) becomes `## The index`, linking
+6. **`../../01-FEATURE-MAPS/CONTEXT.md`** — `## Map index` (`:43-51`) becomes `## The index`, linking
    the map index; the `:53-56` prose about the scale-planning map's missing row is retired; the
-   `:11` tree annotation names the index file. **`../01-FEATURE-MAPS/CLAUDE.md:6`, `:21-22`, `:25`
+   `:11` tree annotation names the index file. **`../../01-FEATURE-MAPS/CLAUDE.md:6`, `:21-22`, `:25`
    and `:51`** name it too.
 7. **`.claude/skills/wayfinder/SKILL.md`** — `:97-98` and `:256` name the map index, and the chart
    step gains one line: writing a map's first node fills its `**Charted**` date and moves its
@@ -643,7 +643,7 @@ template line is re-pointed in the same change.
    checklist's `:64` is re-read and left alone where it already reads true.
 9. **The link check's in-tree half**, over the seven in-tree indexes.
 
-**Verify, do not re-cut.** `../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md`'s `S-01`, `S-02` and
+**Verify, do not re-cut.** `../../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md`'s `S-01`, `S-02` and
 `S-05` rows (`:349-353`) are read against the wording of that map's RESOLVE sitting of 27/09/2026
 (settled 27/09/2026, grilling round 5 Q30) — `Story` cells filled, `S-01`'s seed row reading
 `Not started`, `S-02`'s enum at five values. `S-05`'s "42 at cutting" stays known-stale, routed to
@@ -691,7 +691,7 @@ export regeneration does not grant authority to change story status.
 **Re-cut 19/11/2026 — Key Decisions 15 to 22 are new; 2, 6, 7, 10 and 12 are superseded.** Decision
 2 (the literal grep), 6 and 7 (the index-file completeness order and the third family's constant
 list) fall with the work they governed; 10 is replaced by 21; 12 falls because a plan carries no
-status since 7.7.0 (`./CLAUDE.md`). The rest stand.
+status since 7.7.0 (`../CLAUDE.md`). The rest stand.
 
 | #   | Decision                                                                                                | Why, and what was rejected                                                                                                                                                                                                                                                                                                                                                                           |
 | --- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -715,10 +715,10 @@ status since 7.7.0 (`./CLAUDE.md`). The rest stand.
 | 6   | **The completeness step's seven paths land first, alone; the fixture's six folders land next with the presence probe, before the seeds** | The red is then the presence assertion's own, never a `TaskError` from a missing folder (ES-09, ES-20), and the completeness red is seen before the shipped-ai step, which runs ahead of it, can mask it (`.github/workflows/audit-template.yml:165-166`, `:230-231`). The repair is in `fixture()`, which all three callers share, never a `mkdir -p` in `copier.yml` (settled 21/09/2026, grilling round 1 Q3). Rejected: both reds in one commit, where the completeness red is never reached                                                                                                                                                                                                                                                                                                                                                                |
 | 7   | **The family's list of seven is a constant in the script**                                                                               | Derived from `copier.yml`, a seed removed with its `mv` line vanishes from both sides and the family is silent (QA plan ES-08, Section 6)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | 8   | **The story-plan template is edited one line for one line**                                                                              | Nineteen live citations of its line numbers (03/10/2026); its own closing note records the practice. Rejected: deleting the two programme-plan blockquotes outright, which shifts every later citation silently                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| 9   | **The shipped `CONTEXT.md` files keep the copier date token in `**Last Updated**`; the date goes in a dated comment**                    | The story's Documentation Task asked each touched `CONTEXT.md`'s `**Last Updated**` date updated; every shipped one holds the token, `how-to/src/TEMPLATE-TOKENS.md:373` defines it as the doc's Last Updated date set per project, and `./CONTEXT.md`'s comment of 08/09/2026 records why a literal date is not written there and dates the update in the comment instead. Settled 03/10/2026, 17-story-plans grilling round 2 Q7, on that precedent; the story's Documentation Task is amended with a dated note citing Q7. Rejected: a literal date, which would ship into every project generated afterwards. The tree half of the task stands as written                                                                                                                                                                                                   |
+| 9   | **The shipped `CONTEXT.md` files keep the copier date token in `**Last Updated**`; the date goes in a dated comment**                    | The story's Documentation Task asked each touched `CONTEXT.md`'s `**Last Updated**` date updated; every shipped one holds the token, `how-to/src/TEMPLATE-TOKENS.md:373` defines it as the doc's Last Updated date set per project, and `../CONTEXT.md`'s comment of 08/09/2026 records why a literal date is not written there and dates the update in the comment instead. Settled 03/10/2026, 17-story-plans grilling round 2 Q7, on that precedent; the story's Documentation Task is amended with a dated note citing Q7. Rejected: a literal date, which would ship into every project generated afterwards. The tree half of the task stands as written                                                                                                                                                                                                   |
 | 10  | **The estimate stays 8 SP**                                                                                                              | Neither re-cut trigger has fired: no second `copier.yml` decision, and the third family is one family with one added clause (settled 27/09/2026, grilling round 4 Q26 and round 7 Q34). This plan adds no file the story's tasks do not already name                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | 11  | **The same reader reads the map index's Summaries**                                                                                      | Q3 names US011's Summary bar — someone who has not opened the artefact — as the same bar as the legibility one; this story's own Summary bar (its first manual criterion, "intelligible without opening the map"; QA plan HP-13, "a second reader") is that bar for the map index, and a fresh session given only the map index has opened no map. Settled 03/10/2026, 17-story-plans grilling round 2 Q6: the same fresh Claude session as Decision 3's, given only the map index, its walk reviewed by the developer (the guide's MAPINDEX-09). Rejected: a reader chosen separately for the Summaries, none other being guaranteed not to have opened the map — Decision 3's reason                                                                                                                                                                          |
-| 12  | **The plan's Status is `Open`, blocked by nothing**                                                                                      | `../02-STORIES/US010.md` -> Dependencies, "None blocking", re-measured there 27/09/2026 against the widened write set                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 12  | **The plan's Status is `Open`, blocked by nothing**                                                                                      | `../../02-STORIES/archive/US010.md` -> Dependencies, "None blocking", re-measured there 27/09/2026 against the widened write set                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | 13  | **The joined-line instruction search is a `[3/4]` step US010 adds, failing on any hit, in P4's first commit**                            | The search reads a generated tree, which exists only in `[3/4]`, and the sites P2 and P3 repair, so it lands after P3's commit. It prints its pattern and its output, fails on any hit, and is read at the walk by run ID (SITES-05). Proved by its landing run, as the generated-tree grep is: it has no probe, and TM-15's control ("every new check ships a probe seen red before it is seen green (ST05)") is read as ST05 and assessment 7.5 read it, binding probes; its one natural red, landing before P2, is ruled out by its placement after P3, so none is planted. Settled 03/10/2026, 17-story-plans grilling round 2 Q4. Rejected: the walker running it locally over the template's own shipped files, which departs from QA plan HP-18 and Section 6, and a step that only prints. QA plan HP-18 and Section 6 record the host since 03/10/2026 |
 | 14  | **ES-08 is two findings; ES-02's `shipped-ai.py` red is `rmdir .copier`'s `TaskError`; the QA plan corrected in place**                  | The family's table fires the seed-exists and the wired clause on a seed and its line removed together, and the threat model's TM-06 has a seed left in `.copier/` fail `rmdir .copier` before any later assertion. Settled 03/10/2026, 17-story-plans grilling round 2 Q5, which had QA plan ES-02 and ES-08, and the TM-04 and TM-06 rows of its Section 5, corrected in place in this change. Rejected: asserting the QA plan as it read, one finding and the presence assertion, neither of which the built family and fixture would produce                                                                                                                                                                                                                                                                                                                 |
 
@@ -769,7 +769,7 @@ access-control content is the seed boundary and the write boundary.
 
 ### The findings, and the zero that is a reading
 
-`../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US010-SEEDED-REGISTER-INDEXES.md` raised
+`../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US010-SEEDED-REGISTER-INDEXES.md` raised
 **eighteen threats across all six STRIDE categories: 0 CRITICAL, 0 HIGH, 4 MEDIUM, 12 LOW,
 2 INFO**, signed off 28/09/2026. That zero is a present-state reading of a template repository with
 one developer, no index seed and no generated project holding an index — never "the security gate
@@ -793,7 +793,7 @@ replaced by the generator's reader over normalised lines (R1, R2); 7.10 stays su
 7.13 to 7.15 are the seed-count sites, named rather than counted, and the two `14-UPDATING.md`
 statements (R7).
 
-`../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US010-SEEDED-REGISTER-INDEXES.md` Section 7.
+`../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US010-SEEDED-REGISTER-INDEXES.md` Section 7.
 7.1 to 7.8 are the story's ST01 to ST08; the implementation assessment closes each with evidence.
 
 | Section | Constraint                                                                      | Built in         | Proved by                                                                                      |
@@ -845,7 +845,7 @@ rather than a filename, the index's version of link purpose being clear from the
 
 `02-story-creation` ✅ → `03-sprint-planning` ✅ → `10-security-checks` ✅ (`Signed off`
 28/09/2026) → `11-qa-checks` ✅ (`Signed off` 30/09/2026, corrected in place 03/10/2026) → `15-decisions` ✅ (both records
-`Accepted`) → `16-sprint-plans` ✅ (`../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md`, 03/10/2026) →
+`Accepted`) → `16-sprint-plans` ✅ (`../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md`, 03/10/2026) →
 `17-story-plans` **(this plan)** → `19-backend-code` → `22-implementation-documentation` →
 `23-pr-and-review` → `24-release`.
 
@@ -853,7 +853,7 @@ rather than a filename, the index's version of link purpose being clear from the
 no MCP tool, no rendered page. `04` to `09`, `12`, `13` and `14` did not run, each because its
 entry-condition flag reads `N/A`. **`19-backend-code` is entered even though `Backend` reads
 `N/A`**, because it is the phase `01-implement-story` is entered at and this story has a build lane
-— bash, YAML and one Python CI probe (`../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` -> _The lane this
+— bash, YAML and one Python CI probe (`../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` -> _The lane this
 story actually runs in_).
 
 ### Code workflows invoked
@@ -974,7 +974,7 @@ if the exact generated export is ignored or untracked, verify its path and prove
 and require it tracked at the landing HEAD when the enabled hook owes it.
 
 **Approved remediation 09/10/2026 (grill-with-docs, Q4).** Every valid offered configuration
-means the 72 named cases in `project-management/src/17-STORY-PLANS/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` -> _Every valid offered configuration — approved 09/10/2026 — moved 19/11/2026 to MAP-GENERATION-COVERAGE_ (re-cited 20/11/2026). All applicable generated-tree gates run for each case,
+means the 72 named cases in `project-management/src/17-STORY-PLANS/archive/10-STORY-PLAN-US010-SEEDED-REGISTER-INDEXES.md` -> _Every valid offered configuration — approved 09/10/2026 — moved 19/11/2026 to MAP-GENERATION-COVERAGE_ (re-cited 20/11/2026). All applicable generated-tree gates run for each case,
 with its answers, source SHA, run ID and gate outcomes recorded separately. A mobile-only run or
 reduced `shipped-ai` fixture cannot establish this criterion. US010 owns the workflow expansion;
 US011 and US012 consume its exhaustive runs and add no CI implementation. If US012 lands before
@@ -1085,7 +1085,7 @@ CI-only**: its baseline run is the generated tree passed as its argument. It is 
 
 ### Manual testing
 
-- `../18-TESTS/MANUAL/US010-MANUAL-TESTING.md` — authored from the specs beside this plan at
+- `../../18-TESTS/MANUAL/US010-MANUAL-TESTING.md` — authored from the specs beside this plan at
   `17-story-plans` Step 7.2, on 03/10/2026. A pointer, never a list of its own. Its rows meet the
   story's eight _QA Acceptance Criteria — Manual_ and exercise or name every QA-plan scenario; the
   reader of the legibility rows is a fresh Claude session given only the index file, its walk
@@ -1098,18 +1098,18 @@ CI-only**: its baseline run is the generated tree passed as its argument. It is 
 
 ## Documentation Write-Ups (Implementation Records)
 
-Owned by `../../workflows/22-implementation-documentation/`, **not by this story**. Named so the
+Owned by `../../../workflows/22-implementation-documentation/`, **not by this story**. Named so the
 implementer knows what that workflow will ask for.
 
 | Record                                      | Destination                                                                                 | This story                                                                                   |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | This plan                                   | `./`                                                                                        | Always — this file                                                                           |
-| Manual testing guide                        | `../18-TESTS/MANUAL/US010-MANUAL-TESTING.md`                                                | Always — authored at Step 7.2, walked at `22`, verified at `23`                              |
+| Manual testing guide                        | `../../18-TESTS/MANUAL/US010-MANUAL-TESTING.md`                                                | Always — authored at Step 7.2, walked at `22`, verified at `23`                              |
 | Automated test record                       | "project-management/src/18-TESTS/AUTOMATED/US010-TEST-STATUS.md"                            | Always — written at `22`; the no-test block's reason is that no application code path exists |
-| QA implementation review                    | `../11-QA/IMPLEMENTATION/`                                                                  | Always — every scenario closed with evidence                                                 |
-| Security assessment and threat model (impl) | `../10-SECURITY/ASSESSMENTS/IMPLEMENTATION/`, `../10-SECURITY/THREAT-MODEL/IMPLEMENTATION/` | Always — 7.1 to 7.8 and 7.13 to 7.15 closed; any fired trigger re-assessed                   |
-| Code review record                          | `../19-REVIEWS/`                                                                            | Always                                                                                       |
-| Findings                                    | `../20-FINDINGS/`                                                                           | Conditional — one per guide row amended at the walk                                          |
+| QA implementation review                    | `../../11-QA/IMPLEMENTATION/`                                                                  | Always — every scenario closed with evidence                                                 |
+| Security assessment and threat model (impl) | `../../10-SECURITY/ASSESSMENTS/IMPLEMENTATION/`, `../../10-SECURITY/THREAT-MODEL/IMPLEMENTATION/` | Always — 7.1 to 7.8 and 7.13 to 7.15 closed; any fired trigger re-assessed                   |
+| Code review record                          | `../../19-REVIEWS/`                                                                            | Always                                                                                       |
+| Findings                                    | `../../20-FINDINGS/`                                                                           | Conditional — one per guide row amended at the walk                                          |
 | ADR, schema, GDPR, SEO, API, logging        | —                                                                                           | Not required — no decision is raised here, and each flag reads `N/A`                         |
 | Release                                     | repo root                                                                                   | Conditional — at `24-release`                                                                |
 
@@ -1125,9 +1125,9 @@ US011's.
 
 | File                                      | Change                                                                                                                                                                                                                                                                              |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` | The US010 row in _Story Plans — the code master_ names this file, its Status cell filled as that plan's section defines the column; the Must table's two cells and the Branch row — **Step 10 of `17-story-plans`, not the build**                                                  |
-| `../02-STORIES/US010.md`                  | References this plan and its guide on its _Dependencies_ sprint-membership line, the `10-` reservation recorded in an inline comment beside them — not under _Decisions_, so that no line of the story moves under fifty-nine explicit citations in six other records — **Step 10** |
-| `./CONTEXT.md`                            | **Nothing at this gate** (Step 10 item 2). **The build rewrites its `:86-96` in P2** to describe the story-plan index it creates; this plan's row in that index is US011's backfill (`S-05`), the file shipping with its `Backfill owed` line until then                            |
+| `../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` | The US010 row in _Story Plans — the code master_ names this file, its Status cell filled as that plan's section defines the column; the Must table's two cells and the Branch row — **Step 10 of `17-story-plans`, not the build**                                                  |
+| `../../02-STORIES/archive/US010.md`                  | References this plan and its guide on its _Dependencies_ sprint-membership line, the `10-` reservation recorded in an inline comment beside them — not under _Decisions_, so that no line of the story moves under fifty-nine explicit citations in six other records — **Step 10** |
+| `../CONTEXT.md`                            | **Nothing at this gate** (Step 10 item 2). **The build rewrites its `:86-96` in P2** to describe the story-plan index it creates; this plan's row in that index is US011's backfill (`S-05`), the file shipping with its `Backfill owed` line until then                            |
 | The seven register `CONTEXT.md` files     | P2 and P3, as above — trees gain the index file; `**Last Updated**` keeps the copier date token and the edit is dated in a comment (Decision 9)                                                                                                                                     |
 | `GAPS.md` / `DEFERRED.md`                 | Gate `22` only; `DEFERRED.md` gains nothing — every row under _Deferred Items_ was already someone else's                                                                                                                                                                           |
 
@@ -1150,7 +1150,7 @@ transition carries its sprint-plan mirror in the same change; generated exports 
 transitions only where that integration is enabled. These are future workflow requirements,
 not a build-start transition performed by this documentation correction.
 
-`../02-STORIES/US010.md`'s `**Status:**` moves `Open` → `In Progress` at the first commit on
+`../../02-STORIES/archive/US010.md`'s `**Status:**` moves `Open` → `In Progress` at the first commit on
 `us010/seeded-register-indexes`, and → `Completed` only at `completion`, after review and QA.
 This plan's `| Status |` row follows its workflow transition. After US007 lands, the sprint
 plan's Story Plans Status cell mirrors this plan in that same change, under the approved rule above.
@@ -1159,7 +1159,7 @@ plan's Story Plans Status cell mirrors this plan in that same change, under the 
 pre-commit hook (`project-management/src/00-ASSETS/scripts/precommit-clickup.sh`) regenerates
 `project-management/export/clickup/US010-CLIENT.md` from the story in any commit that stages the story on a checkout whose hooks are armed, so
 each status flip carries its export; a commit on an unarmed checkout leaves the export stale
-(`./09-STORY-PLAN-US009-HOOK-ARMING.md`, TM-12). `.github/workflows/clickup-sync.yml` upserts the export into
+(`archive/09-STORY-PLAN-US009-HOOK-ARMING.md`, TM-12). `.github/workflows/clickup-sync.yml` upserts the export into
 ClickUp on a push or pull request into `main`, `staging`, `dev` or `testing` that touches it, and
 runs as a dry run until the repository's ClickUp secrets are set. This plan cannot read those
 secrets, so whether a board receives the flip is unmeasured here; nothing in this story pushes by
@@ -1189,7 +1189,7 @@ other rows stand.
 | The memory-survival probe's blind case                                    | `GAPS.md`, through gate `22`              | Its second tag never changes the memory seed (settled 27/09/2026, grilling round 3 Q16)             |
 | The flag-blind sprint-plan prerequisites and the unwritten gate-`11` rule | `GAPS.md`, through this story's gate `22` | Routed here by `16-sprint-plans`; repairing them is outside this story                              |
 | The TM-10 window                                                          | US011's gate `22`                         | It opens when US011 ships                                                                           |
-| `../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:421-422`'s ordering sentence  | `S-03`'s cutting gate                     | Contradicts `N-003`'s presence clause; left as found                                                |
+| `../../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md:421-422`'s ordering sentence  | `S-03`'s cutting gate                     | Contradicts `N-003`'s presence clause; left as found                                                |
 | `S-05`'s "42 at cutting" (`:353`)                                         | `01-feature-map`                          | Outside the RESOLVE sitting of 27/09/2026; known-stale, not this story's to correct                 |
 | Who changed an index row (TM-17)                                          | **Nothing — accepted residual**           | `INFO`; a register file is not the audit trail                                                      |
 
@@ -1240,13 +1240,13 @@ number, third octet 1 for dev and 0 for test — `10.10.1.0/24` and `10.10.0.0/2
 | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | "code/src/docker/docker-compose.us010.dev.yml"  | Dev stack override — from `code/src/docker/docker-compose.usXXX.dev.yml.example`; `name:` `<%PROJECT_SLUG%>-dev-us010`; nginx on `127.0.0.10:3080:80`; subnet `10.10.1.0/24` |
 | "code/src/docker/docker-compose.us010.test.yml" | Test stack override — from `code/src/docker/docker-compose.usXXX.test.yml.example`; `name:` `<%PROJECT_SLUG%>-test-us010`; `127.0.0.10:3081:80`; subnet `10.10.0.0/24`       |
-| "code/src/docker/nginx/dev-us010.conf"          | Named per `./CLAUDE.md`'s four-file rule — **and not generated**: see below                                                                                                  |
+| "code/src/docker/nginx/dev-us010.conf"          | Named per `../CLAUDE.md`'s four-file rule — **and not generated**: see below                                                                                                  |
 | "code/src/docker/nginx/test-us010.conf"         | Same                                                                                                                                                                         |
 
 **The two Nginx files are named because this folder's rule names them, and the docker layer says
 they do not exist**: `code/src/docker/nginx/CONTEXT.md:28-29` states `dev.conf` and `test.conf` are
 `server_name _` catch-alls a worktree stack reuses unchanged. **And the stack is very likely never
-started** — this story runs no container. The overrides are specified because `./CLAUDE.md`
+started** — this story runs no container. The overrides are specified because `../CLAUDE.md`
 requires them of every plan and the worktree is still where the branch is developed.
 
 `/etc/hosts`, if the stack is ever started:
@@ -1333,7 +1333,7 @@ the literal grep, the link check or every render path.
       updating guide's two statements present and promising no fix
 - [ ] Assessment Sections 7.1 to 7.8 and 7.13 to 7.15 closed with evidence, 7.9, 7.10 and 7.12
       shown carried, 7.11 left to US011; any promotion trigger that fired re-assessed in
-      `../10-SECURITY/THREAT-MODEL/IMPLEMENTATION/`
+      `../../10-SECURITY/THREAT-MODEL/IMPLEMENTATION/`
 - [ ] `S-01`, `S-02` and `S-05` verified, not re-cut
 - [ ] The `GAPS.md` closure and four openings written by gate `22`, never from here
 - [ ] Every gate above run and recorded per `code/docs/GATE-REPORTING.md`; nothing skipped silently

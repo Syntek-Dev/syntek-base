@@ -129,7 +129,7 @@ Two runtime browser checks are unmeasured, not passed.
 - `../../ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US008-HOST-ONLY-COOKIES-16-11-2026.md` — the posture assessment that consumes this review
 - `../../AUDITS/IMPLEMENTATION/AUDIT-IMPL-US008-HOST-ONLY-COOKIES-16-11-2026.md` — the post-build audit, with the review-round bypasses by ID
 - `../../VULNERABILITIES/IMPLEMENTATION/` — where new CRITICAL/HIGH findings are escalated; none from this review
-- `../../../02-STORIES/US008.md` — the story reviewed
+- `../../../02-STORIES/archive/US008.md` — the story reviewed
 - `../../../18-TESTS/MANUAL/US008-MANUAL-TESTING.md` · `../../../18-TESTS/AUTOMATED/US008-TEST-STATUS.md` — the walked rows and the automated record cited above
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP Top 10 / NIST CSF 2.0 reference
 - `code/docs/SECURITY.md` · `code/docs/GATE-REPORTING.md` — the code-side enforcement, and why the unmeasured rows are not reported as passes

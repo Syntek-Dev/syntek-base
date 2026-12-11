@@ -108,7 +108,7 @@ stretch. It is not counted until it does.
 - **The US004-before-US003 ordering — settled 02/09/2026, carried across US003's move here on
   05/09/2026 — is REVERSED by this re-plan, and US004's own story provided for that at cutting.**
   US003 now sits in `project-management/src/03-SPRINTS/SPRINT-02.md`, built ahead of this sprint.
-  `project-management/src/02-STORIES/US004.md` Dependencies, _Collision with US003, named at
+  `project-management/src/02-STORIES/archive/US004.md` Dependencies, _Collision with US003, named at
   cutting_, names both orders: if US003 lands first, the three `code/docs/ABSENCE.md` forward
   references resolve on their own, and whichever lands second reads the other's disposition rather
   than re-deriving it. US004 is now the second to land and reads US003's — the guide exists, those
@@ -173,7 +173,7 @@ stretch. It is not counted until it does.
 ## Notes
 
 **The re-plan of 07/09/2026: US005 and US003 left, US004 arrived, and every sprint record moved.**
-`project-management/src/02-STORIES/US007.md` — the story `**Status:**` vocabulary gets one owner,
+`project-management/src/02-STORIES/archive/US007.md` — the story `**Status:**` vocabulary gets one owner,
 `Must Have`, 5 SP — was cut on 07/09/2026 and must ship **before** US002, because US002 builds
 `register-indexes.sh` and its status fixtures against whichever vocabulary is canonical on the day
 it ships. <%DEVELOPER_NAME%> settled the shape as a full cascade rather than an execution reorder: US007 opens
@@ -358,7 +358,7 @@ paragraph that argued it is kept below as history, because it is the record of a
 taken; its figures — 5 SP all-`Must`, then 10 / 11 — were US005's and US003's and describe no
 member now here. Measured against this record as it stands, US006's 8 SP would give 16 / 11
 without the carry and 21 / 11 with it: over grace either way. US006 stays in SPRINT-04, now its
-**second** member behind US005 in build order, and `project-management/src/02-STORIES/US006.md`
+**second** member behind US005 in build order, and `project-management/src/02-STORIES/archive/US006.md`
 -> Dependencies records exactly that — it opened the record as sole member on 05/09/2026 and has
 been its second member since 07/09/2026 — so the two records agree.
 
@@ -394,7 +394,7 @@ been its second member since 07/09/2026 — so the two records agree.
      it joins. **Settled 05/09/2026: US006 goes to SPRINT-04.** The counterfactual is dated, because
      the arithmetic moved under it the same day: **at the moment the question was live this sprint
      stood at 5 SP all-`Must`**, so US006's 8 SP would have taken it to 13 — its grace ceiling,
-     which is the figure `project-management/src/02-STORIES/US006.md` records. US003 was admitted
+     which is the figure `project-management/src/02-STORIES/archive/US006.md` records. US003 was admitted
      afterwards, so measured against the sprint as it now stands US006 would give **18 SP (13 Must,
      5 Should)** — over grace rather than at it. Either reading refuses it, and grace is for a story
      that would split badly, not for a story that arrives while there is room. **US006's own story
@@ -412,7 +412,7 @@ the sole member, and both plans on disk describe it.** US004 cleared `15-decisio
 02/09/2026: `project-management/src/11-QA/PLANNING/QA-PLAN-US004-CITATION-GATE-GIT-INDEX.md` carries
 no `[OPEN]` gap — nine found, nine resolved — and both its ADRs are written, so
 `project-management/docs/planning/CADENCE.md`'s no-unresolved-gap prerequisite is satisfied.
-`project-management/src/17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` exists and
+`project-management/src/17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` exists and
 was repointed on 07/09/2026; its `| Sprint |` row reads "SPRINT-03 · Wave 1 · build order 1".
 `project-management/src/16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`, written on 05/09/2026 for US005
 and US003, was rewritten the same day as the sprint-plan half of the six-artefact discipline:
@@ -439,7 +439,7 @@ workflow's call, and with the member through `15` nothing blocks it.
 
 <!-- 08/09/2026 — STORY-PLAN FILENAMES GAINED AN `<exec-order>-` PREFIX, and this record's one
      live citation of a story plan was repointed the same day: US004's plan is
-     `project-management/src/17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md`. The
+     `project-management/src/17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md`. The
      form is `<exec-order>-STORY-PLAN-US###-<SCREAMING-KEBAB-DESC>.md`, the prefix 2-digit
      zero-padded, `00-` the template. The prefix is the story's position in the settled build
      order ACROSS THE WHOLE BACKLOG — not its sprint, and not a per-sprint counter, which is why
@@ -653,7 +653,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 - [ ] **The carry-over question is disposed of in writing, either way.** US003's 5 SP `Should`
       carry is reserved to this record by SPRINT-02's Definition of Done. If US003 carried here, it
       is **Completed** here or explicitly carried on again with its reason recorded in both records
-      and in `project-management/src/02-STORIES/US003.md` — a `Should` is never dropped silently,
+      and in `project-management/src/02-STORIES/archive/US003.md` — a `Should` is never dropped silently,
       and **US003 has already moved twice** (SPRINT-02 → SPRINT-03 on 05/09/2026, SPRINT-03 →
       SPRINT-02 on 07/09/2026), so a third move records all three. If it did not carry, that is
       stated here rather than left as an unexplained 8 / 11. **In the carry case US004 is worked
@@ -664,7 +664,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 <!-- The row replaced here read: "The `Should Have` story is either **Completed** or explicitly
      carried to SPRINT-04 with its reason recorded here; it is never dropped silently. US003 has
      already moved once, from SPRINT-02, and a second move records both." Written 05/09/2026 when
-     US003 was this sprint's stretch tier, and cited by project-management/src/02-STORIES/US006.md
+     US003 was this sprint's stretch tier, and cited by project-management/src/02-STORIES/archive/US006.md
      — and mirrored by 03-SPRINT-PLAN-03.md -> _Sprint Definition of Done_, as both stood on
      05/09/2026 — as the live reservation to SPRINT-04. Superseded
      07/09/2026: the reservation now runs INTO this record from SPRINT-02, not out of it to

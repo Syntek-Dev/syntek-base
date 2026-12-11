@@ -3,7 +3,7 @@
 | Field            | Value                                                                                                                  |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | **Story**        | N/A — cross-cutting (surfaced by US006)                                                                                |
-| **Story doc**    | N/A — surfaced in `../02-STORIES/US006.md`'s walk                                                                      |
+| **Story doc**    | N/A — surfaced in `../02-STORIES/archive/US006.md`'s walk                                                              |
 | **Story plan**   | N/A — cross-cutting                                                                                                    |
 | **Severity**     | Low                                                                                                                    |
 | **Date found**   | 15/11/2026                                                                                                             |
@@ -111,7 +111,7 @@ the script's text, in the style of the US006 self-test's structural cases.
 
 ## Cross-references
 
-- `../02-STORIES/US006.md` — the story whose walk surfaced it
+- `../02-STORIES/archive/US006.md` — the story whose walk surfaced it
 - `../20-FINDINGS/archive/FINDING-US006-POSTURE-GUARD-15-11-2026.md` — F-019
 - `code/src/docker/docker-compose.usXXX.test.yml.example` — the binding the URL must match
 - `how-to/docs/GIT-WORKTREES.md` — the documented worktree URLs

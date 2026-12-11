@@ -68,7 +68,7 @@ instance-shaped basename that ships from this tree is a `US000` or a `-TEMPLATE.
 the two exclusions.
 
 Surfaced at US004's green round and settled by <%DEVELOPER_NAME%> on 05/11/2026, build grilling
-round 2 Q1 (`project-management/src/17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md`,
+round 2 Q1 (`project-management/src/17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md`,
 _Key Decisions_, row "Citer test shape, 05/11/2026").
 
 ## Options considered

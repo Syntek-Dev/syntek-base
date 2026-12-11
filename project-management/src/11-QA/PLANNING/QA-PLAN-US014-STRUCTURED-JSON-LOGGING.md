@@ -224,7 +224,7 @@
 it makes a testable Security criterion false as written; AC-GAP-9 by this pass, a residue of the
 Q1 ruling. **All nine are `[RESOLVED] 01/11/2026`** — seven in the gates grilling round, AC-GAP-3
 and AC-GAP-9 in round 2 — and were fed back into
-`project-management/src/02-STORIES/US014.md` on 01/11/2026 (this plan edits no story file; the
+`project-management/src/02-STORIES/archive/US014.md` on 01/11/2026 (this plan edits no story file; the
 exact changes were returned to the session that ran the feed-back). None moves the priority, the
 estimate or the sprint.
 
@@ -840,7 +840,7 @@ Taken on `pm/story-creation` at `66eb725`, read-only; nothing was executed.
 
 ## Cross-references
 
-- `project-management/src/02-STORIES/US014.md` — the story this plan tests; AC-GAP-1 to -9, -12 to
+- `project-management/src/02-STORIES/archive/US014.md` — the story this plan tests; AC-GAP-1 to -9, -12 to
   -16 and -18 were fed back on 01/11/2026; AC-GAP-10, -11 and -17, ruled in round 3 the same day,
   were fed back the same day with the scoped re-check's folds (Section 1)
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US014-JSON-LOGGING-REQUEST-ID.md`

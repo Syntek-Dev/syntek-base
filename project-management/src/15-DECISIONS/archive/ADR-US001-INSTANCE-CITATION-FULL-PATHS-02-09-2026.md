@@ -24,9 +24,9 @@ produced nine. Both times the citation was correct, resolvable, and to a file si
 directories away.
 
 The check has an existing escape that changes the answer: at `:677` it records a finding only
-when the token does not resolve — `[ ! -e "$token" ]`. A bare `project-management/src/02-STORIES/US001.md` does not resolve from
+when the token does not resolve — `[ ! -e "$token" ]`. A bare `project-management/src/02-STORIES/archive/US001.md` does not resolve from
 the repository root and is flagged; the same citation written as
-`project-management/src/02-STORIES/US001.md` resolves, and passes. The previous session did not
+`project-management/src/02-STORIES/archive/US001.md` resolves, and passes. The previous session did not
 find this and worked around the gate by removing the backticks, which silences the check by
 making the text stop being a citation at all.
 
@@ -42,7 +42,7 @@ making the text stop being a citation at all.
 
 ### Option B — Cite by full repo-relative path
 
-- **Summary:** Always write `project-management/src/02-STORIES/US001.md`, never `project-management/src/02-STORIES/US001.md`.
+- **Summary:** Always write `project-management/src/02-STORIES/archive/US001.md`, never `project-management/src/02-STORIES/archive/US001.md`.
 - **Pros:** Passes legitimately through the gate's own existence test rather than by evading it.
   The citation stays clickable and machine-verified, so a moved or renamed artefact **breaks the
   gate** — which is what a citation is for. Costs nothing but characters.

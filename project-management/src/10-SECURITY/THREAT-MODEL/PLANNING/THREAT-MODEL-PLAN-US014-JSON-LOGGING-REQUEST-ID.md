@@ -377,7 +377,7 @@ acceptance criteria; the assessment numbers them.
 - `project-management/src/10-SECURITY/THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US000-TEMPLATE.md` — the post-implementation review that re-assesses this model
 - `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US014-JSON-LOGGING-REQUEST-ID.md` — the posture assessment that consumes this model
 - `project-management/src/10-SECURITY/VULNERABILITIES/PLANNING/` — where blocking findings escalate; none from this model
-- `project-management/src/02-STORIES/US014.md` — the story being modelled
+- `project-management/src/02-STORIES/archive/US014.md` — the story being modelled
 - `project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` — N-020, Batch G1, where the pipeline's shape was settled
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP Top 10 (2025) / NIST CSF 2.0 reference
 - `project-management/workflows/10-security-checks/` — the workflow that produces this model

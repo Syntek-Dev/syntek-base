@@ -107,7 +107,7 @@ shape is this sprint's known weakness**; see Notes.
 - **US007 unblocks US002's line of work, and US002 is in SPRINT-02.** US002 unblocks
   `MAP-REGISTER-INDEXES.md` slice `S-03` (`register-indexes.sh`), whose `broken/` + `clean/`
   status fixtures are built against whichever vocabulary is canonical on the day they are written
-  (`project-management/src/02-STORIES/US007.md` -> Dependencies). That is the constraint that
+  (`project-management/src/02-STORIES/archive/US007.md` -> Dependencies). That is the constraint that
   brought US007 here rather than to SPRINT-04, and it makes SPRINT-01 -> SPRINT-02 an execution
   order and not only a numbering — the first pair in this backlog where the two agree.
 - **US001 unblocks** slices `S-02` and `S-03` on the retry-and-idempotency feature map, the
@@ -118,7 +118,7 @@ shape is this sprint's known weakness**; see Notes.
   across eight slices and seven maps that each need **three counted lines** — a Directory Tree
   row, an inventory row and a Dependencies row, **27 in all** — in a register `docs-length.sh`
   measured at 299 of 300 on 17/09/2026. Its full table is in
-  `project-management/src/02-STORIES/US002.md`. <!-- UPDATED 03/11/2026 (US002 Step H): read "in a register with two lines of headroom" until then. A standing guard on that file cites docs-length.sh, not a number, and a figure kept as history carries its measurement date. -->
+  `project-management/src/02-STORIES/archive/US002.md`. <!-- UPDATED 03/11/2026 (US002 Step H): read "in a register with two lines of headroom" until then. A standing guard on that file cites docs-length.sh, not a number, and a figure kept as history carries its measurement date. -->
 - None of the downstream slices above is yet cut into a story, so none could be admitted here even
   were the record open — and per the Notes below, it is not.
 
@@ -131,7 +131,7 @@ shape is this sprint's known weakness**; see Notes.
 <!-- The third, fifth and sixth bullets replace these two, superseded 07/09/2026:
      "- **US002 unblocks nine audit registrations across eight slices and seven maps** — every story
         that adds a script under `code/src/scripts/audits/` needs two rows in a register with two
-        lines of headroom. Its full table is in `project-management/src/02-STORIES/US002.md`.
+        lines of headroom. Its full table is in `project-management/src/02-STORIES/archive/US002.md`.
       - None of those downstream slices is yet cut into a story, so none can be admitted here until
         it is — and per the Notes below, this sprint is closed to further members regardless."
      The first is now a fact about SPRINT-02's member and is restated there; the second's "closed
@@ -286,7 +286,7 @@ once before, at eight, on the same reading; the paragraph that closed it is kept
 found the ordering constraint above, and SPRINT-03 superseded it on 07/09/2026 in a dated comment
 under its own Notes — on its own convention, rather than this record deleting it at a distance.
 Nothing trails it. US007's own Dependencies section
-(`project-management/src/02-STORIES/US007.md`, the bullet beginning "No sprint is named here") was
+(`project-management/src/02-STORIES/archive/US007.md`, the bullet beginning "No sprint is named here") was
 brought into line on 08/09/2026, in the same change as this paragraph: it now reads that "the
 settled fact is that **this story opens SPRINT-01, first in its build order, ahead of US001**",
 names this record's _Story Summary_, _Dependencies_ and _Notes_ as the three places that carry
@@ -295,7 +295,7 @@ SPRINT-03's Notes, and closes "This story edits no sprint record for its members
 those records own has happened."
 
 <!-- Until 08/09/2026 the paragraph's second half read: "One sentence still trails it: as read on
-     08/09/2026, US007's own Dependencies section (`project-management/src/02-STORIES/US007.md`,
+     08/09/2026, US007's own Dependencies section (`project-management/src/02-STORIES/archive/US007.md`,
      the bullet beginning "No sprint is named here") still cites that SPRINT-03 paragraph as the
      one that "currently sends this story to `SPRINT-04`" and says moving it "is a re-plan those
      records own" — which is this re-plan. That is the story file's own move note to correct,
@@ -349,7 +349,7 @@ at grace and closed to further admission by <%DEVELOPER_NAME%>'s call of 07/09/2
 
 **Sprint plans (`16-sprint-plans`) and story plans (`17-story-plans`) run for this sprint once both
 members have cleared `15-decisions`.** US001 has:
-`project-management/src/17-STORY-PLANS/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` is written,
+`project-management/src/17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` is written,
 and its `| Sprint |` row already reads "SPRINT-01 · Wave 0 · build order 2", which this re-plan
 leaves true. US007 had not on 07/09/2026: it had cleared `02-story-creation` and was admitted here at
 `03-sprint-planning`, with its QA plan and the rest of its per-story loop still to run — the same
@@ -365,7 +365,7 @@ other owners and neither taken here:
   `5 SP Must + 5 SP Must = 10 / 11 · Stories: 2`, its story table and its story-plan index carry
   US007 then US001, and its build-order section is titled _Build order — US007 before US001_. The
   story plan it once named for US002 was repointed the same day —
-  `project-management/src/17-STORY-PLANS/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md`'s
+  `project-management/src/17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md`'s
   `| Sprint |` row reads "SPRINT-02 · Wave 0 · build order 1". What is still owed is narrower than
   a repair: the full `16-sprint-plans` pass that fills the cells a `16` run takes from US007's
   `09`–`15` artefacts — its QA plan, its story plan, its branch — and `CADENCE.md`'s prerequisite
@@ -373,7 +373,7 @@ other owners and neither taken here:
   cell rather than inventing a value, and says itself that the 07/09/2026 edit is the mirror, not
   that pass.
 - US007's story plan exists —
-  `project-management/src/17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md`,
+  `project-management/src/17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md`,
   written on 08/09/2026 (verified 09/09/2026) — and none is written here: `17-story-plans` owns
   it and runs after `16`, and it was that workflow that wrote it, under the `01-` this folder had
   reserved for it. A reserved number is not a plan, and nothing here may cite it as one; what
@@ -468,7 +468,7 @@ that moved has left its old one, and every pointer reaches the new one.
      gate runs". True when written on 07/09/2026 and falsified on 08/09/2026, when 11-qa-checks
      ran for US007 and its plan was signed off — the divergence both
      ../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md (its QA bullet's dated comment) and
-     ../17-STORY-PLANS/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md (Divergences, row 3)
+     ../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md (Divergences, row 3)
      had recorded against this file. Corrected 09/09/2026 from ls, git log --diff-filter=A and
      the plan's own Status row. The box is left as it stood: whether the criterion is MET is the
      completion judgement, and this correction makes none. Paths in this comment are

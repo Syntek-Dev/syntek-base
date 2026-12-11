@@ -4,8 +4,8 @@ _The automated-test record for US012: what each automated check proves and wheth
 
 **Last Updated**: 22/11/2026 · **Story**: US012 · **Status**: Green
 
-- **Story:** `../../02-STORIES/US012.md` — a seeded file that never lands is reported, and the gate's header claim becomes true
-- **Story plan:** `../../17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` — the code master this record closes the loop on
+- **Story:** `../../02-STORIES/archive/US012.md` — a seeded file that never lands is reported, and the gate's header claim becomes true
+- **Story plan:** `../../17-STORY-PLANS/archive/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` — the code master this record closes the loop on
 - **Branch:** `us012/seed-presence-gate`, cut from `dev` at `8e0da02b`; landing head `4dc043c8`
 
 > **Half this file is generated.** Everything between the `BEGIN GENERATED` and `END GENERATED`
@@ -176,8 +176,8 @@ migration `N/A`; exhaustive 72-case generation **unmeasured** · verified 22/11/
 
 ## Cross-references
 
-- `../../02-STORIES/US012.md` — the story under test, with its amendments of 19/11/2026 (72 cases) and 22/11/2026 (probe count 8 -> 9)
-- `../../17-STORY-PLANS/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` — the implementation plan this record closes
+- `../../02-STORIES/archive/US012.md` — the story under test, with its amendments of 19/11/2026 (72 cases) and 22/11/2026 (probe count 8 -> 9)
+- `../../17-STORY-PLANS/archive/11-STORY-PLAN-US012-SEED-PRESENCE-GATE.md` — the implementation plan this record closes
 - `../MANUAL/US012-MANUAL-TESTING.md` — the paired manual testing guide, authored before code and walked after it; a manual `Fail` beside a green suite is a missing test
 - `../../11-QA/IMPLEMENTATION/QA-IMPL-US012-SEED-PRESENCE-GATE-22-11-2026.md` — whether the specified scenarios were met
 - `../../20-FINDINGS/archive/FINDING-US012-SEED-PRESENCE-GATE-22-11-2026.md` — what shipping the story revealed

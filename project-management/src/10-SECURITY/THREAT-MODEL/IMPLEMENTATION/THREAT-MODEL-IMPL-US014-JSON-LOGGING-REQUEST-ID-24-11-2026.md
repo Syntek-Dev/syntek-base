@@ -131,7 +131,7 @@ the collector and edge half is untested here by construction, and the developer'
 - `../PLANNING/THREAT-MODEL-PLAN-US014-JSON-LOGGING-REQUEST-ID.md` — the model re-assessed here
 - `../../ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US014-JSON-LOGGING-REQUEST-ID-24-11-2026.md` — the fourteen constraints evidenced
 - `../../AUDITS/IMPLEMENTATION/AUDIT-IMPL-US014-JSON-LOGGING-REQUEST-ID-24-11-2026.md` — the file walk and the review findings
-- `../../../02-STORIES/US014.md` — the story reviewed
+- `../../../02-STORIES/archive/US014.md` — the story reviewed
 - `../../../15-DECISIONS/ADR-US014-STRUCTURED-LOG-CONTRACT-01-11-2026.md` — the binding line and collector contract
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP Top 10 / NIST CSF 2.0 reference
 - `code/docs/SECURITY.md` — the code-side enforcement these claims must stay consistent with

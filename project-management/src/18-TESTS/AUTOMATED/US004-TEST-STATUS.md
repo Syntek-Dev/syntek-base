@@ -4,8 +4,8 @@ _The automated-test record for US004: what each automated test checks and whethe
 
 **Last Updated**: 09/11/2026 · **Story**: US004 · **Status**: Partial
 
-- **Story:** `../../02-STORIES/US004.md` — the citation gate stops depending on the git index, and the PM tree becomes checkable
-- **Story plan:** `../../17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` — the code master this record closes the loop on
+- **Story:** `../../02-STORIES/archive/US004.md` — the citation gate stops depending on the git index, and the PM tree becomes checkable
+- **Story plan:** `../../17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` — the code master this record closes the loop on
 - **Branch:** `us004/citation-gate-git-index`
 
 > **Half this file is generated.** Everything between the `BEGIN GENERATED` and `END GENERATED`
@@ -155,7 +155,7 @@ Sam's rulings of 05/11/2026 and 06/11/2026, and the re-walk of 06/11/2026 agains
 
 | Item                                   | Type                   | Reason / owner                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | -------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Every pytest, Bruno, E2E and axe suite | Out of scope           | No code path. The story edits `code/src/scripts/audits/doc-references.sh`, adds fixtures under `code/src/scripts/audits/fixtures/doc-references/`, two register rows and Markdown. Every FLAGS row but `QA` reads `N/A` (`../../02-STORIES/US004.md`)                                                                                                                                                                                |
+| Every pytest, Bruno, E2E and axe suite | Out of scope           | No code path. The story edits `code/src/scripts/audits/doc-references.sh`, adds fixtures under `code/src/scripts/audits/fixtures/doc-references/`, two register rows and Markdown. Every FLAGS row but `QA` reads `N/A` (`../../02-STORIES/archive/US004.md`)                                                                                                                                                                        |
 | `doc-references.sh --self-test`        | Gate, not suite        | 208/208, exit 0 (Section 2). A gate run carries no story marker and cannot reach the generated block                                                                                                                                                                                                                                                                                                                                 |
 | ES-03's failure path                   | Not a probe            | No probe forces a failure between the P2 probe creating its file and asserting on it. Proved by hand in phase 9: a forced P2 failure, and SIGTERM at 17 points in the run, each left the tree clean (QA-US004-11). The guide routes ES-03 here                                                                                                                                                                                       |
 | SIGKILL during `--self-test`           | Known limitation       | A killed run leaves its probe file under `research/`; the next run sweeps it (P9-F9). Two concurrent self-tests can delete each other's probe (finding F-009)                                                                                                                                                                                                                                                                        |
@@ -206,8 +206,8 @@ warning. None of the 72 is a US004 test, because the story wrote none.
 
 ## Cross-references
 
-- `../../02-STORIES/US004.md` — the story under test
-- `../../17-STORY-PLANS/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` — the implementation plan this record closes
+- `../../02-STORIES/archive/US004.md` — the story under test
+- `../../17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` — the implementation plan this record closes
 - `../MANUAL/US004-MANUAL-TESTING.md` — the paired manual testing guide, authored before code and walked after it; it carries the whole-tree runs and the A/B
 - `../../11-QA/IMPLEMENTATION/QA-IMPL-US004-CITATION-GATE-GIT-INDEX-05-11-2026.md` — whether the specified scenarios were met
 - `../../19-REVIEWS/REVIEW-US004-CITATION-GATE-GIT-INDEX.md` — the phase 9 review, QA pass, verifiers and fix round

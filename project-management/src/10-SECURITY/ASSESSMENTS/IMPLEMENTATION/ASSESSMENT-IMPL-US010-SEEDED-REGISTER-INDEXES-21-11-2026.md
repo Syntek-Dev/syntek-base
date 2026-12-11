@@ -139,7 +139,7 @@ Section 7 as re-mapped 19/11/2026 (the plan's re-cut note).
 - **The gate-enforcement layer was built, then rebuilt.** The planned-red allowance (Sam's D4) was
   added for this story's red-first discipline and removed under his Q1 after four rounds found
   narrower bypasses of it; its replacement is the pre-push leg and required CI. It carries no
-  acceptance criterion and no points (`../../../02-STORIES/US010.md` → _Re-cut — 19/11/2026_), but
+  acceptance criterion and no points (`../../../02-STORIES/archive/US010.md` → _Re-cut — 19/11/2026_), but
   it is where TM-15 fired and where the new residuals sit.
 - **GitHub settings changed outside the change.** Merge commits only, squash and rebase off, strict
   checks on `main` — set by Sam on 21/11/2026, read back the same day; never by the build.
@@ -171,7 +171,7 @@ off (set 21/11/2026). Recorded at
 - `../PLANNING/ASSESSMENT-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the baseline answered here
 - `../../AUDITS/IMPLEMENTATION/AUDIT-IMPL-US010-SEEDED-REGISTER-INDEXES-21-11-2026.md` · `../../THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US010-SEEDED-REGISTER-INDEXES-21-11-2026.md` — the audit and threat-model review consumed
 - `../../VULNERABILITIES/IMPLEMENTATION/` — nothing escalated
-- `../../../02-STORIES/US010.md` — the source story
+- `../../../02-STORIES/archive/US010.md` — the source story
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE, OWASP, and NIST CSF standards
 - `project-management/workflows/22-implementation-documentation/` — where this record is written
 - `code/docs/SECURITY.md` — the enforcement side these claims must stay consistent with

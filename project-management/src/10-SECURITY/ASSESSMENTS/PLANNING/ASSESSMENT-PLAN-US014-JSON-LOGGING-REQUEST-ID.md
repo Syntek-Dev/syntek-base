@@ -319,7 +319,7 @@ edits are re-measured after it merges (the story's Dependencies, _US013 merges f
 - `project-management/src/10-SECURITY/ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US000-TEMPLATE.md` — the post-implementation record that verifies this baseline
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US014-JSON-LOGGING-REQUEST-ID.md` — the STRIDE model this assessment synthesises
 - `project-management/src/10-SECURITY/VULNERABILITIES/PLANNING/` — escalated CRITICAL/HIGH findings; none from this assessment
-- `project-management/src/02-STORIES/US014.md` — the story being assessed
+- `project-management/src/02-STORIES/archive/US014.md` — the story being assessed
 - `project-management/src/09-GDPR/PLANNING/GDPR-PLAN-US014-STRUCTURED-JSON-LOGGING.md` — the gate-09 plan, written in the same pass
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE, OWASP and NIST CSF standards
 - `project-management/workflows/10-security-checks/` — the workflow that produces this

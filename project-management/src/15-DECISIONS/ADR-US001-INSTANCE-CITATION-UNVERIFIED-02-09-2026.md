@@ -25,7 +25,7 @@ it, so it does not pass the existence test — it never reaches one.
 
 **Check 2 is `^`-anchored.** `code/src/scripts/audits/doc-references.sh:675` reads
 `grep -qE '^(ADR-[0-9]{3}|US[0-9]{3}|SPRINT-[0-9]{2}|…)'`. The token
-`project-management/src/02-STORIES/US001.md` begins `project-`, so it does not match the
+`project-management/src/02-STORIES/archive/US001.md` begins `project-`, so it does not match the
 alternation and never enters the block containing the `[ ! -e "$token" ]` test the superseded
 record quotes. The bare form `US###.md` **does** match, which is why the short form reddens and
 the long form does not — but the long form's silence is a miss, not a pass.
@@ -37,7 +37,7 @@ the long form does not — but the long form's silence is a miss, not a pass.
 **`project-management/src/*` is absent**, so the token falls to `*) continue` and is dropped
 before Check 1's own existence test.
 
-**Proven in this tree, not argued.** `project-management/src/02-STORIES/US001.md` cites
+**Proven in this tree, not argued.** `project-management/src/02-STORIES/archive/US001.md` cites
 "../18-TESTS/US001-MANUAL-TESTING.md" twice, in its QA Acceptance Criteria and again in its QA
 Tasks. That file does not exist — `project-management/src/18-TESTS/` holds `CLAUDE.md`,
 `CONTEXT.md`, `US000-MANUAL-TESTING.md` and `US000-TEST-STATUS.md` and nothing else. **The audit
@@ -62,8 +62,8 @@ a gate that looked and found nothing. An ADR asserting machine-verification wher
 manufactures exactly that false green in the reader.
 
 **One further tell, visible in the superseded record itself.** Its Option B summary reads _"Always
-write `project-management/src/02-STORIES/US001.md`, never
-`project-management/src/02-STORIES/US001.md`"_ — both halves identical, the contrast the sentence
+write `project-management/src/02-STORIES/archive/US001.md`, never
+`project-management/src/02-STORIES/archive/US001.md`"_ — both halves identical, the contrast the sentence
 needs destroyed by the convention it was arguing for. Its Context paragraph carries the same
 collapse. A convention that cannot state its own counter-example is a convention worth re-reading.
 
@@ -129,7 +129,7 @@ dead citations through".
   `project-management/src/15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` reached
   for prose doctrine, and for the same reason.
 - **Follow-on — the phantom is not fixed by this record.**
-  `project-management/src/02-STORIES/US001.md`'s two citations of
+  `project-management/src/02-STORIES/archive/US001.md`'s two citations of
   "../18-TESTS/US001-MANUAL-TESTING.md" are a forward reference to a file its implementation
   creates, so they are correct as intent and dead as of today. They are left in place and named
   here so that the next reader knows the gate did not clear them.

@@ -4,8 +4,8 @@ _The automated-test record for US002: what each automated test checks and whethe
 
 **Last Updated**: 03/11/2026 · **Story**: US002 · **Status**: Partial
 
-- **Story:** `../../02-STORIES/US002.md` — the audits register regains the headroom nine new gates need
-- **Story plan:** `../../17-STORY-PLANS/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` — the code master this record closes the loop on
+- **Story:** `../../02-STORIES/archive/US002.md` — the audits register regains the headroom nine new gates need
+- **Story plan:** `../../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` — the code master this record closes the loop on
 - **Branch:** `us002/audits-register-headroom`
 
 > **Half this file is generated.** Everything between the `BEGIN GENERATED` and `END GENERATED`
@@ -100,14 +100,14 @@ closeout's, over the staged tree.
 
 ## 3. Outstanding gaps and flaky tests
 
-| Item                                       | Type             | Reason / owner                                                                                                                                                                                                               |
-| ------------------------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Every suite                                | Out of scope     | No code path. The story edits Markdown only: the audits register pair, the new `slop-family/` pair, the citations into them and its own PM records. Every FLAGS row but `QA` reads `N/A` (`../../02-STORIES/US002.md`)       |
-| Unit, integration, API, E2E, accessibility | Not run          | Not run for this story. The artefacts the generator read came from a whole-project run outside this closeout. None carries a US002 marker, and none could                                                                    |
-| Coverage figures in Section 1.2            | Not attributable | The 100.0% line and branch figures, and the "Met? Yes", are the whole Django project's coverage, which the no-test block prints regardless. They say nothing about US002, which has no module in scope (the filed bug above) |
-| Auth-critical row                          | N/A              | No module in the authentication, session or permission path is in scope                                                                                                                                                      |
-| Migration check                            | N/A              | No model and no migration                                                                                                                                                                                                    |
-| Manual row OPS-01                          | Manual `Fail`    | Not a missing test: no automated test could decide whether a passage is an operating rule. Routed as finding F-001 and the dated `GAPS.md` entry it names                                                                    |
+| Item                                       | Type             | Reason / owner                                                                                                                                                                                                                 |
+| ------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Every suite                                | Out of scope     | No code path. The story edits Markdown only: the audits register pair, the new `slop-family/` pair, the citations into them and its own PM records. Every FLAGS row but `QA` reads `N/A` (`../../02-STORIES/archive/US002.md`) |
+| Unit, integration, API, E2E, accessibility | Not run          | Not run for this story. The artefacts the generator read came from a whole-project run outside this closeout. None carries a US002 marker, and none could                                                                      |
+| Coverage figures in Section 1.2            | Not attributable | The 100.0% line and branch figures, and the "Met? Yes", are the whole Django project's coverage, which the no-test block prints regardless. They say nothing about US002, which has no module in scope (the filed bug above)   |
+| Auth-critical row                          | N/A              | No module in the authentication, session or permission path is in scope                                                                                                                                                        |
+| Migration check                            | N/A              | No model and no migration                                                                                                                                                                                                      |
+| Manual row OPS-01                          | Manual `Fail`    | Not a missing test: no automated test could decide whether a passage is an operating rule. Routed as finding F-001 and the dated `GAPS.md` entry it names                                                                      |
 
 **Unmarked tests are invisible here.** `bash code/src/scripts/audits/story-markers.sh` was read on
 03/11/2026. It found 9 test modules and 7 Bruno requests, with 72 unmarked and 0 marked, and it
@@ -123,8 +123,8 @@ exits 0 as a warning. None of the 72 is a US002 test, because the story wrote no
 
 ## Cross-references
 
-- `../../02-STORIES/US002.md` — the story under test
-- `../../17-STORY-PLANS/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` — the implementation plan this record closes
+- `../../02-STORIES/archive/US002.md` — the story under test
+- `../../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` — the implementation plan this record closes
 - `../MANUAL/US002-MANUAL-TESTING.md` — the paired manual testing guide, authored before code and walked after it; it carries the story's only executed checks
 - `../../11-QA/IMPLEMENTATION/QA-IMPL-US002-AUDITS-REGISTER-HEADROOM-03-11-2026.md` — whether the specified scenarios were met
 - `../../19-REVIEWS/REVIEW-US002-AUDITS-REGISTER-HEADROOM.md` — the code review and QA breaker pass

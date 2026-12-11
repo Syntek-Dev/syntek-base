@@ -148,8 +148,8 @@ execution is unmeasured, not passed.
 - `../PLANNING/ASSESSMENT-PLAN-US009-HOOK-ARMING.md` — the baseline answered here
 - `../../AUDITS/IMPLEMENTATION/AUDIT-IMPL-US009-HOOK-ARMING-17-11-2026.md` · `../../THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US009-HOOK-ARMING-17-11-2026.md` — the code audit and updated threat model consumed by this review
 - `../../VULNERABILITIES/IMPLEMENTATION/` — where new CRITICAL/HIGH would be escalated; none
-- `../../../02-STORIES/US009.md` — the source story
-- `../../../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md` — the closing answer sections cited in Section 7
+- `../../../02-STORIES/archive/US009.md` — the source story
+- `../../../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` — the closing answer sections cited in Section 7
 - `../../../18-TESTS/AUTOMATED/US009-TEST-STATUS.md` — the automated record that owns the probe run
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE, OWASP, and NIST CSF standards
 - `project-management/workflows/22-implementation-documentation/` — where this record is written

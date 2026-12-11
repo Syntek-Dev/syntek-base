@@ -63,7 +63,7 @@
 > it. Every `path:line` citation into this repository was re-measured on 30/09/2026 against the
 > tree committed together with the 18-TESTS split, one commit (settled 30/09/2026, 16-sprint-plans
 > grilling round 4 Q13 and Q14), with this gate's corrections applied. Section 8's three citations
-> into `project-management/src/02-STORIES/US008.md` follow the story as this gate corrects it, on
+> into `project-management/src/02-STORIES/archive/US008.md` follow the story as this gate corrects it, on
 > 28/09/2026 and 30/09/2026. One citation had moved: the split adds two lines to `copier.yml`'s
 > `_exclude` list, so the `v6.0.0` migration note that Section 1 and 7.13 cite at
 > `copier.yml:929-932` now sits at `:931-934`, the text unchanged. Both are re-pointed, the number
@@ -394,12 +394,12 @@ criterion:
    (measured 28/09/2026, and again 30/09/2026).
 3. **What does a green `negative-space.sh` claim?** (7.7) **Settled 17/09/2026 as acceptance
    criteria.** It claims only the settings directory, and each clause names what it read:
-   `project-management/src/02-STORIES/US008.md:924-934` (AC-GAP-4, AC-GAP-5).
+   `project-management/src/02-STORIES/archive/US008.md:924-934` (AC-GAP-4, AC-GAP-5).
 4. **What cutover shape does the rename require, and who owns the decision?** (7.9) **Settled
    17/09/2026 as acceptance criteria.** The cutover cannot be a rolling deploy, a rollback
    invalidates a second time, and the timing is the operator's decision. The keyed advisory names
-   all three: `project-management/src/02-STORIES/US008.md:758-767` and
-   `project-management/src/02-STORIES/US008.md:1003-1008` (AC-GAP-8).
+   all three: `project-management/src/02-STORIES/archive/US008.md:758-767` and
+   `project-management/src/02-STORIES/archive/US008.md:1003-1008` (AC-GAP-8).
 5. **Which release carries the doctrine, and does `ADR-US008-FIRST-MINOR-MIGRATION-KEY-09-09-2026`
    get amended or superseded?** (7.13) The ADR's own evidence — "72 tags including the minors
    `v7.1.0` to `v7.5.0`" — no longer supports its conclusion, and this gate cannot rewrite an ADR.
@@ -421,7 +421,7 @@ asked is worse than one that says it did not ask.
 - `project-management/src/10-SECURITY/ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US000-TEMPLATE.md` — the post-implementation record that verifies this baseline
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US008-HOST-ONLY-COOKIES.md` — the STRIDE model this assessment synthesises
 - `project-management/src/10-SECURITY/AUDITS/PLANNING/` · `project-management/src/10-SECURITY/VULNERABILITIES/PLANNING/` — the sibling code audit and the escalated findings; this story writes to neither, and Section 6 states why
-- `project-management/src/02-STORIES/US008.md` — the story being assessed
+- `project-management/src/02-STORIES/archive/US008.md` — the story being assessed
 - `project-management/src/11-QA/PLANNING/QA-PLAN-US008-HOST-ONLY-COOKIES.md` — the QA plan that exercises these constraints
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE, OWASP Top 10 (2025), and NIST CSF 2.0 standards
 - `project-management/workflows/10-security-checks/` — the workflow that produces this

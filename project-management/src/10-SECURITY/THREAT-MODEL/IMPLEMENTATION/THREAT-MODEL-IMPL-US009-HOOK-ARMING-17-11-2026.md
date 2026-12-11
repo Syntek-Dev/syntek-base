@@ -134,9 +134,9 @@ accepted, and the new workflow's CI execution is unmeasured, not passed.
 - `../../ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US009-HOOK-ARMING-17-11-2026.md` — the posture assessment that consumes this review
 - `../../AUDITS/IMPLEMENTATION/AUDIT-IMPL-US009-HOOK-ARMING-17-11-2026.md` — the review-round findings and their closures
 - `../../VULNERABILITIES/IMPLEMENTATION/` — where new CRITICAL/HIGH would be escalated; none
-- `../../../02-STORIES/US009.md` — the story reviewed
+- `../../../02-STORIES/archive/US009.md` — the story reviewed
 - `../../../15-DECISIONS/ADR-US009-INSTALL-IS-THE-SOLE-ARMING-PATH-17-09-2026.md` — the sole-arming-path decision TM-01 rests on
-- `../../../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md` — the closing answer sections (09/10/2026 to 17/11/2026)
+- `../../../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` — the closing answer sections (09/10/2026 to 17/11/2026)
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE / OWASP Top 10 / NIST CSF 2.0 reference
 - `project-management/workflows/10-security-checks/` — where this review is written
 - `code/docs/SECURITY.md` — the code-side enforcement these claims must stay consistent with

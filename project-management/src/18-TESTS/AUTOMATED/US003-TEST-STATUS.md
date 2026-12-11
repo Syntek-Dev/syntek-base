@@ -4,8 +4,8 @@ _The automated-test record for US003: what each automated test checks and whethe
 
 **Last Updated**: 05/11/2026 · **Story**: US003 · **Status**: Partial
 
-- **Story:** `../../02-STORIES/US003.md` — absence gets an owning guide, born under 270 with every clause's tier stated
-- **Story plan:** `../../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` — the code master this record closes the loop on
+- **Story:** `../../02-STORIES/archive/US003.md` — absence gets an owning guide, born under 270 with every clause's tier stated
+- **Story plan:** `../../17-STORY-PLANS/archive/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` — the code master this record closes the loop on
 - **Branch:** `us003/absence-guide`
 
 > **Half this file is generated.** Everything between the `BEGIN GENERATED` and `END GENERATED`
@@ -108,15 +108,15 @@ runs are this closeout's, on 05/11/2026 over the staged tree at `0471087`.
 
 ## 3. Outstanding gaps and flaky tests
 
-| Item                                       | Type             | Reason / owner                                                                                                                                                                                                                                                                                   |
-| ------------------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Every suite                                | Out of scope     | No code path. The story writes one guide, edits Markdown in its registration, reciprocity and vocabulary sites, adds one regex row to `code/src/scripts/audits/doctrine-drift.sh` and three fixtures its `--self-test` reads. Every FLAGS row but `QA` reads `N/A` (`../../02-STORIES/US003.md`) |
-| The drift row and its fixtures             | Gate, not suite  | Exercised by `doctrine-drift.sh --self-test`, a gate run, not a pytest or Bruno test; it carries no story marker and cannot. Exit 0 above                                                                                                                                                        |
-| Unit, integration, API, E2E, accessibility | Not run          | Not run for this story. The artefacts the generator read came from a whole-project run outside this closeout. None carries a US003 marker, and none could                                                                                                                                        |
-| Coverage figures in Section 1.2            | Not attributable | The 100.0% line and branch figures, and the "Met? Yes", are the whole Django project's coverage, which the no-test block prints regardless. They say nothing about US003, which has no module in scope (the filed bug above)                                                                     |
-| Auth-critical row                          | N/A              | No module in the authentication, session or permission path is in scope                                                                                                                                                                                                                          |
-| Migration check                            | N/A              | No model and no migration                                                                                                                                                                                                                                                                        |
-| Manual rows                                | None failing     | BOUNDARY-06 failed at `01dd924` and passes at `0471087` (finding F-002) — a prose read-across no automated test could perform. No manual `Fail` stands beside this record                                                                                                                        |
+| Item                                       | Type             | Reason / owner                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------ | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Every suite                                | Out of scope     | No code path. The story writes one guide, edits Markdown in its registration, reciprocity and vocabulary sites, adds one regex row to `code/src/scripts/audits/doctrine-drift.sh` and three fixtures its `--self-test` reads. Every FLAGS row but `QA` reads `N/A` (`../../02-STORIES/archive/US003.md`) |
+| The drift row and its fixtures             | Gate, not suite  | Exercised by `doctrine-drift.sh --self-test`, a gate run, not a pytest or Bruno test; it carries no story marker and cannot. Exit 0 above                                                                                                                                                                |
+| Unit, integration, API, E2E, accessibility | Not run          | Not run for this story. The artefacts the generator read came from a whole-project run outside this closeout. None carries a US003 marker, and none could                                                                                                                                                |
+| Coverage figures in Section 1.2            | Not attributable | The 100.0% line and branch figures, and the "Met? Yes", are the whole Django project's coverage, which the no-test block prints regardless. They say nothing about US003, which has no module in scope (the filed bug above)                                                                             |
+| Auth-critical row                          | N/A              | No module in the authentication, session or permission path is in scope                                                                                                                                                                                                                                  |
+| Migration check                            | N/A              | No model and no migration                                                                                                                                                                                                                                                                                |
+| Manual rows                                | None failing     | BOUNDARY-06 failed at `01dd924` and passes at `0471087` (finding F-002) — a prose read-across no automated test could perform. No manual `Fail` stands beside this record                                                                                                                                |
 
 **Unmarked tests are invisible here.** `bash code/src/scripts/audits/story-markers.sh` was read on
 05/11/2026. It found 9 test modules and 7 Bruno requests, with 72 unmarked and 0 marked, and it
@@ -132,8 +132,8 @@ exits 0 as a warning. None of the 72 is a US003 test, because the story wrote no
 
 ## Cross-references
 
-- `../../02-STORIES/US003.md` — the story under test
-- `../../17-STORY-PLANS/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` — the implementation plan this record closes
+- `../../02-STORIES/archive/US003.md` — the story under test
+- `../../17-STORY-PLANS/archive/04-STORY-PLAN-US003-ABSENCE-GUIDE.md` — the implementation plan this record closes
 - `../MANUAL/US003-MANUAL-TESTING.md` — the paired manual testing guide, authored before code and walked after it; it carries the story's only executed checks
 - `../../11-QA/IMPLEMENTATION/QA-IMPL-US003-ABSENCE-GUIDE-05-11-2026.md` — whether the specified scenarios were met
 - `../../19-REVIEWS/REVIEW-US003-ABSENCE-GUIDE.md` — the three review rounds and the QA breaker pass

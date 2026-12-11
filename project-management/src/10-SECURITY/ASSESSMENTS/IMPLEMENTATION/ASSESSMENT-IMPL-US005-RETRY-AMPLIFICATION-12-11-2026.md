@@ -174,8 +174,8 @@ had landed._
 - `../../THREAT-MODEL/IMPLEMENTATION/THREAT-MODEL-IMPL-US005-RETRY-AMPLIFICATION-12-11-2026.md` — the re-assessed STRIDE model, with TM-N1 to TM-N5
 - `../../AUDITS/IMPLEMENTATION/AUDIT-IMPL-US005-RETRY-AMPLIFICATION-12-11-2026.md` — the post-build audit this record consumes
 - `../../VULNERABILITIES/IMPLEMENTATION/` — nothing escalated
-- `../../../02-STORIES/US005.md` — the source story
-- `../../../17-STORY-PLANS/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` — _Key Decisions_ and the 11/11 and 12/11/2026 sections
+- `../../../02-STORIES/archive/US005.md` — the source story
+- `../../../17-STORY-PLANS/archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md` — _Key Decisions_ and the 11/11 and 12/11/2026 sections
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE, OWASP, and NIST CSF standards
 - `project-management/workflows/22-implementation-documentation/` — where this record is written
 - `code/docs/SECURITY.md` — the enforcement side these claims must stay consistent with

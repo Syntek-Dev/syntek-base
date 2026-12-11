@@ -18,7 +18,7 @@
      a per-sprint counter, so US005 is sixth, opening SPRINT-04. It is RENUMBERED whenever build
      order changes, which is the OPPOSITE of the sibling rule for the sprint plans: a sprint plan
      carries two numbers and a mismatch between them is information, while a story plan carries
-     one, so its prefix must track build order or it says nothing. `./CLAUDE.md` owns the rule.
+     one, so its prefix must track build order or it says nothing. `../CLAUDE.md` owns the rule.
      Every story-plan citation in this file was repointed the same day. The `| Date |` row above
      is this plan's authoring date and is not bumped for a rename; the `| Sprint |` row is
      untouched — the prefix records build order, the row records the sprint, and the two are
@@ -35,7 +35,7 @@
 > US007 into SPRINT-01, US002 to SPRINT-02, US003 back to SPRINT-02, US004 to SPRINT-03, this
 > story to SPRINT-04 beside US006. It is build order 1 of two `Must` members at **13 / 11 SP —
 > grace, taken deliberately over a `SPRINT-05` holding US006 alone, and the record is CLOSED to
-> further admission** (`../03-SPRINTS/SPRINT-04.md` → _Notes_). Its `Must` tier, its wave-1
+> further admission** (`../../03-SPRINTS/SPRINT-04.md` → _Notes_). Its `Must` tier, its wave-1
 > position and its content are unchanged. **`Blocked` stands**: US001 is still the hard content
 > blocker, now SPRINT-01's second story behind US007 rather than US002, and this story sits three
 > sprints behind it rather than two. Consequences for this plan, each corrected in place below:
@@ -45,10 +45,10 @@
 > chain; the security-constraint count and the status-propagation list named SPRINT-03's record
 > and plan. **SPRINT-04's sprint plan exists since 08/09/2026**: `16-sprint-plans` ran for it that
 > afternoon, once the carry-over question that held it back was settled, and the `Sprint plan`
-> row below names the file it wrote; where that plan and `../03-SPRINTS/SPRINT-04.md` disagree,
+> row below names the file it wrote; where that plan and `../../03-SPRINTS/SPRINT-04.md` disagree,
 > the record stays authoritative. The plan-versus-story status divergence — `Blocked` here, `Open` in
-> `../02-STORIES/US005.md` — predates this re-plan and is not touched by it;
-> `../02-STORIES/US007.md`'s QA tasks route it to whoever owns this plan. `Date` above is this
+> `../../02-STORIES/archive/US005.md` — predates this re-plan and is not touched by it;
+> `../../02-STORIES/archive/US007.md`'s QA tasks route it to whoever owns this plan. `Date` above is this
 > plan's authoring date and is deliberately not bumped, on the precedent
 > `04-STORY-PLAN-US003-ABSENCE-GUIDE.md` set on 05/09/2026.
 
@@ -56,28 +56,28 @@
      afternoon's 16-sprint-plans run for SPRINT-04: "**No sprint plan exists for SPRINT-04**:
      16-sprint-plans has not run for it — the carry-over question that held it back is settled,
      the run has not happened — so the Sprint plan row below names no file, and
-     ../03-SPRINTS/SPRINT-04.md is authoritative until one is written." The `Sprint plan` row in
+     ../../03-SPRINTS/SPRINT-04.md is authoritative until one is written." The `Sprint plan` row in
      the header table was repointed when the plan was written; this sentence was not, and stood
      falsified until this correction. The Definition of Done's propagation box carried the same
      premise ("once 16-sprint-plans has written it") and is corrected in the same pass — see the
      comment beneath it. Backticks are removed from the quoted text because the citation gate
      reads backticked tokens inside comments. -->
 
-Implements `../15-DECISIONS/ADR-US005-ONE-LAYER-DECIDES-TO-RETRY-04-09-2026.md` (one layer decides
+Implements `../../15-DECISIONS/ADR-US005-ONE-LAYER-DECIDES-TO-RETRY-04-09-2026.md` (one layer decides
 to repeat an operation, every layer beneath makes a single attempt, and SDK transport retries are
 clamped off by default) under
-`../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` (prose doctrine is verified
+`../../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` (prose doctrine is verified
 by a human read-across, never by `doctrine-drift.sh`).
 
 > **`Blocked` is literal, and it is the first plan in this repository to carry it.**
-> `../17-STORY-PLANS/CLAUDE.md` makes any status other than `Blocked` an assertion that the
+> `../CLAUDE.md` makes any status other than `Blocked` an assertion that the
 > blockers are cleared, and the parallel-worktree DAG reads it. US005's four rules are stated
 > **inside** `code/docs/reliability/`, which exists in no branch and no commit. There is no
 > partial start and no draftable half: the family is the target. US001's and US003's plans read
 > `Open` with live blockers because theirs are build-order facts about stories that change no file
 > they touch — that is a different thing and this status should not be read as drift from them.
 
-> **Source authority.** Where this plan and `../02-STORIES/US005.md` differ on **what must be
+> **Source authority.** Where this plan and `../../02-STORIES/archive/US005.md` differ on **what must be
 > true**, the story wins. Where they differ on **the state of the citation gate**, this plan wins
 > — see _The citation gate, corrected_ below. On what a documentation file may weigh and how a
 > gate's result is reported, `code/docs/DOCUMENTATION-LENGTH.md` and `code/docs/GATE-REPORTING.md`
@@ -112,7 +112,7 @@ tells its reader that transient failures are retried **server-side** by FastMCP'
 `RetryMiddleware`. Node `N-003`'s research confirmed the middleware exists and does what the claim
 says — so this is not a stale sentence, it is a live contradiction at a surface boundary.
 
-This is slice `S-02` of `../01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md`, nodes `N-008` to
+This is slice `S-02` of `../../01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md`, nodes `N-008` to
 `N-011`, and **three further slices write against the rules it states with no other source for
 them** — `S-04` the example-repair sweep, `S-05` the `retry-discipline.sh` gate whose claims row
 pins this doctrine's wording, and `S-06` the live-code fixes.
@@ -137,31 +137,31 @@ have.** Measured 27/08, 01/09 and 05/09/2026: `code/src/django/` holds no `self.
 | Reporting a gate's result         | `code/docs/GATE-REPORTING.md`                                                         | `doctrine-drift.sh` is never reported as having read this story's prose                     |
 | Forward-looking claims            | `code/docs/FORWARD-VOICE.md`                                                          | The `OUTBOUND-TIMEOUTS.md` reference is a forward one; a dangling path is fixed, not marked |
 | GDPR compliance examples          | `project-management/docs/gdpr/COMPLIANCE.md`                                          | `:22-49` — the whole fence, `:27`'s budget and `:46-48`'s shape together                    |
-| Story                             | `../02-STORIES/US005.md`                                                              | Nine scenarios, the acceptance this plan implements                                         |
-| Threat model                      | `../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US005-RETRY-AMPLIFICATION.md` | Twelve findings, five trust boundaries, the promotion-trigger table                         |
-| Security assessment               | `../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US005-RETRY-AMPLIFICATION.md`    | **Section 7's twelve constraints — carried in below, not re-derived**                       |
-| QA                                | `../11-QA/PLANNING/QA-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`                      | Fifteen resolved AC-gaps, the scenario tables, the measured gate baselines                  |
-| Sprint plan                       | `../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md`                                             | Build order, the `Must` tier, the gate-honesty constraint                                   |
-| Feature map                       | `../01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md`                                     | Slice `S-02`, nodes `N-008`–`N-011`; the `S-04` and `S-09` rows this story edits            |
+| Story                             | `../../02-STORIES/archive/US005.md`                                                              | Nine scenarios, the acceptance this plan implements                                         |
+| Threat model                      | `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US005-RETRY-AMPLIFICATION.md` | Twelve findings, five trust boundaries, the promotion-trigger table                         |
+| Security assessment               | `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US005-RETRY-AMPLIFICATION.md`    | **Section 7's twelve constraints — carried in below, not re-derived**                       |
+| QA                                | `../../11-QA/PLANNING/QA-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`                      | Fifteen resolved AC-gaps, the scenario tables, the measured gate baselines                  |
+| Sprint plan                       | `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md`                                             | Build order, the `Must` tier, the gate-honesty constraint                                   |
+| Feature map                       | `../../01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md`                                     | Slice `S-02`, nodes `N-008`–`N-011`; the `S-04` and `S-09` rows this story edits            |
 
-<!-- The Sprint plan row named `../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` from 05/09/2026 until
+<!-- The Sprint plan row named `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` from 05/09/2026 until
      07/09/2026, when this story moved to SPRINT-04. That plan was written for this story and US003
      and was rewritten the same day for US004, its sole member since the cascade. This comment sat
      BETWEEN the two rows above from 07/09/2026 until 08/09/2026, severing the Feature map row from
      its table; moved below the body so the table renders whole.
 
      08/09/2026, later the same day — the row now names the plan. It read: "**None yet** —
-     04-SPRINT-PLAN-04.md is not written as of 08/09/2026; ../03-SPRINTS/SPRINT-04.md is
+     04-SPRINT-PLAN-04.md is not written as of 08/09/2026; ../../03-SPRINTS/SPRINT-04.md is
      authoritative until 16-sprint-plans runs for SPRINT-04", with the filename deliberately
      unbackticked because the citation gate tests backticked tokens and the file did not exist.
      16-sprint-plans ran for SPRINT-04 that afternoon and wrote it, so the name is now a real path
      and is backticked like any other. The record remains authoritative where the two disagree;
      nothing else in this row moved. -->
 
-**Not applicable, and why:** `../04-DATABASE/`, `../05-USER-FLOW/`, `../06-BRAND-GUIDE/`,
-`../07-COMPONENTS/`, `../08-WIREFRAMES/`, `../09-GDPR/`, `../12-SEO/`, `../13-API-DESIGN/`,
-`../14-LOGGING/` — the story's corresponding flags all read `N/A`. It ships Markdown: no model,
-endpoint, screen, personal-data path, log line or public page. `../10-SECURITY/` is **not** in
+**Not applicable, and why:** `../../04-DATABASE/`, `../../05-USER-FLOW/`, `../../06-BRAND-GUIDE/`,
+`../../07-COMPONENTS/`, `../../08-WIREFRAMES/`, `../../09-GDPR/`, `../../12-SEO/`, `../../13-API-DESIGN/`,
+`../../14-LOGGING/` — the story's corresponding flags all read `N/A`. It ships Markdown: no model,
+endpoint, screen, personal-data path, log line or public page. `../../10-SECURITY/` is **not** in
 that list and is the first story plan in this repository for which it is not.
 
 ## Architecture Decision
@@ -201,14 +201,14 @@ explicitly" a control rather than a preference** — and it is the sentence a la
 `retry-discipline.sh` will be written against.
 
 Found by the QA gate as `AC-GAP-1` and corrected in place on 05/09/2026 across the ADR,
-`../02-STORIES/US005.md` and the map's `N-008`. **Corrected, not superseded** — the ADR reads
-`Status: Accepted` and `../15-DECISIONS/CLAUDE.md` makes that immutable, but the immutability rule
+`../../02-STORIES/archive/US005.md` and the map's `N-008`. **Corrected, not superseded** — the ADR reads
+`Status: Accepted` and `../../15-DECISIONS/CLAUDE.md` makes that immutable, but the immutability rule
 protects a decision a reader may have relied on and this one had not reached a commit.
 
 ### Where the rules go, and why this plan will not name a file
 
 `code/docs/reliability/` does not exist, and **its file names are decided inside US001, with the
-reasoning in the family's own `CONTEXT.md`** — `../17-STORY-PLANS/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`
+reasoning in the family's own `CONTEXT.md`** — `archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`
 declines to name them too, so there is nothing to inherit provisionally and a guessed map would
 be a set of dead links. Every placement below is stated by **role**, and the directory name is the
 one path token this story may commit to.
@@ -331,7 +331,7 @@ it.
   defaults are `max_retries=3` (four attempts) and `retry_backoff=False` (no backoff), so the 3
   attempts and `b = 1 s` are the table's choice and only the exponential shape, the 600 s cap and
   jitter are Celery's; evidence: `code/docs/reliability/BUDGETS.md` Section _The declarative
-  default_, `../02-STORIES/US005.md:269`, manual row RULES-07; finding F-007.
+  default_, `../../02-STORIES/archive/US005.md:269`, manual row RULES-07; finding F-007.
 - **The breaker deferral**, in the house deferral-with-trigger form, with **both** triggers: the
   first incident where bounded retries against a live provider degrade service, or the story
   integrating a second rate-limited external API. It names `WEBHOOKS.md:88`'s existing
@@ -370,7 +370,7 @@ The paragraph above records what was planned, not what ships.
   retry-owner pointer **in prose, never as a sixth column**.
 - `mcp-server/TOOL-DESIGN.md:139-141` — either states the rule this story states, **or** the map
   records a named slice that owns its repair, with the assignment written into
-  `../01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md`. **A story that ships doctrine while leaving a
+  `../../01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md`. **A story that ships doctrine while leaving a
   guide stating its inverse has not repaired the fence.** This is the security gate's TM-08 and
   the QA gate's `AC-GAP-8`, and it is the one finding raised to the story on coherence rather than
   on severity.
@@ -390,9 +390,9 @@ produces two owners for one file.
 ### The citation gate, corrected
 
 **Two baselines are in circulation and the story is not the source of the larger one.**
-`../02-STORIES/US005.md` reads its checks against **53** (measured 04/09/2026, in its _QA
-Acceptance Criteria — Manual_ row for that gate); the **56** belongs to `../11-QA/PLANNING/QA-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`
-Section 7 and to `../03-SPRINTS/SPRINT-04.md` (to `SPRINT-03.md` until 07/09/2026, when the figure
+`../../02-STORIES/archive/US005.md` reads its checks against **53** (measured 04/09/2026, in its _QA
+Acceptance Criteria — Manual_ row for that gate); the **56** belongs to `../../11-QA/PLANNING/QA-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`
+Section 7 and to `../../03-SPRINTS/SPRINT-04.md` (to `SPRINT-03.md` until 07/09/2026, when the figure
 travelled with this story), and the difference is US005's own three artefacts.
 Both are honest; neither site says which one the closing check uses, and **this plan settles it:
 diff against a figure measured in the same git-index state as the run, and record that state
@@ -461,7 +461,7 @@ baseline discipline as still in force and the diff as still required. So:
   **24-finding swing** between the same bytes untracked and tracked.
 
 **Measured at planning time, so the implementer inherits a figure rather than an estimate.** Run
-05/09/2026 with this plan and `../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` present and **untracked**:
+05/09/2026 with this plan and `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` present and **untracked**:
 **151 tree-wide** — 67 `[dangling path]`, 60 `[template-only citation]`, 24 `[instance citation]`.
 This plan's own contribution is **32**, the sprint plan's **37**.
 
@@ -491,7 +491,7 @@ is **fixed rather than marked**. That is the misuse `AC-GAP-12` removed from the
 ### Carried from US004's findings, 05/11/2026
 
 `22-implementation-documentation` Step 5 carries the `Next story` rows of
-`../20-FINDINGS/archive/FINDING-US004-CITATION-GATE-GIT-INDEX-05-11-2026.md` into this plan, the next one
+`../../20-FINDINGS/archive/FINDING-US004-CITATION-GATE-GIT-INDEX-05-11-2026.md` into this plan, the next one
 built. They overtake the 05/09/2026 measurement above wherever the two disagree:
 
 | Finding       | Carried as                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
@@ -594,13 +594,13 @@ below, and the doctrine moved with them.
 | The worked SDK clamp                              | `retries={"total_max_attempts": 1}`                                                                                                                                                                                                                                                                                                                             | `max_attempts: 1`                                                       | In a `Config` object `max_attempts` counts **retries**, so `1` permits two attempts and clamps nothing                                                               | ADR → _The clamp's correct form_             |
 | Which of the two correct forms the rule names     | `total_max_attempts`                                                                                                                                                                                                                                                                                                                                            | `max_attempts: 0` — correct, but not named                              | Both clamp to one attempt. `total_max_attempts` exists only on `Config` and **always counts total requests**, so it reads the same whatever the configuration source | ADR → _The clamp's correct form_             |
 | Whether an explicit `retries` dict is a rule      | A control, mandatory at every constructor                                                                                                                                                                                                                                                                                                                       | A style preference                                                      | `AWS_MAX_ATTEMPTS` can reconfigure an unconfigured client; only the explicit dict outranks that route                                                                | `AC-GAP-1`                                   |
-| How the family's files are named here             | By **role** only                                                                                                                                                                                                                                                                                                                                                | A provisional filename map                                              | US001 decides them in its own `CONTEXT.md`; a guessed map ships dead links                                                                                           | `../02-STORIES/US001.md`                     |
-| The budget table's defaults                       | Celery's exponential shape, 600 s cap and jitter, taken declaratively; 3 attempts and `b = 1 s` the table's own choice. Corrected 12/11/2026 — was: Celery's own, taken declaratively; why: Celery's defaults are `max_retries=3` and `retry_backoff=False`; evidence: `code/docs/reliability/BUDGETS.md` Section _The declarative default_; finding F-007      | Numbers invented for the table                                          | A default a reader can verify against the framework beats one only this guide asserts                                                                                | `../02-STORIES/US005.md` scenario 3          |
+| How the family's files are named here             | By **role** only                                                                                                                                                                                                                                                                                                                                                | A provisional filename map                                              | US001 decides them in its own `CONTEXT.md`; a guessed map ships dead links                                                                                           | `../../02-STORIES/archive/US001.md`                     |
+| The budget table's defaults                       | Celery's exponential shape, 600 s cap and jitter, taken declaratively; 3 attempts and `b = 1 s` the table's own choice. Corrected 12/11/2026 — was: Celery's own, taken declaratively; why: Celery's defaults are `max_retries=3` and `retry_backoff=False`; evidence: `code/docs/reliability/BUDGETS.md` Section _The declarative default_; finding F-007      | Numbers invented for the table                                          | A default a reader can verify against the framework beats one only this guide asserts                                                                                | `../../02-STORIES/archive/US005.md` scenario 3          |
 | The worst-case column                             | A formula, stating its inner-layer assumption                                                                                                                                                                                                                                                                                                                   | A number computed once and copied                                       | A copied number cannot be recomputed by hand, and the hand recomputation is the only check on it                                                                     | `AC-GAP-6` · `AC-GAP-10`                     |
 | The manual `self.retry` ban                       | Narrowed to the routine environment-error path                                                                                                                                                                                                                                                                                                                  | An outright ban                                                         | An outright ban contradicts the one `Retry-After` form Celery can actually honour                                                                                    | `AC-GAP-4`                                   |
 | The webhook 5/24 h budget                         | A recorded per-row override stating every parameter                                                                                                                                                                                                                                                                                                             | Reconciled down to the table's default                                  | 5 attempts under the defaults is minutes, not a day; the override is legitimate and must stay recomputable                                                           | `AC-GAP-10`                                  |
 | 429 and 503                                       | Carved out of the permanent class explicitly                                                                                                                                                                                                                                                                                                                    | Left to the reader to reconcile                                         | A 429 is a 4xx and carries `Retry-After`; without the carve-out both rules can be satisfied and still be wrong                                                       | `AC-GAP-5`                                   |
-| The GDPR fence                                    | Repaired whole by this story                                                                                                                                                                                                                                                                                                                                    | Split with `S-04` along the line boundary                               | A knowingly incoherent worked example is worse than a widened scope; `S-04` drops to three                                                                           | `../02-STORIES/US005.md` scenario 5          |
+| The GDPR fence                                    | Repaired whole by this story                                                                                                                                                                                                                                                                                                                                    | Split with `S-04` along the line boundary                               | A knowingly incoherent worked example is worse than a widened scope; `S-04` drops to three                                                                           | `../../02-STORIES/archive/US005.md` scenario 5          |
 | `mcp-server/TOOL-DESIGN.md:139-141`               | Repaired here **or** assigned to a named slice on the map                                                                                                                                                                                                                                                                                                       | Left standing                                                           | Shipping doctrine beside a guide stating its inverse has not repaired the fence                                                                                      | TM-08 · `AC-GAP-8`                           |
 | Where the unenforced window is recorded           | `DEFERRED.md`, written by `22-implementation-documentation`                                                                                                                                                                                                                                                                                                     | Written by this story                                                   | `REFERENCES.md`'s ownership table gives that register's writes to `22`                                                                                               | TM-02                                        |
 | The GDPR retention example's retry shape          | No automatic retry: one attempt, `time_limit=` kept, an identifiers-only failure raised `from None` and alerted; the next daily Beat run is the retry                                                                                                                                                                                                           | A declarative `autoretry_for` fence with a transient SQLSTATE set       | The purge is idempotent and scheduled, so Beat is the one layer that decides; a task-level retry would be a second. Sam, 12/11/2026                                  | `project-management/docs/gdpr/COMPLIANCE.md` |
@@ -635,7 +635,7 @@ today — which is why this plan's own status is `Blocked` rather than a judgeme
      07/09/2026, when US007 took SPRINT-01's first slot and this story moved to SPRINT-04. -->
 
 - **Blocks:** slices `S-04`, `S-05` and `S-06` on
-  `../01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md`. `S-05`'s claims row pins this doctrine's
+  `../../01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md`. `S-05`'s claims row pins this doctrine's
   exact wording, so a change to the phrasing after `S-05` ships is a gate edit, not a prose edit.
 - **Runs beside, blocks neither:** slice `S-09` — the `OUTBOUND-TIMEOUTS.md` register, split out of
   `S-02` at story creation. It is measurable against today's tree and waits on nothing; this story
@@ -666,14 +666,14 @@ request URL and the provider body from an attempt log — that is a credential-l
 Twelve findings across **five of the six STRIDE categories** — elevation of privilege is recorded
 as considered-and-not-applicable, because no principal changes hands in a retry — over five trust
 boundaries, **eleven `INFO` and one `LOW`** — nothing CRITICAL or HIGH, so nothing blocked sprint planning and nothing was escalated to
-`../10-SECURITY/VULNERABILITIES/PLANNING/`.
+`../../10-SECURITY/VULNERABILITIES/PLANNING/`.
 
 **No endpoint, no mutation, no protected action** — so the template's permission-check and IDOR
 rows have no subject. That is not the same as saying the story has no security content: **these
 are threats to what the doctrine licences later**, not to a surface it adds now.
 
 **The twelve developer constraints are carried in from
-`../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US005-RETRY-AMPLIFICATION.md` Section 7 and
+`../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US005-RETRY-AMPLIFICATION.md` Section 7 and
 are not re-derived or restated here.** Each is a constraint on **the doctrine's wording**, because
 wording is all this story ships **bar the last, which is a task that outlives the document**. Each
 of the other eleven is checkable by reading the shipped guide. One row per Section 7 item, in its
@@ -694,7 +694,7 @@ order:
 | 11  | TM-12                | P1 — the staleness escape hatch and what makes it mandatory        |
 | 12  | TM-02 (the live one) | P4 — `DEFERRED.md`, written by `22`                                |
 
-**Twelve, and the split matters.** `../03-SPRINTS/SPRINT-04.md` (`SPRINT-03.md` until 07/09/2026,
+**Twelve, and the split matters.** `../../03-SPRINTS/SPRINT-04.md` (`SPRINT-03.md` until 07/09/2026,
 when the Security section travelled with this story) counts them as eleven wording
 constraints plus the one task that outlives the document, which is the same set described two
 ways. An earlier draft of this plan wrote "eleven" and folded rows 1 and 2 together — both are
@@ -703,7 +703,7 @@ TM-01's, but they are separate obligations and the assessment gives each its own
 **Every severity above expires, and the plan must not be read as though they were stable.** Each
 `INFO` is a fact about a tree in which nothing outbound retries, measured 05/09/2026. The
 promotion-trigger table in
-`../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US005-RETRY-AMPLIFICATION.md` Section 3a
+`../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US005-RETRY-AMPLIFICATION.md` Section 3a
 puts **three rows at design-state `HIGH`** — TM-01, TM-02 and TM-04 — and each names the story
 that will meet it. **The promotion is not this story's to perform.**
 
@@ -799,14 +799,14 @@ future client-wiring work owns runtime scheduling evidence and the existing enfo
 `architecture/SERVICE-AND-MIDDLEWARE.md`.
 
 **A tester other than the author signs the walk-through off**, and the before/after budget
-inventory is recorded in `../18-TESTS/MANUAL/US005-MANUAL-TESTING.md` with all four accounted for.
+inventory is recorded in `../../18-TESTS/MANUAL/US005-MANUAL-TESTING.md` with all four accounted for.
 The rows a person walks for the checks above are in that guide, authored from this plan before
 code (backfilled 30/09/2026) and walked at `22`.
 
 ## Documentation Write-Ups (Implementation Records)
 
 `22-implementation-documentation` owns the records: it writes
-`../18-TESTS/AUTOMATED/US005-TEST-STATUS.md` and walks `../18-TESTS/MANUAL/US005-MANUAL-TESTING.md`,
+`../../18-TESTS/AUTOMATED/US005-TEST-STATUS.md` and walks `../../18-TESTS/MANUAL/US005-MANUAL-TESTING.md`,
 which was authored before code from this plan (backfilled 30/09/2026). **It also owns this
 story's one register write** — the `DEFERRED.md` unenforced-window entry naming slice `S-05` as
 owner and the first client-wiring story as its deadline.
@@ -814,24 +814,24 @@ owner and the first client-wiring story as its deadline.
 <!-- 30/09/2026: read "writes ../18-TESTS/US005-TEST-STATUS.md and
      ../18-TESTS/US005-MANUAL-TESTING.md" until the 18-TESTS folder split into MANUAL/ and
      AUTOMATED/ and the manual guide's authorship moved to 17-story-plans Step 7.2
-     (../18-TESTS/CLAUDE.md -> The record lifecycle). -->
+     (../../18-TESTS/CLAUDE.md -> The record lifecycle). -->
 
 ## CONTEXT.md & Index Updates
 
 | File                                              | Change                                                                                                                                                                                  |
 | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `code/docs/reliability/CONTEXT.md`                | **Read first**, to resolve the two placement roles onto real files. Edited only if a new file is added — done 12/11/2026, for `BUDGETS.md`                                              |
-| `../01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md` | `S-02` records this story and describes the doctrine half only; `S-04`'s example count drops to three; `S-09` carries `N-012` and the register                                          |
+| `../../01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md` | `S-02` records this story and describes the doctrine half only; `S-04`'s example count drops to three; `S-09` carries `N-012` and the register                                          |
 | `code/REFERENCES.md` · root `REFERENCES.md`       | **No new row** unless P1 adds a file to the family — US001 owns the family's index rows. 12/11/2026: `BUDGETS.md` added to `code/REFERENCES.md`'s family entry; root lists the hub only |
 | `DEFERRED.md`                                     | The unenforced window — **written by `22`, not by this story**                                                                                                                          |
-| `../17-STORY-PLANS/CONTEXT.md`                    | **No Plans Index row** — see below                                                                                                                                                      |
+| `../CONTEXT.md`                    | **No Plans Index row** — see below                                                                                                                                                      |
 
 **There is no Plans Index row, and it is a decision — and since 08/09/2026 nothing asks for it.**
-The index eight artefacts once cited has never existed: `../17-STORY-PLANS/CONTEXT.md` →
+The index eight artefacts once cited has never existed: `../CONTEXT.md` →
 _The plans index_ records its absence as a decision, and on 08/09/2026 the `17-story-plans`
 workflow files, the folder's `CLAUDE.md`, the shipped template and the plans on disk were
 re-pointed at where a plan is indexed today — its sprint plan's _Story Plans — the code master_
-table. `../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` slice `S-01` owns relocating these indexes
+table. `../../01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md` slice `S-01` owns relocating these indexes
 into seeded files and its `N-003` gate names the folder-level index file —
 "STORY-PLAN-INDEX.md" — specifically; the file exists nowhere yet, so it is quoted, not cited.
 **The decline stands until that slice lands.** The claim lives on that map's _Register claimed_
@@ -910,11 +910,11 @@ pre-empt a claimed slice and create a fresh citation of a surface about to be na
 - [ ] The read-across across six guides and the two cold-reads are done and recorded
 - [ ] A tester other than the author has signed the walk-through off
 - [ ] `DEFERRED.md` carries the unenforced-window entry, written by `22`
-- [ ] Status propagated to every artefact that carries it — `../02-STORIES/US005.md`, **this plan's
+- [ ] Status propagated to every artefact that carries it — `../../02-STORIES/archive/US005.md`, **this plan's
       own header** (off `Blocked`), this plan's row under the SPRINT-04 sprint plan's _Story Plans
       — the code master_ table (the plan the header's `Sprint plan` row names, written
       08/09/2026; its Status cell reads "Not started" until US007's Scenario 8 corrects it), and
-      `../03-SPRINTS/SPRINT-04.md`'s Story Summary
+      `../../03-SPRINTS/SPRINT-04.md`'s Story Summary
       (`03-SPRINT-PLAN-03.md`'s row and `SPRINT-03.md`'s table until 07/09/2026). **This plan is the first to carry `Blocked`, so
       it is the first whose own header needs clearing** — and since 08/09/2026 the template's
       propagation table names no Plans Index: its row 3 is the sprint plan's _Story Plans — the
@@ -932,7 +932,7 @@ pre-empt a claimed slice and create a fresh citation of a surface about to be na
      backticks, and closed "create a ninth citation of a surface about to be named otherwise";
      the Definition of Done's propagation box ended "the template's propagation line also names a
      Plans Index, which does not exist (see CONTEXT.md & Index Updates)". Why: no Plans Index
-     exists — `../17-STORY-PLANS/CONTEXT.md` → _The plans index_ records its absence as a
+     exists — `../CONTEXT.md` → _The plans index_ records its absence as a
      decision — and on 08/09/2026 the `17-story-plans` workflow files, the folder's `CLAUDE.md`
      and `CONTEXT.md`, the shipped template and the other plans on disk were re-pointed at where
      a plan is indexed today, its sprint plan's _Story Plans — the code master_ table; the

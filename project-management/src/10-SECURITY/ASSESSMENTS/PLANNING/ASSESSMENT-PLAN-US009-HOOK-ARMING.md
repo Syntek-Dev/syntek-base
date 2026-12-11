@@ -74,7 +74,7 @@
 <!-- 20/09/2026: this header read "3 of 11 SP" from 17/09/2026 until today. The story was
      re-estimated 3 -> 5 SP at `15-decisions` on 17/09/2026 and SPRINT-05 recomputed to 13 / 11 at
      grace the same day; the two figures here were not carried across.
-     `../../../17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md` already recorded the divergence as
+     `../../../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` already recorded the divergence as
      known; this is the repair it was waiting for. Surfaced by an independent QA pass at
      `03-sprint-planning` while opening SPRINT-06 and SPRINT-07. -->
 
@@ -162,7 +162,7 @@ deviation** is the missing grilling pass — see the header.
 **Why this story has a Security flag at all, restated because it is unusual.**
 `project-management/src/01-FEATURE-MAPS/MAP-GATE-PARITY.md:465-467` declares eight flags `N/A` map-wide and the `S-03` row leaves
 Security absent rather than `N/A`. The story fills it anyway, on the
-`project-management/src/02-STORIES/US006.md:15-22` precedent:
+`project-management/src/02-STORIES/archive/US006.md:15-22` precedent:
 _"a manifest written for one kind of slice must not skip the only gate able to check what the
 story actually ships. QA proves the states it was told to prove; Security asks whether the state
 list is right."_ **That reasoning is vindicated here.** The three largest findings below — TM-01,
@@ -266,7 +266,7 @@ until it was retired on 17/09/2026.
      then. The count covered 7.1 to 7.11, the eleven drawn from TM-01 to TM-11, and did not move
      when 7.12 to 7.14 were carried from the story; the closing line already read "None of the
      fourteen". The mapping predates `15-decisions`, which inverted ST02, added ST02b, retired ST06
-     and added ST07. project-management/src/17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md
+     and added ST07. project-management/src/17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md
      named the count as a divergence owned by `10-security-checks`. On 30/09/2026 US009 gained
      ST08 for 7.6 (settled 30/09/2026, 16-sprint-plans grilling round 3 Q11), and the mapping above
      names it; the count stays fourteen. -->
@@ -353,7 +353,7 @@ until it was retired on 17/09/2026.
       manual (A10, TM-09). **Settled 18/09/2026 at `17-story-plans`: its own job.** The generation
       job keeps only the grep, and a new workflow job runs the probe against the arming logic
       extracted from `install.sh`
-      (`project-management/src/17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md`, Key Decision 1)
+      (`project-management/src/17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`, Key Decision 1)
 - [ ] **7.10** The renumbering names **Phase 2 as well as Phase 1**, or explicitly leaves the
       pre-existing collision and says so. Measured: `usage()` lists Phase 1 as steps 1–8
       (`:47-54`) and Phase 2 as 7 and 8 (`:57-58`), and the body headers agree (`:540`, `:580`)
@@ -376,7 +376,7 @@ until it was retired on 17/09/2026.
   > `core.hooksPath` where one is set, `.git/hooks/` otherwise) plus lefthook's own
   > `.git/info/lefthook.checksum`, which every `lefthook install` writes; nothing else outside
   > the hook directory may change. Ruling: _Red-phase answers — 17/11/2026_ in
-  > `project-management/src/17-STORY-PLANS/09-STORY-PLAN-US009-HOOK-ARMING.md`.
+  > `project-management/src/17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`.
 
 - [ ] **7.14** The `.git` guard tests for a repository and nothing else; it does not become a
       general try/ignore that would hide a real failure. _(Carried from US009/ST06, and note
@@ -444,7 +444,7 @@ asked is worse than one that says it did not ask.
 - `project-management/src/10-SECURITY/ASSESSMENTS/IMPLEMENTATION/ASSESSMENT-IMPL-US000-TEMPLATE.md` — the post-implementation record that verifies this baseline
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US009-HOOK-ARMING.md` — the STRIDE model this assessment synthesises, and its Section 3b
 - `project-management/src/10-SECURITY/AUDITS/PLANNING/` · `project-management/src/10-SECURITY/VULNERABILITIES/PLANNING/` — the sibling code audit and the escalated findings; this story writes to neither, and Section 6 states why
-- `project-management/src/02-STORIES/US009.md` — the story being assessed, whose `ST01`–`ST08` and `ST02b` Section 7 absorbs (`ST06` retired 17/09/2026)
+- `project-management/src/02-STORIES/archive/US009.md` — the story being assessed, whose `ST01`–`ST08` and `ST02b` Section 7 absorbs (`ST06` retired 17/09/2026)
 - `project-management/src/11-QA/PLANNING/QA-PLAN-US009-HOOK-ARMING.md` — the QA plan that exercises these constraints
 - `project-management/src/01-FEATURE-MAPS/MAP-GATE-PARITY.md` — `N-019`, which settled that the step exists but not its failure mode
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE, OWASP Top 10 (2025), and NIST CSF 2.0 standards
