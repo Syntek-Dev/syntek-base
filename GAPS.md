@@ -1797,3 +1797,55 @@ Scoping `doc-references.sh` to changed files was rejected: a rename breaks citat
 **Blocked by / Action:** Nothing blocks it. Chart through `wayfinder` before cutting (house
 rule: map first, then cut). A parallel leg has to keep each audit's output whole and its exit
 status attributed. No map or story claims this entry.
+
+---
+
+## 11/12/2026 — a web-only render ships a `pnpm-lock.yaml` with an importer for the absent mobile tree
+
+**Type:** Active gap
+**Summary:** `pnpm-lock.yaml:225` lists the `code/src/mobile` importer, and Copier excludes the
+tree but not its lock entry, so every default-answer project carries an importer for a directory it
+does not have. pnpm 12 tolerates it; `bun pm migrate` refuses it (`InvalidLockfile`) and a plain
+`bun install` then re-resolves silently with exit 0 (MAP-BUN-TOPOLOGY tracer run 1, 11/12/2026).
+**Blocked by / Action:** MAP-BUN-TOPOLOGY S-01 deletes `pnpm-lock.yaml` and decides how the shipped
+lock is produced per render (N-020); until then the defect stands. No map claims it yet.
+
+---
+
+## 11/12/2026 — `dependency-drift.sh` reports "no drift" when it cannot parse `package.json`
+
+**Type:** Active gap
+**Summary:** In a `copier update` preview whose `package.json` came out conflict-marked, the audit
+read the incoming side without `package.json` and printed "No dependency drift" — while the
+`packageManager` pin was changing (MAP-BUN-TOPOLOGY tracer run 1, N-010, 11/12/2026). An unreadable
+manifest reported as clean is the false clean `code/docs/GATE-REPORTING.md` forbids, and it affects
+every preview `template-update.sh` runs today, not only a Bun swap.
+**Blocked by / Action:** Nothing blocks it. Fix through `bugfix`: an unparseable manifest reports
+could-not-read and a non-zero exit. MAP-BUN-TOPOLOGY N-022 also needs it. No map claims it.
+
+---
+
+## 11/12/2026 — `check-security.sh`'s severity grep matches nothing on pnpm 12
+
+**Type:** Active gap
+**Summary:** `.claude/hooks/lib/check-security.sh:50` greps `[0-9]+ (low|moderate|high|critical)
+severity`, which matches **0** lines of pnpm 12.18's audit output (`Severity: 1 low | 6 moderate |
+1 high`) and of Bun's (MAP-BUN-TOPOLOGY tracer run 1, N-006, 11/12/2026). The leg fails only because
+pnpm exits 1 on findings, so the grep is dead code and the leg's stated mechanism is not the one
+working.
+**Blocked by / Action:** Nothing blocks it. Fix through `bugfix`: gate on the exit code and parse
+structured output, or remove the grep. MAP-BUN-TOPOLOGY N-026 re-points the gate later. No map
+claims it.
+
+---
+
+## 11/12/2026 — the `v7.7.0-pm-boards` migration ran twice in one update
+
+**Type:** Active gap
+**Summary:** Updating a real v7.5.0 project to a tagged spike v8.0.0 with Copier 9.19.1
+(MAP-BUN-TOPOLOGY tracer run 2, N-010, 11/12/2026), the `v7.7.0-pm-boards` migration ran twice in
+the one update. The cause is not known: a duplicated `_migrations` entry, a `when:` that matches both
+stages, or Copier re-running the before and after passes. A migration that is not idempotent would
+act twice on a real project.
+**Blocked by / Action:** Nothing blocks it. Diagnose through `bugfix` against a pinned Copier, with
+`copier.yml`'s `_migrations` block and the stage conditions read first. No map claims it.
