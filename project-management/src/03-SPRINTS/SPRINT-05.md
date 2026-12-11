@@ -524,8 +524,11 @@ nothing further is admitted: grace "exists for one situation — the next story 
 splitting it would produce two halves that make no sense alone", and "a sprint that habitually
 runs to it means the capacity figure is wrong". This record is the second to take it, after
 SPRINT-04; a third is the signal that the ceiling is wrong rather than the exception. Closed by
-arithmetic and by decision both, on SPRINT-01's precedent of 07/09/2026 and SPRINT-03's of
-05/09/2026 — a ledger is closed by a call, not only by a ceiling.
+arithmetic and by decision both, on SPRINT-01's precedent of 07/09/2026 and SPRINT-02's of
+07/09/2026 — a ledger is closed by a call, not only by a ceiling.
+
+<!-- 11/12/2026: read "SPRINT-03's of 05/09/2026" until today. SPRINT-02 was the record closed by
+     decision, on 07/09/2026 (SPRINT-02.md, Notes); corrected before archiving (CUT-PLAN.md P15). -->
 
 <!-- 17/11/2026: "It now stands at 13 / 11 with **nothing above it**" was true from 17/09/2026
      until US009's re-estimate from 5 to 8 SP that day, which took the record to 16 / 11, 3 SP past

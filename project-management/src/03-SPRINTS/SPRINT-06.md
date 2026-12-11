@@ -499,7 +499,10 @@ grace above it are together exactly the carry's 5. <%DEVELOPER_NAME%> settled at
 `03-sprint-planning` on 20/09/2026 (Q7) that the grace is deliberately available for that carry and
 for nothing else — so a record reading "open" while every point in it is claimed would be the drift
 the register exists to prevent. Closed by decision, on SPRINT-01's precedent of 07/09/2026 and
-SPRINT-03's of 05/09/2026: a ledger is closed by a call, not only by a ceiling.
+SPRINT-02's of 07/09/2026: a ledger is closed by a call, not only by a ceiling.
+
+<!-- 11/12/2026: read "SPRINT-03's of 05/09/2026" until today. SPRINT-02 was the record closed by
+     decision, on 07/09/2026 (SPRINT-02.md, Notes); corrected before archiving (CUT-PLAN.md P15). -->
 
 <!-- 17/11/2026: the reservation this paragraph rests on is RELEASED — US009 completes in SPRINT-05
      in full (<%DEVELOPER_NAME%>: "Keep all of US009 on SPRINT-05 as we are implementing"). The
