@@ -419,7 +419,7 @@ five probes still sit at `:269`, `:274`, `:279`, `:284` and `:293`.
 
 - `project-management/src/02-STORIES/archive/US012.md` — the story this plan tests; all nine gaps above are `[RESOLVED] 21/09/2026` in it
 - `project-management/src/11-QA/IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies this plan against the shipped change
-- `project-management/src/03-SPRINTS/SPRINT-07.md` — the record this story is admitted to as its `Must`
+- `project-management/src/03-SPRINTS/archive/SPRINT-07.md` — the record this story is admitted to as its `Must`
 - `project-management/src/01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md` — slice `S-02`, node `N-005`
 - `project-management/src/02-STORIES/archive/US010.md` — grows `SEEDED` to eight; the last-entry probe is written for that
 - `project-management/src/11-QA/PLANNING/QA-PLAN-US004-CITATION-GATE-GIT-INDEX.md` — the measure-by-executing precedent

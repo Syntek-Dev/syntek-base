@@ -213,7 +213,7 @@ rather than left in this file.
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US005-RETRY-AMPLIFICATION.md` — the STRIDE model this assessment synthesises
 - `project-management/src/10-SECURITY/AUDITS/PLANNING/` · `project-management/src/10-SECURITY/VULNERABILITIES/PLANNING/` — neither fires for this story; Section 6 records why for both
 - `project-management/src/02-STORIES/archive/US005.md` — the story being assessed
-- `project-management/src/03-SPRINTS/SPRINT-03.md` — the sprint whose Security Acceptance Criteria these constraints populate
+- `project-management/src/03-SPRINTS/archive/SPRINT-03.md` — the sprint whose Security Acceptance Criteria these constraints populate
 - `project-management/docs/SECURITY-GUIDE.md` — STRIDE, OWASP Top 10 (2025), and NIST CSF 2.0 standards
 - `project-management/workflows/10-security-checks/` — the workflow that produces this
 - `code/docs/GATE-REPORTING.md` — the rule the `N/A` rows and the non-firing categories rest on

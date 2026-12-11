@@ -13,11 +13,11 @@ after this one carries a written baseline to subtract from a red run.
      behind ships beside it — exactly one layer decides to repeat an operation, and every
      `return None` in the tree means one stated thing." until 07/09/2026, when US005 moved to
      SPRINT-04 and US003 to SPRINT-02 in the US007 re-plan. Both halves named a deliverable no
-     member now carries, which project-management/src/03-SPRINTS/SPRINT-02.md's goal comment of
+     member now carries, which project-management/src/03-SPRINTS/archive/SPRINT-02.md's goal comment of
      05/09/2026 records as the drift a goal must not hold. The replacement is derived from the
      title and Client Summary of US004, the sole member. -->
 
-**Status:** Done — US004, the sole member, Accepted 09/11/2026; US003's reserved carry never arrived
+**Status:** Closed
 
 <!-- The sprint status vocabulary and its transitions are owned by
      `.claude/skills/completion/SKILL.md` -> The status vocabulary. Not restated here. -->
@@ -91,8 +91,8 @@ reserved to this record from SPRINT-02**; if it arrives the total is 13 SP, 8 co
 stretch. It is not counted until it does.
 
 <!-- US005 (Must Have, 5 SP) and US003 (Should Have, 5 SP) were here until 07/09/2026. US005 is now
-     in project-management/src/03-SPRINTS/SPRINT-04.md and US003 in
-     project-management/src/03-SPRINTS/SPRINT-02.md. Both are removed from this table rather than
+     in project-management/src/03-SPRINTS/archive/SPRINT-04.md and US003 in
+     project-management/src/03-SPRINTS/archive/SPRINT-02.md. Both are removed from this table rather than
      struck through, on the precedent SPRINT-02.md's own Story Summary comment set on 05/09/2026:
      SPRINTS.md computes this sprint's flag union and capacity FROM this table, and a story in two
      Story Summaries is counted twice. The move and its reasoning are in the Notes. -->
@@ -107,7 +107,7 @@ stretch. It is not counted until it does.
   in an earlier sprint; the one it holds now is blocked by nothing.
 - **The US004-before-US003 ordering — settled 02/09/2026, carried across US003's move here on
   05/09/2026 — is REVERSED by this re-plan, and US004's own story provided for that at cutting.**
-  US003 now sits in `project-management/src/03-SPRINTS/SPRINT-02.md`, built ahead of this sprint.
+  US003 now sits in `project-management/src/03-SPRINTS/archive/SPRINT-02.md`, built ahead of this sprint.
   `project-management/src/02-STORIES/archive/US004.md` Dependencies, _Collision with US003, named at
   cutting_, names both orders: if US003 lands first, the three `code/docs/ABSENCE.md` forward
   references resolve on their own, and whichever lands second reads the other's disposition rather
@@ -282,7 +282,7 @@ reads it, and that cost is filed in `GAPS.md` (17/09/2026). Rule:
      seven. project-management/docs/planning/SPRINTS.md's rule was already count-free — "written
      into every copy in the same change" — and the records had added a count it never had; the
      wording is now the guide's, so the eighth record does not buy the same defect again. Full
-     reasoning: project-management/src/03-SPRINTS/SPRINT-06.md -> Notes, the register comment. -->
+     reasoning: project-management/src/03-SPRINTS/archive/SPRINT-06.md -> Notes, the register comment. -->
 
 <!-- This record carried no table until 17/09/2026: the cascade paragraph above states its figures
      in prose and that was the whole of it, which is why SPRINT-03 was the one live record a reader
@@ -414,7 +414,7 @@ no `[OPEN]` gap — nine found, nine resolved — and both its ADRs are written,
 `project-management/docs/planning/CADENCE.md`'s no-unresolved-gap prerequisite is satisfied.
 `project-management/src/17-STORY-PLANS/archive/05-STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md` exists and
 was repointed on 07/09/2026; its `| Sprint |` row reads "SPRINT-03 · Wave 1 · build order 1".
-`project-management/src/16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`, written on 05/09/2026 for US005
+`project-management/src/16-SPRINT-PLANS/archive/03-SPRINT-PLAN-03.md`, written on 05/09/2026 for US005
 and US003, was rewritten the same day as the sprint-plan half of the six-artefact discipline:
 retitled for US004, its capacity line reading `8 / 11 — 13 / 11 if US003's reserved carry lands ·
 Stories: 1, plus one reservation`, its goal this record's verbatim, and its story table, build
@@ -448,7 +448,7 @@ workflow's call, and with the member through `15` nothing blocks it.
 
      The reserved carry, US003, keeps `04-` wherever it is worked: the prefix records build order,
      so it does not move when the sprint does. Note the contrast with the sibling rule in
-     ../16-SPRINT-PLANS/CLAUDE.md — a sprint plan carries TWO numbers,
+     ../../16-SPRINT-PLANS/CLAUDE.md — a sprint plan carries TWO numbers,
      `<exec-order>-SPRINT-PLAN-<sprint-number>`, and the PAIR carries the meaning, so a mismatch
      between them is deliberate and must never be "corrected"; a story plan carries ONE, so its
      prefix must track build order or it says nothing. Do not read that guardrail across.
@@ -477,8 +477,8 @@ conventions, and exits `0` on a clean tree — so no story after this one needs 
 to read it against.
 
 <!-- US005's and US003's outcomes moved with the stories on 07/09/2026 — US005's to
-     project-management/src/03-SPRINTS/SPRINT-04.md, US003's to
-     project-management/src/03-SPRINTS/SPRINT-02.md. Pointer rather than full text, on the
+     project-management/src/03-SPRINTS/archive/SPRINT-04.md, US003's to
+     project-management/src/03-SPRINTS/archive/SPRINT-02.md. Pointer rather than full text, on the
      precedent SPRINT-02.md's Acceptance Criteria comment set on 05/09/2026 for this record's
      arrival of US003. -->
 

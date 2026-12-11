@@ -371,7 +371,7 @@ runs. Q3 as `ST07` — the guard is `git rev-parse --git-dir`.
      a plain `bash install.sh` alone. The settlement is unchanged, the step still last in Phase 1
      with its exit-2 hard fail kept, and no finding or severity moves. A call made 30/09/2026
      while applying 16-sprint-plans grilling round 3, not one of its answers, matching the US009
-     Security criterion of project-management/src/03-SPRINTS/SPRINT-05.md; reviewed and accepted
+     Security criterion of project-management/src/03-SPRINTS/archive/SPRINT-05.md; reviewed and accepted
      by <%DEVELOPER_NAME%> the same day (settled 30/09/2026, 16-sprint-plans grilling round 5
      Q16). -->
 

@@ -19,7 +19,7 @@ born behind it.
      to SPRINT-03. A goal naming a deliverable no member carries is the drift the Story Summary
      exists to prevent. -->
 
-**Status:** Done — US002 and US003, both members, Accepted (PR #22, PR #23); nothing carried over
+**Status:** Closed
 
 <!-- The sprint status vocabulary and its transitions are owned by
      `.claude/skills/completion/SKILL.md` -> The status vocabulary. Not restated here. -->
@@ -111,12 +111,12 @@ born behind it.
 **Total:** 8 SP — **3 committed, 5 stretch**
 
 <!-- US004 (Must Have, 8 SP) was here from 02/09/2026 until 07/09/2026 and is now in
-     project-management/src/03-SPRINTS/SPRINT-03.md. Removed from this table rather than struck
+     project-management/src/03-SPRINTS/archive/SPRINT-03.md. Removed from this table rather than struck
      through, for the reason the comment below gives. The move and its reasoning are in the
      Notes. -->
 
 <!-- US003 (Should Have, 5 SP) was here until 05/09/2026 and is now in
-     project-management/src/03-SPRINTS/SPRINT-03.md. Removed from this table rather than struck
+     project-management/src/03-SPRINTS/archive/SPRINT-03.md. Removed from this table rather than struck
      through, because SPRINTS.md computes this sprint's flag union and capacity FROM this table
      and a story in two Story Summaries is counted twice. The move and its reasoning are in the
      Notes.
@@ -183,7 +183,7 @@ born behind it.
   `Should Have` member is `Completed` here or explicitly carried there. If it carries, it lands
   beside US004 — and the intra-sprint order there is US004 then US003, the original order of
   02/09/2026, which is what revives the revision pass named above.
-  `project-management/src/03-SPRINTS/SPRINT-03.md` carries the reservation from its side. **US003
+  `project-management/src/03-SPRINTS/archive/SPRINT-03.md` carries the reservation from its side. **US003
   the story is not split** — this is a scheduling reservation, not a Part A / Part B, and no new
   story number exists for it.
 - **US002 unblocks nine audit registrations across eight slices and seven maps** — every story
@@ -198,7 +198,7 @@ born behind it.
   if this record were open — and per the Notes it is not.
 - **Neither member depends on SPRINT-01's US001, and neither blocks a SPRINT-04 member.** US006
   names `code/src/scripts/audits/CONTEXT.md` as a file it does not write because US002 owns its
-  headroom (`project-management/src/03-SPRINTS/SPRINT-04.md` Dependencies) — a non-collision, not
+  headroom (`project-management/src/03-SPRINTS/archive/SPRINT-04.md` Dependencies) — a non-collision, not
   a dependency.
 
 <!-- The doc-references bullet above cited "the three code/src/scripts/audits/SLOP-FAMILY.md
@@ -221,7 +221,7 @@ born behind it.
      gate that simply passes, and the regime
      project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md
      imposes is never exercised. **The ordering is therefore now cross-sprint**, and is restated
-     in project-management/src/03-SPRINTS/SPRINT-03.md Dependencies rather than left only here —
+     in project-management/src/03-SPRINTS/archive/SPRINT-03.md Dependencies rather than left only here —
      a constraint recorded only in the sprint a story has left is a constraint nobody reads.
      - **US003's revision pass travelled with the story on 05/09/2026.** Three parts of it are
      written against a defect US004 removes: the Gherkin scenario "The citation gate is read
@@ -341,7 +341,7 @@ reads it, and that cost is filed in `GAPS.md` (17/09/2026). Rule:
      seven. project-management/docs/planning/SPRINTS.md's rule was already count-free — "written
      into every copy in the same change" — and the records had added a count it never had; the
      wording is now the guide's, so the eighth record does not buy the same defect again. Full
-     reasoning: project-management/src/03-SPRINTS/SPRINT-06.md -> Notes, the register comment. -->
+     reasoning: project-management/src/03-SPRINTS/archive/SPRINT-06.md -> Notes, the register comment. -->
 
 <!-- The table above carried four rows and its own abbreviated spellings — "US007 then US001",
      "grace, taken deliberately", and this record's row self-marked "— **this record**" inside the
@@ -351,7 +351,7 @@ reads it, and that cost is filed in `GAPS.md` (17/09/2026). Rule:
      its siblings cannot be checked against them, and nothing gates these five. -->
 
 **It is a re-plan, not a carry-over** — the distinction
-`project-management/src/03-SPRINTS/SPRINT-03.md` drew on 05/09/2026 for US003's first move, and
+`project-management/src/03-SPRINTS/archive/SPRINT-03.md` drew on 05/09/2026 for US003's first move, and
 the precedent this one follows. Every sprint is `Planned` and unworked, so no story leaves with a
 failure attached and none arrives carrying one; every story's `**Status:**` stays `Open`, and only
 membership moves. What a move costs is the six-artefact discipline the 05/09/2026 move set — the
@@ -398,7 +398,7 @@ regardless.
 **Grace is no longer this record's story; it is SPRINT-04's, and it is a different shape.** The
 history block below records this sprint taking grace at 13 / 11 on 02/09/2026 as **8 `Must` +
 5 `Should`** — "grace covers the ceiling, not the commitment".
-`project-management/src/03-SPRINTS/SPRINT-04.md` takes grace on 07/09/2026 at 13 / 11 as
+`project-management/src/03-SPRINTS/archive/SPRINT-04.md` takes grace on 07/09/2026 at 13 / 11 as
 **US005 (5) + US006 (8), both `Must`** — the one case `CADENCE.md` reserves grace for, chosen by
 <%DEVELOPER_NAME%> over a `SPRINT-05` holding US006 alone, and that record is closed to further
 admission. There the grace covers the commitment. A reader should not carry this record's
@@ -407,7 +407,7 @@ reasons and each says which. SPRINT-04's contingency of 05/09/2026 — that US00
 there — is retired by this re-plan; the carry now targets SPRINT-03.
 
 **What this move cost elsewhere was paid the same day, bar one story-file note.** On the
-discipline of 05/09/2026: `project-management/src/16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` took the
+discipline of 05/09/2026: `project-management/src/16-SPRINT-PLANS/archive/02-SPRINT-PLAN-02.md` took the
 mirroring edit on 07/09/2026 — its capacity line reads `3 SP Must + 5 SP Should = 8 / 11 ·
 Stories: 2`, its `Stories` section carries US002 under _Must_ and US003 under _Should_, and its
 goal is this record's verbatim. The three story plans were repointed the same day:
@@ -452,7 +452,7 @@ Dependencies above). Named so it is not lost.
 
      The prefix is NOT this record's sprint number and carries no membership: nothing about who is
      in this sprint can be read off it. That is also the OPPOSITE of the sibling rule in
-     ../16-SPRINT-PLANS/CLAUDE.md — a sprint plan carries TWO numbers,
+     ../../16-SPRINT-PLANS/CLAUDE.md — a sprint plan carries TWO numbers,
      `<exec-order>-SPRINT-PLAN-<sprint-number>`, and the PAIR carries the meaning, so a mismatch
      between them is deliberate and must never be "corrected". A story plan carries ONE, so its
      prefix must track build order or it says nothing. Do not read that guardrail across.
@@ -477,7 +477,7 @@ top is that workflow's call, and with both members through `15` nothing blocks i
      from a correct file. Deleted rather than softened. -->
 
 <!-- This paragraph read, from 05/09/2026: "Both are written:
-     project-management/src/16-SPRINT-PLANS/02-SPRINT-PLAN-02.md, now at 8 / 11 with US004 alone,
+     project-management/src/16-SPRINT-PLANS/archive/02-SPRINT-PLAN-02.md, now at 8 / 11 with US004 alone,
      and project-management/src/17-STORY-PLANS/STORY-PLAN-US004-CITATION-GATE-GIT-INDEX.md." True
      until 07/09/2026, when US004 left; both files still exist and both now describe SPRINT-03's
      member. -->
@@ -497,7 +497,7 @@ top is that workflow's call, and with both members through `15` nothing blocks i
      10 / 11 with US005 and US003 — and is true of neither record now. Kept verbatim as the record
      of the first move; the return is recorded above. -->
 
-**US003 moved to `project-management/src/03-SPRINTS/SPRINT-03.md` on 05/09/2026, before this
+**US003 moved to `project-management/src/03-SPRINTS/archive/SPRINT-03.md` on 05/09/2026, before this
 sprint was worked, and this record is now a single-member sprint at 8 / 11 SP.** The three
 paragraphs below argue why grace was taken to admit it; they are kept because they record a
 decision that was actually taken, not because they still describe this sprint. **Read them as
@@ -566,10 +566,10 @@ owns cited rather than restated.
      same citation whether or not its file is committed, polices the nine shipped files copier
      lifts out of the exempt trees, checks the project-management/src/ tree without firing on
      naming conventions, and exits 0 on a clean tree" — moved with the story to
-     project-management/src/03-SPRINTS/SPRINT-03.md on 07/09/2026. The opening line "One outcome,
+     project-management/src/03-SPRINTS/archive/SPRINT-03.md on 07/09/2026. The opening line "One outcome,
      one member." went with it. -->
 
-<!-- US003's outcome moved with the story to project-management/src/03-SPRINTS/SPRINT-03.md
+<!-- US003's outcome moved with the story to project-management/src/03-SPRINTS/archive/SPRINT-03.md
      on 05/09/2026 — and returned with it on 07/09/2026; the paragraph above is the live one. -->
 
 ### QA Acceptance Criteria — Manual
@@ -658,10 +658,10 @@ All tasks below are sprint-level rollups. Detailed task lists live in each story
      with the git index restored each time, every finding the widened gate exposes classified in
      writing as genuine, generic-noun false positive, or another story's, and a tester other than
      the author signing off — moved with the story to
-     project-management/src/03-SPRINTS/SPRINT-03.md on 07/09/2026. -->
+     project-management/src/03-SPRINTS/archive/SPRINT-03.md on 07/09/2026. -->
 
 <!-- US003's five manual checks moved with the story to
-     project-management/src/03-SPRINTS/SPRINT-03.md on 05/09/2026 — and returned with it on
+     project-management/src/03-SPRINTS/archive/SPRINT-03.md on 05/09/2026 — and returned with it on
      07/09/2026, above. -->
 
 ---
@@ -773,7 +773,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 - [ ] **The `Should Have` story is either Completed or explicitly carried to SPRINT-03 with its
       reason recorded here; it is never dropped silently.** US003 has moved twice already — out
       of this record on 05/09/2026 and back into it on 07/09/2026 — and a carry records all three
-      moves, here and in `project-management/src/03-SPRINTS/SPRINT-03.md`, which reserves the
+      moves, here and in `project-management/src/03-SPRINTS/archive/SPRINT-03.md`, which reserves the
       5 SP from its side
 - [ ] All sprint-level acceptance criteria met and verified by a reviewer
 - [ ] All sprint-level tasks checked off
@@ -787,7 +787,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 
 <!-- Two rows replaced on 07/09/2026. The Must row read "— US004 alone"; US004 is SPRINT-03's.
      The second row read: "**No `Should Have` story remains here.** US003 was this sprint's
-     stretch tier and moved to project-management/src/03-SPRINTS/SPRINT-03.md on 05/09/2026
+     stretch tier and moved to project-management/src/03-SPRINTS/archive/SPRINT-03.md on 05/09/2026
      before the sprint opened, with its reason recorded in the Notes. It was not dropped and it
      was not silent." True from 05/09/2026 until 07/09/2026, when US003 returned and the carry
      clause above became live again — now reserving into SPRINT-03 rather than, as SPRINT-03's

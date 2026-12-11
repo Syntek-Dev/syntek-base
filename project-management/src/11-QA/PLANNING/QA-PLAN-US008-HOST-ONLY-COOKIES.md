@@ -570,7 +570,7 @@ because the next reader will otherwise raise them again.
 
 - `project-management/src/11-QA/IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies this plan against the shipped change
 - `project-management/src/02-STORIES/archive/US008.md` — the story this plan tests; all ten gaps above are `[RESOLVED] 17/09/2026` in it
-- `project-management/src/03-SPRINTS/SPRINT-05.md` — the record this story is the `Must` of; its QA and Security rows are first-pass values recomputed at each gate's close
+- `project-management/src/03-SPRINTS/archive/SPRINT-05.md` — the record this story is the `Must` of; its QA and Security rows are first-pass values recomputed at each gate's close
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US008-HOST-ONLY-COOKIES.md` · `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US008-HOST-ONLY-COOKIES.md` — the security gate whose Section 7 constraints this plan exercises
 - `project-management/src/15-DECISIONS/archive/ADR-US008-FIRST-MINOR-MIGRATION-KEY-09-09-2026.md` — the record AC-GAP-1 invalidated, superseded 17/09/2026 by `project-management/src/15-DECISIONS/archive/ADR-US008-MIGRATION-KEY-DUAL-GATED-17-09-2026.md`, which HP-05, HP-06, HP-10 and EC-09 to EC-13 test
 - `project-management/src/15-DECISIONS/archive/ADR-US008-MITIGATION-OWNS-ITS-CHANNEL-17-09-2026.md` — the preview repair HP-08, HP-09 and ES-08 prove; `project-management/src/15-DECISIONS/ADR-US008-FORWARDED-PROTO-IS-A-PRECONDITION-17-09-2026.md` — AC-GAP-3's resolution

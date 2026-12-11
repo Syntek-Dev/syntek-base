@@ -11,8 +11,8 @@
 <!-- BORN WITH ITS PREFIX, 01/11/2026. The number "13-" was reserved for this story on 31/10/2026
      and is recorded in ../../02-STORIES/archive/US013.md -> Dependencies (the sprint-membership bullet, "a
      reserved `13-`, a number and not a plan until `17-story-plans` writes it"), in
-     ../../03-SPRINTS/SPRINT-08.md -> Dependencies, and, until 17-story-plans Step 10 repoints it, as a
-     no-file row in ../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Story Plans — the code master. The
+     ../../03-SPRINTS/archive/SPRINT-08.md -> Dependencies, and, until 17-story-plans Step 10 repoints it, as a
+     no-file row in ../../16-SPRINT-PLANS/archive/08-SPRINT-PLAN-08.md -> Story Plans — the code master. The
      prefix is the story's position in the settled build order across the WHOLE backlog — US007,
      US001, US002, US003, US004, US005, US006, US008, US009, US010, US012, US011, US013, US014 — not
      its sprint and not a per-sprint counter. It is RENUMBERED whenever build order changes, the
@@ -20,7 +20,7 @@
 
      Derived 01/11/2026 at HEAD 5234a27. The sprint plans in their own exec-order sequence are 01- to
      08-, each name agreeing with its sprint number, and neither archive/ holds a plan. Plan 08 builds
-     US013 then US014 (../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Build order). The tracked run is
+     US013 then US014 (../../16-SPRINT-PLANS/archive/08-SPRINT-PLAN-08.md -> Build order). The tracked run is
      contiguous 00- to 12-, so this plan is the thirteenth file; US014 holds 14-, which this plan
      leaves alone. The descriptor LOG-DEBUG-WORKFLOW-SEAM matches the story's QA plan, as every
      existing pair does. Wave 1 is the story's place in its map's cutting order — slice S-01 of
@@ -122,8 +122,8 @@
          never Pass, never blank. Key Decision 13; the guide's Unmeasured rows bullet.
        - Q3 = 2: US013 and US008 are HARD START GATES for US014 — none of US014's work starts until
          both have merged, and its branch is cut from main after both land. That supersedes, for
-         US014's start, the merge-order-only reading in ../../03-SPRINTS/SPRINT-08.md -> Dependencies
-         and ../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md -> Build order. Key Decision 14; Dependencies.
+         US014's start, the merge-order-only reading in ../../03-SPRINTS/archive/SPRINT-08.md -> Dependencies
+         and ../../16-SPRINT-PLANS/archive/08-SPRINT-PLAN-08.md -> Build order. Key Decision 14; Dependencies.
        Q4 (slot E / P5R) and Q5 (hosts-story-add.sh) concern US014's and US008's plans only.
 
      FOUR FACTS ARE RECORDED, NOT ASKED (each one line under Measured divergences below):
@@ -150,7 +150,7 @@ the first edit and read as a diff, the baseline kept in the manual testing guide
 > **Source authority.** Where this plan and `../../02-STORIES/archive/US013.md` differ on **what must be true**,
 > the story wins. Where they differ on **how a scenario is tested** — counts, method, render paths —
 > `../../11-QA/PLANNING/QA-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` wins. Sprint facts are
-> `../../03-SPRINTS/SPRINT-08.md`'s. How any gate's result is reported is `code/docs/GATE-REPORTING.md`'s.
+> `../../03-SPRINTS/archive/SPRINT-08.md`'s. How any gate's result is reported is `code/docs/GATE-REPORTING.md`'s.
 > This plan records the engineering route, not the requirement.
 
 Three template sections are dropped: the **Table of Contents** (no sibling plan carries one, and this
@@ -326,7 +326,7 @@ backend` names `django`. Exit: no `docker` call left in 09 Steps 1-2 or the `cod
 | 11  | "Every render path"                        | US013's own definition — the two CI default paths plus EC-04's recorded reason                                                                                   | US010's 72-case matrix                                                                  | The six files carry no Jinja block and no `_exclude` entry, so every flag combination renders them alike (QA plan Q2, Q13, EC-04, Section 8)                                                              |
 | 12  | 09 `STEPS.md`:42's staging/prod skip       | Not a breach of the dev-fault AC (`project-management/src/02-STORIES/archive/US013.md`:293); `STEPS.md`:42 unedited; WALK-06 records the reading as decided              | Editing `:42`; leaving the reading to the walker                                        | The AC's Given is a dev-stack fault; the skip fires only for a staging/prod-only fault (17-story-plans grilling round 2, 01/11/2026, Q1)                                                                  |
 | 13  | A manual row that cannot be run            | `Result` `Fail`, `Notes` `Unmeasured — <reason>`, a _Failures_ row per `code/docs/GATE-REPORTING.md`; sign-off _Outcome_ `Blocked`                               | `Pass`; a blank `Result`                                                                | "Could not look" is never "looked, and it was clean" (17-story-plans grilling round 2, 01/11/2026, Q2)                                                                                                    |
-| 14  | US013's hold on US014                      | A **hard start gate**: US014 starts only once US013 and US008 have merged, its branch cut from `main` after both                                                 | Merge order only, US014's P0-P4 startable once its branch exists (the draft's option a) | Supersedes, for US014's start, `project-management/src/03-SPRINTS/SPRINT-08.md` → Dependencies and plan 08 → _Build order_ (17-story-plans grilling round 2, 01/11/2026, Q3)                              |
+| 14  | US013's hold on US014                      | A **hard start gate**: US014 starts only once US013 and US008 have merged, its branch cut from `main` after both                                                 | Merge order only, US014's P0-P4 startable once its branch exists (the draft's option a) | Supersedes, for US014's start, `project-management/src/03-SPRINTS/archive/SPRINT-08.md` → Dependencies and plan 08 → _Build order_ (17-story-plans grilling round 2, 01/11/2026, Q3)                              |
 
 ---
 
@@ -347,7 +347,7 @@ baselines included, does not start until US013 **and** US008 have merged, and it
 from `main` after both land; at `17-story-plans` Step 10 US014 moves `Open` → `Blocked`
 (`completion`'s call) and to `Pending` once both have merged (17-story-plans grilling round 2,
 01/11/2026, Q3). **This supersedes, for US014's start, the merge-order-only reading** in
-`../../03-SPRINTS/SPRINT-08.md` → Dependencies (`:154`) and `../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`
+`../../03-SPRINTS/archive/SPRINT-08.md` → Dependencies (`:154`) and `../../16-SPRINT-PLANS/archive/08-SPRINT-PLAN-08.md`
 → _Build order_. `S-03`, `S-04`, `S-08` stay merge order only, never an edge. After US013 merges,
 the Row D marker counts in `CUT-PLAN.md` move; `S-03` and `S-05` re-measure.
 **Can be done now:** nothing in a worktree until `pm/story-creation` merges to `main`; then
@@ -391,7 +391,7 @@ script (Section 6) — the only raw tools are the read-only ones under _Quality 
 ### PM workflow chain (in order)
 
 `02-story-creation` ✅ → `03-sprint-planning` ✅ → `11-qa-checks` ✅ (`Signed off` 31/10/2026) →
-`15-decisions` ✅ (no ADR) → `16-sprint-plans` ✅ (`../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`,
+`15-decisions` ✅ (no ADR) → `16-sprint-plans` ✅ (`../../16-SPRINT-PLANS/archive/08-SPRINT-PLAN-08.md`,
 01/11/2026) → `17-story-plans` **(this plan and its guide)** → the Markdown build lane (P0-P6) →
 `22-implementation-documentation` → `23-pr-and-review` → `24-release` when a version is cut.
 
@@ -535,7 +535,7 @@ instruments), no `migrate.sh check` (no model), no Bruno, no e2e (no page). Reco
 
 | File                                        | Change required                                                                                                                                                                             |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `../../16-SPRINT-PLANS/08-SPRINT-PLAN-08.md`   | At Step 10: the US013 _Story plan_ and _Git branch_ cells in _Stories → Must_, the _Story Plans — the code master_ row, and the _Branch Naming Reference_ row point at this file and branch |
+| `../../16-SPRINT-PLANS/archive/08-SPRINT-PLAN-08.md`   | At Step 10: the US013 _Story plan_ and _Git branch_ cells in _Stories → Must_, the _Story Plans — the code master_ row, and the _Branch Naming Reference_ row point at this file and branch |
 | `../../02-STORIES/archive/US013.md`                    | At Step 10: reference this plan                                                                                                                                                             |
 | `STORY-PLANS-BOARD.md` and the other boards | `bash project-management/src/00-ASSETS/scripts/pm-board.sh --write` — never hand-edited                                                                                                     |
 | 09 and `code/src/logs/` pairs               | Content edited by the story; their directory trees do not change (no file added or removed)                                                                                                 |

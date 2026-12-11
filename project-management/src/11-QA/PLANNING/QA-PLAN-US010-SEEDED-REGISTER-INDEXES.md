@@ -222,7 +222,7 @@
 **Twenty-three gaps — three blocking, fourteen material, six minor — and all twenty-three are
 `[RESOLVED] 27/09/2026`**, each with its resolution below. Every resolution was held on 21/09/2026
 (settled 21/09/2026, grilling round 2 Q9) and returned as a feedback edit against
-`project-management/src/02-STORIES/archive/US010.md` or `project-management/src/03-SPRINTS/SPRINT-06.md`.
+`project-management/src/02-STORIES/archive/US010.md` or `project-management/src/03-SPRINTS/archive/SPRINT-06.md`.
 CUT-PLAN.md P9 lifted that hold on 27/09/2026, the write-back of the same day applied the edits,
 and each resolved gap cites the story line its fix now sits at. AC-GAP-2, the last, was resolved
 at the final pass of the same day (settled 27/09/2026, grilling round 7 Q34, option 1). AMENDED
@@ -803,7 +803,7 @@ started`. "Begins with one of" (:326) admits a bold value, which ten of the twel
   on 20/09/2026 against a write set that did not yet include `.github/scripts/shipped-registers.sh`,
   `.github/scripts/shipped-ai.py` or `.github/workflows/audit-template.yml`. Re-measured 21/09/2026:
   US009, still `Open` (US009.md:4), planned in SPRINT-05 with its carry reserved into SPRINT-06
-  (project-management/src/03-SPRINTS/SPRINT-06.md:30-34, as read 21/09/2026), adds a grep to the same `[3/4]` job (project-management/src/02-STORIES/archive/US009.md:326-335,
+  (project-management/src/03-SPRINTS/archive/SPRINT-06.md:30-34, as read 21/09/2026), adds a grep to the same `[3/4]` job (project-management/src/02-STORIES/archive/US009.md:326-335,
   as read 21/09/2026; :354-363 since the 16-sprint-plans gate's corrections of 30/09/2026 above
   it, `ST08` among them, re-measured that day), and US012 names both
   the completeness step and `shipped-ai.py` (US012.md:30-31) — rebases, not blockers.
@@ -1284,7 +1284,7 @@ the five values and the re-derivation of every header stand, and no criterion ho
 
 - `project-management/src/11-QA/IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies this plan against the shipped change
 - `project-management/src/02-STORIES/archive/US010.md` — the story this plan tests; all twenty-three gaps above are `[RESOLVED] 27/09/2026` in it, the citations re-measured 30/09/2026 against the story as the 16-sprint-plans gate corrected it (27/09/2026 against its pre-commit text until then)
-- `project-management/src/03-SPRINTS/SPRINT-06.md` — the record whose mirrored criteria follow the story's
+- `project-management/src/03-SPRINTS/archive/SPRINT-06.md` — the record whose mirrored criteria follow the story's
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US010-SEEDED-REGISTER-INDEXES.md` · `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US010-SEEDED-REGISTER-INDEXES.md` — the security gate Section 5 traces, TM-01 to TM-18 and Sections 7.1 to 7.15
 - `project-management/src/15-DECISIONS/archive/ADR-US010-MAP-STATUS-IS-AN-ENUM-PREFIX-21-09-2026.md` · `project-management/src/15-DECISIONS/archive/ADR-US010-INDEX-STATUS-READ-RULE-21-09-2026.md` — the writer format and reader rule, both `Accepted` — committed so at `0c5e635`, after the independent review round 4 Q27 required (settled 27/09/2026). AMENDED 30/09/2026: read "both `Proposed`, accepted in the 27/09/2026 write-back pass only after an independent review and before the US010 commit" until then
 - `project-management/src/11-QA/PLANNING/QA-PLAN-US011-REGISTER-INDEX-BACKFILL.md` — the sibling plan sharing AC-GAP-3 and AC-GAP-7

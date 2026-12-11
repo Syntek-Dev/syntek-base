@@ -13,7 +13,7 @@ is honest and every log line carries a request_id.
      reserves as this record's second member — RULE-OWNERSHIP `S-07`, US014 (provisional), the
      structured-logging slice. The first clause is US013's; "every log line carries a request_id"
      is US014's working title, and it is in the goal BY CALL, not by drift.
-     project-management/src/03-SPRINTS/SPRINT-02.md recorded on 05/09/2026 that a goal naming a
+     project-management/src/03-SPRINTS/archive/SPRINT-02.md recorded on 05/09/2026 that a goal naming a
      deliverable no member carries is a defect; this goal names one member's deliverable and one
      reservation's, and the reservation is stated in the Notes below. If US014 is cut and admitted,
      the goal already reads true of both members. If US014 is not admitted here, the goal is
@@ -24,7 +24,7 @@ is honest and every log line carries a request_id.
      CONFIRMED 01/11/2026 on US014's admission: the goal reads true of both members as written
      and is not rewritten (03-sprint-planning grilling round 1, Settled — Goal). -->
 
-**Status:** Done — US013 and US014, both members, Accepted 10/12/2026 (PR #46 to `staging`); nothing carried over
+**Status:** Closed
 
 <!-- The sprint status vocabulary and its transitions are owned by
      `.claude/skills/completion/SKILL.md` -> The status vocabulary. Not restated here. -->
@@ -194,7 +194,7 @@ are **owed** once every member has cleared the specify tier. See Notes.
 ## Notes
 
 **This record opens with its first admitted story, as SPRINT-05, SPRINT-06 and SPRINT-07 each
-did.** `project-management/src/03-SPRINTS/SPRINT-07.md` -> Notes recorded on 21/09/2026 that "A
+did.** `project-management/src/03-SPRINTS/archive/SPRINT-07.md` -> Notes recorded on 21/09/2026 that "A
 new admission opens SPRINT-08" and that it "is opened by the first story admitted to it, at
 `03-sprint-planning` … and not in advance". US013 is that story, cut and admitted on 31/10/2026.
 It is the first story cut since SPRINT-07 closed by call, and the first cut under CUT-PLAN.md's

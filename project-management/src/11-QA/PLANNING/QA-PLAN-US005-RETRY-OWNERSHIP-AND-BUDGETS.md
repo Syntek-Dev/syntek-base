@@ -333,7 +333,7 @@ one is correct and none is deferred; each clears when the file it names exists:
 <!-- UPDATED 23/11/2026 (US014 P0b): the OUTBOUND-TIMEOUTS row's path quoted, was backticked — a forward reference to the register uncut slice S-09 of MAP-RETRY-AND-IDEMPOTENCY creates; cleared a doc-references dangling-path finding. -->
 
 The two `code/docs/ABSENCE.md` references arrived with US003's admission to SPRINT-03 on
-05/09/2026 and sit in `project-management/src/03-SPRINTS/SPRINT-03.md`, not in this plan.
+05/09/2026 and sit in `project-management/src/03-SPRINTS/archive/SPRINT-03.md`, not in this plan.
 
 **The measurement exposed a second thing, and it is US004's subject reproduced as a clean A/B —
 twice.** Run with these files **untracked**, the whole-tree figure was **100**; run again with the
@@ -341,7 +341,7 @@ same bytes entered into the git index and nothing else changed, it was **76**. E
 difference was a `[template-only citation]` — a citation of a tracked, copier-excluded PM artefact
 such as `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`
 or `project-management/src/01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md`. Not one survived being
-committed. `project-management/src/03-SPRINTS/SPRINT-02.md` cites the same ADR and has never
+committed. `project-management/src/03-SPRINTS/archive/SPRINT-02.md` cites the same ADR and has never
 reported one, because it has been committed since 02/09/2026.
 
 Three consequences for whoever works this story:
@@ -368,7 +368,7 @@ that owns it, and the index state stated beside the figure.
 
 - `project-management/src/11-QA/IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies this plan against the shipped change
 - `project-management/src/02-STORIES/archive/US005.md` — the story this plan tests and fed fourteen of fifteen gaps back into
-- `project-management/src/03-SPRINTS/SPRINT-03.md` — the sprint whose flag union AC-GAP-15 recomputed
+- `project-management/src/03-SPRINTS/archive/SPRINT-03.md` — the sprint whose flag union AC-GAP-15 recomputed
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US005-RETRY-AMPLIFICATION.md` · `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US005-RETRY-AMPLIFICATION.md` — the security gate that raised AC-GAP-8, AC-GAP-11 and AC-GAP-15
 - `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` — the regime Section 7 runs under, superseded 30/09/2026 by `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it unchanged but for the manual testing guide's path <!-- UPDATED 30/09/2026: successor added beside the superseded record,
   which the 18-TESTS split superseded for the manual testing guide's path alone (settled

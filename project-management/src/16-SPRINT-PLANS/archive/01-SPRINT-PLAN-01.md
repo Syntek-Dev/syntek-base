@@ -5,11 +5,11 @@
      goal, for the reason the goal comment below gives. -->
 
 **Last Updated**: 08/09/2026 · **Version**: 0.1.0 · **Language**: British English (en_GB)
-**Source sprint:** `../03-SPRINTS/SPRINT-01.md` <!-- doc-references: template-only --> · **Capacity:** 5 SP Must + 5 SP Must = 10 / 11 · **Stories:** 2
+**Source sprint:** `../../03-SPRINTS/archive/SPRINT-01.md` <!-- doc-references: template-only --> · **Capacity:** 5 SP Must + 5 SP Must = 10 / 11 · **Stories:** 2
 
 <!-- Read "Capacity: 8 SP · Stories: 2" from 02/09/2026 until 07/09/2026, when US002 (Must, 3)
      moved to SPRINT-02 and US007 (Must, 5) was admitted, before either sprint was worked. The
-     member count is unchanged and the members are not. ../03-SPRINTS/SPRINT-01.md was re-planned
+     member count is unchanged and the members are not. ../../03-SPRINTS/archive/SPRINT-01.md was re-planned
      the same day, and this plan mirrors it.
 
      WHAT THIS EDIT IS, AND IS NOT. It is the sprint-plan half of the six-artefact discipline the
@@ -43,15 +43,15 @@
 <!-- The goal read "Cross-surface retry and idempotency doctrine gains one owning guide, and the
      audit register regains the room the next nine gates need to register themselves in." until
      07/09/2026. The audit-register headroom is now SPRINT-02's deliverable, and a goal naming a
-     deliverable no member carries is the drift ../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md's own goal
-     comment names. Rewritten rather than trimmed, mirroring ../03-SPRINTS/SPRINT-01.md: the
+     deliverable no member carries is the drift 02-SPRINT-PLAN-02.md's own goal
+     comment names. Rewritten rather than trimmed, mirroring ../../03-SPRINTS/archive/SPRINT-01.md: the
      sprint's subject changed with its membership — both members now give a rule one owner. -->
 
 ---
 
 > **Source Authority**
 >
-> The template's source-authority clause names `../04-DATABASE/` and `../05-USER-FLOW/` as the
+> The template's source-authority clause names `../../04-DATABASE/` and `../../05-USER-FLOW/` as the
 > single sources of truth for schema and flows. **Neither exists for this sprint and neither is
 > silently dropped:** both stories carry `DB: N/A` and `User Flow: N/A`, so there is no schema to
 > defer to and no flow to follow. The authorities this sprint actually defers to are
@@ -66,20 +66,20 @@
 
 | Area               | Source                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sprint definition  | `../03-SPRINTS/SPRINT-01.md` <!-- doc-references: template-only -->                                                                                                                                                                                                                                                                                                                    |
-| User stories       | `../02-STORIES/archive/US007.md` <!-- doc-references: template-only --> · `../02-STORIES/archive/US001.md`                                                                                                                                                                                                                                                                             |
+| Sprint definition  | `../../03-SPRINTS/archive/SPRINT-01.md` <!-- doc-references: template-only -->                                                                                                                                                                                                                                                                                                                    |
+| User stories       | `../../02-STORIES/archive/US007.md` <!-- doc-references: template-only --> · `../../02-STORIES/archive/US001.md`                                                                                                                                                                                                                                                                             |
 | Database           | **N/A** — both stories read `DB: N/A`; no model, migration or RLS policy in scope                                                                                                                                                                                                                                                                                                      |
 | User flows         | **N/A** — both stories read `User Flow: N/A`; no user journey in scope                                                                                                                                                                                                                                                                                                                 |
 | Brand & components | **N/A** — both read `Brand: N/A` and `Components: N/A`; no rendered surface                                                                                                                                                                                                                                                                                                            |
 | Wireframes         | **N/A** — both read `Wireframes: N/A`; no screen                                                                                                                                                                                                                                                                                                                                       |
 | GDPR               | **N/A** — both read `GDPR: N/A`; no personal-data path                                                                                                                                                                                                                                                                                                                                 |
 | Security           | **N/A** — both read `Security: N/A`; no protected action and no new endpoint                                                                                                                                                                                                                                                                                                           |
-| QA                 | `../11-QA/PLANNING/QA-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — **Signed off**, six gaps found and six resolved · `../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — **Signed off** 08/09/2026, seven gaps found and seven resolved                                                                                                                                   |
+| QA                 | `../../11-QA/PLANNING/QA-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — **Signed off**, six gaps found and six resolved · `../../11-QA/PLANNING/QA-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — **Signed off** 08/09/2026, seven gaps found and seven resolved                                                                                                                                   |
 | SEO                | **N/A** — both read `SEO: N/A`; no public page                                                                                                                                                                                                                                                                                                                                         |
 | API design         | **N/A** — both read `API: N/A`; no Django Ninja surface                                                                                                                                                                                                                                                                                                                                |
 | Logging            | **N/A** — both read `Logging: N/A`; no log line                                                                                                                                                                                                                                                                                                                                        |
-| Decisions          | `../15-DECISIONS/ADR-US001-INSTANCE-CITATION-UNVERIFIED-02-09-2026.md` <!-- doc-references: template-only --> · `ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` · `ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md` · `ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`, superseded 30/09/2026 by `ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` |
-| **Story plans**    | `../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — written 08/09/2026, taking up the reserved `01-` · `../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — written 02/09/2026                                                                                                                                                  |
+| Decisions          | `../../15-DECISIONS/ADR-US001-INSTANCE-CITATION-UNVERIFIED-02-09-2026.md` <!-- doc-references: template-only --> · `ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md` · `ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md` · `ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`, superseded 30/09/2026 by `ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` |
+| **Story plans**    | `../../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — written 08/09/2026, taking up the reserved `01-` · `../../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` — written 02/09/2026                                                                                                                                                  |
 
 <!-- UPDATED 30/09/2026: the Decisions row gains the successor of the baseline-diff record, beside the
      record it superseded that day for the 18-TESTS split. The successor restates the regime
@@ -88,13 +88,13 @@
      grilling round 7 Q18). The superseded record's citation is kept, not repointed. -->
 
 <!-- 07/09/2026: the User stories, QA and Story plans rows named US002, its QA plan
-     (../11-QA/PLANNING/QA-PLAN-US002-AUDITS-REGISTER-HEADROOM.md, signed off) and its story plan
+     (../../11-QA/PLANNING/QA-PLAN-US002-AUDITS-REGISTER-HEADROOM.md, signed off) and its story plan
      (../17-STORY-PLANS/STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md, written 02/09/2026) until the
-     story moved to SPRINT-02. All three are indexed from ../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md
+     story moved to SPRINT-02. All three are indexed from 02-SPRINT-PLAN-02.md
      from this re-plan on. The Decisions row is unchanged in its list: US007's own Decisions
      section rests on exactly these four records.
      08/09/2026: the story-plan path above is the pre-rename name and is kept as this comment
-     wrote it; that file is now ../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md.
+     wrote it; that file is now ../../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md.
      See the prefix note under _Story Plans — the code master_. -->
 
 **Every `N/A` above is a flag reading `N/A` in both stories, not a gate anyone forgot** — the
@@ -107,22 +107,22 @@ phase breakdown below is mostly empty.
      population is unchanged by the move; the sentence is corrected in passing. -->
 
 **Two ADRs in the set were authored by stories that are not members of this sprint, and both bind
-US007.** `../15-DECISIONS/ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md` was written for
+US007.** `../../15-DECISIONS/ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md` was written for
 US002, now in SPRINT-02, and US007 applies its rule to `doctrine-drift.sh` — a gate that can read
 the files under test but decides none of the question stays in the manifest, narrowed.
-`../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` was written for US003, now
+`../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` was written for US003, now
 SPRINT-02's stretch, and its Decision states it binds **every story in this backlog until the gate
 is green**; US007's own Decisions section says it binds US007 "not only US003", and extends the
 same treatment to `skill-conformance.sh`. US001 predates both and is deliberately left as it
 stands, per the citation record's own Consequences. The citation record was superseded on
-30/09/2026 by `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
+30/09/2026 by `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
 which restates it unchanged — its Consequences included — but for the manual testing guide's
 path, so it binds US007 on the same terms. <!-- UPDATED 30/09/2026: successor added beside the superseded record,
 which the 18-TESTS split superseded for the manual testing guide's path alone (settled 30/09/2026,
 16-sprint-plans grilling round 6 Q17; settled 30/09/2026, 16-sprint-plans grilling round 7 Q18). -->
 
 <!-- Read, until 07/09/2026: "**One ADR in the set is not this sprint's.**
-     ../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md was written for US003 in
+     ../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md was written for US003 in
      SPRINT-02, and its Decision states it binds every story in this backlog until the gate is
      green. US002 honours it; US001 predates it and is deliberately left as it stands, per that
      record's own Consequences." US002 has left, US007 honours the record in its place, and
@@ -136,11 +136,11 @@ which the 18-TESTS split superseded for the manual testing guide's path alone (s
 
 | ID    | Title                                                                                                          | Phases touched           | SP  | Story plan                                                                     | Git branch                          |
 | ----- | -------------------------------------------------------------------------------------------------------------- | ------------------------ | --- | ------------------------------------------------------------------------------ | ----------------------------------- |
-| US007 | The story status vocabulary gets one owner, and every instruction that writes it uses a value the owner admits | Docs only — no code lane | 5   | `../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` | `us007/status-vocabulary-one-owner` |
-| US001 | Reliability doctrine gets an owning guide, and every pointer reaches it                                        | Docs only — no code lane | 5   | `../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`   | `us001/reliability-doctrine-home`   |
+| US007 | The story status vocabulary gets one owner, and every instruction that writes it uses a value the owner admits | Docs only — no code lane | 5   | `../../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` | `us007/status-vocabulary-one-owner` |
+| US001 | Reliability doctrine gets an owning guide, and every pointer reaches it                                        | Docs only — no code lane | 5   | `../../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`   | `us001/reliability-doctrine-home`   |
 
 **Total: 10 SP against a capacity of 11.** The sprint is closed at two members by decision rather
-than by fill (07/09/2026) — `../03-SPRINTS/SPRINT-01.md` <!-- doc-references: template-only --> → _Notes_ carries the reasoning, and
+than by fill (07/09/2026) — `../../03-SPRINTS/archive/SPRINT-01.md` <!-- doc-references: template-only --> → _Notes_ carries the reasoning, and
 the reading it rests on: `project-management/docs/planning/CADENCE.md` → _Sprint capacity_ says
 capacity is a trigger and not a target, and "a sprint that lands on 10 SP because the next story is
 a 5 is a correct sprint, not an under-filled one" — ten is now that case to the letter.
@@ -149,7 +149,7 @@ a 5 is a correct sprint, not an under-filled one" — ten is now that case to th
      no code lane · 3 · ../17-STORY-PLANS/STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md ·
      us002/audits-register-headroom" — sat first in this table from 02/09/2026 until 07/09/2026,
      when the story moved to SPRINT-02 before either sprint was worked. Removed rather than struck
-     through, on ../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md's precedent for US003: the total below
+     through, on 02-SPRINT-PLAN-02.md's precedent for US003: the total below
      the table is computed from it. That total read "**Total: 8 SP against a capacity of 11.**
      The sprint is closed at two members by decision rather than by fill" — closed at eight on
      02/09/2026, reopened and closed again at ten on 07/09/2026. -->
@@ -165,14 +165,14 @@ _None._
 ### Won't (this sprint)
 
 - **US002** — the audits register regains the headroom nine new gates need. This plan's first
-  member from 02/09/2026 until 07/09/2026, when it moved to `../03-SPRINTS/SPRINT-02.md` <!-- doc-references: template-only -->,
+  member from 02/09/2026 until 07/09/2026, when it moved to `../../03-SPRINTS/archive/SPRINT-02.md` <!-- doc-references: template-only -->,
   where it opens that sprint at `Must`, 3 SP, ahead of US003. It left because US007 has to ship
   before it — the constraint under _Build order_ below — and <%DEVELOPER_NAME%> chose a cascade over
   a reorder. Recorded here as a `Won't` rather than left absent, because a story this plan carried
-  must stay findable from it — the precedent `../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` set for
+  must stay findable from it — the precedent `02-SPRINT-PLAN-02.md` set for
   US003 on 05/09/2026. Its story plan, QA plan and branch are indexed from that plan from this
-  re-plan on; its nine-registration unblocking table is in `../02-STORIES/archive/US002.md`.
-- **US003** — the absence guide, `../01-FEATURE-MAPS/MAP-ABSENCE.md` <!-- doc-references: template-only --> slice `S-01`. Deferred from
+  re-plan on; its nine-registration unblocking table is in `../../02-STORIES/archive/US002.md`.
+- **US003** — the absence guide, `../../01-FEATURE-MAPS/MAP-ABSENCE.md` <!-- doc-references: template-only --> slice `S-01`. Deferred from
   here to SPRINT-02 on 02/09/2026 rather than admitted: at 5 SP it would have taken this sprint to
   the grace ceiling rather than its capacity, and grace exists for a story that would split badly,
   not as a routine allowance. **That refusal stands after the re-plan** — this sprint is at ten with
@@ -200,7 +200,7 @@ both are wave 0 of their cutting orders.
 is a sequencing call, not a dependency inside this sprint: US007 must ship before US002, which now
 opens SPRINT-02, because US002 unblocks `MAP-REGISTER-INDEXES.md` slice `S-03` — <!-- doc-references: template-only -->
 `register-indexes.sh`, whose `broken/` + `clean/` status fixtures are built against whichever
-vocabulary is canonical on the day they are written (`../02-STORIES/archive/US007.md` → _Dependencies_).
+vocabulary is canonical on the day they are written (`../../02-STORIES/archive/US007.md` → _Dependencies_).
 Putting US007 first in this sprint means the vocabulary is settled before anything in this sprint
 or the next writes a `**Status:**` value against it. That constraint is why US007 came here rather
 than to SPRINT-04, and it makes SPRINT-01 → SPRINT-02 an execution order and not only a numbering
@@ -238,31 +238,31 @@ blast radius has left the sprint.
 
 ## Story Plans — the code master
 
-Per-story implementation depth lives in `../17-STORY-PLANS/`, **not** here. **Both members' plans
+Per-story implementation depth lives in `../../17-STORY-PLANS/`, **not** here. **Both members' plans
 now exist**: US001's was written on 02/09/2026, and US007's on 08/09/2026, taking up the `01-`
 this table had held in reserve. The last prerequisite of implementation this plan could not
 supply is therefore supplied.
 
 **The Status column is a mirror of the story plan's own `Status` field — and both cells below
 read `Not started`, which neither plan carries.** That is the column's current state, not a
-reading of either file, and correcting it is `../02-STORIES/archive/US007.md` Scenario 8's own work: it
+reading of either file, and correcting it is `../../02-STORIES/archive/US007.md` Scenario 8's own work: it
 names every `Not started` cell across the four sprint plans as the live mirror cells it changes,
 in one pass, to the value each named plan holds. US007's cell was filled at that value rather than
 at its plan's `Open` for exactly that reason — the precedent
-`../17-STORY-PLANS/archive/07-STORY-PLAN-US006-POSTURE-GUARD.md` set at its own Step 10 on 08/09/2026,
+`../../17-STORY-PLANS/archive/07-STORY-PLAN-US006-POSTURE-GUARD.md` set at its own Step 10 on 08/09/2026,
 and the reading this plan's dated comment below already calls "the settled reading for every
 sprint plan". A cell written correct in a column of wrong ones would split the population that
 story corrects in a single pass.
 
-| Story | Story plan (`../17-STORY-PLANS/`)                                              |
+| Story | Story plan (`../../17-STORY-PLANS/`)                                              |
 | ----- | ------------------------------------------------------------------------------ |
-| US007 | `../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` |
-| US001 | `../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`   |
+| US007 | `../../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` |
+| US001 | `../../17-STORY-PLANS/archive/02-STORY-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md`   |
 
 <!-- STATUS COLUMN DROPPED 23/11/2026 under Sam's ruling on US012's manual-test row REMEDY-02: a plan
      carries no status, so this table has no status cell (`CLAUDE.md` here -> "No status line, no
      status cells"; `.claude/skills/completion/SKILL.md` -> Plans). `SPRINT-PLANS-BOARD.md` and
-     `../17-STORY-PLANS/STORY-PLANS-BOARD.md` show each plan under its parent's status. The mirror
+     `../../17-STORY-PLANS/STORY-PLANS-BOARD.md` show each plan under its parent's status. The mirror
      notes below are history. -->
 
 <!-- MIRRORED 22/11/2026 under Sam's ruling D on the US010 gate-22 walk (manual-test row REMEDY-02):
@@ -271,7 +271,7 @@ story corrects in a single pass.
 
 <!-- RE-MIRRORED 22/11/2026 under Sam's ruling 3 on the US010 re-walk (manual-test row REMEDY-02):
      a sprint plan's Story Plans Status cell mirrors the STORY's status as
-     `../17-STORY-PLANS/STORY-PLANS-BOARD.md` lists it, because a plan has no status of its own
+     `../../17-STORY-PLANS/STORY-PLANS-BOARD.md` lists it, because a plan has no status of its own
      (`.claude/skills/completion/SKILL.md` -> Plans). This supersedes, on this point, the 09/10/2026
      remediation wording "the plan's own Status field", the ruling-D comment above, and any prose
      in this section that calls the column a mirror of the plan's own `Status` field. Cells: US007 Open -> Customer Accepted; US001 Open -> Customer Accepted. -->
@@ -280,7 +280,7 @@ story corrects in a single pass.
      the Status cell and the rewritten opening paragraph in the same change. SUPERSEDED WORDING,
      preserved rather than deleted — the paragraph read:
 
-       "Per-story implementation depth lives in ../17-STORY-PLANS/, **not** here. US001's plan
+       "Per-story implementation depth lives in ../../17-STORY-PLANS/, **not** here. US001's plan
         exists; US007's does not — 17-story-plans has not run for it, and it is a prerequisite of
         implementation this plan cannot supply. What US007 has is a reserved **number**, 01-, held
         for the plan when it is written; the row below records the reservation and not a file. The
@@ -301,7 +301,7 @@ story corrects in a single pass.
 
      WHAT THIS PASS DID NOT TOUCH, deliberately: membership, capacity, the goal, build order, the
      flag union, and the Sprint Definition of Done — including its surviving "Sprint closed on the
-     board" clause, which ../02-STORIES/archive/US007.md -> Dependencies names as left alone with its
+     board" clause, which ../../02-STORIES/archive/US007.md -> Dependencies names as left alone with its
      owner. Three cells elsewhere in this file took the same pass: the QA and Story-plans rows
      under _Sprint Reference Documents_, the Stories table's Story-plan and Git-branch cells, and
      the _Branch Naming Reference_ row. -->
@@ -314,17 +314,17 @@ story corrects in a single pass.
      1. The two Definition-of-Done and Phase-Breakdown sentences ordering "DEFERRED.md's two US007
         rows". US007's own Definition of Done now provides ONE row — the sprint value In Progress —
         with the propagation-table row-3 hand-off recorded as N/A, the 08/09/2026 Plans-Index
-        rewrite having left the story consuming no such site. ../03-SPRINTS/SPRINT-01.md carries
+        rewrite having left the story consuming no such site. ../../03-SPRINTS/archive/SPRINT-01.md carries
         the same two-row order and owes the same correction.
-     2. ../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md's live prose counting "three live mirror cells".
+     2. 02-SPRINT-PLAN-02.md's live prose counting "three live mirror cells".
         Five is the live figure, six once this plan's own US007 row is counted.
 
      Both are recorded under _Measured divergences_ in
-     ../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md with their owners. -->
+     ../../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md with their owners. -->
 
 <!-- US002's row — ../17-STORY-PLANS/STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md, Not started —
      sat first in this table until 07/09/2026, when the story moved to SPRINT-02; its plan is
-     indexed by ../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md instead. On 07/09/2026 this comment went
+     indexed by 02-SPRINT-PLAN-02.md instead. On 07/09/2026 this comment went
      on: "and that plan's own | Sprint | row is owed a repoint from SPRINT-01 to SPRINT-02 by
      17-story-plans." CORRECTED 08/09/2026: the repoint was made in the same change, as the
      story-plan half of the six-artefact discipline — that plan's `| Sprint |` row reads
@@ -348,7 +348,7 @@ story corrects in a single pass.
 
      08/09/2026, the rename: the US002 path at the head of this comment is the pre-rename name and
      is kept as written; that plan is now
-     ../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md. -->
+     ../../17-STORY-PLANS/archive/03-STORY-PLAN-US002-AUDITS-REGISTER-HEADROOM.md. -->
 
 <!-- 08/09/2026 — STORY-PLAN FILENAMES GAINED AN `<exec-order>-` PREFIX. Every story plan is now
      `<exec-order>-STORY-PLAN-US###-<SCREAMING-KEBAB-DESC>.md`, the prefix 2-digit zero-padded,
@@ -360,11 +360,11 @@ story corrects in a single pass.
      recording that no plan exists.
 
      THIS IS THE OPPOSITE OF THE RULE GOVERNING THIS FILE'S OWN NAME, and the difference is
-     deliberate. ./CLAUDE.md says a sprint plan is `<exec-order>-SPRINT-PLAN-<sprint-number>.md`
+     deliberate. ../CLAUDE.md says a sprint plan is `<exec-order>-SPRINT-PLAN-<sprint-number>.md`
      and that a mismatch between the two segments is deliberate and must NOT be "corrected" — a
      sprint plan carries TWO numbers and the PAIR carries the meaning. A story plan carries ONE, so
      its single prefix must track build order or it says nothing at all. Do not read the
-     sprint-plan guardrail across to `../17-STORY-PLANS/`: there, a prefix out of step with build
+     sprint-plan guardrail across to `../../17-STORY-PLANS/`: there, a prefix out of step with build
      order is a defect, not information.
 
      Membership, capacity, status and build order are untouched by the rename; the dated comments
@@ -378,22 +378,22 @@ The four-phase sequence is kept whole, with the three empty phases marked `N/A` 
 given rather than deleted. **The emptiness is the information**: this sprint touches no runtime
 surface at all, and a reader comparing it with a later code sprint should see that at a glance.
 
-### Phase 1 — Backend (`../../workflows/19-backend-code`)
+### Phase 1 — Backend (`../../../workflows/19-backend-code`)
 
 **Stories:** none — **N/A**, both stories read `Backend: N/A`
 **Key deliverables:** none. No model, service, migration or management command is in scope.
 
-### Phase 2 — API (`../../workflows/20-api-code`)
+### Phase 2 — API (`../../../workflows/20-api-code`)
 
 **Stories:** none — **N/A**, both stories read `API: N/A`
 **Key deliverables:** none. No Django Ninja router, endpoint or Schema, and no MCP tool.
 
-### Phase 3 — Frontend (`../../workflows/21-frontend-code`)
+### Phase 3 — Frontend (`../../../workflows/21-frontend-code`)
 
 **Stories:** none — **N/A**, both stories read `Frontend: N/A`
 **Key deliverables:** none. No template, component, HTMX partial or Alpine behaviour.
 
-### Phase 4 — PR & Review (`../../workflows/23-pr-and-review`)
+### Phase 4 — PR & Review (`../../../workflows/23-pr-and-review`)
 
 **Stories:** US007, US001.
 The only phase with content. Both stories are documentation changes verified by the audit suite
@@ -408,7 +408,7 @@ carried by US007 (`.claude/CLAUDE.md` Section 9), so there is nothing for it to 
 <!-- Read "it writes each story's ../18-TESTS/US###-MANUAL-TESTING.md" until 30/09/2026, when the
      18-TESTS folder split into MANUAL/ and AUTOMATED/ and the manual guide's authorship moved to
      17-story-plans Step 7.2. Both members' guides were backfilled from their plans that day;
-     22 walks them rather than writing them (../18-TESTS/CLAUDE.md -> The record lifecycle). -->
+     22 walks them rather than writing them (../../18-TESTS/CLAUDE.md -> The record lifecycle). -->
 
 <!-- Read "DEFERRED.md's two US007 rows" until 08/09/2026, as did the matching box under _Sprint
      Definition of Done_. US007's own Definition of Done now provides ONE row — the sprint value
@@ -416,9 +416,9 @@ carried by US007 (`.claude/CLAUDE.md` Section 9), so there is nothing for it to 
      propagation-table row-3 hand-off recorded as N/A: a separate pass on 08/09/2026 rewrote every
      plans-index site in the shipped plan template, so the story consumes none and the deferral is
      already on the record twice over. Corrected in the 17-story-plans Step 10 pass of that day.
-     ../03-SPRINTS/SPRINT-01.md carries the same two-row order and owes the same correction; that
+     ../../03-SPRINTS/archive/SPRINT-01.md carries the same two-row order and owes the same correction; that
      is the sprint record's own next pass, recorded as a divergence in
-     ../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md. -->
+     ../../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md. -->
 
 <!-- Read "Stories: US002, US001" and "Two of the four gates a story of this shape would normally
      name cannot see this work" until 07/09/2026. The union had four gates; US007 brought the
@@ -428,41 +428,41 @@ carried by US007 (`.claude/CLAUDE.md` Section 9), so there is nothing for it to 
 
 ## Sprint-wide Constraints
 
-### GDPR (`../09-GDPR/`)
+### GDPR (`../../09-GDPR/`)
 
 - **None this sprint.** Both stories read `GDPR: N/A`; neither introduces a field, a store or a
   code path that could carry personal data.
 
-### Security (`../10-SECURITY/`)
+### Security (`../../10-SECURITY/`)
 
 - **None this sprint.** Both read `Security: N/A`. No state-changing endpoint, no permission
   check, no user-supplied ID, so neither the OWASP A01 nor the IDOR rule has a surface to bind.
 
 ### QA & SEO
 
-- **QA:** **both members now have a signed-off plan in `../11-QA/PLANNING/` with no unresolved
+- **QA:** **both members now have a signed-off plan in `../../11-QA/PLANNING/` with no unresolved
   `AC-GAP`** — US001's found six and resolved six; US007's, written and signed off on 08/09/2026,
   found seven and resolved seven, the last of them into the story the same day. The sprint's QA
   union **widened by one gate on 07/09/2026** — `skill-conformance.sh`, which enters with US007
   alone — and narrowed by nothing: US002 was the sole carrier of no value, so its departure left
-  the union where it stood. `../03-SPRINTS/SPRINT-01.md` → FLAGS comment carries the
+  the union where it stood. `../../03-SPRINTS/archive/SPRINT-01.md` → FLAGS comment carries the
   recomputation.
 
-<!-- The bullet read, until 08/09/2026: "US001 has a signed-off plan in ../11-QA/PLANNING/ with
+<!-- The bullet read, until 08/09/2026: "US001 has a signed-off plan in ../../11-QA/PLANNING/ with
      **no unresolved AC-GAP** — six found and six resolved. **US007 has no QA plan yet**: its
      11-qa-checks gate has not run, and this plan records that rather than ticking a box for it."
      True when written on 07/09/2026 and falsified on 08/09/2026, when 11-qa-checks ran for US007
      and its plan was signed off. Rewritten by the 17-story-plans Step 10 pass of that day, in the
      same change as the four reserved cells. NOTE, and not this pass's to fix:
-     ../03-SPRINTS/SPRINT-01.md still carries the matching claim under its own Acceptance Criteria
+     ../../03-SPRINTS/archive/SPRINT-01.md still carries the matching claim under its own Acceptance Criteria
      — that US007's QA plan "does not yet exist and is written when its 11-qa-checks gate runs" —
      and owes "seven found, seven resolved" beside US001's figure. That is the sprint record's own
      next pass; it is recorded as a divergence in
-     ../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md. -->
+     ../../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md. -->
 
 - **SEO:** **N/A** — no public page in either story.
 
-<!-- The QA bullet read "both stories have a signed-off plan in ../11-QA/PLANNING/ and no
+<!-- The QA bullet read "both stories have a signed-off plan in ../../11-QA/PLANNING/ and no
      unresolved AC-GAP — US001 found six and resolved all six; US002 found eleven from 24
      adversarially tested candidates and resolved all eleven" until 07/09/2026. -->
 
@@ -473,9 +473,9 @@ question** — the rule `code/docs/GATE-REPORTING.md` states. Per gate:
 
 - **`doc-references.sh` is red before either story starts.** It is read as an **identity diff**
   against a baseline captured before the first edit, never as exit 0 —
-  `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`, which binds every story
+  `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md`, which binds every story
   in this backlog until US004, now in SPRINT-03, retires it — superseded 30/09/2026 by
-  `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
+  `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
   which restates it unchanged but for the manual testing guide's path <!-- UPDATED 30/09/2026: successor added beside the superseded record,
   which the 18-TESTS split superseded for the manual testing guide's path alone (settled
   30/09/2026, 16-sprint-plans grilling round 6 Q17; settled 30/09/2026, 16-sprint-plans grilling round 7 Q18). -->. US007's Scenario 13 states the regime
@@ -489,9 +489,9 @@ question** — the rule `code/docs/GATE-REPORTING.md` states. Per gate:
   edits no skill.
 - **`doctrine-drift.sh` is a regression guard for both members, never a duplicate detector.** It
   reads fenced code only. US001's doctrine is prose
-  (`../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md`); US007's claims are prose
+  (`../../15-DECISIONS/ADR-US001-PROSE-DOCTRINE-VERIFICATION-02-09-2026.md`); US007's claims are prose
   and tables, and the gate can open the skill and workflow files it edits — so it stays in the
-  manifest, narrowed, on `../15-DECISIONS/ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md`'s
+  manifest, narrowed, on `../../15-DECISIONS/ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md`'s
   rule. A green run says the registered claims are undisturbed and nothing about a rule stated in
   two homes.
 - **`docs-pairing.sh` decides only for US001**, which creates the reliability family under
@@ -504,7 +504,7 @@ question** — the rule `code/docs/GATE-REPORTING.md` states. Per gate:
 <!-- The first bullet read, until 07/09/2026: "**doctrine-drift.sh is blind to US002's files.**
      Its scan roots exclude code/src/scripts/**, so it cannot open either file US002 edits.
      Removed from that story's QA manifest and recorded N/A with its cause —
-     ../15-DECISIONS/ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md. US001 keeps it,
+     ../../15-DECISIONS/ADR-US002-BLIND-GATE-LEAVES-THE-FLAG-02-09-2026.md. US001 keeps it,
      correctly: it reads US001's tree and was only ever blind to prose." The blind case left with
      US002; the ADR stays, because US007 applies its rule to the same gate in its other case —
      readable but undecidable — above. -->
@@ -565,25 +565,25 @@ bash code/src/scripts/syntax/format.sh --file-type markdown
       **Completed**; every other live source field holds the value it held before its first edit
 - [ ] No open Critical or High security findings
 - [ ] GDPR constraints implemented and verified — **N/A**, the sprint's GDPR flag reads `N/A`
-- [ ] All QA scenarios passing per `../11-QA/`, including the human read-acrosses that no gate
+- [ ] All QA scenarios passing per `../../11-QA/`, including the human read-acrosses that no gate
       can perform for either story — **both plans are signed off**, US007's on 08/09/2026
 - [ ] `DEFERRED.md`'s **one** US007 row written by `22-implementation-documentation`, as US007's
       own Definition of Done provides — the row-3 hand-off is recorded **N/A** with its reason, not
       written (`GAPS.md`'s entry of 01/09/2026 left the register on 01/11/2026; nothing to close)
 - [ ] All code merged to the integration branch; CI passing
 - [ ] Sprint closed on the board; version bumped if this sprint produces a release
-- [ ] Gaps found during the sprint recorded per `../09-GDPR/` / `../10-SECURITY/` where applicable
-- [ ] `../03-SPRINTS/SPRINT-01.md` <!-- doc-references: template-only --> `**Status:**` moved to `Done` via the `completion` skill
-- [ ] Retrospective notes captured in `../03-SPRINTS/SPRINT-01.md` <!-- doc-references: template-only --> (optional)
+- [ ] Gaps found during the sprint recorded per `../../09-GDPR/` / `../../10-SECURITY/` where applicable
+- [ ] `../../03-SPRINTS/archive/SPRINT-01.md` <!-- doc-references: template-only --> `**Status:**` moved to `Done` via the `completion` skill
+- [ ] Retrospective notes captured in `../../03-SPRINTS/archive/SPRINT-01.md` <!-- doc-references: template-only --> (optional)
 
 <!-- "Sprint closed on the board" is the template's clause, surviving here beside the Status row
-     two lines below it. It is LEFT STANDING BY DESIGN: ../02-STORIES/archive/US007.md -> Dependencies
+     two lines below it. It is LEFT STANDING BY DESIGN: ../../02-STORIES/archive/US007.md -> Dependencies
      names this plan's board clause as left alone, owned by the sprint's own close under
      24-release, because the Status row already carries the repository-side condition and US007's
      board-neutrality work is scoped to what travels. It is not this re-plan's to fix either — a
      membership move edits the rows that name members. The first box read "Both Must stories
      implemented, tested and reviewed — each story plan's own DoD complete" until 07/09/2026; the
-     US007-specific boxes mirror ../03-SPRINTS/SPRINT-01.md -> Definition of Done. -->
+     US007-specific boxes mirror ../../03-SPRINTS/archive/SPRINT-01.md -> Definition of Done. -->
 
 ---
 
@@ -591,11 +591,11 @@ bash code/src/scripts/syntax/format.sh --file-type markdown
 
 | Story ID | Branch name                         | Pattern                                                                                                                                                                 |
 | -------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| US007    | `us007/status-vocabulary-one-owner` | as below — taken from the `Branch` row of `../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md`, written 08/09/2026, rather than invented here |
+| US007    | `us007/status-vocabulary-one-owner` | as below — taken from the `Branch` row of `../../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md`, written 08/09/2026, rather than invented here |
 | US001    | `us001/reliability-doctrine-home`   | `us` + 3-digit ID + `/` + title lowercased, kebab-cased, ≤ 5 words                                                                                                      |
 
 <!-- US002's row — us002/audits-register-headroom — moved with the story to
-     ../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md on 07/09/2026. -->
+     02-SPRINT-PLAN-02.md on 07/09/2026. -->
 
 **Both branches are cut from `main`, and not yet** (decided 02/09/2026, and doubly true on
 07/09/2026). Every planning artefact these stories depend on — the stories, this plan, the QA
@@ -605,4 +605,4 @@ sequence is: every story completes its planning workflows → `pm/story-creation
 to `main` → the `us###/` branches are cut from `main` and the stories implemented.** A branch cut
 earlier inherits a tree in which its own plan does not exist.
 
-Full rules: `../../docs/GIT-GUIDE.md`.
+Full rules: `../../../docs/GIT-GUIDE.md`.

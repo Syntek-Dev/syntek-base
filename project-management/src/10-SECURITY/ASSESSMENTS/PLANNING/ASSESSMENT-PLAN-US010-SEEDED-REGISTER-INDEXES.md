@@ -1,13 +1,13 @@
 # Security Posture Assessment (Plan) — US010 The seven register indexes are born seeded
 
-| Field          | Value                                                                                                                                                                                                             |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Story**      | US010 — The seven register indexes are born seeded, and the map index leaves the file that ships                                                                                                                  |
-| **Date**       | 21/09/2026                                                                                                                                                                                                        |
-| **Author**     | Claude Code — `security` skill, Opus · reviewed by <%DEVELOPER_NAME%>                                                                                                                                             |
-| **Sprint**     | SPRINT-06 — this story is its sole member, 8 of 11 SP, holding a 5 SP reservation for US009's carry (13 / 11 SP at grace if it lands; `project-management/src/03-SPRINTS/SPRINT-06.md:30-34`, as read 21/09/2026) |
-| **Status**     | Signed off · **corrected in place 28/09/2026** · **19/11/2026** (re-cut) — see below                                                                                                                              |
-| **Frameworks** | STRIDE · OWASP Top 10 (A01–A10, 2025) · NIST CSF 2.0 (GV/ID/PR/DE/RS/RC)                                                                                                                                          |
+| Field          | Value                                                                                                                                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Story**      | US010 — The seven register indexes are born seeded, and the map index leaves the file that ships                                                                                                                          |
+| **Date**       | 21/09/2026                                                                                                                                                                                                                |
+| **Author**     | Claude Code — `security` skill, Opus · reviewed by <%DEVELOPER_NAME%>                                                                                                                                                     |
+| **Sprint**     | SPRINT-06 — this story is its sole member, 8 of 11 SP, holding a 5 SP reservation for US009's carry (13 / 11 SP at grace if it lands; `project-management/src/03-SPRINTS/archive/SPRINT-06.md:30-34`, as read 21/09/2026) |
+| **Status**     | Signed off · **corrected in place 28/09/2026** · **19/11/2026** (re-cut) — see below                                                                                                                                      |
+| **Frameworks** | STRIDE · OWASP Top 10 (A01–A10, 2025) · NIST CSF 2.0 (GV/ID/PR/DE/RS/RC)                                                                                                                                                  |
 
 > This assessment establishes the security **baseline** for the story before any code is
 > written. It synthesises the story's STRIDE threat model and maps overall posture against

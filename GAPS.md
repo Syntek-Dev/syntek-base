@@ -434,7 +434,7 @@ one canonical copy the other records cite.
 can see.** `SPRINT-06` and `SPRINT-07` were opened at `03-sprint-planning`, which meant editing
 the register in every copy, and the `SPRINT-05` row was found stale in **all five**: it read
 "US009 (`Should`, 3, stretch)" and "11 / 11 — at capacity, closed" while
-`project-management/src/03-SPRINTS/SPRINT-05.md`'s own capacity line read **13 / 11 at the grace
+`project-management/src/03-SPRINTS/archive/SPRINT-05.md`'s own capacity line read **13 / 11 at the grace
 ceiling**. US009's re-estimate from 3 to 5 SP on 17/09/2026 moved that record's header, Story
 Summary and Total in the same change that first wrote the five-copy register, and never reached
 the register itself.
@@ -449,9 +449,9 @@ names, which is the harder half. Recorded here rather than only in the sprint re
 proposal it qualifies lives in this entry.
 
 Repaired in the same change, along with a second finding of the same class in the same file: four
-further sites in `project-management/src/03-SPRINTS/SPRINT-05.md` carried the pre-re-estimate
+further sites in `project-management/src/03-SPRINTS/archive/SPRINT-05.md` carried the pre-re-estimate
 figures, and a fifth denied the existence of
-`project-management/src/16-SPRINT-PLANS/05-SPRINT-PLAN-05.md`, which had been written later the
+`project-management/src/16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md`, which had been written later the
 same day. **The register's prose also lost its hardcoded count of five**, which this change would
 have made seven; `project-management/docs/planning/SPRINTS.md`'s own rule was already count-free
 and the records had added a count it never had. The register now stands at **seven copies**, and

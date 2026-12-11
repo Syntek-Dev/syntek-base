@@ -13,8 +13,8 @@
 
 <!-- BORN WITH ITS PREFIX, 03/10/2026. The number `11-` was reserved for this story on 21/09/2026,
      recorded in `../../02-STORIES/archive/US012.md` (its Dependencies, the bullet on SPRINT-07's close: "for
-     this story at its reserved `11-`") and in `../../03-SPRINTS/SPRINT-07.md` -> Dependencies, and on
-     03/10/2026 as a no-file row in `../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md` -> _Story Plans — the
+     this story at its reserved `11-`") and in `../../03-SPRINTS/archive/SPRINT-07.md` -> Dependencies, and on
+     03/10/2026 as a no-file row in `../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md` -> _Story Plans — the
      code master_. The prefix is the story's position in the settled build order across the WHOLE
      backlog — US007, US001, US002, US003, US004, US005, US006, US008, US009, US010, US012 — not
      its sprint and not a per-sprint counter, so US012 is eleventh, opening SPRINT-07 behind
@@ -24,8 +24,8 @@
      it says nothing. `../CLAUDE.md` owns the rule.
 
      Re-derived 03/10/2026 and confirmed still current. The sprint plans in their own exec-order
-     sequence are 01- to 07-; `../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` builds US010 alone, US009's
-     carry held in reserve and not landed, and `../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md` -> _Build
+     sequence are 01- to 07-; `../../16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md` builds US010 alone, US009's
+     carry held in reserve and not landed, and `../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md` -> _Build
      order_ builds US012 then US011. The tracked run is contiguous `00-` to `09-` at `282ec0b`
      (C4); US010's plan takes "10-" in its own story-plan change, committed immediately before this
      one (settled 03/10/2026, 16-sprint-plans grilling round 9 Q22) and already on disk, untracked,
@@ -58,11 +58,11 @@ _Decisions_ records none: the ownership split with US010 is a scoping decision e
 reverse by moving two criteria back, and the remedy wording is a message string.
 `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md` binds every
 story's **citation criterion** while `doc-references.sh` is red, and this story has none — its
-criteria run no citation gate (`../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md` -> _Decisions binding this
+criteria run no citation gate (`../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md` -> _Decisions binding this
 sprint_) — so no baseline is owed; why that holds is under _Testing_.
 
 > **Source authority.** Where this plan conflicts with `../../02-STORIES/archive/US012.md` or
-> `../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md`, the story and then the sprint plan win, and the conflict
+> `../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md`, the story and then the sprint plan win, and the conflict
 > is a defect in this plan. This plan records the engineering route, not the requirement.
 
 Three template sections are dropped: the **Table of Contents** (a single-lane, single-file plan),
@@ -268,7 +268,7 @@ time — which is why the manual guide's _Recorded during the build_ is empty. P
   P3 extends — see _The landing order with US010_ below.
 
 The branch is cut from `main` only after `pm/story-creation` is merged there, so that every planning
-artefact this story rests on is on the branch (`../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md` -> _Branch
+artefact this story rests on is on the branch (`../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md` -> _Branch
 Naming Reference_).
 
 ### P1 — The probe, alone: the red commit
@@ -386,7 +386,7 @@ there, and the probe line it printed is unchanged.
 - **The self-test reads one generated tree and the full run must read all 72 valid cases under the approval of 09/10/2026.** `:225` passes the
   `INCLUDE_MOBILE` false tree alone, and the script's self-test reads only its first target (`:250`);
   the current full run at `:228` reads both mobile trees; the approved expansion must read all 72 cases. No record may read a green self-test as proof over every tree
-  (EC-09; `../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md` -> _Gate honesty_). Seeds are not mobile-gated,
+  (EC-09; `../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md` -> _Gate honesty_). Seeds are not mobile-gated,
   so the full run covers the true tree.
 - **No CI run of this story prints the seed finding's text.** `probe()` prints only its pass line on
   a pass, the red run's line shows `(none)`, and the full run on clean trees prints no finding. The
@@ -412,8 +412,8 @@ there, and the probe line it printed is unchanged.
 | 4. The negative half of the finding's wording | Read at review and recorded as read; walked as a guide row                                                                                                                             | A forbidden-substring argument to `probe()`                                                           | Settled 21/09/2026 (AC-GAP-2, follow-up round): new machinery the story declined. Carried, not re-decided                                                                                                                                                                                                                                                                                                                                                                             |
 | 5. Which entry the probe moves                | The last, by `${SEEDED[${#SEEDED[@]}-1]}`                                                                                                                                              | The first; `${SEEDED[-1]}`; a literal path; a second probe                                            | Settled 21/09/2026 (AC-GAP-5). A first-entry probe cannot see a first-entry-only loop; `[-1]` fails on bash 3.2. Carried                                                                                                                                                                                                                                                                                                                                                              |
 | 6. Where the red and green runs happen        | CI's `[3/4]` on the pushed `us012/` branch                                                                                                                                             | A local generation; a hand-built fixture as proof                                                     | Settled 21/09/2026 (AC-GAP-4, follow-up round Q2); `.claude/CLAUDE.md` Section 6 bans a raw `uvx copier copy`. Carried                                                                                                                                                                                                                                                                                                                                                                |
-| 7. The manual testing guide's surface         | Gate — CI run reads, source reads, one runnable `--help`                                                                                                                               | Staging ES-01, ES-03, EC-01, EC-03, EC-04 or EC-08 on a hand-built fixture                            | The guide is owed (settled 03/10/2026, 16-sprint-plans grilling round 9 Q21), and what it holds is this plan's to decide (`../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md` -> _Story Plans — the code master_). A fixture is indicative only and never the proof of record (QA plan Section 6), so no walk of one could mark the shipped change `Pass` or `Fail`; EC-08's emptied `SEEDED` is a state the story never ships. **This plan's call within that answer, 03/10/2026, reversible** |
-| 8. The citation baseline                      | None captured                                                                                                                                                                          | A `doc-references.sh` baseline before the first edit                                                  | The ADR binds a story's citation criterion and this story has none (`../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md` -> _Decisions binding this sprint_); see _Testing_                                                                                                                                                                                                                                                                                                                      |
+| 7. The manual testing guide's surface         | Gate — CI run reads, source reads, one runnable `--help`                                                                                                                               | Staging ES-01, ES-03, EC-01, EC-03, EC-04 or EC-08 on a hand-built fixture                            | The guide is owed (settled 03/10/2026, 16-sprint-plans grilling round 9 Q21), and what it holds is this plan's to decide (`../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md` -> _Story Plans — the code master_). A fixture is indicative only and never the proof of record (QA plan Section 6), so no walk of one could mark the shipped change `Pass` or `Fail`; EC-08's emptied `SEEDED` is a state the story never ships. **This plan's call within that answer, 03/10/2026, reversible** |
+| 8. The citation baseline                      | None captured                                                                                                                                                                          | A `doc-references.sh` baseline before the first edit                                                  | The ADR binds a story's citation criterion and this story has none (`../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md` -> _Decisions binding this sprint_); see _Testing_                                                                                                                                                                                                                                                                                                                      |
 | 9. The estimate                               | Stays **2 SP**                                                                                                                                                                         | Re-estimating                                                                                         | Settled 21/09/2026, MAP-SCRIPT-GUARDS interview round Q2 (`../../02-STORIES/archive/US012.md` -> _Story Points_). This plan adds nothing that reopens it — no file, no CI edit and no phase the story did not price; the status-flip and third commits split work the story already carries. Carried                                                                                                                                                                                             |
 
 ---
@@ -426,7 +426,7 @@ there, and the probe line it printed is unchanged.
 | US011                                                        | Runs `shipped-artefacts.sh --self-test` and does not edit it                           | **Not required** — its "passes unchanged by US011's diff" criterion holds whichever lands first; landing this story first means US011 is exercised by the stronger check | `Open`; blocked by US010                                                            |
 | US006                                                        | `S-01` of the same map — the posture guard                                             | Nothing — the two slices share no file                                                                                                                                   | `Open`                                                                              |
 | US016 (provisional, `../../02-STORIES/CUT-PLAN.md:255`, `:275`) | Renames the 18-TESTS templates, making `NAMED_SHIPPED`'s entries at `:98-99` deletable | Nothing — a later merge-order item beside this story's region of the script                                                                                              | Not cut                                                                             |
-| `pm/story-creation` merged to `main`                         | Every planning artefact this story rests on                                            | Cutting the `us012/` branch from `main`                                                                                                                                  | Not merged (`../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md` -> _Branch Naming Reference_) |
+| `pm/story-creation` merged to `main`                         | Every planning artefact this story rests on                                            | Cutting the `us012/` branch from `main`                                                                                                                                  | Not merged (`../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md` -> _Branch Naming Reference_) |
 
 **Blocked by:** none.
 **Blocks:** none — US011's criterion reads its own diff and holds in either order.
@@ -512,7 +512,7 @@ the guide walks it once, on the red run.
 
 `02-story-creation` (done) -> `03-sprint-planning` (done, admitted 21/09/2026) -> `11-qa-checks`
 (done, `Signed off` 30/09/2026) -> `16-sprint-plans` (done,
-`../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md`, 03/10/2026) -> `17-story-plans` **(this plan and its
+`../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md`, 03/10/2026) -> `17-story-plans` **(this plan and its
 guide)** -> `19-backend-code` -> `22-implementation-documentation` -> `23-pr-and-review` ->
 `24-release` when a version is cut.
 
@@ -711,7 +711,7 @@ the last seed removes the probe in the same change. EC-09 is the one-tree self-t
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | This plan                             | Always — this file                                                                                                                                                |
 | ADR                                   | **Not required** — the story records no decision                                                                                                                  |
-| User story · sprint plan · record     | `../../02-STORIES/archive/US012.md` · `../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md` · `../../03-SPRINTS/SPRINT-07.md`                                                               |
+| User story · sprint plan · record     | `../../02-STORIES/archive/US012.md` · `../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md` · `../../03-SPRINTS/archive/SPRINT-07.md`                                                               |
 | QA plan · QA implementation review    | `../../11-QA/PLANNING/QA-PLAN-US012-SEED-PRESENCE-GATE.md`, `Signed off`; the `IMPLEMENTATION/` review at `22`, verified at `23-pr-and-review`                       |
 | Manual testing guide                  | `../../18-TESTS/MANUAL/US012-MANUAL-TESTING.md` — authored here, walked at `22`, verified at `23`                                                                    |
 | Automated test record                 | "project-management/src/18-TESTS/AUTOMATED/US012-TEST-STATUS.md", written at `22` — the run IDs, the probe lines, the string test, the parse check and ShellCheck |
@@ -732,7 +732,7 @@ change, and confirms the `S-02` Slices row still names US012 (**verify, do not r
 
 | File                                      | Change                                                                                                                                                                                                                                                                                                                          |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `../../16-SPRINT-PLANS/07-SPRINT-PLAN-07.md` | **Paid 03/10/2026 by `17-story-plans` Step 10.** The US012 row of _Story Plans — the code master_ points at this file, its Status cell mirroring this plan after US007 lands; the `Must` table's Story-plan cell names this file, and its Git-branch cell and the _Branch Naming Reference_ row take `us012/seed-presence-gate` |
+| `../../16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md` | **Paid 03/10/2026 by `17-story-plans` Step 10.** The US012 row of _Story Plans — the code master_ points at this file, its Status cell mirroring this plan after US007 lands; the `Must` table's Story-plan cell names this file, and its Git-branch cell and the _Branch Naming Reference_ row take `us012/seed-presence-gate` |
 | `../../02-STORIES/archive/US012.md`                  | **Paid 03/10/2026 by Step 10.** The story cites this plan and its guide under _Decisions_, and its Dependencies record the reservation taken up                                                                                                                                                                                 |
 | `../CONTEXT.md`            | **Nothing.** It ships and holds no index by recorded decision (its _The plans index_ section)                                                                                                                                                                                                                                   |
 | "STORY-PLAN-INDEX.md"                     | Created by US010; this plan's row is part of the population US011 back-fills, its `Updated` this plan's last commit date. Not written by this story                                                                                                                                                                             |
@@ -768,7 +768,7 @@ carries the probe alone (_Key Decisions_ 1) — and -> `Completed` only at `comp
 and QA. <!-- SUPERSEDED 23/11/2026 (review R-004): this paragraph promised a `| Status |` header row here
      and a mirrored sprint-plan _Story Plans_ Status cell. Neither exists: a plan carries no status,
      and Sam dropped the sprint-plan column on 23/11/2026 (finding F-009). -->
-`../../03-SPRINTS/SPRINT-07.md`'s Story Summary carries no status column.
+`../../03-SPRINTS/archive/SPRINT-07.md`'s Story Summary carries no status column.
 
 **The ClickUp export is generated, and pushing it is CI's.** The lefthook `clickup-export`
 pre-commit hook (`project-management/src/00-ASSETS/scripts/precommit-clickup.sh`) regenerates
@@ -861,7 +861,7 @@ the story; one is moved by that same edit and left to its owner; two are not thi
 | `../../02-STORIES/archive/US012.md`'s negation comment cites the seed task as `copier.yml:973-984` and the one-way door as `:967-972`                                                                                                            | The task is at `:994-1005` and the door's paragraph at `:988-993`, both moved 21 lines down by the 18-TESTS split in `90600c9`; the story's body was re-pointed then, its comment was not                                                                                                                                                                                            | Corrected in this change                                                                                      |
 | `../../02-STORIES/archive/US012.md` -> _Dependencies_ says the two stories' edits "sit in different regions" of the script                                                                                                                       | One region is shared by design — the comment above `SEEDED` (US010.md -> _Dependencies_, amended 27/09/2026)                                                                                                                                                                                                                                                                         | Corrected in this change                                                                                      |
 | `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US010-SEEDED-REGISTER-INDEXES.md` `:94` and TM-02 at `:224` cite the scenario "The finding names the seed's own repair, never a negation" at `../../02-STORIES/archive/US012.md:265-271` | Right at `282ec0b`. This change's edits above the story's _Acceptance Criteria_ move the scenario to `:308-314`, and `:265-271` then falls in _Decisions_. The text is unchanged, so the citation re-resolves by the scenario's name                                                                                                                                                 | `10-security-checks`, at the threat model's next correction — this change's file list does not include it     |
-| `../../03-SPRINTS/SPRINT-07.md` -> _Notes_ names `S-09` (Batch H) as the slice editing the script beside this story                                                                                                                      | Matches the map as it stands — `../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md:188` still routes N-024 to `S-09` — and contradicts the settled cut plan: `../../02-STORIES/CUT-PLAN.md` splits `S-09` (`:223`), giving N-024 to an appended `S-11`, map-order row 4 (`:255`), US016 (provisional), and keeping N-023 on `S-09` (`:258`); the map's write-back is owed at US016's cut (`:275`) | `03-sprint-planning`                                                                                          |
+| `../../03-SPRINTS/archive/SPRINT-07.md` -> _Notes_ names `S-09` (Batch H) as the slice editing the script beside this story                                                                                                                      | Matches the map as it stands — `../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md:188` still routes N-024 to `S-09` — and contradicts the settled cut plan: `../../02-STORIES/CUT-PLAN.md` splits `S-09` (`:223`), giving N-024 to an appended `S-11`, map-order row 4 (`:255`), US016 (provisional), and keeping N-023 on `S-09` (`:258`); the map's write-back is owed at US016's cut (`:275`) | `03-sprint-planning`                                                                                          |
 | `../00-STORY-PLAN-US000-TEMPLATE.md:503` and `:707` give the hosts command as `hosts-story-add.sh us###`, and the US007, US006, US008 and US010 plans copy it                                                                          | The script takes the story number alone and exits 1 on `us012` ("Story number must be numeric", `code/src/scripts/development/hosts-story-add.sh:26`); `how-to/workflows/02-worktree-setup/STEPS.md:79` uses the numeric form. This plan uses `012`                                                                                                                                  | `22-implementation-documentation`, which owns the `GAPS.md` write — the template is not this change's to edit |
 
 ---

@@ -30,7 +30,7 @@ moment nobody chose.
      (Subdomain Routing and Gate Parity), which is the ordinary shape here: SPRINT-01, SPRINT-02
      and SPRINT-04 each span two. -->
 
-**Status:** Done — US008 and US009, both members, Accepted (PR #35, PR #37); nothing carried over; Done and US008's Story Summary tick confirmed by Sam 19/11/2026
+**Status:** Closed
 
 <!-- The sprint status vocabulary and its transitions are owned by
      `.claude/skills/completion/SKILL.md` -> The status vocabulary. Not restated here. -->
@@ -101,7 +101,7 @@ ceiling is wrong — this was the first to take it, and it is now the first to o
      no-`.git` negative case, the generation probe on both answer sets; manual —
      `doc-references.sh --path code/docs`, the five-document read-across, the advisory dry run,
      the dev-stack cookie walk, the `.copier/README.md` claim re-read as true".
-     WHAT IS NOT VERBATIM, on project-management/src/03-SPRINTS/SPRINT-07.md's precedent of
+     WHAT IS NOT VERBATIM, on project-management/src/03-SPRINTS/archive/SPRINT-07.md's precedent of
      21/09/2026, and it is the whole list. Each member's value is prefixed with its ID, because
      US008's own value already uses the separator the union would otherwise need; and the
      union's type list heads the QA row. Everything else in both rows is the member's own,
@@ -198,9 +198,9 @@ this record opened with on 09/09/2026 is repaired rather than inherited; see Not
   cut — not a blocker, stated so that nobody goes looking for one.
 - **The backlog has two blocking edges, and neither touches US008.** US001 -> US005: US005's
   four rules are stated inside the `code/docs/reliability/` family, which is US001's deliverable
-  (`project-management/src/03-SPRINTS/SPRINT-04.md` -> Dependencies). US007 -> US002: US002 builds
+  (`project-management/src/03-SPRINTS/archive/SPRINT-04.md` -> Dependencies). US007 -> US002: US002 builds
   `register-indexes.sh` and its status fixtures against whichever vocabulary US007 makes canonical
-  (`project-management/src/03-SPRINTS/SPRINT-03.md` -> Notes). Everything else runs beside, not
+  (`project-management/src/03-SPRINTS/archive/SPRINT-03.md` -> Notes). Everything else runs beside, not
   behind, and US008 runs beside all seven.
 - **US008 does not block on US004, and the reason is the one SPRINT-04 recorded for US006.**
   `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` is a
@@ -211,7 +211,7 @@ this record opened with on 09/09/2026 is repaired rather than inherited; see Not
   restates it unchanged but for the manual testing guide's path. <!-- UPDATED 30/09/2026: successor added beside the superseded record,
   which the 18-TESTS split superseded for the manual testing guide's path alone (settled
   30/09/2026, 16-sprint-plans grilling round 6 Q17; settled 30/09/2026, 16-sprint-plans grilling round 7 Q18). -->
-  `project-management/src/03-SPRINTS/SPRINT-04.md` -> Dependencies states "**US006 does not block
+  `project-management/src/03-SPRINTS/archive/SPRINT-04.md` -> Dependencies states "**US006 does not block
   on US004**" and names both branches of its citation check, and the same applies here. US008 goes
   one step further than US006 did:
   `project-management/src/15-DECISIONS/archive/ADR-US008-SCOPED-CITATION-BASELINE-09-09-2026.md` makes the
@@ -252,7 +252,7 @@ this record opened with on 09/09/2026 is repaired rather than inherited; see Not
   wrote this sprint's plan on 17/09/2026, and both segments of
   `{exec-order}-SPRINT-PLAN-{sprint-number}.md` read `05`.
 - **Nothing carries into this record.** US003's 5 SP `Should` carry is reserved into SPRINT-03 by
-  `project-management/src/03-SPRINTS/SPRINT-02.md` -> Definition of Done and reaches this record
+  `project-management/src/03-SPRINTS/archive/SPRINT-02.md` -> Definition of Done and reaches this record
   under no branch; SPRINT-04 is closed at grace with nothing reserved out of it. This record's
   capacity line is a settled figure, not an arithmetic risk.
 - **US009 has no upstream dependency either, and shares no file with US008.** It is cut from
@@ -287,21 +287,21 @@ this record opened with on 09/09/2026 is repaired rather than inherited; see Not
 
 **This record opens holding one all-`Must` member, which is the shape declined on 07/09/2026, and
 it is opened knowing that.** What was declined is recorded in
-`project-management/src/03-SPRINTS/SPRINT-04.md` -> Notes: the alternative to taking grace there
+`project-management/src/03-SPRINTS/archive/SPRINT-04.md` -> Notes: the alternative to taking grace there
 was "a `SPRINT-05` holding US006 alone at 8 / 11 — a single-member all-`Must` sprint, the shape
 SPRINT-03 called 'this sprint's one real weakness' on opening", and <%DEVELOPER_NAME%> "chose the
 grace over that", the price paid "for not opening a fifth sprint around one story". Three
 statements in the tree refused a fifth record outright — the cascade paragraph of
-`project-management/src/03-SPRINTS/SPRINT-03.md` -> Notes ("No SPRINT-05 is opened"), the cascade
-paragraph of `project-management/src/03-SPRINTS/SPRINT-04.md` -> Notes ("**No SPRINT-05 is
+`project-management/src/03-SPRINTS/archive/SPRINT-03.md` -> Notes ("No SPRINT-05 is opened"), the cascade
+paragraph of `project-management/src/03-SPRINTS/archive/SPRINT-04.md` -> Notes ("**No SPRINT-05 is
 created.**"), and the _Won't (this sprint)_ bullet of
-`project-management/src/16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` ("No fifth record is created, and
+`project-management/src/16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md` ("No fifth record is created, and
 none is implied by this plan") — and the change that creates this file dates each of them
 where it stands, in a comment, never by deletion. They are not dated for the same reason. The
-_Won't (this sprint)_ bullet of `project-management/src/16-SPRINT-PLANS/04-SPRINT-PLAN-04.md`
+_Won't (this sprint)_ bullet of `project-management/src/16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md`
 asserts as present fact that no fifth record exists, and it goes false the moment this file
-exists. The cascade paragraphs of `project-management/src/03-SPRINTS/SPRINT-03.md` and
-`project-management/src/03-SPRINTS/SPRINT-04.md` stay true as scoped — each refuses a fifth
+exists. The cascade paragraphs of `project-management/src/03-SPRINTS/archive/SPRINT-03.md` and
+`project-management/src/03-SPRINTS/archive/SPRINT-04.md` stay true as scoped — each refuses a fifth
 record as the alternative to grace in the 07/09/2026 cascade — and are dated because, undated,
 they read as standing rules rather than as the settled outcome of one day's arithmetic. Seven
 more statements say a fifth sprint was declined _around US006_, and they stay true as written.
@@ -418,7 +418,7 @@ reads it, and that cost is filed in `GAPS.md` (17/09/2026). Rule:
      seven. project-management/docs/planning/SPRINTS.md's rule was already count-free — "written
      into every copy in the same change" — and the records had added a count it never had; the
      wording is now the guide's, so the eighth record does not buy the same defect again. Full
-     reasoning: project-management/src/03-SPRINTS/SPRINT-06.md -> Notes, the register comment. -->
+     reasoning: project-management/src/03-SPRINTS/archive/SPRINT-06.md -> Notes, the register comment. -->
 
 <!-- This record carried no such table until 17/09/2026: the arithmetic table above is a dated
      09/09/2026 measurement of where an 8 SP `Must` could go, not a backlog view, and it is left
@@ -507,7 +507,7 @@ trigger_ (as read 09/09/2026) owns both figures as generation-time answers,
 repository the table is unrendered, and the 11 and 13 every record here uses are the `copier.yml` <!-- doc-references: template-only -->
 defaults for those two answers (`default: 11` and `default: 13`, measured 09/09/2026) —
 `.copier-answers.yml` carries neither. Stated on the precedent of
-`project-management/src/03-SPRINTS/SPRINT-04.md` -> Notes, "This sprint takes grace, and takes
+`project-management/src/03-SPRINTS/archive/SPRINT-04.md` -> Notes, "This sprint takes grace, and takes
 it deliberately", and its dated comment of 08/09/2026 that de-numbered the citation. The same
 section reads: "Capacity is a **trigger**, not a target to
 fill exactly. A sprint that lands on 10 SP because the next story is a 5 is a correct sprint, not
@@ -568,7 +568,7 @@ this record opened; none is a story, and this record pre-counts none.
 
 **`05-SPRINT-PLAN-05.md` was written on 17/09/2026 — later the same day this paragraph denied it,
 and the denial stood here until 20/09/2026.** The plan exists at
-`project-management/src/16-SPRINT-PLANS/05-SPRINT-PLAN-05.md`, written by a `16-sprint-plans` run
+`project-management/src/16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md`, written by a `16-sprint-plans` run
 "immediately after `15-decisions` closed for both members" in its own words, and both story plans
 followed at `08-` and `09-`. **The specify tier's artefacts all exist for both members, and since
 30/09/2026 every leg of it is closed** — measured 20/09/2026 and re-measured 28/09/2026 and
@@ -583,7 +583,7 @@ followed at `08-` and `09-`. **The specify tier's artefacts all exist for both m
   carry 0 CRITICAL and 0 HIGH: US008 9 MEDIUM, 4 LOW and 2 INFO; US009 7 MEDIUM, 4 LOW and 1 INFO.
   `project-management/docs/planning/CADENCE.md` requires the security threat model and assessment
   **complete**, not merely written, so **gate `10` closed for both members on 28/09/2026**, not on
-  17/09/2026, when `project-management/src/16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` was written. Per
+  17/09/2026, when `project-management/src/16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` was written. Per
   `code/docs/GATE-REPORTING.md` that order is recorded rather than smoothed over: an artefact
   existing was not a gate passing, and the plan came first.
 - **Present and signed off, 30/09/2026 — thirteen days after the plan they gate.** Both QA plans
@@ -594,7 +594,7 @@ followed at `08-` and `09-`. **The specify tier's artefacts all exist for both m
   both members on 30/09/2026**, not on 17/09/2026: `Reviewed` did not close it. No procedure
   writes that rule down yet, and `project-management/docs/planning/CADENCE.md`'s own QA
   prerequisite is met by a plan that reads only `Reviewed`; the defect is routed to `GAPS.md`
-  through US010's gate-`22` pass (`project-management/src/03-SPRINTS/SPRINT-06.md` -> Index and
+  through US010's gate-`22` pass (`project-management/src/03-SPRINTS/archive/SPRINT-06.md` -> Index and
   Seed Tasks).
 
 <!-- AMENDED 28/09/2026 at gate 10's sign-off. The lead sentence above read "and one leg of it is
@@ -640,7 +640,7 @@ within the day.
   both members' Security flags are live (settled 28/09/2026, 16-sprint-plans grilling round 1
   Q2), and so does the QA leg, both QA flags being live. Neither satisfied them when this record
   opened on 09/09/2026, and the gap between those two dates is the whole reason the two numbers
-  are stated separately. `project-management/src/16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` was
+  are stated separately. `project-management/src/16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` was
   written on 17/09/2026 counting 13 while gates `10` and `11` were both still open for both
   members, and that order is recorded here rather than re-dated.
 
@@ -663,8 +663,8 @@ within the day.
 `project-management/src/16-SPRINT-PLANS/CLAUDE.md` forbids a plan without a matching record — "do
 not create an orphan plan" — and nothing forbids a record without a plan; that is a record's
 ordinary state between opening and filling, and it is the state
-`project-management/src/03-SPRINTS/SPRINT-06.md` and
-`project-management/src/03-SPRINTS/SPRINT-07.md` are in as of 20/09/2026.
+`project-management/src/03-SPRINTS/archive/SPRINT-06.md` and
+`project-management/src/03-SPRINTS/archive/SPRINT-07.md` are in as of 20/09/2026.
 
 <!-- CORRECTED 20/09/2026 at 03-sprint-planning (Q3), and the correction is the reverse of the
      usual one: a claim that was true when written went false within hours, and nothing brought it
@@ -1405,7 +1405,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
      project-management/src/02-STORIES/archive/US008.md -> Verification Checks registers one; the story
      states why the audit cannot see the settings blocks, and the row now says so. The probe-job
      row is new the same day: the four probes are US009's QA criteria, and
-     project-management/src/16-SPRINT-PLANS/05-SPRINT-PLAN-05.md -> Sprint Verification Checklist
+     project-management/src/16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md -> Sprint Verification Checklist
      has carried the check since it was written on 17/09/2026, while deferring to this list as
      the full one. -->
 
@@ -1418,7 +1418,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 - [ ] **US009 is Completed in this record, in full.** It is the `Should Have` stretch tier, but
       since 17/11/2026 it is not dropped and does not carry: <%DEVELOPER_NAME%> settled "Keep all of
       US009 on SPRINT-05 as we are implementing", and the carry reserved into
-      `project-management/src/03-SPRINTS/SPRINT-06.md` is released in every record in the same
+      `project-management/src/03-SPRINTS/archive/SPRINT-06.md` is released in every record in the same
       change
 - [ ] **This record is reconciled at its close** on US009's 17/11/2026 re-estimate from 5 to 8 SP,
       which took it to 16 / 11, 3 SP past the grace ceiling (settled with <%DEVELOPER_NAME%>,

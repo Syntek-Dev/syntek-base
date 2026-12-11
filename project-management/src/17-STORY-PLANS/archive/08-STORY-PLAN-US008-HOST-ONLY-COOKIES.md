@@ -10,7 +10,7 @@
 
 <!-- BORN WITH ITS PREFIX, 18/09/2026. The number `08-` was reserved for this story on 09/09/2026,
      recorded in `../../02-STORIES/archive/US008.md` (its STORY-PLAN NUMBER RESERVED comment) and as a
-     no-file row in `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Story Plans — the code master_.
+     no-file row in `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` -> _Story Plans — the code master_.
      The prefix is the story's position in the settled build order across the WHOLE backlog —
      US007, US001, US002, US003, US004, US005, US006, US008 — not its sprint and not a per-sprint
      counter, so US008 is eighth, opening SPRINT-05 behind US006. It is RENUMBERED whenever build
@@ -24,7 +24,7 @@
      cutting order — slice `S-02` of `../../01-FEATURE-MAPS/MAP-SUBDOMAIN-ROUTING.md`, which that
      map's own build-order sentence (`:317-318`) puts FIRST because it is the only slice with no
      open nodes and because `S-01` defers to the doctrine `S-02` lands; build order 1 is first of
-     {US008, US009}, the order `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Build order_ settled
+     {US008, US009}, the order `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` -> _Build order_ settled
      on 17/09/2026 on the `Must`-before-`Should` rule in `../../../docs/planning/CADENCE.md`. -->
 
 Implements `../../15-DECISIONS/archive/ADR-US008-REPORT-COMPLETENESS-AND-PENDING-KEY-INACTIVITY-09-10-2026.md`,
@@ -62,7 +62,7 @@ Resolved: 26`, slice `S-02`'s Nodes cell reads `— (all settled)`, and no story
 > gate every story here shares — the `us008/` branch is cut from `main` once `pm/story-creation`
 > lands — plus **one sprint-level prerequisite that is this sprint's alone** and is not a blocker
 > of this story in the DAG sense: `v7.6.0` must be tagged at `16aac54` before the key in P5 is
-> written. `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _The tag this sprint waits on_ owns it,
+> written. `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` -> _The tag this sprint waits on_ owns it,
 > it belongs to the `release` and `version` skills, and no member of this sprint owns it.
 
 > **Source authority.** Where this plan and `../../02-STORIES/archive/US008.md` differ on **what must be
@@ -72,7 +72,7 @@ Resolved: 26`, slice `S-02`'s Nodes cell reads `— (all settled)`, and no story
 > `../../11-QA/PLANNING/QA-PLAN-US008-HOST-ONLY-COOKIES.md` differ on a **mechanism**, the three ADRs
 > of 17/09/2026 are the corrected record — the `Secure`-from-`request.is_secure()` error is
 > corrected in the QA plan in place and in the threat model's Section 4a comment and must not be reintroduced from either. Where this plan and
-> the sprint plan differ on sprint facts, `../../03-SPRINTS/SPRINT-05.md` wins over both. On how a
+> the sprint plan differ on sprint facts, `../../03-SPRINTS/archive/SPRINT-05.md` wins over both. On how a
 > gate's result is reported, `code/docs/GATE-REPORTING.md` wins over everything here. **Both
 > security artefacts read `Draft` and both QA plans read `Reviewed` when this plan was written, and
 > all four read `Signed off` now**: the security artefacts from 28/09/2026 (settled 28/09/2026,
@@ -169,7 +169,7 @@ settled 30/09/2026, 16-sprint-plans grilling round 7 Q18). Q13's criterion now r
 **`Backend: Yes` and `Database: —` are not in tension.** The story's `Backend` flag reads `Yes`
 because it edits Python under `code/src/django/`, which is **the first Python this backlog has
 touched** and the first story for which `bash code/src/scripts/syntax/check.sh` is not `N/A`. The
-Database row is `—` because the data layer is untouched. `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md`
+Database row is `—` because the data layer is untouched. `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md`
 -> _Phase Breakdown_ records the same split.
 
 ---
@@ -239,7 +239,7 @@ rest follow from it — see _Phase plan_.
 The template's four layer sections are dropped. This story adds no model, no migration in the
 Django sense, no service, no endpoint, no `Schema`, no template and no component; the story's
 `DB`, `API` and `Frontend` flags all read `N/A` and
-`../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Phase Breakdown_ records phases 2 and 3 as `N/A`
+`../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` -> _Phase Breakdown_ records phases 2 and 3 as `N/A`
 with their reasons. They are dropped because the story touches none of them, not to dodge a gate.
 
 **The Python it does ship is configuration, and it is planned in P2 rather than under a layer
@@ -324,7 +324,7 @@ recorded with the state it was measured in:
   US007's Scenario 13 fixed — with the detector's `git hash-object` recorded beside it and
   re-asserted at close. The inherited figures are **253** at HEAD `ff24084` on a clean tree
   (135 instance, 106 dangling, 12 template-only, no plan-prefix finding) and **259** with the
-  09/09/2026 change staged, the `+6` all `../../03-SPRINTS/SPRINT-05.md`'s. Both are inherited readings, not this
+  09/09/2026 change staged, the `+6` all `../../03-SPRINTS/archive/SPRINT-05.md`'s. Both are inherited readings, not this
   branch's: `ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` (superseded 30/09/2026 by
   `ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it
   unchanged <!-- UPDATED 30/09/2026: successor added beside the superseded record,
@@ -437,7 +437,7 @@ TM-08, assessment 7.7). Three assignment sites are invisible to a directory scan
 - any settings module a project adds outside `code/src/django/config/settings/`.
 
 No record produced by this story may read the green run as proof the rule holds everywhere.
-`../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Gate honesty_ carries the same constraint at sprint
+`../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` -> _Gate honesty_ carries the same constraint at sprint
 level.
 
 ### The doctrine's owner, and the four statements that defer to it (P3)
@@ -592,11 +592,11 @@ before the release.
 > thing the ADR bans. **It is not.** All three binding records name the opposite act:
 > `ADR-US008-MIGRATION-KEY-DUAL-GATED-17-09-2026.md:149` — "A key written into `copier.yml`
 > **before the tag it names exists** is an unverified claim"; `project-management/src/02-STORIES/archive/US008.md:773-774` and
-> `project-management/src/16-SPRINT-PLANS/05-SPRINT-PLAN-05.md:249-250` — "writing an **untagged number** into
+> `project-management/src/16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md:249-250` — "writing an **untagged number** into
 > `copier.yml` is the unverified claim this story exists to stop repeating"; and the story's own
 > task at `:1150` — "**never write an untagged number into `copier.yml`**". Writing `v7.7.0` at P5
 > is writing an untagged number, by this plan's own measurement. The resolution below is the
-> sources', and adopting it needs no ADR; the one it replaces would have needed one. <!-- RE-POINTED 30/09/2026: the story and sprint-plan sentences were cited as `../../02-STORIES/archive/US008.md:677` and `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md:197`, and the story's two tasks, here and in the first numbered point below, as `:997` and `:996`, until then: numbers read on 18/09/2026 from both records before their final edits in 1a9da7c. In the tree committed together with the 18-TESTS split the sentences sit at project-management/src/02-STORIES/archive/US008.md:773-774 and project-management/src/16-SPRINT-PLANS/05-SPRINT-PLAN-05.md:249-250, the tasks at project-management/src/02-STORIES/archive/US008.md:1150 and :1149 -->
+> sources', and adopting it needs no ADR; the one it replaces would have needed one. <!-- RE-POINTED 30/09/2026: the story and sprint-plan sentences were cited as `../../02-STORIES/archive/US008.md:677` and `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md:197`, and the story's two tasks, here and in the first numbered point below, as `:997` and `:996`, until then: numbers read on 18/09/2026 from both records before their final edits in 1a9da7c. In the tree committed together with the 18-TESTS split the sentences sit at project-management/src/02-STORIES/archive/US008.md:773-774 and project-management/src/16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md:249-250, the tasks at project-management/src/02-STORIES/archive/US008.md:1150 and :1149 -->
 
 1. **P5 writes the state entry and an explicitly disabled pending cutover entry, not its key.** The unversioned entry is
    complete at P5. The pending cutover entry lands with `when: false` and the **derived-at-release comment** the
@@ -642,7 +642,7 @@ Codex release and nothing else.
 > `v7.5.0`, and `git tag --points-at 16aac54` returns nothing.** Both documents contradict
 > themselves elsewhere and are right there — the story's own `:638-639` says "there is **NO** `v7.6.0` tag", and the ADR's
 > `:188` says "tagged at `16aac54` **when this branch merges**", which is the future form.
-> `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md:175` has it right: "**must be** tagged". **This plan
+> `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md:175` has it right: "**must be** tagged". **This plan
 > carries the sprint plan's form throughout.** Correcting the other two is not a story plan's
 > licence — an `Accepted` ADR belongs to `15-decisions` and a story to `02-story-creation` — so
 > the slip is named here once, with its measurement, so the next reader does not re-derive it and
@@ -766,7 +766,7 @@ judgement call.
   `code/docs/URL-STRATEGY.md`'s Phase 2 table (`:72-86`); this story rewrites the same file's
   `## CORS and session scope` bullet at `:149-153`. Different sections, one file: **whichever lands
   second re-reads the other's text before editing.** `S-04` is not cut into a story and
-  `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Won't (this sprint)_ closes this record to it.
+  `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` -> _Won't (this sprint)_ closes this record to it.
 - **Runs beside, blocks neither:** US009 — the other member of this record, on a different map,
   sharing no file. Both sessions stage path-scoped; the sprint record and this sprint plan are the
   artefacts they share.
@@ -920,7 +920,7 @@ deferred by direction; `Signed off` 28/09/2026) → `11-qa-checks` ✅ (`Reviewe
 **A partial code lane, and this sprint's first.** `19-backend-code` applies — the story's `Backend`
 flag reads `Yes` and it ships Python under `code/src/django/`. `20-api-code` and `21-frontend-code`
 read `N/A`; the story's `API` and `Frontend` flags say so, and
-`../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Phase Breakdown_ records both phases as `N/A` with
+`../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` -> _Phase Breakdown_ records both phases as `N/A` with
 their reasons. The lane the story actually runs in is the six-phase plan above, entered at `19`.
 
 **The gates were taken in an order the sprint plan records and this plan does not re-argue.** `10`
@@ -1130,7 +1130,7 @@ not the thing**, and no record may report them as run.
 | ------------------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | **This plan**                              | `../../17-STORY-PLANS/`                                                             | `17-story-plans`                      | **Always** — this file                                                                                                                         |
 | User story                                 | `../../02-STORIES/archive/US008.md`                                                         | `02-story-creation`                   | **Always** — exists                                                                                                                            |
-| Sprint plan                                | `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md`                                        | `16-sprint-plans`                     | **Always** — exists; this plan repoints two tables                                                                                             |
+| Sprint plan                                | `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md`                                        | `16-sprint-plans`                     | **Always** — exists; this plan repoints two tables                                                                                             |
 | ADRs                                       | `../../15-DECISIONS/`                                                               | `15-decisions`                        | **Always** — **five** bind this story, one superseded; the sprint's set of six includes US009's. **No new ADR is raised by this plan**         |
 | Threat model (planning)                    | `../../10-SECURITY/THREAT-MODEL/PLANNING/`                                          | `10-security-checks`                  | **Always** — exists, `Signed off` 28/09/2026                                                                                                   |
 | Assessment (planning)                      | `../../10-SECURITY/ASSESSMENTS/PLANNING/`                                           | `10-security-checks`                  | **Always** — exists, thirteen constraints                                                                                                      |
@@ -1162,7 +1162,7 @@ not rewritten here.
 
 | File                                                   | Change required                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md`              | Point US008's row in _Story Plans — the code master_ at this file, replacing `_none yet — 08- reserved_`; fill the Stories table's `Story plan` and `Git branch` cells; fill the _Branch Naming Reference_ row with `us008/host-only-cookies`                                                                                                                                                                                                                          |
+| `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md`              | Point US008's row in _Story Plans — the code master_ at this file, replacing `_none yet — 08- reserved_`; fill the Stories table's `Story plan` and `Git branch` cells; fill the _Branch Naming Reference_ row with `us008/host-only-cookies`                                                                                                                                                                                                                          |
 | `../../02-STORIES/archive/US008.md`                               | Add the story-plan citation, in the form US006 and US007 use — its _Decisions_ section currently reads "**No story plan is cited yet**"                                                                                                                                                                                                                                                                                                                                |
 | `code/src/django/config/settings/CONTEXT.md`           | Six rows in the Critical Settings table; the Module Map's `staging.py` cell naming the `__Host-` divergence; **Last Updated** refreshed. `code/src/django/config/settings/CLAUDE.md:23-24` makes the table update compulsory                                                                                                                                                                                                                                           |
 | `code/src/scripts/audits/CONTEXT.md`                   | **Not edited** (Q3). The `negative-space.sh` row's under-count is a named cost, recorded in the test record                                                                                                                                                                                                                                                                                                                                                            |
@@ -1189,9 +1189,9 @@ On every transition, set the same canonical value everywhere, in this order:
 | --- | --------------------------------------- | ---------------------------------------------------------- |
 | 1   | **Story (source of truth)**             | `../../02-STORIES/archive/US008.md` -> `**Status:**`                  |
 | 2   | **This plan**                           | The `Status` cell in the metadata table above              |
-| 3   | **Sprint plan — story-plan row**        | `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Story Plans_ |
-| 4   | **Sprint record**                       | `../../03-SPRINTS/SPRINT-05.md` -> Story Summary              |
-| 5   | **Sprint plan — Stories table and DoD** | `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md`                  |
+| 3   | **Sprint plan — story-plan row**        | `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` -> _Story Plans_ |
+| 4   | **Sprint record**                       | `../../03-SPRINTS/archive/SPRINT-05.md` -> Story Summary              |
+| 5   | **Sprint plan — Stories table and DoD** | `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md`                  |
 | 6   | **ClickUp export (generated)**          | Regenerated, never hand-edited                             |
 
 ```bash

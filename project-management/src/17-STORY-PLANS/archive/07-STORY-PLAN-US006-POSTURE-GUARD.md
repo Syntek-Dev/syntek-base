@@ -12,7 +12,7 @@
      when the six plans in this folder were renamed by `git mv` to
      `<exec-order>-STORY-PLAN-US###-<SCREAMING-KEBAB-DESC>.md`; the reservation is recorded in
      `../../02-STORIES/archive/US006.md` (its STORY-PLAN NUMBER RESERVED comment) and as a no-file row in
-     `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` -> _Story Plans — the code master_. The prefix is
+     `../../16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md` -> _Story Plans — the code master_. The prefix is
      the story's position in the settled build order across the WHOLE backlog — US007, US001,
      US002, US003, US004, US005, US006 — not its sprint and not a per-sprint counter, so US006 is
      seventh and last, closing SPRINT-04 behind US005. It is RENUMBERED whenever build order
@@ -23,7 +23,7 @@
      Wave 1 is the story's position in its map's cutting order — slice `S-01` of
      `../../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md`, the first cut — and does not move with the
      sprint; build order 2 is second of {US005, US006}, the order
-     `../../03-SPRINTS/SPRINT-04.md` settled on 07/09/2026. -->
+     `../../03-SPRINTS/archive/SPRINT-04.md` settled on 07/09/2026. -->
 
 Implements `../../15-DECISIONS/ADR-US006-POSTURE-CARRIER-FAILS-CLOSED-05-09-2026.md` (the guard
 reads `DEPLOYMENT_POSTURE` from `.copier-answers.yml` once per invocation and fails **closed** on
@@ -45,7 +45,7 @@ which the 18-TESTS split superseded for the manual testing guide's path alone (s
 > any story in the backlog, and its one cross-sprint contingency — which reading of the citation
 > gate applies — names both branches and blocks on neither. What stands between this plan and the
 > first edit is a process gate every story here shares, not a story: the `us###/` branch is cut
-> from `main` once `pm/story-creation` lands (`../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` ->
+> from `main` once `pm/story-creation` lands (`../../16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md` ->
 > _Branch Naming Reference_). `archive/06-STORY-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`
 > reads `Blocked` because its target directory exists in no branch; that is a different fact and
 > the two values are not drift from each other. The sprint plan says the same: "US006's plan, when
@@ -57,7 +57,7 @@ which the 18-TESTS split superseded for the manual testing guide's path alone (s
 > `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md` Section 7 differ,
 > the story is the corrected record (7.5, 7.6 and 7.7 amended and 7.12 added at `11-qa-checks`,
 > 05/09/2026) and the assessment is the one to update. Where this plan and the sprint plan differ
-> on sprint facts, `../../03-SPRINTS/SPRINT-04.md` wins over both. On how a gate's result is reported,
+> on sprint facts, `../../03-SPRINTS/archive/SPRINT-04.md` wins over both. On how a gate's result is reported,
 > `code/docs/GATE-REPORTING.md` wins over everything here. **The two security artefacts read
 > `Reviewed`, not `Signed off`** — quoted as found, and not upgraded; the record treats the gate as
 > closed on 05/09/2026 with 0 CRITICAL and 0 HIGH.
@@ -150,8 +150,8 @@ each of the twenty-one proof cases is proved.
 | Threat model                      | `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US006-POSTURE-GUARD.md`                    | Eighteen threats over six trust boundaries; Section 3a's promotion triggers. Status `Reviewed`                                                                                                                                                                                                                                        |
 | Security assessment               | `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md`                       | The OWASP and NIST baseline; **Section 7's constraints — carried in below, not re-derived**. Status `Reviewed`                                                                                                                                                                                                                        |
 | QA                                | `../../11-QA/PLANNING/QA-PLAN-US006-POSTURE-GUARD.md`                                                 | Twenty-two resolved AC-gaps, the HP/ES/EC scenario tables, Section 7's measured baselines. Status `Signed off`                                                                                                                                                                                                                        |
-| Sprint plan                       | `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md`                                                          | Build order, the `Must` tier, the phase assignment, the six gate-honesty rules. Written 08/09/2026; the record wins where they disagree                                                                                                                                                                                               |
-| Sprint record                     | `../../03-SPRINTS/SPRINT-04.md`                                                                       | 5 + 8 = 13 / 11 SP at grace, taken deliberately 07/09/2026, all-`Must`, and **CLOSED** to further admission — the record's own `**Status:**` reads `Planned`                                                                                                                                                                          |
+| Sprint plan                       | `../../16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md`                                                          | Build order, the `Must` tier, the phase assignment, the six gate-honesty rules. Written 08/09/2026; the record wins where they disagree                                                                                                                                                                                               |
+| Sprint record                     | `../../03-SPRINTS/archive/SPRINT-04.md`                                                                       | 5 + 8 = 13 / 11 SP at grace, taken deliberately 07/09/2026, all-`Must`, and **CLOSED** to further admission — the record's own `**Status:**` reads `Planned`                                                                                                                                                                          |
 | Feature map                       | `../../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md`                                                          | Slice `S-01`, nodes `N-003` and `N-004`; the one surviving `S-01` edit and the _Register claimed_ posture row this story discharges                                                                                                                                                                                                   |
 
 <!-- 08/09/2026, Step 9 review (L4): the Sprint record cell read "5 + 8 = 13 / 11 SP at grace,
@@ -408,7 +408,7 @@ already landed in commit `3d149e9` (AC-GAP-19) — and the _Register claimed_ po
 discharged; the `S-02` seed row stays claimed. And
 `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US006-POSTURE-GUARD.md` Section 7 is
 updated to the amended twelve, so the security record and the story stop disagreeing —
-`../../03-SPRINTS/SPRINT-04.md` -> _Security Tasks_ assigns that edit to this story.
+`../../03-SPRINTS/archive/SPRINT-04.md` -> _Security Tasks_ assigns that edit to this story.
 
 **What `22` owns, stated so this story does not write it twice.** `REFERENCES.md`'s ownership
 table gives every implementation record and every `GAPS.md` / `DEFERRED.md` write to
@@ -755,8 +755,8 @@ first `migrate.sh fake` against a deployed database) and TM-03 (the first edit t
 trigger is an edit rather than a deployment: the threat model's **own Section 4** ("five of them
 promote to `HIGH`"); Section 1 of the assessment ("four at the first `staging` surface, one at the
 first `migrate.sh fake`"); the Security comment in `../../02-STORIES/archive/US006.md`;
-`../../03-SPRINTS/SPRINT-04.md` -> _Security Acceptance Criteria_; and
-`../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` -> _Sprint-wide Constraints_.
+`../../03-SPRINTS/archive/SPRINT-04.md` -> _Security Acceptance Criteria_; and
+`../../16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md` -> _Sprint-wide Constraints_.
 
 **No edit in this story's scope corrects any of the five.** The one security-artefact edit the
 sprint record assigns this story is the assessment's **Section 7** — the amended twelve
@@ -773,7 +773,7 @@ the number; this plan carries **six** wherever it counts.
 
 <!-- 08/09/2026, Step 9 review (M1): the paragraph above read "**The summaries of that table say
      five, and the table says six.** The assessment's Section 1, the story's Security comment and
-     `../../03-SPRINTS/SPRINT-04.md` each write "five promote to HIGH", counting the four with a
+     `../../03-SPRINTS/archive/SPRINT-04.md` each write "five promote to HIGH", counting the four with a
      deployment trigger plus TM-12 and omitting TM-03, whose trigger is an edit rather than a
      deployment. Recorded here rather than propagated, on the precedent US005's plan set for its
      own four-versus-three on 08/09/2026, and left for the assessment's own gate to correct when
@@ -831,11 +831,11 @@ and carries no repair procedure (AC-GAP-22). The manual half reads both as an op
 
 **No code lane.** `19-backend-code`, `20-api-code` and `21-frontend-code` all read `N/A`; the
 story's `Backend`, `API` and `Frontend` flags say so, and
-`../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` -> _Phase Breakdown_ records the three phases as `N/A`
+`../../16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md` -> _Phase Breakdown_ records the three phases as `N/A`
 with their reasons. The lane the story runs in is the five-phase plan above.
 
 **`03-sprint-planning` was taken after `10`, `11` and `15`**, not before them — the precedent
-SPRINT-03 states and `../../03-SPRINTS/SPRINT-04.md` -> _Notes_ records: a record opens when its
+SPRINT-03 states and `../../03-SPRINTS/archive/SPRINT-04.md` -> _Notes_ records: a record opens when its
 member has cleared the specify tier, because gates `10` and `11` supply its Security and QA
 sections and gate `11` widened this story's QA flag value.
 
@@ -980,7 +980,7 @@ judgement is made rather than skipped.
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | This plan                          | Always — this file                                                                                                               |
 | ADRs                               | Two, both written at `15-decisions` and `Accepted`; the override record carries a dated erratum                                  |
-| User story · sprint plan · record  | `../../02-STORIES/archive/US006.md` · `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` · `../../03-SPRINTS/SPRINT-04.md`                              |
+| User story · sprint plan · record  | `../../02-STORIES/archive/US006.md` · `../../16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md` · `../../03-SPRINTS/archive/SPRINT-04.md`                              |
 | Security threat model · assessment | Both `PLANNING/` artefacts exist and read `Reviewed`; the `IMPLEMENTATION/` counterparts re-assess against shipped code, by `22` |
 | QA plan · QA implementation review | `../../11-QA/PLANNING/QA-PLAN-US006-POSTURE-GUARD.md` `Signed off`; the `IMPLEMENTATION/` review at `23-pr-and-review`              |
 | Test status · manual testing       | Test status written, manual guide walked, under `../../18-TESTS/`, by `22` — the guide authored before code                         |
@@ -998,7 +998,7 @@ judgement is made rather than skipped.
 | `code/src/scripts/_lib/CLAUDE.md`         | The caller-side contract: the refuse-versus-warn policy is the helper's; 0 permit, 4 refuse, stderr, never `exit`; the root argument as the test seam                                                                                                                                                                                                                                                                                                                                                |
 | `code/src/scripts/database/CONTEXT.md`    | The two `seed-dev.sh` sites gain its refusal and its override                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `../../01-FEATURE-MAPS/MAP-SCRIPT-GUARDS.md` | `S-01`'s Acceptance cell re-cut to six scripts and five refusing paths; the _Register claimed_ posture row discharged; the `S-02` row untouched                                                                                                                                                                                                                                                                                                                                                      |
-| `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` | **Paid 08/09/2026 by `17-story-plans` Step 10.** Its _Story Plans — the code master_ row for US006 points at this file, its Status cell filled as that plan's own section defines the column — "Not started", the US005 cell's value, knowingly not this plan's `Open` because that column waits on US007 — and the reservation wording kept there in a dated comment after the table. Its `Git branch` and _Branch Naming Reference_ cells take `us006/posture-guard` from this plan's `Branch` row |
+| `../../16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md` | **Paid 08/09/2026 by `17-story-plans` Step 10.** Its _Story Plans — the code master_ row for US006 points at this file, its Status cell filled as that plan's own section defines the column — "Not started", the US005 cell's value, knowingly not this plan's `Open` because that column waits on US007 — and the reservation wording kept there in a dated comment after the table. Its `Git branch` and _Branch Naming Reference_ cells take `us006/posture-guard` from this plan's `Branch` row |
 | `../../02-STORIES/archive/US006.md`                  | **Paid 08/09/2026 by `17-story-plans` Step 10.** The story cites this plan under its _Decisions_ list in the form `../../02-STORIES/archive/US005.md` uses for its own plan; its STORY-PLAN NUMBER RESERVED comment gains a dated note that the reservation was taken up                                                                                                                                                                                                                                        |
 | `../CONTEXT.md`            | **No row.** It ships, and its _The plans index_ section records that it holds no index by decision; the folder-level index is deferred to the register-index work charted in `../../01-FEATURE-MAPS/`                                                                                                                                                                                                                                                                                                   |
 | `GAPS.md` · `DEFERRED.md`                 | Nothing to close in the first (the entry left at charting); candidates for the second named under _Deferred Items_ — `22`'s judgement and `22`'s write                                                                                                                                                                                                                                                                                                                                               |
@@ -1017,7 +1017,7 @@ judgement is made rather than skipped.
 On every status transition the same value is set, in this order: `../../02-STORIES/archive/US006.md` →
 `**Status:**` first, the only file the ClickUp export reads; this plan's `Status` cell; the
 sprint plan's _Story Plans — the code master_ `Status` cell, once that plan carries this file;
-`../../03-SPRINTS/SPRINT-04.md`'s Story Summary; then the export regenerated with
+`../../03-SPRINTS/archive/SPRINT-04.md`'s Story Summary; then the export regenerated with
 `bash project-management/src/00-ASSETS/scripts/export-clickup-stories.sh US006`. The vocabulary
 this plan uses is the template's, and `Open` is also a value in the `completion` skill's story set
 (`.claude/skills/completion/SKILL.md` -> _The status vocabulary_); which set owns the column is
@@ -1157,7 +1157,7 @@ bash project-management/src/00-ASSETS/scripts/export-clickup-stories.sh US006
       twelve
 - [ ] Each design-state promotion trigger in Section 3a of
       `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US006-POSTURE-GUARD.md` names a surface
-      or event that can actually fire it — `../../03-SPRINTS/SPRINT-04.md` -> _Security Tasks_, the
+      or event that can actually fire it — `../../03-SPRINTS/archive/SPRINT-04.md` -> _Security Tasks_, the
       fourth of US006's four rows, discharged here and nowhere else in this plan. Read 08/09/2026,
       to be re-read at close against the model as it then stands: the first surface reaching
       `staging` (TM-01, TM-05) is `DEPLOYMENT_POSTURE` rising in `.copier-answers.yml` and
@@ -1218,7 +1218,7 @@ bash project-management/src/00-ASSETS/scripts/export-clickup-stories.sh US006
 - [ ] No TODO or FIXME introduced; no secret, debug flag or hardcoded ID
 - [ ] Status propagated to every artefact that carries it — `../../02-STORIES/archive/US006.md`, this plan's
       own header, the sprint plan's _Story Plans — the code master_ row once it names this file,
-      and `../../03-SPRINTS/SPRINT-04.md`'s Story Summary; the ClickUp export regenerated
+      and `../../03-SPRINTS/archive/SPRINT-04.md`'s Story Summary; the ClickUp export regenerated
 - [ ] Reviewed and approved; merged
 
 <!-- CORRECTED 09/10/2026: US004 landing alone does not establish a green gate or retire

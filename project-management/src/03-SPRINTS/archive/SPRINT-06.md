@@ -12,13 +12,13 @@
 <!-- Derived from the title and Client Summary of US010, the sole member, and from the deliverable
      column of the narrowed slices `S-01` and `S-02` on
      project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md — the derivation
-     project-management/src/03-SPRINTS/SPRINT-03.md used on 07/09/2026 for a record with one
-     member, and project-management/src/03-SPRINTS/SPRINT-05.md on 09/09/2026.
+     project-management/src/03-SPRINTS/archive/SPRINT-03.md used on 07/09/2026 for a record with one
+     member, and project-management/src/03-SPRINTS/archive/SPRINT-05.md on 09/09/2026.
 
      Narrow by construction. The Register Indexes epic has five slices and this goal names two:
      `S-03` (the gate that reads these files) and `S-04` are uncut and belong to no record, and
-     `S-05` is US011's, in project-management/src/03-SPRINTS/SPRINT-07.md. A goal naming their
-     deliverables would be the drift project-management/src/03-SPRINTS/SPRINT-02.md recorded on
+     `S-05` is US011's, in project-management/src/03-SPRINTS/archive/SPRINT-07.md. A goal naming their
+     deliverables would be the drift project-management/src/03-SPRINTS/archive/SPRINT-02.md recorded on
      05/09/2026 and SPRINT-03 on 07/09/2026.
 
      AMENDED 27/09/2026 with US010's write-back of gates 10, 11 and 15. The last clause read "the
@@ -30,12 +30,12 @@
      Q15) are named under Acceptance Criteria rather than here: they sit in neither the title nor
      the Client Summary this goal is derived from. -->
 
-**Status:** Done — US010, the sole member, Accepted 22/11/2026 (PR 38); nothing carried over
+**Status:** Closed
 
 <!-- Was until 22/11/2026: "In Progress — US010 started 19/11/2026, its first story". -->
 
 > **Re-cut 19/11/2026 — scope and estimate, recorded without a status change.** US010 was re-cut
-> at its build's first step (`../02-STORIES/archive/US010.md` -> _Re-cut — 19/11/2026_; grilling rounds 1
+> at its build's first step (`../../02-STORIES/archive/US010.md` -> _Re-cut — 19/11/2026_; grilling rounds 1
 > to 4 with <%DEVELOPER_NAME%>). It now builds three generated boards — decisions, findings and
 > bugs — on 7.7.0's `pm-board.sh` and seed chain, not seven hand-written index files. **US011's
 > remaining criteria are absorbed into US010** (round 2 Q1); US011's own status is left for a
@@ -55,7 +55,7 @@
 **Timeline:** TBD · **Capacity:** **8 / 11 SP** — inside capacity, all-`Must`, and **closed to
 admission**. **The US009 carry reserved here is RELEASED (17/11/2026)**: <%DEVELOPER_NAME%> settled
 "Keep all of US009 on SPRINT-05 as we are implementing", so US009 completes in
-`project-management/src/03-SPRINTS/SPRINT-05.md` and nothing lands here. See Notes.
+`project-management/src/03-SPRINTS/archive/SPRINT-05.md` and nothing lands here. See Notes.
 
 <!-- RELEASED 17/11/2026. Until that day this line read: "closed to admission, holding a
      reservation: SPRINT-05.md reserves US009's 5 SP `Should` carry to this record, and if it lands
@@ -75,7 +75,7 @@ admission**. **The US009 carry reserved here is RELEASED (17/11/2026)**: <%DEVEL
      carry values: Security carries the two seed-once subjects the story set at cutting, and QA
      names unit, integration and manual types. Eleven rows stay N/A: no model, no screen, no
      personal-data path, no public page, no Ninja surface, no log line, and — unlike
-     project-management/src/03-SPRINTS/SPRINT-05.md — no Python either, the member shipping
+     project-management/src/03-SPRINTS/archive/SPRINT-05.md — no Python either, the member shipping
      Markdown, YAML and one bash array.
      Recomputed 21/09/2026 on US010's amendment, CHANGED in one row: QA drops `seed-deleted`, the
      seeded-deletion probe having moved to US012, which is not a member of this record. The same
@@ -119,7 +119,7 @@ admission**. **The US009 carry reserved here is RELEASED (17/11/2026)**: <%DEVEL
      to QA without changing QA's types, US010 already naming unit, integration and manual. Measured
      20/09/2026: every other row reads N/A in BOTH stories, Backend included — US009 ships bash and
      one JSON manifest read, so its own Backend row is N/A, and the union would stay N/A. That
-     differs from project-management/src/03-SPRINTS/SPRINT-05.md, whose Backend reads Yes on
+     differs from project-management/src/03-SPRINTS/archive/SPRINT-05.md, whose Backend reads Yes on
      US008's settings modules alone.
 
      THESE ARE FIRST-PASS VALUES. On 20/09/2026 no artefact under
@@ -193,7 +193,7 @@ admission**. **The US009 carry reserved here is RELEASED (17/11/2026)**: <%DEVEL
 | US010 ✓ | The seven register indexes are born seeded, and the map index leaves the file that ships | Must Have | 8   |
 
 **Total:** 8 SP — all committed, no stretch tier. **No carry is reserved here since 17/11/2026**:
-the US009 carry from `project-management/src/03-SPRINTS/SPRINT-05.md` is released, US009
+the US009 carry from `project-management/src/03-SPRINTS/archive/SPRINT-05.md` is released, US009
 completing in that record in full.
 
 <!-- RELEASED 17/11/2026. Read until then: "US009's 5 SP `Should` carry is reserved to this record
@@ -207,7 +207,7 @@ completing in that record in full.
      US010 sits in no other record's table; its own `**Status:**` reads `Open`, and this record
      moves it nowhere.
 
-     The reservation is deliberately NOT a row. project-management/src/03-SPRINTS/SPRINT-03.md set
+     The reservation is deliberately NOT a row. project-management/src/03-SPRINTS/archive/SPRINT-03.md set
      the shape on 07/09/2026 when the same conditional arrived there from SPRINT-02: the carry is
      stated in prose beneath the table and in the Definition of Done, and it enters the table only
      if it lands. A conditional row would be counted by the union and the capacity arithmetic as
@@ -222,7 +222,7 @@ completing in that record in full.
   number — "`S-01` may be cut on that basis; the box closes when `S-01` ships" — and the ruling was
   exercised at `02-story-creation` on 20/09/2026. Its place tenth in the build order is arithmetic,
   not a blocker, stated so that nobody goes looking for one.
-- **US010 unblocks US011, and `project-management/src/03-SPRINTS/SPRINT-07.md` says so from the
+- **US010 unblocks US011, and `project-management/src/03-SPRINTS/archive/SPRINT-07.md` says so from the
   other side.** US011 backfills four index files this story creates and has nothing to edit until
   they exist. The edge is stated in both records and in both stories so a later reader cannot
   re-merge the two halves of a slice that was split at `02-story-creation`.
@@ -234,7 +234,7 @@ completing in that record in full.
   (27/09/2026) gives SPRINT-08, not yet opened, to MAP-RULE-OWNERSHIP — US013 then US014 — and
   leaves `S-03` `Proposed` at map-order row 10 of `project-management/src/02-STORIES/CUT-PLAN.md`.
   Updated 31/10/2026: SPRINT-08 opened that day with US013 at 3 / 11
-  (`project-management/src/03-SPRINTS/SPRINT-08.md`), US014 still reserved; `S-03` stays unscheduled.
+  (`project-management/src/03-SPRINTS/archive/SPRINT-08.md`), US014 still reserved; `S-03` stays unscheduled.
   The window from US011 shipping to `S-03`'s cut is therefore open-ended; TM-10 stays LOW, and the
   window is tracked in `GAPS.md` through gate `22` (settled 27/09/2026, grilling round 3 Q21). The
   entry is written at US011's gate-`22` pass, when the window opens, not at US010's (call recorded
@@ -286,7 +286,7 @@ completing in that record in full.
   `project-management/docs/planning/STORIES.md` makes the prefix the position in the settled build
   order across the whole backlog and renumbers it whenever that order changes, and appending US010
   at the end changes no other story's position. Updated 03/10/2026: `16-sprint-plans` has written
-  this sprint's plan, `project-management/src/16-SPRINT-PLANS/06-SPRINT-PLAN-06.md`, and both
+  this sprint's plan, `project-management/src/16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md`, and both
   segments of its name read `06`, derived in its _Build order_ section, which also states the carry
   case: US010 would build ninth and US009 tenth, so the two story-plan prefixes swap. The plan
   carried the reservation as a no-file row in its index until US010's story-plan commit, which
@@ -296,7 +296,7 @@ completing in that record in full.
   03/10/2026, with `project-management/src/18-TESTS/MANUAL/US010-MANUAL-TESTING.md` beside it, and
   the plan's index row names the file.
 - **One thing may carry into this record, and it is named rather than assumed.**
-  `project-management/src/03-SPRINTS/SPRINT-05.md` -> Definition of Done reserves US009's 5 SP
+  `project-management/src/03-SPRINTS/archive/SPRINT-05.md` -> Definition of Done reserves US009's 5 SP
   `Should` carry here if it is dropped rather than delivered. Nothing else can: SPRINT-01, SPRINT-02
   and SPRINT-04 are closed with nothing reserved out of them, and SPRINT-03 holds US003's
   reservation which runs into SPRINT-03, not out of it. **Since 17/11/2026 nothing carries here**:
@@ -309,7 +309,7 @@ completing in that record in full.
      rather than struck: this record opened in `9901d9c` at 16:51 on 20/09/2026 and the map was
      committed in `50e22ad` at 16:57 the same day, six minutes later. Its header still reads 21 open
      / 9 blocking, so the bullet's conclusion — no story, no record — is unchanged.
-     project-management/src/03-SPRINTS/SPRINT-07.md -> Notes carries the same correction. The
+     project-management/src/03-SPRINTS/archive/SPRINT-07.md -> Notes carries the same correction. The
      comment sits below the list rather than inside it because Prettier re-indents a comment's
      continuation lines inside a list item on every pass — SPRINT-05's finding of 20/09/2026. -->
 
@@ -354,8 +354,8 @@ completing in that record in full.
 
 **This record opens holding one all-`Must` member, which is the shape declined on 07/09/2026, and
 it is opened knowing that — for the second time, on the same arithmetic that opened
-`project-management/src/03-SPRINTS/SPRINT-05.md` on 09/09/2026.** What was declined is recorded in
-`project-management/src/03-SPRINTS/SPRINT-04.md` -> Notes: the alternative to taking grace there
+`project-management/src/03-SPRINTS/archive/SPRINT-05.md` on 09/09/2026.** What was declined is recorded in
+`project-management/src/03-SPRINTS/archive/SPRINT-04.md` -> Notes: the alternative to taking grace there
 was a fifth record holding US006 alone, "a single-member all-`Must` sprint, the shape SPRINT-03
 called 'this sprint's one real weakness' on opening", and <%DEVELOPER_NAME%> "chose the grace over
 that". **Nothing in the tree refuses a sixth record.** That was measured on 20/09/2026 rather than
@@ -466,7 +466,7 @@ reads it, and that cost is filed in `GAPS.md` (17/09/2026). Rule:
 
      THE SPRINT-05 ROW WAS STALE IN ALL FIVE COPIES AND IS REPAIRED HERE BEFORE IT PROPAGATES.
      It read "US009 (`Should`, 3, stretch)" and "11 / 11 — at capacity, closed" while
-     project-management/src/03-SPRINTS/SPRINT-05.md's own capacity line read 13 / 11 at the grace
+     project-management/src/03-SPRINTS/archive/SPRINT-05.md's own capacity line read 13 / 11 at the grace
      ceiling: US009's re-estimate from 3 to 5 SP on 17/09/2026 moved that record's header, Story
      Summary and Total and never reached the register. All five copies agreed with each other and
      all five disagreed with their source. That is `GAPS.md`'s 17/09/2026 gap firing three days
@@ -492,9 +492,9 @@ the line a reader trusts most. Per `code/docs/GATE-REPORTING.md` a check that co
 reported, never passed. It becomes answerable the moment a timeline is set.
 
 **CLOSED to further admission, and the 3 SP of headroom is not free — it is spoken for.**
-`project-management/src/03-SPRINTS/SPRINT-05.md` -> Definition of Done reserves US009's 5 SP
+`project-management/src/03-SPRINTS/archive/SPRINT-05.md` -> Definition of Done reserves US009's 5 SP
 `Should` carry to this record. **That reservation is larger than the headroom**, and the arithmetic
-is `project-management/src/03-SPRINTS/SPRINT-03.md`'s exactly: 3 SP under capacity plus the 2 SP of
+is `project-management/src/03-SPRINTS/archive/SPRINT-03.md`'s exactly: 3 SP under capacity plus the 2 SP of
 grace above it are together exactly the carry's 5. <%DEVELOPER_NAME%> settled at
 `03-sprint-planning` on 20/09/2026 (Q7) that the grace is deliberately available for that carry and
 for nothing else — so a record reading "open" while every point in it is claimed would be the drift
@@ -532,11 +532,11 @@ the weakness is real and is recorded the way SPRINT-03 recorded it on 07/09/2026
      unanswered. -->
 
 **This record's plan was written on 03/10/2026, owed by a call and not by a fill.** It is
-`project-management/src/16-SPRINT-PLANS/06-SPRINT-PLAN-06.md`, written by a `16-sprint-plans` run
+`project-management/src/16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md`, written by a `16-sprint-plans` run
 and committed with this amendment; it mirrors this record, and where the two would disagree the
 record wins. Two calls owed it. <%DEVELOPER_NAME%> settled on 21/09/2026 that this record's plan
 and SPRINT-07's are written once their members' gate documents are committed
-(`project-management/src/03-SPRINTS/SPRINT-07.md` -> _Notes_), and US010's were committed on
+(`project-management/src/03-SPRINTS/archive/SPRINT-07.md` -> _Notes_), and US010's were committed on
 27/09/2026. On 28/09/2026 <%DEVELOPER_NAME%> signed off US010's threat model and assessment, and
 ruled that this record's plan and SPRINT-07's are then written (settled 28/09/2026, 16-sprint-plans
 grilling round 1 Q1). The plan's commit touches the plan and this record only (settled 03/10/2026,
@@ -759,7 +759,7 @@ change staged, and a re-measurement is only comparable in that state — SPRINT-
 
 **This change demonstrated it again, and the numbers are recorded because they are the proof.**
 Unstaged on 20/09/2026 this record measured **19** template-only findings and
-`project-management/src/03-SPRINTS/SPRINT-07.md` **4**; staged, both read **0**. Those 23 were the
+`project-management/src/03-SPRINTS/archive/SPRINT-07.md` **4**; staged, both read **0**. Those 23 were the
 artefact of the index and never citations either record owed. An independent review measured the
 unstaged state and reported them, which is the correct reading of what it saw — the index state is
 part of the number, and a figure quoted without it is not comparable to one that has it.
@@ -938,13 +938,13 @@ project and a recopy receive.
 - [ ] Coverage floors — **N/A**, and marked rather than deleted. The member ships Markdown, YAML,
       bash and one edit to the CI probe `.github/scripts/shipped-ai.py`; the Backend flag reads
       `N/A`, and the one Python file is a template-only CI script outside `code/src/django/`, so the
-      floor has nothing to bind. Unlike `project-management/src/03-SPRINTS/SPRINT-05.md`, whose
+      floor has nothing to bind. Unlike `project-management/src/03-SPRINTS/archive/SPRINT-05.md`, whose
       member ships settings modules: that record does not mark the row `N/A`, and makes no floor
       claim on the modules, which are configuration with no branch to cover, the suite being read
       as a regression
 
 <!-- CORRECTED 30/09/2026. The coverage row above ended "Unlike
-     `project-management/src/03-SPRINTS/SPRINT-05.md`, which left this open because its member
+     `project-management/src/03-SPRINTS/archive/SPRINT-05.md`, which left this open because its member
      shipped settings modules" until then. That was true when written on 27/09/2026 and is not
      now: SPRINT-05's row was amended on 28/09/2026 to make no floor claim, the reading US008's own
      Verification Checks had stated since 09/09/2026, and that amendment is committed in the same
@@ -1048,7 +1048,7 @@ All tasks below are sprint-level rollups. Detailed task lists live in the story 
      Q2 routes it through US010's gate-22 pass, gate 22 being the only writer of GAPS.md, so the
      row is keyed US010. It sits in this table because the entry is documentation work, which
      this table carries for the member, on US011's precedent for the TM-10 entry in
-     project-management/src/03-SPRINTS/SPRINT-07.md -> Measurement and Backfill Tasks. The row
+     project-management/src/03-SPRINTS/archive/SPRINT-07.md -> Measurement and Backfill Tasks. The row
      mirrors the Documentation Task added the same day to
      project-management/src/02-STORIES/archive/US010.md -> Tasks.
 
@@ -1108,7 +1108,7 @@ All tasks below are sprint-level rollups. Detailed task lists live in the story 
      ended "(today: INCLUDE_MOBILE true and false)" until then; it now says the step is the one
      generated-tree grep over the index files, US011 adding none (settled 03/10/2026, 17-story-plans
      grilling round 1 Q2). Its scope does not move, the row already reading "any index"; its
-     ownership and lifetime are stated. The matching rows of project-management/src/03-SPRINTS/SPRINT-07.md
+     ownership and lifetime are stated. The matching rows of project-management/src/03-SPRINTS/archive/SPRINT-07.md
      move with US011's own story-plan commit, not this one.
      AMENDED 03/10/2026, LATER THE SAME DAY, from 17-story-plans grilling round 2, following US010's
      QA tasks as they now stand. The joined-line search row is new: the search US010's site
@@ -1155,7 +1155,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 
 <!-- The checks with nothing to look at are marked N/A with a reason rather than deleted: per
      code/docs/GATE-REPORTING.md a skip is never reported as a pass. Unlike
-     project-management/src/03-SPRINTS/SPRINT-05.md this sprint's one Python edit is a CI probe
+     project-management/src/03-SPRINTS/archive/SPRINT-05.md this sprint's one Python edit is a CI probe
      outside basedpyright's include (`pyproject.toml:184`), so the type-check leg has nothing to
      read. It read "this sprint ships no Python" until 27/09/2026, before gate 11 counted the
      `shipped-ai.py` probe (settled 21/09/2026, grilling round 1 Q3). -->
@@ -1242,20 +1242,20 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 - [ ] **Every `Must Have` story** in the Story Summary is individually marked **Completed** (its own
       DoD complete) — US010 alone, this record having no stretch tier at opening
 - [ ] **The carry-over question is disposed of in writing, either way.** US009's 5 SP `Should` carry
-      is reserved to this record by `project-management/src/03-SPRINTS/SPRINT-05.md`'s Definition of
+      is reserved to this record by `project-management/src/03-SPRINTS/archive/SPRINT-05.md`'s Definition of
       Done. If US009 carried here, it is **Completed** here or explicitly carried on again with its
       reason recorded in both records and in `project-management/src/02-STORIES/archive/US009.md` — a
       `Should` is never dropped silently, and the backlog register is updated in every copy in the
       same change. If it did not carry, that is stated here rather than left as an unexplained
       8 / 11. **In the carry case this record stands at 13 / 11 and at grace**, which is the reading
       the capacity line above already licenses. **Disposed of 17/11/2026: US009 did not carry** —
-      it completes in `project-management/src/03-SPRINTS/SPRINT-05.md` in full, the reservation is
+      it completes in `project-management/src/03-SPRINTS/archive/SPRINT-05.md` in full, the reservation is
       released, and this record stands at 8 / 11
 - [ ] **The carry has a deadline, and it is this record's close.** If US009 is still undecided when
       this record would otherwise close, the close waits on that decision or the reservation is
       released in writing — a reservation with no expiry silently holds 5 SP of a record's give
       forever. **If US009 is dropped AFTER this record has closed**, its points do not land here:
-      the drop is recorded in `project-management/src/03-SPRINTS/SPRINT-05.md` and the story is
+      the drop is recorded in `project-management/src/03-SPRINTS/archive/SPRINT-05.md` and the story is
       carried into whichever record is open at that moment, or recorded as owed and unplaced if
       none is. Build order makes that ordering unlikely — US009 builds ninth and US010 tenth — but
       unlikely is not impossible, and it is stated rather than left to be decided at the keyboard.
@@ -1263,7 +1263,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 - [ ] **A landed carry re-opens the sprint plan, written 03/10/2026.**
       `project-management/docs/planning/SPRINTS.md` -> _Two artefacts, two moments_ makes the plan
       "written once, against a settled story set", so a carry arriving now that
-      `project-management/src/16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` exists un-settles that set: the
+      `project-management/src/16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md` exists un-settles that set: the
       plan is revised in the same change that admits the story, never left describing a one-member
       sprint that now has two. The same change swaps US010's and US009's story-plan prefixes, as
       that plan's _Build order_ states. **Moot since 17/11/2026**: the reservation is released, so no
@@ -1273,11 +1273,11 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
       arrives anyway it is recorded in both records with its reason and the capacity line
       recomputed — a second `Must` of 8 would be 16 / 11 and is refused on arithmetic before it is
       argued
-- [ ] **This record unblocks US011 in `project-management/src/03-SPRINTS/SPRINT-07.md`**, which
+- [ ] **This record unblocks US011 in `project-management/src/03-SPRINTS/archive/SPRINT-07.md`**, which
       has nothing to edit until the seven index files exist. Confirmed rather than assumed at close:
       the four indexes US011 backfills exist and carry their `Backfill owed — US011` line
 
-<!-- 21/09/2026: the row above read "unblocks `project-management/src/03-SPRINTS/SPRINT-07.md`**,
+<!-- 21/09/2026: the row above read "unblocks `project-management/src/03-SPRINTS/archive/SPRINT-07.md`**,
      whose sole member has nothing to edit" until US012 was admitted there as its `Must`. US012
      waits on nothing in this record — it and US010 edit one script in either order — so the edge
      runs to US011 alone. Nothing else in this record moved with that admission except the backlog

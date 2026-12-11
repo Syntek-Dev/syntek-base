@@ -128,7 +128,7 @@ introduces no field, no store, and no code path that could carry personal data.
 - `../IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies
   this plan against the shipped change
 - `project-management/src/02-STORIES/archive/US001.md` — the story this plan tests and fed all six gaps back into
-- `project-management/src/03-SPRINTS/SPRINT-01.md` — the sprint whose flag union this plan's AC-GAP-6 corrected
+- `project-management/src/03-SPRINTS/archive/SPRINT-01.md` — the sprint whose flag union this plan's AC-GAP-6 corrected
 - `project-management/docs/QA-GUIDE.md` — the governing QA guide
 - `project-management/workflows/11-qa-checks/` — the workflow that produced this plan
 - `code/docs/GATE-REPORTING.md` — the rule AC-GAP-1 rests on

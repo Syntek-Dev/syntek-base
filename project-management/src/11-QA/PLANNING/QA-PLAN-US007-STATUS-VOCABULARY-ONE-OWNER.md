@@ -62,18 +62,18 @@ written and committed alongside this plan, and its _Architecture Decision_ secti
 
 **The consequence is stated once, because it applies to every gap below.** `./CLAUDE.md` for this
 folder says an `[OPEN]` gap must be resolved in the story _before sprint planning_. US007 is
-already in a planned sprint: `project-management/src/03-SPRINTS/SPRINT-01.md` admitted it on
+already in a planned sprint: `project-management/src/03-SPRINTS/archive/SPRINT-01.md` admitted it on
 07/09/2026 and closed at 10 / 11 SP, and
-`project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` took the mirroring edit the same
+`project-management/src/16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` took the mirroring edit the same
 day. So the gate this folder guards has already been passed for this story, and the gaps below
 bind the next one instead: **SPRINT-01's own QA criterion — "no `[OPEN]` acceptance-criteria gap
 remains in either member's QA plan" — is unsatisfied until all seven are resolved in the story**,
 and the full `16-sprint-plans` pass for US007, which that plan says waits on the story clearing
 `15-decisions`, cannot run until they are. Neither sprint artefact is edited here, and the two
-have since parted: `project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` took this
+have since parted: `project-management/src/16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` took this
 file's path on 08/09/2026 — its QA reference row names this plan as Signed off, seven found and
 seven resolved, and its earlier wording sits in a dated comment under its _QA & SEO_ bullet —
-and `project-management/src/03-SPRINTS/SPRINT-01.md` took the same path on 09/09/2026, its
+and `project-management/src/03-SPRINTS/archive/SPRINT-01.md` took the same path on 09/09/2026, its
 third acceptance criterion now naming this plan as written and signed off on 08/09/2026, seven
 found and seven resolved, with its earlier wording preserved in a dated comment beneath. **Satisfied later on 08/09/2026**, once all
 seven were resolved; the paragraph stands as the record of what bound them.
@@ -83,8 +83,8 @@ seven were resolved; the paragraph stands as the record of what bound them.
      gate runs", and each takes this file's path when it next moves." Substantively true at
      0539de0 of 08/09/2026 22:52, the commit that carried this plan — the sprint plan's own wording
      was "not yet written" — and falsified forty-two seconds later by 8a03e3f, which rewrote
-     project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md's QA row and QA bullet to name
-     this file, and edited project-management/src/03-SPRINTS/SPRINT-01.md without touching its
+     project-management/src/16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md's QA row and QA bullet to name
+     this file, and edited project-management/src/03-SPRINTS/archive/SPRINT-01.md without touching its
      clause. That surviving clause is already row 3 of the divergence table in
      project-management/src/17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md,
      owned by the sprint record's next pass. -->
@@ -148,13 +148,13 @@ the story's current wording would satisfy both criteria as written and still be 
   says "by identity" three times without saying what an identity is or how two sets of them are
   compared. Two facts make a careful read-by-eye insufficient rather than merely tedious. First,
   **the story edits twenty files, and pre-existing findings sit in several of them** — today 7 in
-  the story itself, 6 in `project-management/src/03-SPRINTS/SPRINT-03.md`, 2 in
-  `project-management/src/16-SPRINT-PLANS/02-SPRINT-PLAN-02.md`, 1 each in SPRINT-01, SPRINT-02
+  the story itself, 6 in `project-management/src/03-SPRINTS/archive/SPRINT-03.md`, 2 in
+  `project-management/src/16-SPRINT-PLANS/archive/02-SPRINT-PLAN-02.md`, 1 each in SPRINT-01, SPRINT-02
   and SPRINT-04 — so an edit above any of them moves its line number, and a diff over
   `file:line` reports every one as a finding removed and a finding added. Second, the gate's
   finding line is `file:line [kind] token`, and the same `(file, kind, token)` can legitimately
   appear more than once — `:796` in the story carries the bare basename of
-  `project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` twice on one line — so a set
+  `project-management/src/16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` twice on one line — so a set
   comparison loses a multiplicity change. **Resolution:** identity is defined as the
   triple `(file, kind, token)` with the line number dropped and multiplicity kept, both sides are
   normalised to that form and sorted, and the comparison is `diff`, never a read. Every `>` line
@@ -325,7 +325,7 @@ developer's ruling that the later passes stand.
   the map under `S-01`), leaving the sprint `In Progress` row as the one `DEFERRED.md` row the
   story opens. The superseded clauses are preserved in the story's dated comment. Nothing about
   the story's scope moved: one deliverable it owed became moot, and the story says so.
-- **R2 — Scenario 8's population grew from three cells to four.** `project-management/src/16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` was
+- **R2 — Scenario 8's population grew from three cells to four.** `project-management/src/16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md` was
   written on 08/09/2026 after this plan's morning re-count and carries a `Not started` cell for
   US005, flagging the addition in its own dated comment. Counted at resolution from the **live
   _Story Plans — the code master_ tables only** — a raw `grep -n 'Not started'` returns 5, 7, 1
@@ -482,7 +482,7 @@ nothing to be verified against.
 
 **None — no PII, no new protected action.** The story introduces no field, no store and no code
 path that could carry personal data, and edits no `code/` file at all. Its `GDPR` and `Security`
-flags read `N/A`, `project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` records the same
+flags read `N/A`, `project-management/src/16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` records the same
 for the whole sprint, and unlike the SPRINT-04 posture story this one carries no security
 substance beneath an `N/A` flag either: a status vocabulary is not a control.
 
@@ -634,10 +634,10 @@ written, and so the figures the story quotes from 07/09/2026 can be seen to have
 
 **The detector-move population, named so it is visible at capture.** Of today's 136
 `[instance citation]` findings, **39** are bare prefixed plan basenames — the class HEAD's
-detector was silent on — in 13 files: 8 in `project-management/src/16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`,
-7 in the story (4 by the evening — EC-10), 6 in `project-management/src/03-SPRINTS/SPRINT-03.md`,
+detector was silent on — in 13 files: 8 in `project-management/src/16-SPRINT-PLANS/archive/03-SPRINT-PLAN-03.md`,
+7 in the story (4 by the evening — EC-10), 6 in `project-management/src/03-SPRINTS/archive/SPRINT-03.md`,
 3 each in the US002, US003 and US004 story plans, 2 each in the US005 plan and
-`project-management/src/16-SPRINT-PLANS/02-SPRINT-PLAN-02.md`, and 1 each in the US001 plan, the
+`project-management/src/16-SPRINT-PLANS/archive/02-SPRINT-PLAN-02.md`, and 1 each in the US001 plan, the
 US006 QA plan, SPRINT-01, SPRINT-02 and SPRINT-04. **0** are the unprefixed stale form.
 Whichever detector US007's baseline is captured under, these 39 are in it or not as a block, and
 the hash AC-GAP-1 records is what tells a reader which. Re-measured on the evening of 08/09/2026
@@ -702,13 +702,13 @@ reader does not raise them again.
 
 - `project-management/src/11-QA/IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies this plan against the shipped change
 - `project-management/src/02-STORIES/archive/US007.md` — the story this plan tests, which took the seven gaps on 08/09/2026
-- `project-management/src/03-SPRINTS/SPRINT-01.md` — the sprint record that admitted US007 on 07/09/2026, whose QA criterion the open gaps now bind
-- `project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` — the sprint plan whose QA reference row took this file's path on 08/09/2026 and names it Signed off, seven found and seven resolved
+- `project-management/src/03-SPRINTS/archive/SPRINT-01.md` — the sprint record that admitted US007 on 07/09/2026, whose QA criterion the open gaps now bind
+- `project-management/src/16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` — the sprint plan whose QA reference row took this file's path on 08/09/2026 and names it Signed off, seven found and seven resolved
 - `project-management/src/18-TESTS/MANUAL/US007-MANUAL-TESTING.md` — the manual guide the baseline, the hashes and every read-across land in; authored before code (backfilled 30/09/2026) and walked at `22-implementation-documentation`
 - `project-management/src/17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md` — the story plan, written by `17-story-plans` on 08/09/2026 under the number reserved for it, after the gaps resolved and in the same commit as this plan; it defers to this plan's Section 6 for the capture-and-diff procedure
 
 <!-- Until 09/09/2026 two rows above read otherwise. The sprint-plan row:
-     project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md — the sprint plan whose QA row
+     project-management/src/16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md — the sprint plan whose QA row
      reads "not yet written" and takes this file's path. The story-plan row:
      "01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md" — **does not exist**; the reserved name in
      project-management/src/17-STORY-PLANS/, written by 17-story-plans after the gaps resolve.

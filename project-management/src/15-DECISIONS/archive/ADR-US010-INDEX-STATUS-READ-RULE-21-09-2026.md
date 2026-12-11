@@ -212,7 +212,7 @@ The terms, precisely:
 - **The carrier line** is the one line each register's status is read from. The key string also
   appears elsewhere in these files: `**Status:**` occurs on 21 lines of
   `project-management/src/02-STORIES/archive/US007.md` and 7 of
-  `project-management/src/03-SPRINTS/SPRINT-01.md`, `project-management/src/02-STORIES/archive/US008.md:219`
+  `project-management/src/03-SPRINTS/archive/SPRINT-01.md`, `project-management/src/02-STORIES/archive/US008.md:219`
   quotes a sprint's `**Status:** Planned` mid-line, and maps carry `| **Status** |` table rows
   (`project-management/src/01-FEATURE-MAPS/MAP-NAVIGATION.md:547`). So the carrier line is fixed
   per register:

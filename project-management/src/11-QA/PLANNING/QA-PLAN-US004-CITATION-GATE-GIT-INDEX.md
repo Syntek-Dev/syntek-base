@@ -247,7 +247,7 @@ uses, so a screen reader and a terminal pager read them identically to today's.
 ## Cross-references
 
 - `project-management/src/02-STORIES/archive/US004.md` — the story these gaps were resolved into
-- `project-management/src/03-SPRINTS/SPRINT-03.md` — the sprint after the 07/09/2026 cascade; corrected 09/10/2026
+- `project-management/src/03-SPRINTS/archive/SPRINT-03.md` — the sprint after the 07/09/2026 cascade; corrected 09/10/2026
 - `project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` — slice `S-06`, nodes `N-009` and `N-010`
 - `project-management/src/11-QA/PLANNING/QA-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` — AC-GAP-2 there is AC-GAP-3 here
 - `code/docs/GATE-REPORTING.md` — a skip is never reported as a pass

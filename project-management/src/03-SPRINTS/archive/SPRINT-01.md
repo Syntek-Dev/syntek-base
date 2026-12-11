@@ -17,7 +17,7 @@ guide that every pointer reaches.
      the drift SPRINT-02.md's own goal comment names. Rewritten rather than trimmed, because the
      sprint's subject changed with its membership: both members now give a rule one owner. -->
 
-**Status:** Done — US007 and US001, both members, Accepted (PR #20, PR #21); nothing carried over
+**Status:** Closed
 
 <!-- The sprint status vocabulary and its transitions are owned by
      `.claude/skills/completion/SKILL.md` -> The status vocabulary. Not restated here. -->
@@ -88,7 +88,7 @@ guide that every pointer reaches.
 shape is this sprint's known weakness**; see Notes.
 
 <!-- US002 (Must Have, 3 SP) was here from 02/09/2026 until 07/09/2026 and is now in
-     project-management/src/03-SPRINTS/SPRINT-02.md. Removed from this table rather than struck
+     project-management/src/03-SPRINTS/archive/SPRINT-02.md. Removed from this table rather than struck
      through, on SPRINT-02's own precedent for US003: SPRINTS.md computes this sprint's flag union
      and capacity FROM this table, and a story in two Story Summaries is counted twice. The move
      and its reasoning are in the Notes. -->
@@ -148,7 +148,7 @@ vocabulary is canonical when its fixtures are written. <%DEVELOPER_NAME%> settle
 US003 moves from SPRINT-03 to SPRINT-02 as that sprint's `Should` stretch, US004 moves from
 SPRINT-02 to SPRINT-03, and US005 moves from SPRINT-03 to SPRINT-04 beside US006. Every sprint is
 `Planned` and unworked, so this is a **re-plan, not a carry-over** — the distinction
-`project-management/src/03-SPRINTS/SPRINT-03.md` -> Notes draws for US003's move of 05/09/2026,
+`project-management/src/03-SPRINTS/archive/SPRINT-03.md` -> Notes draws for US003's move of 05/09/2026,
 which is the precedent this cascade follows.
 
 **The backlog register.** Every live record carries this table and the copies are identical;
@@ -242,7 +242,7 @@ reads it, and that cost is filed in `GAPS.md` (17/09/2026). Rule:
      seven. project-management/docs/planning/SPRINTS.md's rule was already count-free — "written
      into every copy in the same change" — and the records had added a count it never had; the
      wording is now the guide's, so the eighth record does not buy the same defect again. Full
-     reasoning: project-management/src/03-SPRINTS/SPRINT-06.md -> Notes, the register comment. -->
+     reasoning: project-management/src/03-SPRINTS/archive/SPRINT-06.md -> Notes, the register comment. -->
 
 <!-- This paragraph read, until 17/09/2026: "Each record owns its own row. The table is here so
      that a reader of this file can see where its former member went and why its own figure moved
@@ -281,7 +281,7 @@ once before, at eight, on the same reading; the paragraph that closed it is kept
      number does not, and SPRINT-04's Notes cite the same section the same way. -->
 
 **US007 came here and not to SPRINT-04, and the record that said otherwise has corrected itself.**
-`project-management/src/03-SPRINTS/SPRINT-03.md` -> Notes, in an edit of 06/09/2026, routed US007
+`project-management/src/03-SPRINTS/archive/SPRINT-03.md` -> Notes, in an edit of 06/09/2026, routed US007
 "to `SPRINT-04` beside `US006`". That routing predated the grilling pass that cut the story and
 found the ordering constraint above, and SPRINT-03 superseded it on 07/09/2026 in a dated comment
 under its own Notes — on its own convention, rather than this record deleting it at a distance.
@@ -359,7 +359,7 @@ day; the two bullets below record where each artefact now stands, and the lead-i
 as the position on 07/09/2026 that the re-plan was decided from. Two consequences, both for
 other owners and neither taken here:
 
-- `project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` was written on 02/09/2026 against
+- `project-management/src/16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` was written on 02/09/2026 against
   US001 and US002 at 8 SP, with US002 first in its build order, and **took the mirroring edit on
   07/09/2026** as the sprint-plan half of the six-artefact discipline: its capacity line reads
   `5 SP Must + 5 SP Must = 10 / 11 · Stories: 2`, its story table and its story-plan index carry
@@ -399,7 +399,7 @@ other owners and neither taken here:
      `02`, then US002 `03`, US003 `04`, US004 `05`, US005 `06`, US006 `07`. It is RENUMBERED
      whenever build order changes.
 
-     That is the OPPOSITE of the sibling rule in ../16-SPRINT-PLANS/CLAUDE.md, and the difference
+     That is the OPPOSITE of the sibling rule in ../../16-SPRINT-PLANS/CLAUDE.md, and the difference
      is deliberate: a sprint plan carries TWO numbers, `<exec-order>-SPRINT-PLAN-<sprint-number>`,
      and the PAIR carries the meaning, so a mismatch between them is information and must never be
      "corrected". A story plan carries ONE, so a prefix that does not track build order says
@@ -443,7 +443,7 @@ that moved has left its old one, and every pointer reaches the new one.
 <!-- US002's outcome — "`code/src/scripts/audits/CONTEXT.md` ends at or under 230 counted lines with
      every register it owns intact, the lines paid for by deleting restatements of rules owned
      elsewhere rather than by deleting facts" — moved with the story to
-     project-management/src/03-SPRINTS/SPRINT-02.md on 07/09/2026. -->
+     project-management/src/03-SPRINTS/archive/SPRINT-02.md on 07/09/2026. -->
 
 ### QA Acceptance Criteria — Manual
 
@@ -467,8 +467,8 @@ that moved has left its old one, and every pointer reaches the new one.
      six resolved), and US007's, which does not yet exist and is written when its 11-qa-checks
      gate runs". True when written on 07/09/2026 and falsified on 08/09/2026, when 11-qa-checks
      ran for US007 and its plan was signed off — the divergence both
-     ../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md (its QA bullet's dated comment) and
-     ../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md (Divergences, row 3)
+     ../../16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md (its QA bullet's dated comment) and
+     ../../17-STORY-PLANS/archive/01-STORY-PLAN-US007-STATUS-VOCABULARY-ONE-OWNER.md (Divergences, row 3)
      had recorded against this file. Corrected 09/09/2026 from ls, git log --diff-filter=A and
      the plan's own Status row. The box is left as it stood: whether the criterion is MET is the
      completion judgement, and this correction makes none. Paths in this comment are
@@ -508,7 +508,7 @@ All tasks below are sprint-level rollups. Detailed task lists live in each story
 - [ ] Cross-browser, responsive and accessibility walk-throughs — **N/A**, this sprint adds no
       page, component or interactive surface
 
-<!-- US002's four rows moved with the story to project-management/src/03-SPRINTS/SPRINT-02.md on
+<!-- US002's four rows moved with the story to project-management/src/03-SPRINTS/archive/SPRINT-02.md on
      07/09/2026: the four gates recorded in US002-MANUAL-TESTING.md, the read-across of the shrunk
      file against each guide it routes to, the before/after register inventory balancing, and the
      tester sign-off. -->
@@ -542,7 +542,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
       `project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`,
       which restates it unchanged but for the manual testing guide's path). US001's
       flag predates that ADR and is deliberately left as it stands, per
-      `project-management/src/16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`: every citation resolves, and
+      `project-management/src/16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md`: every citation resolves, and
       no pointer is left aiming at a moved rule
       <!-- UPDATED 30/09/2026: successor added beside the superseded record, which the 18-TESTS split superseded for the manual testing guide's path alone (settled 30/09/2026, 16-sprint-plans grilling round 6 Q17; settled 30/09/2026, 16-sprint-plans grilling round 7 Q18). -->
 - [ ] `bash code/src/scripts/audits/doctrine-drift.sh` — **regression only, for both members.** It

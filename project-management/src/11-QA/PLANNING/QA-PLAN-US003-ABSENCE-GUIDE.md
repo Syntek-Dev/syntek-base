@@ -163,8 +163,8 @@ introduces no field, no store, and no code path that could carry personal data.
   this plan against the shipped change
 - `project-management/src/02-STORIES/archive/US003.md` — the story this plan tests and fed all seven
   gaps back into
-- `project-management/src/03-SPRINTS/SPRINT-03.md` — the sprint this story is now a member of ·
-  `project-management/src/03-SPRINTS/SPRINT-02.md` — the sprint it opened, and left on 05/09/2026
+- `project-management/src/03-SPRINTS/archive/SPRINT-03.md` — the sprint this story is now a member of ·
+  `project-management/src/03-SPRINTS/archive/SPRINT-02.md` — the sprint it opened, and left on 05/09/2026
   before either was worked
 - `project-management/src/01-FEATURE-MAPS/MAP-ABSENCE.md` — slice `S-01`, the source of the story
 - `project-management/docs/QA-GUIDE.md` — the governing QA guide

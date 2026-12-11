@@ -18,7 +18,7 @@ the operator names the live posture out loud.
      US003. The goal is written in build order — US005 then US006 — on SPRINT-02's convention for a
      sprint with two subjects. -->
 
-**Status:** Done — US005 and US006, both members, Accepted 19/11/2026 (PR #30, PR #34); nothing carried over; Done confirmed by Sam 19/11/2026
+**Status:** Closed
 
 <!-- The sprint status vocabulary and its transitions are owned by
      `.claude/skills/completion/SKILL.md` -> The status vocabulary. Not restated here. -->
@@ -278,7 +278,7 @@ reads it, and that cost is filed in `GAPS.md` (17/09/2026). Rule:
      seven. project-management/docs/planning/SPRINTS.md's rule was already count-free — "written
      into every copy in the same change" — and the records had added a count it never had; the
      wording is now the guide's, so the eighth record does not buy the same defect again. Full
-     reasoning: project-management/src/03-SPRINTS/SPRINT-06.md -> Notes, the register comment. -->
+     reasoning: project-management/src/03-SPRINTS/archive/SPRINT-06.md -> Notes, the register comment. -->
 
 <!-- The table above carried four rows and was scoped to the 07/09/2026 cascade this paragraph
      describes, until 17/09/2026, when US009 was placed into SPRINT-05 and <%DEVELOPER_NAME%>
@@ -360,10 +360,10 @@ record that softened it would be recording a different decision.
      They read:
 
      "**The capacity figure is contingent, and the contingency is SPRINT-03's to exercise.**
-     `project-management/src/03-SPRINTS/SPRINT-03.md` Definition of Done provides that its
+     `project-management/src/03-SPRINTS/archive/SPRINT-03.md` Definition of Done provides that its
      `Should Have` member — US003, 5 SP — is "either **Completed** or explicitly carried to
      SPRINT-04 with its reason recorded", and
-     `project-management/src/16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` repeats it. So there are two
+     `project-management/src/16-SPRINT-PLANS/archive/03-SPRINT-PLAN-03.md` repeats it. So there are two
      futures for this line and both are recorded now rather than discovered later:
 
      | If US003…              | This sprint stands at                  | Reading                          |
@@ -440,7 +440,7 @@ day, 05/09/2026. CADENCE's no-unresolved-gap prerequisite is therefore satisfied
 **The carry-over question that held `16` back is settled** (07/09/2026: nothing carries into this
 record), and **both the sprint plan and US006's story plan now exist** — each written on
 08/09/2026 by its own workflow run, not as a side-effect of this re-plan, and each re-read on
-09/09/2026. The sprint plan is `project-management/src/16-SPRINT-PLANS/04-SPRINT-PLAN-04.md`,
+09/09/2026. The sprint plan is `project-management/src/16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md`,
 written by a `16-sprint-plans` run and landed in commit `8a03e3f` (08/09/2026): its header names
 this record as its source sprint and mirrors the capacity line above; its _Build order_ section
 derives the exec-order segment rather than copying it, and both segments of its name read `04` —
@@ -461,7 +461,7 @@ plan now, not a reservation, and this record cites it as one.
 
 <!-- Until 09/09/2026 the paragraph ran on, from "so the plan may now be written", as: "so the
      plan may now be written — and **it has not been**. No
-     project-management/src/16-SPRINT-PLANS/04-SPRINT-PLAN-04.md exists on 07/09/2026, nor on
+     project-management/src/16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md exists on 07/09/2026, nor on
      08/09/2026; authoring it is a separate `16-sprint-plans` run with its own grilling pass and
      its own prerequisite gate, not a side-effect of this re-plan. On the story-plan side, US005's
      plan exists
@@ -510,7 +510,7 @@ plan now, not a reservation, and this record cites it as one.
      READ THIS BESIDE THE PARAGRAPH ABOVE, which records that the sprint plan's exec-order
      segment reads `04`. The two prefixes are not the same device. A sprint plan carries TWO numbers,
      `<exec-order>-SPRINT-PLAN-<sprint-number>`, and the PAIR carries the meaning — so
-     ../16-SPRINT-PLANS/CLAUDE.md rules that a mismatch between them is deliberate and must never
+     ../../16-SPRINT-PLANS/CLAUDE.md rules that a mismatch between them is deliberate and must never
      be "corrected", and the plan named above says something precise by having both segments read
      `04`. A story plan carries ONE number, so its prefix must track build order or it says
      nothing. That is why `06-` names a SPRINT-04 story and no contradiction follows.

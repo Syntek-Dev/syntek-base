@@ -28,7 +28,7 @@
      `security` skill, Opus · **not yet reviewed by <%DEVELOPER_NAME%>**", the Sprint row read
      "SPRINT-05 — this story is its `Must`, 8 of 11 SP", and the Status row read "Draft". The
      sprint reached 13 / 11 SP on 17/09/2026, on US009's re-estimate from 3 to 5 SP
-     (`project-management/src/03-SPRINTS/SPRINT-05.md:38-41`). The comment above said Section 8
+     (`project-management/src/03-SPRINTS/archive/SPRINT-05.md:38-41`). The comment above said Section 8
      names "the five questions it could not settle" and "Status is Draft". Both were true until
      then. The five were settled at `15-decisions` on 17/09/2026, and <%DEVELOPER_NAME%> signed
      this baseline off on 28/09/2026. The grilling pass itself still did not run at this gate, and

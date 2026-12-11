@@ -846,7 +846,7 @@ Taken on `pm/story-creation` at `66eb725`, read-only; nothing was executed.
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US014-JSON-LOGGING-REQUEST-ID.md`
   and `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US014-JSON-LOGGING-REQUEST-ID.md`
   — owe the no-marker note under AC-GAP-11 (scoped re-check 3, 01/11/2026)
-- `project-management/src/03-SPRINTS/SPRINT-08.md` — the record US014 stands in at 11 / 11
+- `project-management/src/03-SPRINTS/archive/SPRINT-08.md` — the record US014 stands in at 11 / 11
 - `project-management/src/01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` — slice `S-07`, node N-020
 - `project-management/src/11-QA/PLANNING/QA-PLAN-US013-LOG-DEBUG-WORKFLOW-SEAM.md` — the merge-first
   sibling and the doc-gate baseline precedent

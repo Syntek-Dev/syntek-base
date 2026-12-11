@@ -12,9 +12,9 @@
      line is the only one, and STORY-PLANS-BOARD.md files this plan under it. -->
 
 <!-- BORN WITH ITS PREFIX, 03/10/2026. The number "10-" was reserved for this story on 20/09/2026,
-     at 03-sprint-planning, in ../../03-SPRINTS/SPRINT-06.md -> Dependencies ("The next free prefix is
+     at 03-sprint-planning, in ../../03-SPRINTS/archive/SPRINT-06.md -> Dependencies ("The next free prefix is
      10-, and that number is reserved, not a plan"), and carried as a no-file row in
-     ../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md -> Story Plans — the code master from 03/10/2026. The
+     ../../16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md -> Story Plans — the code master from 03/10/2026. The
      owning story did not record it until this plan's own commit (settled 03/10/2026,
      16-sprint-plans grilling round 9 Q20), which records it in ../../02-STORIES/archive/US010.md beside the
      reference to this plan. The prefix is the story's position in the settled build order across
@@ -26,7 +26,7 @@
      track build order or it says nothing. ../CLAUDE.md owns the rule. Re-derived 03/10/2026 at
      HEAD 282ec0b against the run on disk, contiguous 00- to 09-, and against the sprint plans
      01- to 07- in their own exec-order sequence, and confirmed still current at save. US009's
-     reserved carry has NOT landed, so the carry case ../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md ->
+     reserved carry has NOT landed, so the carry case ../../16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md ->
      Build order describes — US010 at "09-", US009 renumbered to "10-" — does not apply; if that
      carry ever lands, this file is renamed in the change that admits it. The descriptor
      SEEDED-REGISTER-INDEXES matches the story's QA plan, threat model and assessment, as every
@@ -61,13 +61,13 @@ ADR on 05/11/2026, and it read `Accepted` at P0; the story edits only its header
 > no unshipped story creates a file it needs (`../../02-STORIES/archive/US010.md` -> Dependencies, re-measured
 > there 27/09/2026). What stands between this plan and the first edit is the process gate every
 > story here shares — the `us010/` branch is cut from `main` once `pm/story-creation` lands
-> (`../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` -> Branch Naming Reference).
+> (`../../16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md` -> Branch Naming Reference).
 
 > **Source authority.** Where this plan and `../../02-STORIES/archive/US010.md` differ on **what must be
 > true**, the story wins. Where the story and the assessment or the QA plan differ on a
 > **mechanism**, the story's settled wording and the two US010 records are the corrected record —
 > every gap the QA plan raised is `[RESOLVED]` into the story. Where this plan and the sprint plan
-> differ on sprint facts, `../../03-SPRINTS/SPRINT-06.md` wins over both. On how any gate's result is
+> differ on sprint facts, `../../03-SPRINTS/archive/SPRINT-06.md` wins over both. On how any gate's result is
 > reported, `code/docs/GATE-REPORTING.md` wins over everything here. All three gate artefacts read
 > `Signed off`: the threat model and the assessment from 28/09/2026, the QA plan from 30/09/2026,
 > corrected in place 03/10/2026 on this workflow's grilling round 2 (Q4 and Q5; Key Decisions 13
@@ -205,7 +205,7 @@ this slice shipping — the deadlock the map's own gate names.
 
 **`Backend: N/A` and a Python edit are not in tension.** The one Python file this story edits,
 `.github/scripts/shipped-ai.py`, is a template-only CI probe outside `code/src/django/`; `Backend`
-governs application code (`../../03-SPRINTS/SPRINT-06.md` FLAGS comment).
+governs application code (`../../03-SPRINTS/archive/SPRINT-06.md` FLAGS comment).
 
 ---
 
@@ -276,7 +276,7 @@ the joined-line search step, which touches no map (Key Decision 13).
 
 The template's four layer sections are dropped. This story adds no model, migration, service,
 endpoint, `Schema`, template or component, and its `DB`, `API`, `Backend` and `Frontend` flags read
-`N/A`. `../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` -> _Phase Breakdown_ records phases 1 to 3 as `N/A`
+`N/A`. `../../16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md` -> _Phase Breakdown_ records phases 1 to 3 as `N/A`
 with their reasons. The work is planned per phase below.
 
 **Pre-existing bug fixes — dropped too:** the pre-existing defects this story repairs, the stale
@@ -845,7 +845,7 @@ rather than a filename, the index's version of link purpose being clear from the
 
 `02-story-creation` ✅ → `03-sprint-planning` ✅ → `10-security-checks` ✅ (`Signed off`
 28/09/2026) → `11-qa-checks` ✅ (`Signed off` 30/09/2026, corrected in place 03/10/2026) → `15-decisions` ✅ (both records
-`Accepted`) → `16-sprint-plans` ✅ (`../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md`, 03/10/2026) →
+`Accepted`) → `16-sprint-plans` ✅ (`../../16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md`, 03/10/2026) →
 `17-story-plans` **(this plan)** → `19-backend-code` → `22-implementation-documentation` →
 `23-pr-and-review` → `24-release`.
 
@@ -853,7 +853,7 @@ rather than a filename, the index's version of link purpose being clear from the
 no MCP tool, no rendered page. `04` to `09`, `12`, `13` and `14` did not run, each because its
 entry-condition flag reads `N/A`. **`19-backend-code` is entered even though `Backend` reads
 `N/A`**, because it is the phase `01-implement-story` is entered at and this story has a build lane
-— bash, YAML and one Python CI probe (`../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` -> _The lane this
+— bash, YAML and one Python CI probe (`../../16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md` -> _The lane this
 story actually runs in_).
 
 ### Code workflows invoked
@@ -1125,7 +1125,7 @@ US011's.
 
 | File                                      | Change                                                                                                                                                                                                                                                                              |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `../../16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` | The US010 row in _Story Plans — the code master_ names this file, its Status cell filled as that plan's section defines the column; the Must table's two cells and the Branch row — **Step 10 of `17-story-plans`, not the build**                                                  |
+| `../../16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md` | The US010 row in _Story Plans — the code master_ names this file, its Status cell filled as that plan's section defines the column; the Must table's two cells and the Branch row — **Step 10 of `17-story-plans`, not the build**                                                  |
 | `../../02-STORIES/archive/US010.md`                  | References this plan and its guide on its _Dependencies_ sprint-membership line, the `10-` reservation recorded in an inline comment beside them — not under _Decisions_, so that no line of the story moves under fifty-nine explicit citations in six other records — **Step 10** |
 | `../CONTEXT.md`                            | **Nothing at this gate** (Step 10 item 2). **The build rewrites its `:86-96` in P2** to describe the story-plan index it creates; this plan's row in that index is US011's backfill (`S-05`), the file shipping with its `Backfill owed` line until then                            |
 | The seven register `CONTEXT.md` files     | P2 and P3, as above — trees gain the index file; `**Last Updated**` keeps the copier date token and the edit is dated in a comment (Decision 9)                                                                                                                                     |

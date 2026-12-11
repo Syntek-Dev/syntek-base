@@ -11,8 +11,8 @@
 | **Found during** | Archive-readiness measurement (`02-STORIES/CUT-PLAN.md`) |
 | **Reporter**     | Claude (measured 10/12/2026; fixed 11/12/2026, P15 Q2)   |
 
-**Status:** Fixed
-**Status note:** Fixed on `dev` 11/12/2026; `Verified` once SPRINT-01 to SPRINT-08 archive through it
+**Status:** Verified
+**Status note:** Verified 11/12/2026 — SPRINT-01 to SPRINT-08 archived through it, `pm-board.sh --check` clean
 
 ---
 

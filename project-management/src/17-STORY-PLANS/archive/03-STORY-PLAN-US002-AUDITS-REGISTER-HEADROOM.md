@@ -44,12 +44,12 @@
 > US005 to SPRINT-04. Its `Must` tier, its wave-0 position and its content are unchanged — only the
 > sprint moved, and **one ordering constraint arrived with the move: US007 (SPRINT-01) ships
 > first.** That is an ordering, not a content dependency; the story's own Dependencies still read
-> "No upstream dependencies", which `../../03-SPRINTS/SPRINT-02.md` → _Dependencies_ records as true
+> "No upstream dependencies", which `../../03-SPRINTS/archive/SPRINT-02.md` → _Dependencies_ records as true
 > of content and owed a correction by `02-story-creation`. Consequences for this plan: the
 > Dependencies table below is corrected in place for the new membership; the `Sprint plan` row
 > names `02-SPRINT-PLAN-02.md`, rewritten the same day to {US002, US003} at 8 / 11 as the
 > sprint-plan half of the six-artefact discipline — it opens its `Must` table with this story,
-> indexes this plan, and mirrors `../../03-SPRINTS/SPRINT-02.md`. A full `16-sprint-plans` pass,
+> indexes this plan, and mirrors `../../03-SPRINTS/archive/SPRINT-02.md`. A full `16-sprint-plans` pass,
 > re-derived from the members' own gate artefacts with its own grilling, is the one thing still
 > owed; where plan and record disagree before it runs, the record wins. `Date` above is this
 > plan's authoring date and is deliberately not bumped, on the precedent
@@ -57,7 +57,7 @@
 
 <!-- The note's sprint-plan sentence read, from 07/09/2026 until 08/09/2026: "the `Sprint plan`
      row names `02-SPRINT-PLAN-02.md`, which on 07/09/2026 still describes US004 alone and is owed
-     a rewrite by `16-sprint-plans` — until it runs, `../../03-SPRINTS/SPRINT-02.md` is the
+     a rewrite by `16-sprint-plans` — until it runs, `../../03-SPRINTS/archive/SPRINT-02.md` is the
      authoritative statement of this sprint and the plan on disk is not." Written while a sibling
      agent was rewriting that plan in the same pass; it described the file's 05/09/2026 state and
      was false by the time the change was committed. Corrected against the plan as it stands on
@@ -105,12 +105,12 @@ This story is wave 0 and Must because those nine stories all land red without it
 | The register's own rules     | `code/src/scripts/audits/CLAUDE.md`                                                                  | "Add the row to `CONTEXT.md`'s inventory and requirements tables in the same change"                                                                                                                                                                 |
 | Story                        | `../../02-STORIES/archive/US002.md` <!-- doc-references: template-only -->                                      | Nine scenarios, the acceptance the plan implements                                                                                                                                                                                                   |
 | QA                           | `../../11-QA/PLANNING/QA-PLAN-US002-AUDITS-REGISTER-HEADROOM.md` <!-- doc-references: template-only --> | Eleven resolved AC-gaps and the scenario tables                                                                                                                                                                                                      |
-| Sprint plan                  | `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` <!-- doc-references: template-only -->                     | Build order, phase disposition, gate-honesty constraint. Rewritten 07/09/2026 to {US002, US003} as the mirror of `../../03-SPRINTS/SPRINT-02.md`; a full `16-sprint-plans` pass is still owed, and the record wins where the two disagree until it runs |
+| Sprint plan                  | `../../16-SPRINT-PLANS/archive/02-SPRINT-PLAN-02.md` <!-- doc-references: template-only -->                     | Build order, phase disposition, gate-honesty constraint. Rewritten 07/09/2026 to {US002, US003} as the mirror of `../../03-SPRINTS/archive/SPRINT-02.md`; a full `16-sprint-plans` pass is still owed, and the record wins where the two disagree until it runs |
 
-<!-- The Sprint plan row named `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` from 02/09/2026 until
+<!-- The Sprint plan row named `../../16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` from 02/09/2026 until
      07/09/2026, when this story moved to SPRINT-02. On 07/09/2026 this comment went on: "That
      plan still lists US002 first in its build order and is itself stale against
-     ../../03-SPRINTS/SPRINT-01.md; rewriting it is a 16-sprint-plans pass that CADENCE.md's
+     ../../03-SPRINTS/archive/SPRINT-01.md; rewriting it is a 16-sprint-plans pass that CADENCE.md's
      prerequisite — every member cleared 15 — does not yet license, US007 having cleared only 02
      and 03 on 07/09/2026. The row names the plan of the sprint the `| Sprint |` row names, and
      says in its own cell that the file on disk describes the previous membership, rather than
@@ -121,7 +121,7 @@ This story is wave 0 and Must because those nine stories all land red without it
      FULL 16-sprint-plans pass, until US007 clears 15-decisions; that pass is still owed for
      SPRINT-01 and that plan's own header comment says so. The 07/09/2026 cell above read: "Build
      order, phase disposition, gate-honesty constraint — **owed a `16-sprint-plans` rewrite**; it
-     describes US004 alone on 07/09/2026, and `../../03-SPRINTS/SPRINT-02.md` is authoritative until
+     describes US004 alone on 07/09/2026, and `../../03-SPRINTS/archive/SPRINT-02.md` is authoritative until
      it runs". -->
 
 **Not applicable, and why:** `../../04-DATABASE/`, `../../05-USER-FLOW/`, `../../06-BRAND-GUIDE/`,
@@ -341,7 +341,7 @@ check; the journey rows themselves are not edited by the build.
 
 - **Blocked by:** nothing, on content. Wave 0. **Ordered behind US007** (SPRINT-01) since
   07/09/2026 — see the note under the header; the reason is in
-  `../../03-SPRINTS/SPRINT-02.md` → _Dependencies_.
+  `../../03-SPRINTS/archive/SPRINT-02.md` → _Dependencies_.
 
 <!-- The bullet read "**Blocked by:** nothing. Wave 0." until 07/09/2026. True of content still;
      the ordering clause is added rather than the bullet replaced, so the wave-0 fact stays
@@ -461,7 +461,7 @@ Section 6, the 33-row dry run (27 when written), and the read-across sign-off.
   `S-01` owns relocating these indexes into seeded files and its `N-003` gate names the
   folder-level index file — "STORY-PLAN-INDEX.md" — specifically. **The decline stands until that
   slice lands.** Step 10.2 was re-pointed on 08/09/2026 at where this plan is indexed today: its
-  row in `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` → _Story Plans — the code master_.
+  row in `../../16-SPRINT-PLANS/archive/02-SPRINT-PLAN-02.md` → _Story Plans — the code master_.
 - **A new `slop-family/` directory is created**, so both `CONTEXT.md` and `CLAUDE.md` are
   owed and `docs-pairing.sh` must verify the pair. Both files are measured by `docs-length.sh`.
 
@@ -498,7 +498,7 @@ Section 6, the 33-row dry run (27 when written), and the read-across sign-off.
       deletion/relocation split and the 33-row dry run
 - [ ] A tester other than the author has signed the read-across off
 - [ ] Story `**Status:**` moved to `Completed`; this plan's row in
-      `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` → _Story Plans — the code master_ mirrors it
+      `../../16-SPRINT-PLANS/archive/02-SPRINT-PLAN-02.md` → _Story Plans — the code master_ mirrors it
 
 <!-- 08/09/2026, later the same day: the two "Plans Index" sites in this plan were rewritten to
      describe what exists. Superseded text, preserved rather than deleted — the CONTEXT.md & Index
@@ -510,7 +510,7 @@ Section 6, the 33-row dry run (27 when written), and the read-across sign-off.
      records its absence as a decision — and Step 10.2 stopped asking for the row on 08/09/2026,
      when the `17-story-plans` workflow files and `../CLAUDE.md` were re-pointed at
      where a plan is indexed today: its sprint plan's _Story Plans — the code master_ table. This
-     plan's row is in `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md`. The decline itself stands and is kept; the
+     plan's row is in `../../16-SPRINT-PLANS/archive/02-SPRINT-PLAN-02.md`. The decline itself stands and is kept; the
      backticks came off the index filename because the file exists nowhere yet and the citation
      gate reads backticked tokens. -->
 

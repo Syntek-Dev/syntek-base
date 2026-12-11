@@ -273,7 +273,7 @@ what it says.
      ADR-US008-MIGRATION-KEY-DUAL-GATED-17-09-2026's Context, which is evidence rather than the
      decision and is not amended. It also stood in the story and its QA plan, both corrected to
      72 (settled 30/09/2026, 16-sprint-plans grilling round 3 Q11), and in
-     project-management/src/16-SPRINT-PLANS/05-SPRINT-PLAN-05.md, corrected on 28/09/2026, and in
+     project-management/src/16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md, corrected on 28/09/2026, and in
      project-management/src/17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md, corrected
      to 72 on 30/09/2026 with the superseded wording kept in its dated comment (settled
      30/09/2026, 16-sprint-plans grilling round 4 Q15). The table's ADR row gained its

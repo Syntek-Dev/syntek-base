@@ -589,7 +589,7 @@ Both were raised during the pass, both were plausible, and both fail on a fact.
 
 - `project-management/src/11-QA/IMPLEMENTATION/QA-IMPL-US000-TEMPLATE.md` — the post-implementation review that verifies this plan against the shipped change
 - `project-management/src/02-STORIES/archive/US009.md` — the story this plan tests; all nine gaps above are `[RESOLVED] 17/09/2026` in it
-- `project-management/src/03-SPRINTS/SPRINT-05.md` — the record this story is the stretch `Should` of
+- `project-management/src/03-SPRINTS/archive/SPRINT-05.md` — the record this story is the stretch `Should` of
 - `project-management/src/10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US009-HOOK-ARMING.md` · `project-management/src/10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US009-HOOK-ARMING.md` — the security gate whose Section 7 constraints this plan exercises
 - `project-management/src/01-FEATURE-MAPS/MAP-GATE-PARITY.md` — `N-019`, which settled that the step exists but not its failure mode
 - `project-management/docs/QA-GUIDE.md` — the governing QA guide

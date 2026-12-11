@@ -31,7 +31,7 @@ story in this backlog until the gate is green", and it retires when slice `S-06`
 — a conjunction, not one event
 (`project-management/src/15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md:119`).
 That slice is carried by US004, and `project-management/src/02-STORIES/archive/US004.md:4` reads `Open` —
-SPRINT-03's sole `Must Have` (`project-management/src/03-SPRINTS/SPRINT-03.md:87`), with SPRINT-03
+SPRINT-03's sole `Must Have` (`project-management/src/03-SPRINTS/archive/SPRINT-03.md:87`), with SPRINT-03
 itself still `Planned` (`:20`). The retirement condition is unmet. **US008 is on that record's
 baseline-diff branch, not its plain-pass branch.** Both of its supersession fields read `—`, and
 nothing here touches either.

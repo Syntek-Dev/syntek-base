@@ -11,7 +11,7 @@
 <!-- BORN WITH ITS PREFIX, 18/09/2026. The number `09-` was reserved for this story on 17/09/2026,
      recorded in `../../02-STORIES/archive/US009.md` (its Dependencies section, "This story builds ninth, at a
      `09-` prefix reserved in project-management/src/17-STORY-PLANS/ and not yet written") and as a
-     no-file row in `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Story Plans — the code master_.
+     no-file row in `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` -> _Story Plans — the code master_.
      The prefix is the story's position in the settled build order across the WHOLE backlog —
      US007, US001, US002, US003, US004, US005, US006, US008, US009 — not its sprint and not a
      per-sprint counter, so US009 is ninth, second in SPRINT-05 behind US008. It is RENUMBERED
@@ -22,10 +22,10 @@
      US008's plan landed earlier the same day, and confirmed still current. The descriptor
      `HOOK-ARMING` matches the story's QA plan, its threat model and its assessment, as every
      existing pair does. Build order 2 is second of {US008, US009}, the order
-     `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` -> _Build order_ settled on 17/09/2026 on the
+     `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` -> _Build order_ settled on 17/09/2026 on the
      MoSCoW tiering rule in `../../../docs/planning/SPRINTS.md` (`:47-55`).
      `../../../docs/planning/CADENCE.md` carries the one-story-at-a-time rule that
-     `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` cites for US008-first; it carries no
+     `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` cites for US008-first; it carries no
      `Must`-before-`Should` rule, and an earlier draft of this comment attributed the tiering
      to it. -->
 
@@ -814,7 +814,7 @@ probe, which is what makes P1's extraction testable at all.
 | `audits/docs-pairing.sh`    | **Yes** — the new script lands in a directory that already carries both files; neither is created                                                                                                                                                                                                                                                           |
 | `syntax/lint.sh`            | **Yes, for markdown.** Its legs are ruff, markdownlint-cli2, ESLint and clippy — **none of them reads bash**                                                                                                                                                                                                                                                |
 | `syntax/format.sh`          | **Yes** — Prettier formats the changed `package.json` and every changed Markdown file                                                                                                                                                                                                                                                                       |
-| `syntax/check.sh`           | **`N/A`** — no Python, no TypeScript and no Rust in the diff; its legs are basedpyright, tsc and cargo. Its Python leg also dies with "No containers are running", and this story starts no stack. The story's Verification Checks name it, so it is recorded rather than dropped — `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` already reads `N/A` for US009 |
+| `syntax/check.sh`           | **`N/A`** — no Python, no TypeScript and no Rust in the diff; its legs are basedpyright, tsc and cargo. Its Python leg also dies with "No containers are running", and this story starts no stack. The story's Verification Checks name it, so it is recorded rather than dropped — `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` already reads `N/A` for US009 |
 | **ShellCheck**              | **Yes, and by hand.** No project script runs it. Present on this host at 0.11.0 (18/09/2026)                                                                                                                                                                                                                                                                |
 | `audits/dict-discipline.sh` | `N/A` — no Python, no dictionary                                                                                                                                                                                                                                                                                                                            |
 | `audits/css-tokens.sh`      | `N/A` — no CSS                                                                                                                                                                                                                                                                                                                                              |
@@ -1002,7 +1002,7 @@ carries it until it is.
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `code/src/scripts/development/CONTEXT.md` | **Two edits.** The tree block gains "install-hooks.sh" and the script table gains its row. `:6`'s "three" is left alone — it counts toolchain installers |
 | `code/src/scripts/development/CLAUDE.md`  | Read for a rule that must move with the new script; edited only if one is found                                                                          |
-| `../../16-SPRINT-PLANS/05-SPRINT-PLAN-05.md` | The US009 row in _Story Plans — the code master_, the `Should` table's two cells, and the branch reference — **Step 10 of this workflow, not the build** |
+| `../../16-SPRINT-PLANS/archive/05-SPRINT-PLAN-05.md` | The US009 row in _Story Plans — the code master_, the `Should` table's two cells, and the branch reference — **Step 10 of this workflow, not the build** |
 | `../../02-STORIES/archive/US009.md`                  | The plan cited under _Decisions_, in the form US006 and US007 use — **Step 10**                                                                          |
 | `../CONTEXT.md`            | **Nothing.** It ships and holds no index by recorded decision                                                                                            |
 

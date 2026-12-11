@@ -1,7 +1,7 @@
 # SPRINT-PLAN-05 — The cookie doctrine lands with its advisory reaching a real operator, and the git hooks arm on purpose
 
 **Last Updated**: 17/11/2026 · **Version**: 0.1.0 · **Language**: British English (en_GB)
-**Source sprint:** `../03-SPRINTS/SPRINT-05.md` · **Capacity:** 8 SP Must + 8 SP Should = 16 / 11 — 3 SP over the grace ceiling since US009's re-estimate from 5 to 8 SP on 17/11/2026 (13 / 11, at grace, from 17/09/2026), reconciled at the sprint's close, US009 completing here in full, **CLOSED** · **Stories:** 2
+**Source sprint:** `../../03-SPRINTS/archive/SPRINT-05.md` · **Capacity:** 8 SP Must + 8 SP Should = 16 / 11 — 3 SP over the grace ceiling since US009's re-estimate from 5 to 8 SP on 17/11/2026 (13 / 11, at grace, from 17/09/2026), reconciled at the sprint's close, US009 completing here in full, **CLOSED** · **Stories:** 2
 
 <!-- Written 17/09/2026 by a `16-sprint-plans` run, immediately after `15-decisions` closed for
      both members. The record said on 09/09/2026 that this plan stayed absent deliberately because
@@ -10,7 +10,7 @@
      deleted.
 
      Both segments of this file's name read `05`, and that is an AGREEMENT rather than a
-     coincidence: ./CLAUDE.md rules that a mismatch between `<exec-order>` and `<sprint-number>` is
+     coincidence: ../CLAUDE.md rules that a mismatch between `<exec-order>` and `<sprint-number>` is
      deliberate information and must NOT be "corrected", so a reader who knows that guardrail
      should also know this pair was derived and found to agree. _Build order_ below shows the
      derivation. The plan MIRRORS the record; where the two would disagree the record wins, and the
@@ -26,7 +26,7 @@
 > hooks as an explicit, reported step instead of leaving them to arm themselves at a moment
 > nobody chose.
 
-<!-- The record's `**Goal:**` line, verbatim, on ../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md's
+<!-- The record's `**Goal:**` line, verbatim, on archive/02-SPRINT-PLAN-02.md's
      convention that a plan carries the record's goal rather than a paraphrase so the two cannot
      drift. It is written in build order — US008 then US009 — for a sprint with two subjects. -->
 
@@ -34,7 +34,7 @@
 
 > **Source Authority**
 >
-> The template's source-authority clause names `../04-DATABASE/` and `../05-USER-FLOW/` as the
+> The template's source-authority clause names `../../04-DATABASE/` and `../../05-USER-FLOW/` as the
 > single sources of truth for schema and flows. **Neither exists for this sprint and neither is
 > silently dropped:** both stories carry `DB: N/A` and `User Flow: N/A`.
 >
@@ -43,7 +43,7 @@
 > clauses join, `.claude/CLAUDE.md` Section 6 for the `CORS_ALLOWED_ORIGINS` sentence that must
 > survive US008's rewrite verbatim, and — new to this sprint —
 > `how-to/src/SERVER-ARCHITECTURE/EDGE-REQUIREMENTS.md` as the contract the deploy repository
-> consumes. `../01-FEATURE-MAPS/MAP-SUBDOMAIN-ROUTING.md` _The cookie spine_ (`:206-241`) is the
+> consumes. `../../01-FEATURE-MAPS/MAP-SUBDOMAIN-ROUTING.md` _The cookie spine_ (`:206-241`) is the
 > argued record of the doctrine itself and is not re-opened here. Where a story's wording and
 > those guides differ, the guides win.
 >
@@ -54,21 +54,21 @@
 
 | Area               | Source                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Sprint definition  | `../03-SPRINTS/SPRINT-05.md`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| User stories       | `../02-STORIES/archive/US008.md` · `../02-STORIES/archive/US009.md`                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Feature maps       | `../01-FEATURE-MAPS/MAP-SUBDOMAIN-ROUTING.md` slice `S-02` (US008) · `../01-FEATURE-MAPS/MAP-GATE-PARITY.md` slice `S-11` (US009)                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Sprint definition  | `../../03-SPRINTS/archive/SPRINT-05.md`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| User stories       | `../../02-STORIES/archive/US008.md` · `../../02-STORIES/archive/US009.md`                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Feature maps       | `../../01-FEATURE-MAPS/MAP-SUBDOMAIN-ROUTING.md` slice `S-02` (US008) · `../../01-FEATURE-MAPS/MAP-GATE-PARITY.md` slice `S-11` (US009)                                                                                                                                                                                                                                                                                                                                                                                                    |
 | Database           | **N/A** — both stories read `DB: N/A`; no model, migration or RLS policy in scope                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | User flows         | **N/A** — both read `User Flow: N/A`; no user journey in scope                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Brand & components | **N/A** — both read `Brand: N/A` and `Components: N/A`; no rendered surface                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Wireframes         | **N/A** — both read `Wireframes: N/A`; no screen                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | GDPR               | **N/A** — both read `GDPR: N/A`; no personal-data path. A session cookie is an identifier, and the doctrine narrows who can read it rather than widening what is collected                                                                                                                                                                                                                                                                                                                                                           |
-| Security           | **Live, both members, two artefacts each — written 17/09/2026 with gate `10` outstanding, signed off 28/09/2026.** All four read **Signed off**, corrected in place the same day; see _Sprint-wide Constraints_. US008: `../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US008-HOST-ONLY-COOKIES.md` and `../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US008-HOST-ONLY-COOKIES.md`. US009: the matching `THREAT-MODEL-PLAN-US009-HOOK-ARMING.md` and `ASSESSMENT-PLAN-US009-HOOK-ARMING.md` under the same two folders |
-| QA                 | `../11-QA/PLANNING/QA-PLAN-US008-HOST-ONLY-COOKIES.md` — **Signed off** 30/09/2026, `Reviewed` from 17/09/2026, ten gaps found, ten resolved · `../11-QA/PLANNING/QA-PLAN-US009-HOOK-ARMING.md` — **Signed off** 30/09/2026, `Reviewed` from 17/09/2026, nine found, nine resolved                                                                                                                                                                                                                                                   |
+| Security           | **Live, both members, two artefacts each — written 17/09/2026 with gate `10` outstanding, signed off 28/09/2026.** All four read **Signed off**, corrected in place the same day; see _Sprint-wide Constraints_. US008: `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US008-HOST-ONLY-COOKIES.md` and `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US008-HOST-ONLY-COOKIES.md`. US009: the matching `THREAT-MODEL-PLAN-US009-HOOK-ARMING.md` and `ASSESSMENT-PLAN-US009-HOOK-ARMING.md` under the same two folders |
+| QA                 | `../../11-QA/PLANNING/QA-PLAN-US008-HOST-ONLY-COOKIES.md` — **Signed off** 30/09/2026, `Reviewed` from 17/09/2026, ten gaps found, ten resolved · `../../11-QA/PLANNING/QA-PLAN-US009-HOOK-ARMING.md` — **Signed off** 30/09/2026, `Reviewed` from 17/09/2026, nine found, nine resolved                                                                                                                                                                                                                                                   |
 | SEO                | **N/A** — both read `SEO: N/A`; no public page                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | API design         | **N/A** — both read `API: N/A`; no Django Ninja surface and no MCP tool                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | Logging            | **N/A** — both read `Logging: N/A`; no log line. The advisory prints to a terminal, which is a report and not a log                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Decisions          | **Six ADRs bind this sprint** — three authored by US008 at `15-decisions` on 17/09/2026, one by US009 the same day, one by US008 on 09/09/2026, one inherited. A seventh is superseded. Listed under _Sprint-wide Constraints_                                                                                                                                                                                                                                                                                                       |
-| **Story plans**    | **Both exist.** `../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — written 18/09/2026 under the reserved `08-` · `../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` — written the same day under the reserved `09-`, after a three-reviewer adversarial pass at Step 9. Both indexed here by that workflow's Step 10                                                                                                                                                                                 |
+| **Story plans**    | **Both exist.** `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` — written 18/09/2026 under the reserved `08-` · `../../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` — written the same day under the reserved `09-`, after a three-reviewer adversarial pass at Step 9. Both indexed here by that workflow's Step 10                                                                                                                                                                                 |
 
 <!-- AMENDED 28/09/2026, at gate 10's sign-off. The Security row opened "**Live, both members, two
      artefacts each.**" until then and named no status, although all four artefacts read Draft,
@@ -98,7 +98,7 @@ plan records the deviation in its own header. Gate `11` closes only when a QA pl
 `Signed off`, exactly as gate `10` does (settled 30/09/2026, 16-sprint-plans grilling round 3 Q9),
 and <%DEVELOPER_NAME%> signed both off on 30/09/2026 — thirteen days after this plan was written
 against them. So this plan was written with gate `11` outstanding as well as gate `10`, and the
-record says so: `../03-SPRINTS/SPRINT-05.md` -> _Notes_ dates both closes and does not re-date
+record says so: `../../03-SPRINTS/archive/SPRINT-05.md` -> _Notes_ dates both closes and does not re-date
 the plan.
 
 <!-- AMENDED 30/09/2026, at gate 11's close (settled 30/09/2026, 16-sprint-plans grilling round 3
@@ -116,17 +116,17 @@ the plan.
 
 | ID    | Title                                                                                                  | Phases touched                          | SP  | Story plan                                                           | Git branch                |
 | ----- | ------------------------------------------------------------------------------------------------------ | --------------------------------------- | --- | -------------------------------------------------------------------- | ------------------------- |
-| US008 | Cookies go host-only under `__Host-` names, the CSRF cookie goes httpOnly, and one guide owns the rule | **Backend** + scripts, docs, migrations | 8   | `../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` | `us008/host-only-cookies` |
+| US008 | Cookies go host-only under `__Host-` names, the CSRF cookie goes httpOnly, and one guide owns the rule | **Backend** + scripts, docs, migrations | 8   | `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` | `us008/host-only-cookies` |
 
 ### Should
 
 | ID    | Title                                                                                           | Phases touched                   | SP  | Story plan                                                     | Git branch          |
 | ----- | ----------------------------------------------------------------------------------------------- | -------------------------------- | --- | -------------------------------------------------------------- | ------------------- |
-| US009 | The git hooks arm on purpose at install, and the README claim that they already do becomes true | Script + manifest — no code lane | 8   | `../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` | `us009/hook-arming` |
+| US009 | The git hooks arm on purpose at install, and the README claim that they already do becomes true | Script + manifest — no code lane | 8   | `../../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md` | `us009/hook-arming` |
 
 <!-- 17/11/2026: US009's SP cell read 5 from 17/09/2026 until that day, when it was re-estimated
      to 8 during implementation (settled with <%DEVELOPER_NAME%>, /implement-story grilling round
-     5) — the threshold its story plan named in advance. ../03-SPRINTS/SPRINT-05.md stands at
+     5) — the threshold its story plan named in advance. ../../03-SPRINTS/archive/SPRINT-05.md stands at
      16 / 11 and is re-planned at its close; this plan mirrors it and is not re-planned now.
      Later the same day <%DEVELOPER_NAME%> settled "Keep all of US009 on SPRINT-05 as we are
      implementing": US009 completes here in full, the SPRINT-06 carry is released, and the record
@@ -139,7 +139,7 @@ the plan.
      18/09/2026, Step 10 for US008, earlier the same day: US009's two cells were still deliberately
      unfilled — `17-story-plans` had not run for it. US008's were filled, which is this
      comment's own precedent applied rather than departed from:
-     ../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md set it on 08/09/2026 — leave the cells as a stated
+     archive/04-SPRINT-PLAN-04.md set it on 08/09/2026 — leave the cells as a stated
      absence, then fill them from the plan's own `Branch` row once that plan exists, taken from
      the plan and never invented here. US008's plan fixes `us008/host-only-cookies` in its
      `Branch` row and that is where this row's value comes from. US009's stayed unset until its
@@ -147,7 +147,7 @@ the plan.
 
      Superseded text, preserved rather than deleted — this comment read: "Both Story plan and Git
      branch cells are deliberately unfilled. `17-story-plans` has not run for either member, and
-     ../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md set the precedent on 08/09/2026 for leaving them as a
+     archive/04-SPRINT-PLAN-04.md set the precedent on 08/09/2026 for leaving them as a
      stated absence and filling them from the plan's own `Branch` row when it exists — taken from
      the plan, never invented here." -->
 
@@ -157,7 +157,7 @@ _None._
 
 ### Won't (this sprint)
 
-- **`../01-FEATURE-MAPS/MAP-SUBDOMAIN-ROUTING.md` slices `S-01`, `S-03` and `S-04`.** `S-01`'s
+- **`../../01-FEATURE-MAPS/MAP-SUBDOMAIN-ROUTING.md` slices `S-01`, `S-03` and `S-04`.** `S-01`'s
   rule section **defers cookie scope to the guide US008 rewrites**, so it is unblocked by this
   sprint rather than competing with it; `S-03` is dev/test host hygiene and `S-04` re-casts the
   Phase 2 table in a file US008 also edits, in a different section. None is cut into a story.
@@ -165,9 +165,9 @@ _None._
 - **The six-target map re-cut** — `:116`, `:118`, `:119`, `:120`, `:211` and `:447` of the same
   map. A separate `01-feature-map` correction on <%DEVELOPER_NAME%>'s 09/09/2026 ruling, not a
   story, and explicitly out of US008's scope.
-- **`../01-FEATURE-MAPS/MAP-GATE-PARITY.md` slice `S-03`** — ships after `S-05`, not after US009.
+- **`../../01-FEATURE-MAPS/MAP-GATE-PARITY.md` slice `S-03`** — ships after `S-05`, not after US009.
   Named so the two halves of the split are not re-merged by a later reader.
-- **The Bun swap** — `../01-FEATURE-MAPS/MAP-BUN-TOPOLOGY.md` puts `install.sh` inside its surface
+- **The Bun swap** — `../../01-FEATURE-MAPS/MAP-BUN-TOPOLOGY.md` puts `install.sh` inside its surface
   and stands at 29 open / 21 blocking, so it cannot produce a story. US009 ships against pnpm as
   the tree stands, and the swap re-reads the step when it earns a story.
 - **The eleven unsuppressed `pnpm install` invocations** — one local hook and ten across five
@@ -191,7 +191,7 @@ _None._
      28/09/2026. The two ADRs that promise them are not amended. Each owed row becomes a task on
      its own story's `22-implementation-documentation` pass, which makes the ADR's claim true
      (settled 28/09/2026, 16-sprint-plans grilling round 2 Q6), and
-     `../03-SPRINTS/SPRINT-05.md` -> _Tasks_ carries both. _Phase 4_ below already gave that gate
+     `../../03-SPRINTS/archive/SPRINT-05.md` -> _Tasks_ carries both. _Phase 4_ below already gave that gate
      both openings, and stands but for their date, amended there the same day. -->
 
 ---
@@ -210,14 +210,14 @@ Every earlier sprint's members are built at `01` to `04`, so honouring the depen
 honouring the sprint number give the same answer and both segments read `05`. A reader who finds
 `05` on both should know it was checked rather than assumed.
 
-**US008 builds first because it is the `Must`**, on `../../docs/planning/CADENCE.md`'s
+**US008 builds first because it is the `Must`**, on `../../../docs/planning/CADENCE.md`'s
 one-story-at-a-time rule. US009 is the stretch tier and **completes in this sprint in full**
 (<%DEVELOPER_NAME%>, 17/11/2026: "Keep all of US009 on SPRINT-05 as we are implementing"). Until
 that call it was "the first work dropped if US008 overruns; dropping it does not fail the sprint,
 which is the give this record has and SPRINT-04 did not" — the give is now spent, not held.
 
 **One dependency looks blocking and is not.** US008's whole-tree citation criterion would block on
-US004 (SPRINT-03, Open), which is why `../15-DECISIONS/archive/ADR-US008-SCOPED-CITATION-BASELINE-09-09-2026.md`
+US004 (SPRINT-03, Open), which is why `../../15-DECISIONS/archive/ADR-US008-SCOPED-CITATION-BASELINE-09-09-2026.md`
 scopes the criterion to `doc-references.sh --path code/docs`, exit 0, plus one `--path <file>` run
 for each shipped, scanned file the story edits outside that scope. The whole-tree figure is
 executed and recorded, never claimed. **That record's enumeration of those files has grown**: it
@@ -231,7 +231,7 @@ story rather than of the decision.
 **`v7.6.0` must be tagged at `16aac54` before US008 writes its `copier.yml` entry.** This is a
 sprint prerequisite, not a story task and not something any member owns — settled 17/09/2026.
 
-`../15-DECISIONS/archive/ADR-US008-MIGRATION-KEY-DUAL-GATED-17-09-2026.md` rules that a migration key is
+`../../15-DECISIONS/archive/ADR-US008-MIGRATION-KEY-DUAL-GATED-17-09-2026.md` rules that a migration key is
 **derived at release against `git tag`**, never carried from a design-time record, because that is
 exactly how the record it supersedes was falsified eight days after it was written. Measured
 17/09/2026: `VERSION` reads `7.6.0` on `pm/story-creation` and `7.5.0` on `main`; there are 72 tags
@@ -266,22 +266,22 @@ than a note. Owned by the `release` and `version` skills, tracked here.
 
 ## Story Plans — the code master
 
-Per-story implementation depth lives in `../17-STORY-PLANS/`, **not** here. **Both plans now
+Per-story implementation depth lives in `../../17-STORY-PLANS/`, **not** here. **Both plans now
 exist.** US008's was written 18/09/2026 by `17-story-plans` under the `08-` reserved for it on
 09/09/2026; US009's was written later the same day under the `09-` reserved for it on 17/09/2026,
 after a three-reviewer adversarial pass at Step 9 that returned six blocking findings, all
 resolved. This table was repointed at each by that workflow's Step 10, in the order they were
 written.
 
-| Story | Story plan (`../17-STORY-PLANS/`)                                    |
+| Story | Story plan (`../../17-STORY-PLANS/`)                                    |
 | ----- | -------------------------------------------------------------------- |
-| US008 | `../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` |
-| US009 | `../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`       |
+| US008 | `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md` |
+| US009 | `../../17-STORY-PLANS/archive/09-STORY-PLAN-US009-HOOK-ARMING.md`       |
 
 <!-- STATUS COLUMN DROPPED 23/11/2026 under Sam's ruling on US012's manual-test row REMEDY-02: a plan
      carries no status, so this table has no status cell (`CLAUDE.md` here -> "No status line, no
      status cells"; `.claude/skills/completion/SKILL.md` -> Plans). `SPRINT-PLANS-BOARD.md` and
-     `../17-STORY-PLANS/STORY-PLANS-BOARD.md` show each plan under its parent's status. The mirror
+     `../../17-STORY-PLANS/STORY-PLANS-BOARD.md` show each plan under its parent's status. The mirror
      notes below are history. -->
 
 <!-- MIRRORED 22/11/2026 under Sam's ruling D on the US010 gate-22 walk (manual-test row REMEDY-02):
@@ -290,18 +290,18 @@ written.
 
 <!-- RE-MIRRORED 22/11/2026 under Sam's ruling 3 on the US010 re-walk (manual-test row REMEDY-02):
      a sprint plan's Story Plans Status cell mirrors the STORY's status as
-     `../17-STORY-PLANS/STORY-PLANS-BOARD.md` lists it, because a plan has no status of its own
+     `../../17-STORY-PLANS/STORY-PLANS-BOARD.md` lists it, because a plan has no status of its own
      (`.claude/skills/completion/SKILL.md` -> Plans). This supersedes, on this point, the 09/10/2026
      remediation wording "the plan's own Status field", the ruling-D comment above, and any prose
      in this section that calls the column a mirror of the plan's own `Status` field. Cells: US008 Open -> Accepted; US009 Open -> Accepted. -->
 
 <!-- RE-MIRRORED AGAIN 22/11/2026 by the `completion` skill, on the same rule (the cell mirrors
-     the story's status as `../17-STORY-PLANS/STORY-PLANS-BOARD.md` lists it): customer review on staging (d52abd92) and acceptance, promoted to main via PR #41 (ccca17e4), Sam's sign-off 22/11/2026.
+     the story's status as `../../17-STORY-PLANS/STORY-PLANS-BOARD.md` lists it): customer review on staging (d52abd92) and acceptance, promoted to main via PR #41 (ccca17e4), Sam's sign-off 22/11/2026.
      Cells: US008 Accepted -> Customer Accepted; US009 Accepted -> Customer Accepted. -->
 
 The run on disk is contiguous `00-` to `09-`. **The prefix is the story's position in the settled
 build order across the whole backlog, not its sprint and not a per-sprint counter** — US008 eighth,
-US009 ninth — and it is renumbered whenever that order changes; `../17-STORY-PLANS/CLAUDE.md` owns
+US009 ninth — and it is renumbered whenever that order changes; `../../17-STORY-PLANS/CLAUDE.md` owns
 that rule.
 
 <!-- 18/09/2026, `17-story-plans` Step 10 for US008 — THE STATUS COLUMN, AND THE POPULATION IT
@@ -317,22 +317,22 @@ that rule.
      THE US008 CELL READS "Not started" BY DESIGN, and the value is KNOWINGLY FALSE: it is a value
      in no status set anywhere in this repository, and the plan it points at carries `Open` in its
      own `| Status |` header row, which is NOT mirrored here. It takes that value on the rule
-     ../02-STORIES/archive/US007.md Scenario 8 already states — "re-counted immediately before the edit, a
+     ../../02-STORIES/archive/US007.md Scenario 8 already states — "re-counted immediately before the edit, a
      plan written between now and then joining the population and taking the same rule" — and on
-     the precedent ../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md set for US006 on 08/09/2026. Correcting
+     the precedent archive/04-SPRINT-PLAN-04.md set for US006 on 08/09/2026. Correcting
      the value is US007 Scenario 8's OWN ACCEPTANCE CRITERION: US007 is scheduled in SPRINT-01 and
      still reads `Open`, and a new plan does not pre-empt a scheduled story's acceptance criterion
-     any more than a re-plan does. ../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md's verbatim-mirror
+     any more than a re-plan does. archive/03-SPRINT-PLAN-03.md's verbatim-mirror
      `Open`/`Open` is the second live convention and is deliberately NOT followed here, for the
      same reason; the shipped template's legend {Draft / Ready / In Progress / Done} is a fourth
      vocabulary and is not used either.
 
      THIS ROW ADDS TO THE POPULATION SCENARIO 8 COUNTS, flagged here so the addition is not
      silent. RE-MEASURED 18/09/2026 across the five live sprint plans, immediately before this
-     edit: SIX `Not started` cells — US007 and US001 in ../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md,
-     US002 and US003 in ../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md, US005 and US006 in
-     ../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md — which makes this cell the SEVENTH. Six is exactly
-     what ../02-STORIES/archive/US007.md anticipated at its 08/09/2026 re-count ("SIX once the plan's own
+     edit: SIX `Not started` cells — US007 and US001 in archive/01-SPRINT-PLAN-01.md,
+     US002 and US003 in archive/02-SPRINT-PLAN-02.md, US005 and US006 in
+     archive/04-SPRINT-PLAN-04.md — which makes this cell the SEVENTH. Six is exactly
+     what ../../02-STORIES/archive/US007.md anticipated at its 08/09/2026 re-count ("SIX once the plan's own
      row lands in the first"), and that row has since landed.
 
      AND THE US009 ROW IS THE EIGHTH, added later the same day at that story's own Step 10. The
@@ -345,9 +345,9 @@ that rule.
 
      The story owner re-counts immediately before their own edit rather than inheriting this
      figure — Scenario 8 already says so, and this plan added two cells to it in one day.
-     ../02-STORIES/archive/US007.md is NOT edited by this pass. -->
+     ../../02-STORIES/archive/US007.md is NOT edited by this pass. -->
 
-**That is the opposite of the rule governing this file's own name.** `./CLAUDE.md` says a sprint
+**That is the opposite of the rule governing this file's own name.** `../CLAUDE.md` says a sprint
 plan is `<exec-order>-SPRINT-PLAN-<sprint-number>.md`, two numbers, and that a mismatch between
 them is deliberate information that must never be "corrected". A story plan carries one, so its
 prefix must track build order or it says nothing. Do not read either guardrail across to the other
@@ -362,7 +362,7 @@ sequence in `project-management/docs/planning/SPRINTS.md` maps stories by the la
 The phases neither story touches are recorded as `N/A` with a reason rather than deleted, per
 `code/docs/GATE-REPORTING.md`.
 
-### Phase 1 — Backend (`../../workflows/19-backend-code`)
+### Phase 1 — Backend (`../../../workflows/19-backend-code`)
 
 **US008 only.** Five settings assignments across three modules under
 `code/src/django/config/settings/` — `CSRF_COOKIE_HTTPONLY = True` in `base.py`, and the two
@@ -376,11 +376,11 @@ would be a second enforcer of the same rule, which is the shape that guide forbi
 
 **US009: N/A** — it reads `Backend: N/A` and ships no Python.
 
-### Phase 2 — API (`../../workflows/20-api-code`)
+### Phase 2 — API (`../../../workflows/20-api-code`)
 
 **N/A** — no Django Ninja router, endpoint or Schema, and no MCP tool. Both read `API: N/A`.
 
-### Phase 3 — Frontend (`../../workflows/21-frontend-code`)
+### Phase 3 — Frontend (`../../../workflows/21-frontend-code`)
 
 **N/A** — no view, template, component or CSS. Both read `Frontend: N/A`. The CSRF token still
 reaches HTMX through the template, which US008 asserts and does not change.
@@ -396,14 +396,14 @@ reaches HTMX through the template, which US008 asserts and does not change.
 the manual checks are still load-bearing.** Neither member's headline risk is reachable by any
 suite this repository runs: US008's is a browser silently discarding a cookie after a clean
 three-way merge, and US009's is a hook arming at a moment nobody chose. The walks in
-`../03-SPRINTS/SPRINT-05.md` → _Tasks_ are the only place either is observed, and they are not
+`../../03-SPRINTS/archive/SPRINT-05.md` → _Tasks_ are the only place either is observed, and they are not
 ceremonial.
 
-### Phase 4 — PR & Review (`../../workflows/23-pr-and-review`)
+### Phase 4 — PR & Review (`../../../workflows/23-pr-and-review`)
 
 Both stories, US008 then US009, each behind its own gate. `22-implementation-documentation` runs
 between the lane above and this phase and is a merge gate: it writes each story's test-status record
-under `../18-TESTS/AUTOMATED/` and walks its manual-testing guide under `../18-TESTS/MANUAL/`,
+under `../../18-TESTS/AUTOMATED/` and walks its manual-testing guide under `../../18-TESTS/MANUAL/`,
 authored from the specs before code, and it owns this sprint's register writes — the two `GAPS.md`
 **openings** owed from 17/09/2026 (the 09/09/2026 preview-blindness row US008 repairs left the
 register on 01/11/2026, carried by US008, so there is no closure), each dated the day it is written,
@@ -417,10 +417,10 @@ invocations.
      rather than being backdated. -->
 
 <!-- AMENDED 30/09/2026: read "it writes each story's test-status and manual-testing records under
-     ../18-TESTS/" until then, when the 18-TESTS folder split into MANUAL/ and AUTOMATED/ and the
+     ../../18-TESTS/" until then, when the 18-TESTS folder split into MANUAL/ and AUTOMATED/ and the
      manual guide's authorship moved to 17-story-plans Step 7.2. Both members' guides were
      backfilled from their plans that day; 22 still writes the automated record and walks the
-     guide (../18-TESTS/CLAUDE.md -> The record lifecycle). -->
+     guide (../../18-TESTS/CLAUDE.md -> The record lifecycle). -->
 
 ---
 
@@ -429,13 +429,13 @@ invocations.
 Summaries only — the field-level detail lives in each story's acceptance criteria and the spec it
 cites.
 
-### GDPR (`../09-GDPR/`)
+### GDPR (`../../09-GDPR/`)
 
 **N/A.** Both flags read `GDPR: N/A`. No personal data is collected, stored or exported by either
 member. US008 narrows which hosts may read an existing session identifier; it adds no field, no
 retention question and no lawful-basis question.
 
-### Security (`../10-SECURITY/`)
+### Security (`../../10-SECURITY/`)
 
 **Live for both members, four artefacts, and no `CRITICAL` or `HIGH` in either — signed off on
 28/09/2026, eleven days after this plan was written against them.** Fifteen threats across all six
@@ -443,17 +443,17 @@ STRIDE categories for US008, twelve across five for US009. **That zero is a meas
 its reason, never "the security gate passed"** — every threat resolves to `MEDIUM` or below
 _because this repository deploys nothing and no generated project is known to be live_, and each
 model names the event that promotes it. **Nine US008 threats promote to `HIGH`, across six trigger
-rows, and five US009 threats.** Nothing was written to `../10-SECURITY/VULNERABILITIES/PLANNING/`,
+rows, and five US009 threats.** Nothing was written to `../../10-SECURITY/VULNERABILITIES/PLANNING/`,
 and neither gate blocks on severity.
 
 **This plan was written on 17/09/2026 with gate `10` outstanding, and said nothing of it.** All
 four artefacts then read `Draft`, each not yet reviewed by <%DEVELOPER_NAME%>, and
-`../../docs/planning/CADENCE.md` asks for the threat model and assessment **complete** before a
+`../../../docs/planning/CADENCE.md` asks for the threat model and assessment **complete** before a
 story counts towards a sprint plan. <%DEVELOPER_NAME%> signed all four off on 28/09/2026 (settled
 28/09/2026, 16-sprint-plans grilling round 1 Q1), and the stale text in each was corrected in place
 in the same change rather than superseded (round 2 Q5): no finding, ID or severity moved. The count
 this plan was written on — both members, 13 SP — held until US009's 17/11/2026 re-estimate made it 16 SP with the same members, and its honest date is 30/09/2026,
-when gate `11` closed last (see _QA_ below); `../03-SPRINTS/SPRINT-05.md` -> _Notes_ records that
+when gate `11` closed last (see _QA_ below); `../../03-SPRINTS/archive/SPRINT-05.md` -> _Notes_ records that
 order rather than re-dating it. Reported as found, on the precedent of the QA paragraph under
 _Sprint Reference Documents_.
 
@@ -481,23 +481,23 @@ Three findings that shape what this sprint builds:
 - **TM-01 (US009)** — the story as originally specified did not deliver its own User Story. Fixed
   by removing `prepare`, which is a scope decision rather than a severity one.
 
-### QA (`../11-QA/`)
+### QA (`../../11-QA/`)
 
 **Nineteen acceptance-criteria gaps found across the two members — ten and nine — and all nineteen
 are `[RESOLVED] 17/09/2026`**, each fed back into its story as an acceptance criterion or a task.
-Five were blocking: three on US008 and two on US009. `../11-QA/PLANNING/CLAUDE.md` gates a sprint
+Five were blocking: three on US008 and two on US009. `../../11-QA/PLANNING/CLAUDE.md` gates a sprint
 plan on exactly this, and the gate is satisfied rather than waived.
 
 **Gate `11` closed on 30/09/2026, thirteen days after this plan was written.** Both plans read
 `Reviewed` from 17/09/2026 and were signed off by <%DEVELOPER_NAME%> on 30/09/2026, and a
 `Reviewed` plan does not close the gate (settled 30/09/2026, 16-sprint-plans grilling round 3 Q9).
-The sign-off lands the QA write-back in `../03-SPRINTS/SPRINT-05.md` the same day — its QA
+The sign-off lands the QA write-back in `../../03-SPRINTS/archive/SPRINT-05.md` the same day — its QA
 criteria and tasks rewritten from both plans, among them the worktree probe, the `postinstall`
 probe and US008's preview proof (round 3 Q10). The two QA scenarios that had no story line,
 `QA-PLAN-US009` ES-06 (the `postinstall` still exits 0 without git) and `QA-PLAN-US008` ES-08 (a
 failed copy prints its tail once, exits 2 and still removes its log), were fed back into US009 and
 US008 as acceptance criteria the same day, and the record carries both (settled 30/09/2026,
-16-sprint-plans grilling round 5 Q16; `../../workflows/11-qa-checks/STEPS.md` Step 5). Neither is
+16-sprint-plans grilling round 5 Q16; `../../../workflows/11-qa-checks/STEPS.md` Step 5). Neither is
 an acceptance-criteria gap: no gap reopened, and the nineteen above still stand resolved.
 
 <!-- ADDED 30/09/2026, at gate 11's close: the paragraph above is new, and nothing in this section
@@ -508,7 +508,7 @@ Django takes the cookie's `Secure` flag from `request.is_secure()`. It does not.
 survives the correction and its severity is unchanged; the mechanism is corrected in both artefacts
 because **the mechanism is what the next reader reuses**.
 
-### SEO (`../12-SEO/`)
+### SEO (`../../12-SEO/`)
 
 **N/A.** Both flags read `SEO: N/A`. No public page, route or metadata surface is added or changed.
 
@@ -516,12 +516,12 @@ because **the mechanism is what the next reader reuses**.
 
 | ADR                                                                           | Authored at                | What it binds                                                                                                                                                                                                                                                                                                                                         |
 | ----------------------------------------------------------------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `../15-DECISIONS/archive/ADR-US008-MIGRATION-KEY-DUAL-GATED-17-09-2026.md`    | `15-decisions`, 17/09      | Two `_migrations:` entries, gated on state and on version; the key derived at release                                                                                                                                                                                                                                                                 |
-| `../15-DECISIONS/archive/ADR-US008-MITIGATION-OWNS-ITS-CHANNEL-17-09-2026.md` | `15-decisions`, 17/09      | The `template-update.sh` preview repair, inside US008; and the rule beyond it                                                                                                                                                                                                                                                                         |
-| `../15-DECISIONS/ADR-US008-FORWARDED-PROTO-IS-A-PRECONDITION-17-09-2026.md`   | `15-decisions`, 17/09      | The edge precondition, and the `EDGE-REQUIREMENTS.md` clause that carries it                                                                                                                                                                                                                                                                          |
-| `../15-DECISIONS/ADR-US009-INSTALL-IS-THE-SOLE-ARMING-PATH-17-09-2026.md`     | `15-decisions`, 17/09      | `prepare` removed, `install.sh` the sole arming path, the announcing `postinstall`                                                                                                                                                                                                                                                                    |
-| `../15-DECISIONS/archive/ADR-US008-SCOPED-CITATION-BASELINE-09-09-2026.md`    | `02-story-creation`, 09/09 | US008's citation criterion is the scoped run; the whole-tree figure is recorded, not claimed                                                                                                                                                                                                                                                          |
-| `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` | Inherited                  | Binds every story in this backlog until the gate is green. Superseded 30/09/2026, outside US008, by `../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it unchanged but for the manual testing guide's path; US008 edits neither record, and the successor's **Superseded by** reads `—` |
+| `../../15-DECISIONS/archive/ADR-US008-MIGRATION-KEY-DUAL-GATED-17-09-2026.md`    | `15-decisions`, 17/09      | Two `_migrations:` entries, gated on state and on version; the key derived at release                                                                                                                                                                                                                                                                 |
+| `../../15-DECISIONS/archive/ADR-US008-MITIGATION-OWNS-ITS-CHANNEL-17-09-2026.md` | `15-decisions`, 17/09      | The `template-update.sh` preview repair, inside US008; and the rule beyond it                                                                                                                                                                                                                                                                         |
+| `../../15-DECISIONS/ADR-US008-FORWARDED-PROTO-IS-A-PRECONDITION-17-09-2026.md`   | `15-decisions`, 17/09      | The edge precondition, and the `EDGE-REQUIREMENTS.md` clause that carries it                                                                                                                                                                                                                                                                          |
+| `../../15-DECISIONS/ADR-US009-INSTALL-IS-THE-SOLE-ARMING-PATH-17-09-2026.md`     | `15-decisions`, 17/09      | `prepare` removed, `install.sh` the sole arming path, the announcing `postinstall`                                                                                                                                                                                                                                                                    |
+| `../../15-DECISIONS/archive/ADR-US008-SCOPED-CITATION-BASELINE-09-09-2026.md`    | `02-story-creation`, 09/09 | US008's citation criterion is the scoped run; the whole-tree figure is recorded, not claimed                                                                                                                                                                                                                                                          |
+| `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-02-09-2026.md` | Inherited                  | Binds every story in this backlog until the gate is green. Superseded 30/09/2026, outside US008, by `../../15-DECISIONS/archive/ADR-US003-CITATION-GATE-BASELINE-DIFF-AFTER-TESTS-SPLIT-30-09-2026.md`, which restates it unchanged but for the manual testing guide's path; US008 edits neither record, and the successor's **Superseded by** reads `—` |
 
 <!-- AMENDED 30/09/2026: the baseline-diff row's last cell read "Binds every story in this backlog
      until the gate is green; both supersession fields read `—`" until then, true until the 18-TESTS
@@ -532,7 +532,7 @@ because **the mechanism is what the next reader reuses**.
      reading `—` at close (settled 30/09/2026, 16-sprint-plans grilling round 8 Q19). -->
 
 **One record is superseded and is named rather than dropped.**
-`../15-DECISIONS/archive/ADR-US008-FIRST-MINOR-MIGRATION-KEY-09-09-2026.md` reads `Superseded` since
+`../../15-DECISIONS/archive/ADR-US008-FIRST-MINOR-MIGRATION-KEY-09-09-2026.md` reads `Superseded` since
 17/09/2026, cross-linked both ways by full filename. Its body is unchanged — only `Status:` and
 `Superseded by:` moved — because its reasoning is not re-derived by its replacement and a reader
 who meets the dual-gating decision should be able to read what it replaced. Its key and its
@@ -556,7 +556,7 @@ must not be softened in any record it produces.
   zero introduced** by the `15-decisions` edits. Report it that way or not at all.
 - **ShellCheck has no project script.** `lint.sh`'s legs are ruff, markdownlint-cli2, ESLint and
   clippy; no script under `code/src/scripts/`, no CI job and no lefthook entry runs ShellCheck as
-  of 17/09/2026. Both members ship bash. It is run by hand and recorded in `../18-TESTS/` **as run
+  of 17/09/2026. Both members ship bash. It is run by hand and recorded in `../../18-TESTS/` **as run
   or as not run**, never as a `lint.sh` pass.
 - **A green `negative-space.sh` run proves a directory, not a global rule.** Three assignment sites
   sit outside `code/src/django/config/settings/` and are invisible to it. The owner guide says so,
@@ -568,7 +568,7 @@ must not be softened in any record it produces.
 
 Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `python`, `manage.py`,
 `pytest`, `pnpm`, `uv` or `docker` call. The full per-check list with its `N/A` reasons is
-`../03-SPRINTS/SPRINT-05.md` → _Verification Checks_ and is not restated here.
+`../../03-SPRINTS/archive/SPRINT-05.md` → _Verification Checks_ and is not restated here.
 
 - [ ] `bash code/src/scripts/audits/negative-space.sh --self-test` exits 0 — US008's; `EXPECTED`
       holds fourteen names, `broken/settings/` trips all three new clauses, `clean/settings/` trips
@@ -626,7 +626,7 @@ Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `py
 ## Sprint Definition of Done
 
 - [ ] **The `Must` story is Completed — US008.** Its plan's own DoD complete and verified by a
-      reviewer — `../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md`, written 18/09/2026
+      reviewer — `../../17-STORY-PLANS/archive/08-STORY-PLAN-US008-HOST-ONLY-COOKIES.md`, written 18/09/2026
 - [ ] **US009 is Completed in this sprint, in full** — settled 17/11/2026 ("Keep all of US009 on
       SPRINT-05 as we are implementing"), the SPRINT-06 carry released. Until then the row read
       "US009 is Completed, or is dropped with its reason recorded in both records. It is the
@@ -641,7 +641,7 @@ Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `py
 - [ ] All sprint-level verification checks passed
 - [ ] **No open Critical or High security finding.** Zero of each in both members at design state;
       any finding whose promotion trigger fired during the sprint is re-assessed in
-      `../10-SECURITY/THREAT-MODEL/IMPLEMENTATION/` rather than left at its present-state severity
+      `../../10-SECURITY/THREAT-MODEL/IMPLEMENTATION/` rather than left at its present-state severity
 - [ ] No `[OPEN]` gap remains in either member's QA plan — nineteen resolved on 17/09/2026, and
       none reopened
 - [ ] GDPR constraints implemented and verified — **N/A**, the sprint's GDPR flag reads `N/A`
@@ -651,11 +651,11 @@ Run via the project scripts under `code/src/scripts/**/*.sh` — never a raw `py
       and citing its ADR's 17/09/2026 claim — never backdated to it
 - [ ] No outstanding TODO or FIXME comments introduced in this sprint
 - [ ] PRs merged and the version bumped
-- [ ] `../03-SPRINTS/SPRINT-05.md` `**Status:**` set to `Done`
-- [ ] Retrospective notes captured in `../03-SPRINTS/SPRINT-05.md` (optional) — **and one subject
+- [ ] `../../03-SPRINTS/archive/SPRINT-05.md` `**Status:**` set to `Done`
+- [ ] Retrospective notes captured in `../../03-SPRINTS/archive/SPRINT-05.md` (optional) — **and one subject
       is named in advance**: this is the second sprint of five to run at the grace ceiling.
       `.claude/skills/sprint/SKILL.md` warns that a sprint _habitually_ running to grace means the
-      ceiling is wrong, and `../../docs/planning/CADENCE.md` names revisiting both figures against
+      ceiling is wrong, and `../../../docs/planning/CADENCE.md` names revisiting both figures against
       measured velocity as the check
 
 <!-- AMENDED 28/09/2026: the first row above ended "once `17-story-plans` has written it" until
@@ -679,12 +679,12 @@ Per `project-management/docs/GIT-GUIDE.md`: `us###/<kebab-descriptor>`, five wor
 | US009 | `us009/hook-arming` — the `Branch` row of US009's story plan, written 18/09/2026       |
 
 Neither is invented here. `17-story-plans` sets each, and this table is filled from the plan when
-it exists — the precedent `../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md` set on 08/09/2026. US008's was
+it exists — the precedent `archive/04-SPRINT-PLAN-04.md` set on 08/09/2026. US008's was
 filled that way on 18/09/2026, taken from its plan's `Branch` row, and US009's the same day from
 its own. **Neither table cell now carries a placeholder**, and the precedent is discharged.
 
 **Both branches are cut from `main`, and not yet**, on the reasoning
-`../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` recorded on 02/09/2026. Every planning artefact these
+`archive/01-SPRINT-PLAN-01.md` recorded on 02/09/2026. Every planning artefact these
 stories depend on — the stories, this plan, the QA plans, the threat models and assessments
 (signed off 28/09/2026), the four ADRs of 17/09/2026 and the sprint record — is committed on
 `pm/story-creation` but not merged to `main`, so a branch cut from `main` today could see none of

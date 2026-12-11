@@ -18,7 +18,7 @@ and a summary written for someone who has not opened it — while the `.copier/`
      `.copier/` seeds stay blank." A goal naming one of two members' deliverables is the drift
      SPRINT-02 recorded on 05/09/2026, so it is rewritten from both members' titles and Client
      Summaries in build order — US012 then US011 — on
-     project-management/src/03-SPRINTS/SPRINT-05.md's rewrite of 17/09/2026 for the same event.
+     project-management/src/03-SPRINTS/archive/SPRINT-05.md's rewrite of 17/09/2026 for the same event.
      The two members come from different epics, Script Guards and Register Indexes, which is the
      ordinary shape here. The narrowness argued in the comment below still binds US011's half,
      which reaches into neither SPRINT-06's mechanism nor `S-03`'s gate; US012's half is one
@@ -29,16 +29,16 @@ and a summary written for someone who has not opened it — while the `.copier/`
 <!-- Derived from the title and Client Summary of US011, the sole member, and from the deliverable
      column of the appended slice `S-05` on
      project-management/src/01-FEATURE-MAPS/MAP-REGISTER-INDEXES.md — the derivation
-     project-management/src/03-SPRINTS/SPRINT-03.md used on 07/09/2026 for a record with one
+     project-management/src/03-SPRINTS/archive/SPRINT-03.md used on 07/09/2026 for a record with one
      member.
 
-     Narrow by construction, and narrower than project-management/src/03-SPRINTS/SPRINT-06.md's.
+     Narrow by construction, and narrower than project-management/src/03-SPRINTS/archive/SPRINT-06.md's.
      `S-05` was appended at `02-story-creation` on 20/09/2026 when `S-02` split at the register
      seam; this goal names the four-register half and nothing else. The mechanism the rows go into
      is SPRINT-06's, `S-03`'s gate is uncut, and a goal reaching into either would re-merge halves
      the split exists to keep apart. -->
 
-**Status:** Done — US012 Accepted 10/12/2026 (PR #46 to `staging`); US011 Closed, absorbed into US010; nothing carried over
+**Status:** Closed
 
 <!-- The sprint status vocabulary and its transitions are owned by
      `.claude/skills/completion/SKILL.md` -> The status vocabulary. Not restated here. -->
@@ -69,7 +69,7 @@ Notes.
      members and the admission posture did not move. -->
 
 <!-- AMENDED 03/10/2026, in the change that wrote this record's plan,
-     project-management/src/16-SPRINT-PLANS/07-SPRINT-PLAN-07.md. The capacity line closed "The
+     project-management/src/16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md. The capacity line closed "The
      close owes this sprint's plan and two story plans, and none is written yet." until then. The
      figure, the members and the admission posture did not move. -->
 
@@ -97,7 +97,7 @@ Notes.
      member's own choice and is reproduced rather than flattened. The story writes real syntek-base
      rows into four in-tree files whose `.copier/` seeds must stay blank, and a leak would ship this
      repository's backlog into every generated project permanently — but the control for that is
-     built and gated by US010 in project-management/src/03-SPRINTS/SPRINT-06.md, whose `ST03` and
+     built and gated by US010 in project-management/src/03-SPRINTS/archive/SPRINT-06.md, whose `ST03` and
      `ST04` require every seed authored blank and proved so, and whose enlarged `SEEDED` array puts
      all seven files under `.github/scripts/shipped-artefacts.sh`. This member introduces no control
      and changes none; it is EXERCISED BY that gate, which is a QA assertion rather than a security
@@ -165,7 +165,7 @@ Notes.
      `shipped-registers.sh` (with `--self-test`) and `shipped-ai.sh --self-test` beside the
      `shipped-artefacts.sh` self-test, the read rule on its status string-equality, and a check
      that every Markdown link resolves (QA-PLAN-US011 AC-GAP-1, AC-GAP-7 and AC-GAP-11). The two
-     scripts it adds are US010's, changed in project-management/src/03-SPRINTS/SPRINT-06.md.
+     scripts it adds are US010's, changed in project-management/src/03-SPRINTS/archive/SPRINT-06.md.
      US012 edits neither, so `shipped-artefacts.sh` stays the only script the two QA halves share,
      read as recorded above.
      WHAT IS NOT VERBATIM is still the list above, and nothing joins it. The member's own row now
@@ -263,7 +263,7 @@ Notes.
 
 ## Dependencies
 
-- **US011 is blocked by US010**, in `project-management/src/03-SPRINTS/SPRINT-06.md`. That story
+- **US011 is blocked by US010**, in `project-management/src/03-SPRINTS/archive/SPRINT-06.md`. That story
   creates the four index files, designs their tails and ordering rules, and writes the
   `Backfill owed — US011` line this one removes. **There is nothing for US011 to edit until it
   ships**, and US011's own `## Dependencies` states the same edge from its side.
@@ -315,7 +315,7 @@ Notes.
   order. **The seeded-deletion probe moved from US010 to US012 on
   21/09/2026** (Q1 of that day's MAP-SCRIPT-GUARDS round) because the probe tests the loop, and one
   story owns both; both stories record the move from their own side, and
-  `project-management/src/03-SPRINTS/SPRINT-06.md`'s QA flag lost `seed-deleted` in the same
+  `project-management/src/03-SPRINTS/archive/SPRINT-06.md`'s QA flag lost `seed-deleted` in the same
   change.
 - **US012 and US011 share this record and one script, and neither blocks the other.** US011 runs
   `shipped-artefacts.sh --self-test` and does not edit it; its "passes unchanged" criterion reads
@@ -338,7 +338,7 @@ Notes.
   `project-management/docs/planning/STORIES.md` renumbers a plan's prefix whenever build order
   changes, which is why the reservation moves with the order rather than being kept; neither
   number was a file when the reservation moved on 21/09/2026, so nothing on disk was renumbered. `16-sprint-plans` wrote this sprint's
-  plan on 03/10/2026, `project-management/src/16-SPRINT-PLANS/07-SPRINT-PLAN-07.md`, and both
+  plan on 03/10/2026, `project-management/src/16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md`, and both
   segments of its name read `07`, derived there under _Build order_ rather than copied from here.
 - **Nothing carries into this record, and what may carry OUT of it has no named destination yet.**
   US003's carry is reserved into SPRINT-03 and US009's into SPRINT-06; neither reaches here, and no
@@ -347,12 +347,12 @@ Notes.
   dropped silently** — but there is no `SPRINT-08` to reserve it into, and this record will not
   invent one. The Definition of Done below states the disposal in both branches and binds the
   reservation to be **named the moment a receiving record exists**, which is the discipline
-  `project-management/src/03-SPRINTS/SPRINT-05.md` had to be corrected into on 20/09/2026 after its
+  `project-management/src/03-SPRINTS/archive/SPRINT-05.md` had to be corrected into on 20/09/2026 after its
   own "the next record" was written against a record that did not exist. Updated 27/09/2026: nor
   is SPRINT-08 that record once it opens, because CUT-PLAN.md P8 fills it at 11 / 11. Placing a
   dropped US011 is therefore owed to `03-sprint-planning`, and the Definition of Done carries the
   arithmetic. Updated 31/10/2026: SPRINT-08 opened that day with US013 at 3 / 11
-  (`project-management/src/03-SPRINTS/SPRINT-08.md`); P8 still fills it with US014, so it is not
+  (`project-management/src/03-SPRINTS/archive/SPRINT-08.md`); P8 still fills it with US014, so it is not
   the receiving record and nothing moves. **US012 carries nowhere**: it is the `Must`, and
   `project-management/docs/planning/SPRINTS.md` -> _MoSCoW_ defines that tier as the one the sprint
   fails without.
@@ -483,8 +483,8 @@ warrant in the process.
 
 **Why the record was opened now rather than held until a `Must` existed.** That was also put and
 declined. The alternative leaves a cut story in no Story Summary, counted nowhere — which is the
-exact argument that opened `project-management/src/03-SPRINTS/SPRINT-05.md` on 09/09/2026 for US008
-and `project-management/src/03-SPRINTS/SPRINT-06.md` on 20/09/2026 for US010 — and
+exact argument that opened `project-management/src/03-SPRINTS/archive/SPRINT-05.md` on 09/09/2026 for US008
+and `project-management/src/03-SPRINTS/archive/SPRINT-06.md` on 20/09/2026 for US010 — and
 `project-management/src/02-STORIES/archive/US011.md` already asserts this membership from its own side, so
 holding the record would leave a story naming a record that does not exist. **Nothing in the tree
 refuses a seventh record**, measured 20/09/2026 across `project-management/` and `.claude/`.
@@ -619,12 +619,12 @@ reads it, and that cost is filed in `GAPS.md` (17/09/2026). Rule:
      to know. The register's other six rows are unchanged in meaning from 17/09/2026; the prose
      above lost its hardcoded count and the SPRINT-05 row was repaired, both at 03-sprint-planning
      on 20/09/2026 (Q4 and Q3) and both recorded in
-     project-management/src/03-SPRINTS/SPRINT-06.md's own register comment rather than restated
+     project-management/src/03-SPRINTS/archive/SPRINT-06.md's own register comment rather than restated
      here. -->
 
 **Capacity: 10 / 11 — inside capacity, 2 committed and 8 stretch, and 1 SP of headroom
 (21/09/2026).** US012's admission spent 2 of the 3 SP this record opened with. The 1 SP left is
-unclaimed: unlike `project-management/src/03-SPRINTS/SPRINT-06.md`, whose 3 SP is spoken for by
+unclaimed: unlike `project-management/src/03-SPRINTS/archive/SPRINT-06.md`, whose 3 SP is spoken for by
 US009's reserved carry, nothing is reserved into this record. `project-management/docs/planning/CADENCE.md` ->
 _Sprint capacity — the trigger_ owns both figures as generation-time answers,
 `SPRINT_CAPACITY_SP` and `SPRINT_GRACE_SP`; in this template repository the table is unrendered and
@@ -635,7 +635,7 @@ called out in the notes rather than padded; called out here, and the 1 SP is not
 cut to fill it.
 
 <!-- Read "**Capacity: 8 / 11 — inside capacity, 3 SP of headroom, and genuinely open.** Unlike
-     `project-management/src/03-SPRINTS/SPRINT-06.md`, whose 3 SP is spoken for by US009's reserved
+     `project-management/src/03-SPRINTS/archive/SPRINT-06.md`, whose 3 SP is spoken for by US009's reserved
      carry, this record's headroom is unclaimed." and "the 3 SP is not padded with a story cut to
      fill it" from 20/09/2026 until 21/09/2026. The sourcing of the two figures is unchanged. -->
 
@@ -682,15 +682,15 @@ RULE-OWNERSHIP, US013 then US014 at 11 / 11. It still does not exist, and once i
 so it cannot receive US011's 8 SP either. The Definition of Done carries the arithmetic.
 Updated 31/10/2026: SPRINT-08 now exists — opened that day at `03-sprint-planning` by its first
 admitted story, US013 (`Must`, 3), at 3 / 11
-(`project-management/src/03-SPRINTS/SPRINT-08.md`; settled 31/10/2026, 03-sprint-planning grilling
+(`project-management/src/03-SPRINTS/archive/SPRINT-08.md`; settled 31/10/2026, 03-sprint-planning grilling
 round 1 Q2). The rest of it stays reserved for US014 under P8, so it is still not a receiving
 record for US011, and nothing moves.
 
 **As admitted, 21/09/2026, and superseded by the close above the same day — OPEN to admission
 then, on a narrower reading: the tier it was held open for had arrived, and 1 SP of headroom was
 what remained.** No call to close the record had been recorded at admission — the course
-`project-management/src/03-SPRINTS/SPRINT-01.md` and
-`project-management/src/03-SPRINTS/SPRINT-06.md` took, a ledger being closed by a call and not only
+`project-management/src/03-SPRINTS/archive/SPRINT-01.md` and
+`project-management/src/03-SPRINTS/archive/SPRINT-06.md` took, a ledger being closed by a call and not only
 by a ceiling — so it read open until the call above was made. What would change the position, each
 <%DEVELOPER_NAME%>'s call at the time and not this record's to pre-empt:
 
@@ -715,8 +715,8 @@ by a ceiling — so it read open until the call above was made. What would chang
      block read "**Still OPEN to admission (21/09/2026), on a narrower reading: the tier it was
      held open for has arrived, and 1 SP of headroom is what remains.**" from US012's admission
      until the close, and the sentence after it read "No call to close the record is recorded —
-     the course `project-management/src/03-SPRINTS/SPRINT-01.md` and
-     `project-management/src/03-SPRINTS/SPRINT-06.md` took, a ledger being closed by a call and
+     the course `project-management/src/03-SPRINTS/archive/SPRINT-01.md` and
+     `project-management/src/03-SPRINTS/archive/SPRINT-06.md` took, a ledger being closed by a call and
      not only by a ceiling — so it reads open until one is made." over the same span. Both were put
      into the past tense at the close: this comment does not render, and in the present tense the
      block read open on the page beneath the CLOSED paragraph. The rest of the block is as written
@@ -739,7 +739,7 @@ by a ceiling — so it read open until the call above was made. What would chang
   alone", and that "a sprint that habitually runs to it means the capacity figure is wrong".
   **The threshold is on grace TAKEN, and two records have taken it** — SPRINT-04 (07/09/2026) and
   SPRINT-05 (17/09/2026). **A third is the signal**, which is the same threshold and the same
-  population `project-management/src/03-SPRINTS/SPRINT-05.md` states in its own CLOSED paragraph;
+  population `project-management/src/03-SPRINTS/archive/SPRINT-05.md` states in its own CLOSED paragraph;
   the two are cross-referenced rather than stated twice, and a `Must` of 5 SP here would be that
   third. Two further records — SPRINT-03 and SPRINT-06 — **licence** 13 against a reserved carry
   without having taken it, so four of the seven sit at or above the figure on paper. That looser
@@ -773,10 +773,10 @@ by a concurrent session and committed on 20/09/2026 in `50e22ad` — its header 
      arrived. "Untracked" WAS TRUE WHEN WRITTEN and is corrected rather than struck: this record
      opened in `9901d9c` at 16:51 on 20/09/2026 and the map was committed in `50e22ad` at 16:57 the
      same day, so the word went stale six minutes after it was written.
-     project-management/src/03-SPRINTS/SPRINT-06.md -> Dependencies carries the same correction. -->
+     project-management/src/03-SPRINTS/archive/SPRINT-06.md -> Dependencies carries the same correction. -->
 
 **The close owed this record its plan, and it is written:
-`project-management/src/16-SPRINT-PLANS/07-SPRINT-PLAN-07.md`, on 03/10/2026, once its
+`project-management/src/16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md`, on 03/10/2026, once its
 prerequisites held.** Closed with nothing reserved into it, the record's story
 set is settled, and `project-management/docs/planning/SPRINTS.md` -> _Two artefacts, two moments_
 writes the plan "once, against a settled story set". <%DEVELOPER_NAME%>'s call names what the
@@ -821,7 +821,7 @@ of `17-story-plans` grilling, and US011's once US010's plan is committed (settle
   Security row reads `N/A` with its reason owes no threat model or assessment, as `CADENCE.md`'s
   own "A downstream checklist reads the flag" requires. Step 1 and `CADENCE.md`'s prerequisite
   list state that demand without the flag condition, and the defect is routed to `GAPS.md` through
-  US010's gate-`22` pass (`project-management/src/03-SPRINTS/SPRINT-06.md` -> Index and Seed
+  US010's gate-`22` pass (`project-management/src/03-SPRINTS/archive/SPRINT-06.md` -> Index and Seed
   Tasks); the unconditional wording holds back neither member, both Security rows reading `N/A`.
   **US011 satisfied none when measured** on 20/09/2026 and again at 16:40 on 21/09/2026: it had no
   ADR and recorded one ADR candidate in its own `## Decisions`; it was named by no artefact under
@@ -861,8 +861,8 @@ were to be written next (settled 28/09/2026, 16-sprint-plans grilling round 1 Q1
 30/09/2026: the QA plans of all three members, US010, US012 and US011, were signed off, so gate
 `11` closed for each (settled 30/09/2026, 16-sprint-plans grilling round 3 Q9). Updated
 03/10/2026: both plans are written, SPRINT-06's first and this record's after it, each in a change
-of its own — `project-management/src/16-SPRINT-PLANS/06-SPRINT-PLAN-06.md` and
-`project-management/src/16-SPRINT-PLANS/07-SPRINT-PLAN-07.md`.
+of its own — `project-management/src/16-SPRINT-PLANS/archive/06-SPRINT-PLAN-06.md` and
+`project-management/src/16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md`.
 `project-management/workflows/CONTEXT.md` -> _The planning cadence_ runs `16` and `17` "before
 planning resumes"; this is a recorded departure from that order, not an oversight. It has
 precedent, because US011 was cut and admitted after `SPRINT-06` closed on 20/09/2026 with no plan
@@ -927,7 +927,7 @@ story names US012 in its dependencies.
      specify tier, not the count of 10. The ledger and the backlog register do not move. -->
 
 <!-- AMENDED 03/10/2026, in the change that wrote this record's plan,
-     project-management/src/16-SPRINT-PLANS/07-SPRINT-PLAN-07.md. SPRINT-06's change touched its
+     project-management/src/16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md. SPRINT-06's change touched its
      own plan and record only, and left this record's stale passages to this change (settled
      03/10/2026, 16-sprint-plans grilling round 9 Q20). Until then the paragraph above the bullets
      opened "**The close owes this record its plan, and 07-SPRINT-PLAN-07.md is not written yet —
@@ -984,7 +984,7 @@ stories and sprints.
 
 **Re-measured 21/09/2026 on US012's admission, at HEAD `71a32d7` with the change unstaged — and
 comparable, because every file in the folder is tracked.** The index caveat
-`project-management/src/03-SPRINTS/SPRINT-06.md` records bites on an untracked citing file, and
+`project-management/src/03-SPRINTS/archive/SPRINT-06.md` records bites on an untracked citing file, and
 none is in scope here; the proof is that the same run before this change's first edit reproduced
 the 20/09/2026 staged figures exactly, 170 across the folder and 23 in this record. After the change
 the scoped run exits `1` with **190** — **162 instance, 27 dangling, 1 template-only, 0
@@ -1005,7 +1005,7 @@ plain prose rather than in backticks, which is what the gate reads, so it adds n
 
 **Re-measured 27/09/2026 on the recompute after US011's gate write-back — this file alone,
 unstaged: down one, and still 0 dangling.**
-`bash code/src/scripts/audits/doc-references.sh --path project-management/src/03-SPRINTS/SPRINT-07.md`
+`bash code/src/scripts/audits/doc-references.sh --path project-management/src/03-SPRINTS/archive/SPRINT-07.md`
 exits `1` with 41 instance findings before this change's first edit and 40 after. The one that went
 is the backticked US010 that the FLAGS Security row dropped when it took the member's corrected
 wording. The recompute writes records and stories in plain prose, as the close did. **The
@@ -1040,7 +1040,7 @@ check 4 before it is green; and the script's header, its `--help` text and the c
 `SEEDED` and check 4 stop claiming a coverage the script lacks, with the "What it CANNOT check"
 paragraph unchanged, because presence is asserted and content is not.
 
-**US011** — the four indexes `project-management/src/03-SPRINTS/SPRINT-06.md` shipped declaring
+**US011** — the four indexes `project-management/src/03-SPRINTS/archive/SPRINT-06.md` shipped declaring
 their own debt carry one row per instance — a tracked file matching its register's filename pattern
 (settled 27/09/2026, grilling round 3 Q22) — counted from the tree at implementation time and never
 from the figure of 43 the story was cut against; each row's `Status` mirrors the artefact's own
@@ -1076,7 +1076,7 @@ blank, with no syntek-base literal in any of them and no leak reported by
      syntek-base row per instance — 47 tracked on 27/09/2026 — into files whose seeds must stay
      blank, and a leak would be permanent. It means the control for that hazard is built, gated and
      owned ELSEWHERE — US010's `ST03`, `ST04` and `ST06`, gated in
-     `.github/scripts/shipped-registers.sh`, in project-management/src/03-SPRINTS/SPRINT-06.md —
+     `.github/scripts/shipped-registers.sh`, in project-management/src/03-SPRINTS/archive/SPRINT-06.md —
      and that this member exercises it rather than adding to it. The assertion that would catch a
      regression is US011's generated-tree grep row below, and it is deliberately an integration
      criterion rather than a security one. If `10-security-checks` reads it differently, the
@@ -1345,7 +1345,7 @@ All tasks below are sprint-level rollups. Detailed task lists live in the story 
 
 <!-- Removed by flag, and stated rather than silent — the sprint's Security row reads N/A. The
      seed-purity work this sprint depends on is US010's, listed in
-     project-management/src/03-SPRINTS/SPRINT-06.md -> Security Tasks, and duplicating it here would
+     project-management/src/03-SPRINTS/archive/SPRINT-06.md -> Security Tasks, and duplicating it here would
      put one obligation in two records. What this sprint owes is the assertion that it did not
      regress that control, and that is US011's generated-tree grep row above.
      21/09/2026: US012 adds no security task either — its Security row reads N/A for a reason of
@@ -1517,7 +1517,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 - [ ] Every story's logging plan satisfied — **N/A**, the sprint's Logging flag reads `N/A`
 - [ ] All security acceptance criteria signed off — **N/A**, the sprint's Security flag reads `N/A`
       and the section above records what that does and does not mean. The seed-purity control
-      US011 leans on is signed off in `project-management/src/03-SPRINTS/SPRINT-06.md`, not here;
+      US011 leans on is signed off in `project-management/src/03-SPRINTS/archive/SPRINT-06.md`, not here;
       US012's reason is its own and is stated in the same section
 - [ ] SEO acceptance criteria signed off — **N/A**, the sprint's SEO flag reads `N/A`
 - [ ] Accessibility (WCAG 2.2 AA) — **N/A**, this sprint renders no interactive surface
@@ -1546,7 +1546,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
      `--self-test` over the INCLUDE_MOBILE false tree alone, and :228 runs the full check over both.
      The row now carries US012's own wording (project-management/src/02-STORIES/archive/US012.md ->
      Verification Checks) with the reach stated, and
-     project-management/src/16-SPRINT-PLANS/07-SPRINT-PLAN-07.md reads the same. A citation is a
+     project-management/src/16-SPRINT-PLANS/archive/07-SPRINT-PLAN-07.md reads the same. A citation is a
      fact looked up, not a call, so it is corrected here rather than asked. No obligation moved. -->
 
 ---
@@ -1564,7 +1564,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
       `project-management/src/02-STORIES/archive/US011.md`, and in the backlog register in every copy.
       **There is no `SPRINT-08` to reserve the 8 SP into**, and this record does not invent one: the
       reservation is recorded as **owed and unplaced**, and is named the moment a receiving record
-      is opened — the discipline `project-management/src/03-SPRINTS/SPRINT-05.md` had to be
+      is opened — the discipline `project-management/src/03-SPRINTS/archive/SPRINT-05.md` had to be
       corrected into on 20/09/2026, its own "the next record" having been written against a record
       that did not exist. **Nor will SPRINT-08 take it once opened**:
       `project-management/src/02-STORIES/CUT-PLAN.md` P8 (27/09/2026) gives that record to
@@ -1591,7 +1591,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
 - [ ] **US010 landed before US011 started.** Confirmed rather than assumed: the four indexes exist,
       carry their `Backfill owed — US011` line, and their tails and ordering rules are the ones
       US010 designed. If any of that is absent US011 cannot start — US012 can, waiting on nothing —
-      and the blocking edge is recorded in `project-management/src/03-SPRINTS/SPRINT-06.md` from the
+      and the blocking edge is recorded in `project-management/src/03-SPRINTS/archive/SPRINT-06.md` from the
       other side
 - [ ] All sprint-level acceptance criteria met and verified by a reviewer. The Acceptance Criteria
       section holds two outcomes: US012's binds on both branches, and US011's is _deliver branch_ —
@@ -1659,7 +1659,7 @@ Every command is a project script under `code/src/scripts/**/*.sh` — never a r
      record still does not exist. -->
 
 <!-- 31/10/2026, at 03-sprint-planning. SPRINT-08 opened that day with US013 (`Must`, 3) at
-     3 / 11, project-management/src/03-SPRINTS/SPRINT-08.md. The drop-branch row's "There is no
+     3 / 11, project-management/src/03-SPRINTS/archive/SPRINT-08.md. The drop-branch row's "There is no
      `SPRINT-08` to reserve the 8 SP into" and the comment above's "that record still does not
      exist" were true until that day and are left as written; the row gains a dated sentence
      instead. Its conclusion does not move: under CUT-PLAN.md P8 SPRINT-08 is RULE-OWNERSHIP's at

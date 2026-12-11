@@ -45,7 +45,7 @@
 > (AC-GAP-3). The Dependencies rows for US002 and US003 are corrected in place below. The
 > `Sprint plan` row names `03-SPRINT-PLAN-03.md`, rewritten the same day to this story alone at
 > 8 / 11 with US003's reserved carry, as the sprint-plan half of the six-artefact discipline — it
-> indexes this plan and mirrors `../../03-SPRINTS/SPRINT-03.md`. A full `16-sprint-plans` pass, with
+> indexes this plan and mirrors `../../03-SPRINTS/archive/SPRINT-03.md`. A full `16-sprint-plans` pass, with
 > its own grilling, is the one thing still owed; where plan and record disagree before it runs,
 > the record wins. If US003 carries into SPRINT-03 at SPRINT-02's
 > close, it lands behind this story — the original order — and its 5 SP takes the sprint to
@@ -54,7 +54,7 @@
 
 <!-- The note's sprint-plan sentence read, from 07/09/2026 until 08/09/2026: "The `Sprint plan`
      row names `03-SPRINT-PLAN-03.md`, which on 07/09/2026 still describes US005 and US003 and is
-     owed a rewrite by `16-sprint-plans`; until it runs, `../../03-SPRINTS/SPRINT-03.md` is the
+     owed a rewrite by `16-sprint-plans`; until it runs, `../../03-SPRINTS/archive/SPRINT-03.md` is the
      authoritative statement of this sprint." Written while a sibling agent was rewriting that
      plan in the same pass; it described the file's 05/09/2026 state and was false by the time the
      change was committed. Corrected against the plan as it stands on disk. -->
@@ -144,19 +144,19 @@ tests.
 | The audit register's own rules | `code/src/scripts/audits/CLAUDE.md`                          | Row conventions for the file whose `doc-references.sh` entry is refreshed                                                                                                                                                                                                           |
 | Story                          | `../../02-STORIES/archive/US004.md`                                     | Eight scenarios, the acceptance this plan implements                                                                                                                                                                                                                                |
 | QA                             | `../../11-QA/PLANNING/QA-PLAN-US004-CITATION-GATE-GIT-INDEX.md` | Nine resolved AC-gaps, the scenario tables, and the measurement method                                                                                                                                                                                                              |
-| Sprint plan                    | `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`                    | Build order, phase disposition, gate-honesty constraint. Rewritten 07/09/2026 to this story alone plus US003's reserved carry, as the mirror of `../../03-SPRINTS/SPRINT-03.md`; a full `16-sprint-plans` pass is still owed, and the record wins where the two disagree until it runs |
+| Sprint plan                    | `../../16-SPRINT-PLANS/archive/03-SPRINT-PLAN-03.md`                    | Build order, phase disposition, gate-honesty constraint. Rewritten 07/09/2026 to this story alone plus US003's reserved carry, as the mirror of `../../03-SPRINTS/archive/SPRINT-03.md`; a full `16-sprint-plans` pass is still owed, and the record wins where the two disagree until it runs |
 | Feature map                    | `../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md`                   | Slice `S-06`, nodes `N-009` and `N-010`, and Batch D's measurements                                                                                                                                                                                                                 |
 
-<!-- The Sprint plan row named `../../16-SPRINT-PLANS/02-SPRINT-PLAN-02.md` from 02/09/2026 until
+<!-- The Sprint plan row named `../../16-SPRINT-PLANS/archive/02-SPRINT-PLAN-02.md` from 02/09/2026 until
      07/09/2026, when this story moved to SPRINT-03. On 07/09/2026 this comment went on: "That plan
      still describes this story alone at 8 / 11 and is itself stale against
-     ../../03-SPRINTS/SPRINT-02.md. The row names the plan of the sprint the `| Sprint |` row names,
+     ../../03-SPRINTS/archive/SPRINT-02.md. The row names the plan of the sprint the `| Sprint |` row names,
      and says in its own cell that the file on disk lags." CORRECTED 08/09/2026: 02-SPRINT-PLAN-02.md
      was rewritten to {US002, US003} in the same pass, and 03-SPRINT-PLAN-03.md to this story plus
      the carry reservation; neither lags now, and the cell above says what is still owed instead.
      The 07/09/2026 cell read: "Build order, phase disposition, gate-honesty constraint — **owed a
      `16-sprint-plans` rewrite**; on 07/09/2026 it describes US005 and US003, and
-     `../../03-SPRINTS/SPRINT-03.md` is authoritative until it runs". This comment sat BETWEEN the two
+     `../../03-SPRINTS/archive/SPRINT-03.md` is authoritative until it runs". This comment sat BETWEEN the two
      rows above from 07/09/2026 until 08/09/2026, severing the Feature map row from its table;
      moved below the body so the table renders whole. -->
 
@@ -420,7 +420,7 @@ by hand and recorded in `../../18-TESTS/MANUAL/US004-MANUAL-TESTING.md` as run o
 <!-- Until 08/09/2026 this read "ShellCheck via `syntax/lint.sh` covers the edited script", and the
      Definition of Done row read "`syntax/lint.sh` passes, including ShellCheck over the edited
      script" — a pass promised through a script with no ShellCheck leg. Both corrected the same
-     day, as `../../03-SPRINTS/SPRINT-03.md` -> _Verification Checks_ was. -->
+     day, as `../../03-SPRINTS/archive/SPRINT-03.md` -> _Verification Checks_ was. -->
 
 ## Testing
 
@@ -475,7 +475,7 @@ citable in advance**, the story demonstrating its own deliverable — and walks
 | `code/docs/FORWARD-VOICE.md`               | Section 3 gains the pattern form and the duty to add a row                                            |
 | `../../01-FEATURE-MAPS/MAP-RULE-OWNERSHIP.md` | `S-06`'s `Story` cell already reads `US004`; N-009's overturned claim recorded                        |
 | `GAPS.md`                                  | none — the 02/09/2026 entry left it on 01/11/2026, carried by US004                                   |
-| `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`  | This plan's row in _Story Plans — the code master_ — Status cell kept in step with this plan's header |
+| `../../16-SPRINT-PLANS/archive/03-SPRINT-PLAN-03.md`  | This plan's row in _Story Plans — the code master_ — Status cell kept in step with this plan's header |
 
 ## Deferred Items
 
@@ -514,7 +514,7 @@ citable in advance**, the story demonstrating its own deliverable — and walks
       no project script carries it (_Standards gates_)
 - [ ] Every applicable check has evidence; N/A retains its reason, unavailable required checks
       block sign-off, and whole-tree survivors retain owners without being reported as a pass
-- [ ] This plan's row in `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` → _Story Plans — the code
+- [ ] This plan's row in `../../16-SPRINT-PLANS/archive/03-SPRINT-PLAN-03.md` → _Story Plans — the code
       master_ mirrors the final status; story cross-references this plan
 - [ ] Reviewed and approved; merged; `../../02-STORIES/archive/US004.md` status set to **Completed**
 
@@ -526,7 +526,7 @@ citable in advance**, the story demonstrating its own deliverable — and walks
      _The plans index_ records its absence as a decision, because that file ships and an index row
      would put a per-project citation in it — so both sites sent a reader to a table that is not
      there. The job each did is re-pointed at where a plan is indexed today: its sprint plan's
-     _Story Plans — the code master_ table, which for this plan is `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md`.
+     _Story Plans — the code master_ table, which for this plan is `../../16-SPRINT-PLANS/archive/03-SPRINT-PLAN-03.md`.
      The `17-story-plans` workflow files and `../CLAUDE.md` were re-pointed the same
      way earlier on 08/09/2026; the folder-level index is deferred to the register-index work
      charted in `../../01-FEATURE-MAPS/`, which names its own file when it lands. -->

@@ -79,7 +79,7 @@ room to absorb any more.
 | Pointers to repoint                | `code/docs/PROCESS-MODEL.md` · `code/docs/NEGATIVE-SPACE.md` · `code/docs/CONTEXT.md`                 | Each currently points at the old home                                            |
 | Story                              | `../../02-STORIES/archive/US001.md` <!-- doc-references: template-only -->                                       | Seven scenarios and the QA acceptance criteria                                   |
 | QA                                 | `../../11-QA/PLANNING/QA-PLAN-US001-RELIABILITY-DOCTRINE-HOME.md` <!-- doc-references: template-only --> | Six resolved AC-gaps, HP/ES/EC scenario tables                                   |
-| Sprint plan                        | `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` <!-- doc-references: template-only -->                      | Build order, phase disposition, the gate-honesty constraint                      |
+| Sprint plan                        | `../../16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` <!-- doc-references: template-only -->                      | Build order, phase disposition, the gate-honesty constraint                      |
 
 **Not applicable, and why:** `../../04-DATABASE/` through `../../10-SECURITY/`, `../../12-SEO/`,
 `../../13-API-DESIGN/`, `../../14-LOGGING/` — the story's corresponding flags all read `N/A`. It ships
@@ -200,7 +200,7 @@ against:
 
 | Story | Relationship | Detail                                                                                                                                                                                                                                                                                                                                          |
 | ----- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| US007 | Independent  | **Co-member since 07/09/2026, built first.** Shares no file. The sprint runs US007 then this story — a sequencing call settled 07/09/2026, not a dependency: the vocabulary US007 makes canonical is settled before anything in this sprint or the next writes a `**Status:**` value against it (`../../03-SPRINTS/SPRINT-01.md` → _Dependencies_) |
+| US007 | Independent  | **Co-member since 07/09/2026, built first.** Shares no file. The sprint runs US007 then this story — a sequencing call settled 07/09/2026, not a dependency: the vocabulary US007 makes canonical is settled before anything in this sprint or the next writes a `**Status:**` value against it (`../../03-SPRINTS/archive/SPRINT-01.md` → _Dependencies_) |
 | US002 | Independent  | Shares no file. Co-member until 07/09/2026; now opens SPRINT-02 behind US007. No order between the two is recommended any longer, because none is needed                                                                                                                                                                                        |
 | US003 | Independent  | SPRINT-02 — its `Should` stretch since 07/09/2026, after two moves (SPRINT-02 → SPRINT-03 on 05/09/2026, and back). Shares no file                                                                                                                                                                                                              |
 
@@ -211,13 +211,13 @@ against:
      Superseded by the cascade re-plan of 07/09/2026, recorded under the header: US002 left
      SPRINT-01 for SPRINT-02 and US007 — cut that day, `Must Have`, 5 SP — arrived first in the
      build order, so the blast-radius tiebreak the first row cites has nothing left to decide
-     between (`../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Build order_). The US003 cell was true
+     between (`../../16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` → _Build order_). The US003 cell was true
      on 02/09/2026, false from 05/09/2026 to 07/09/2026 while US003 sat in SPRINT-03, and true
      again now; rewritten because "SPRINT-02" alone no longer says why. -->
 
 - **Blocked by:** nothing. Wave 0. **Ordered behind US007** (SPRINT-01, build order 1) since
   07/09/2026 — a sequencing call the sprint record fixes and this plan does not re-derive;
-  `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Build order_ records that within the sprint nothing
+  `../../16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` → _Build order_ records that within the sprint nothing
   fails if it is reversed.
 - **Blocks:** `project-management/src/01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md` <!-- doc-references: template-only --> slices `S-02` and `S-03`, both of which write into the
   family this story creates, and the **reliability half** of `project-management/src/01-FEATURE-MAPS/MAP-CAP-POSTURE.md` <!-- doc-references: template-only --> `S-01`. That map's
@@ -338,7 +338,7 @@ it, which cleared it.
   `S-01` owns relocating these indexes into seeded files and its `N-003` gate names the
   folder-level index file — "STORY-PLAN-INDEX.md" — specifically. **The decline stands until that
   slice lands.** Step 10.2 was re-pointed on 08/09/2026 at where this plan is indexed today: its
-  row in `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Story Plans — the code master_.
+  row in `../../16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` → _Story Plans — the code master_.
 
 ## Deferred Items
 
@@ -381,7 +381,7 @@ it, which cleared it.
 - [ ] `../../18-TESTS/MANUAL/US001-MANUAL-TESTING.md` is walked and its rule inventory balances
 - [ ] The human read-across is done and signed off by someone other than the author
 - [ ] Story `**Status:**` moved to `Completed`; this plan's row in
-      `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md` → _Story Plans — the code master_ mirrors it
+      `../../16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md` → _Story Plans — the code master_ mirrors it
 
 <!-- 08/09/2026, later the same day: the two "Plans Index" sites in this plan were rewritten to
      describe what exists. Superseded text, preserved rather than deleted — the CONTEXT.md & Index
@@ -393,7 +393,7 @@ it, which cleared it.
      records its absence as a decision — and Step 10.2 stopped asking for the row on 08/09/2026,
      when the `17-story-plans` workflow files and `../CLAUDE.md` were re-pointed at
      where a plan is indexed today: its sprint plan's _Story Plans — the code master_ table. This
-     plan's row is in `../../16-SPRINT-PLANS/01-SPRINT-PLAN-01.md`. The decline itself stands and is kept; the
+     plan's row is in `../../16-SPRINT-PLANS/archive/01-SPRINT-PLAN-01.md`. The decline itself stands and is kept; the
      backticks came off the index filename because the file exists nowhere yet and the citation
      gate reads backticked tokens. -->
 

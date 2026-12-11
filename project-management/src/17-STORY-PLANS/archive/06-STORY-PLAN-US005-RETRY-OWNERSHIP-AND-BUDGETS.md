@@ -35,7 +35,7 @@
 > US007 into SPRINT-01, US002 to SPRINT-02, US003 back to SPRINT-02, US004 to SPRINT-03, this
 > story to SPRINT-04 beside US006. It is build order 1 of two `Must` members at **13 / 11 SP —
 > grace, taken deliberately over a `SPRINT-05` holding US006 alone, and the record is CLOSED to
-> further admission** (`../../03-SPRINTS/SPRINT-04.md` → _Notes_). Its `Must` tier, its wave-1
+> further admission** (`../../03-SPRINTS/archive/SPRINT-04.md` → _Notes_). Its `Must` tier, its wave-1
 > position and its content are unchanged. **`Blocked` stands**: US001 is still the hard content
 > blocker, now SPRINT-01's second story behind US007 rather than US002, and this story sits three
 > sprints behind it rather than two. Consequences for this plan, each corrected in place below:
@@ -45,7 +45,7 @@
 > chain; the security-constraint count and the status-propagation list named SPRINT-03's record
 > and plan. **SPRINT-04's sprint plan exists since 08/09/2026**: `16-sprint-plans` ran for it that
 > afternoon, once the carry-over question that held it back was settled, and the `Sprint plan`
-> row below names the file it wrote; where that plan and `../../03-SPRINTS/SPRINT-04.md` disagree,
+> row below names the file it wrote; where that plan and `../../03-SPRINTS/archive/SPRINT-04.md` disagree,
 > the record stays authoritative. The plan-versus-story status divergence — `Blocked` here, `Open` in
 > `../../02-STORIES/archive/US005.md` — predates this re-plan and is not touched by it;
 > `../../02-STORIES/archive/US007.md`'s QA tasks route it to whoever owns this plan. `Date` above is this
@@ -56,7 +56,7 @@
      afternoon's 16-sprint-plans run for SPRINT-04: "**No sprint plan exists for SPRINT-04**:
      16-sprint-plans has not run for it — the carry-over question that held it back is settled,
      the run has not happened — so the Sprint plan row below names no file, and
-     ../../03-SPRINTS/SPRINT-04.md is authoritative until one is written." The `Sprint plan` row in
+     ../../03-SPRINTS/archive/SPRINT-04.md is authoritative until one is written." The `Sprint plan` row in
      the header table was repointed when the plan was written; this sentence was not, and stood
      falsified until this correction. The Definition of Done's propagation box carried the same
      premise ("once 16-sprint-plans has written it") and is corrected in the same pass — see the
@@ -141,17 +141,17 @@ have.** Measured 27/08, 01/09 and 05/09/2026: `code/src/django/` holds no `self.
 | Threat model                      | `../../10-SECURITY/THREAT-MODEL/PLANNING/THREAT-MODEL-PLAN-US005-RETRY-AMPLIFICATION.md` | Twelve findings, five trust boundaries, the promotion-trigger table                         |
 | Security assessment               | `../../10-SECURITY/ASSESSMENTS/PLANNING/ASSESSMENT-PLAN-US005-RETRY-AMPLIFICATION.md`    | **Section 7's twelve constraints — carried in below, not re-derived**                       |
 | QA                                | `../../11-QA/PLANNING/QA-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`                      | Fifteen resolved AC-gaps, the scenario tables, the measured gate baselines                  |
-| Sprint plan                       | `../../16-SPRINT-PLANS/04-SPRINT-PLAN-04.md`                                             | Build order, the `Must` tier, the gate-honesty constraint                                   |
+| Sprint plan                       | `../../16-SPRINT-PLANS/archive/04-SPRINT-PLAN-04.md`                                             | Build order, the `Must` tier, the gate-honesty constraint                                   |
 | Feature map                       | `../../01-FEATURE-MAPS/MAP-RETRY-AND-IDEMPOTENCY.md`                                     | Slice `S-02`, nodes `N-008`–`N-011`; the `S-04` and `S-09` rows this story edits            |
 
-<!-- The Sprint plan row named `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` from 05/09/2026 until
+<!-- The Sprint plan row named `../../16-SPRINT-PLANS/archive/03-SPRINT-PLAN-03.md` from 05/09/2026 until
      07/09/2026, when this story moved to SPRINT-04. That plan was written for this story and US003
      and was rewritten the same day for US004, its sole member since the cascade. This comment sat
      BETWEEN the two rows above from 07/09/2026 until 08/09/2026, severing the Feature map row from
      its table; moved below the body so the table renders whole.
 
      08/09/2026, later the same day — the row now names the plan. It read: "**None yet** —
-     04-SPRINT-PLAN-04.md is not written as of 08/09/2026; ../../03-SPRINTS/SPRINT-04.md is
+     04-SPRINT-PLAN-04.md is not written as of 08/09/2026; ../../03-SPRINTS/archive/SPRINT-04.md is
      authoritative until 16-sprint-plans runs for SPRINT-04", with the filename deliberately
      unbackticked because the citation gate tests backticked tokens and the file did not exist.
      16-sprint-plans ran for SPRINT-04 that afternoon and wrote it, so the name is now a real path
@@ -392,7 +392,7 @@ produces two owners for one file.
 **Two baselines are in circulation and the story is not the source of the larger one.**
 `../../02-STORIES/archive/US005.md` reads its checks against **53** (measured 04/09/2026, in its _QA
 Acceptance Criteria — Manual_ row for that gate); the **56** belongs to `../../11-QA/PLANNING/QA-PLAN-US005-RETRY-OWNERSHIP-AND-BUDGETS.md`
-Section 7 and to `../../03-SPRINTS/SPRINT-04.md` (to `SPRINT-03.md` until 07/09/2026, when the figure
+Section 7 and to `../../03-SPRINTS/archive/SPRINT-04.md` (to `SPRINT-03.md` until 07/09/2026, when the figure
 travelled with this story), and the difference is US005's own three artefacts.
 Both are honest; neither site says which one the closing check uses, and **this plan settles it:
 diff against a figure measured in the same git-index state as the run, and record that state
@@ -461,7 +461,7 @@ baseline discipline as still in force and the diff as still required. So:
   **24-finding swing** between the same bytes untracked and tracked.
 
 **Measured at planning time, so the implementer inherits a figure rather than an estimate.** Run
-05/09/2026 with this plan and `../../16-SPRINT-PLANS/03-SPRINT-PLAN-03.md` present and **untracked**:
+05/09/2026 with this plan and `../../16-SPRINT-PLANS/archive/03-SPRINT-PLAN-03.md` present and **untracked**:
 **151 tree-wide** — 67 `[dangling path]`, 60 `[template-only citation]`, 24 `[instance citation]`.
 This plan's own contribution is **32**, the sprint plan's **37**.
 
@@ -694,7 +694,7 @@ order:
 | 11  | TM-12                | P1 — the staleness escape hatch and what makes it mandatory        |
 | 12  | TM-02 (the live one) | P4 — `DEFERRED.md`, written by `22`                                |
 
-**Twelve, and the split matters.** `../../03-SPRINTS/SPRINT-04.md` (`SPRINT-03.md` until 07/09/2026,
+**Twelve, and the split matters.** `../../03-SPRINTS/archive/SPRINT-04.md` (`SPRINT-03.md` until 07/09/2026,
 when the Security section travelled with this story) counts them as eleven wording
 constraints plus the one task that outlives the document, which is the same set described two
 ways. An earlier draft of this plan wrote "eleven" and folded rows 1 and 2 together — both are
@@ -914,7 +914,7 @@ pre-empt a claimed slice and create a fresh citation of a surface about to be na
       own header** (off `Blocked`), this plan's row under the SPRINT-04 sprint plan's _Story Plans
       — the code master_ table (the plan the header's `Sprint plan` row names, written
       08/09/2026; its Status cell reads "Not started" until US007's Scenario 8 corrects it), and
-      `../../03-SPRINTS/SPRINT-04.md`'s Story Summary
+      `../../03-SPRINTS/archive/SPRINT-04.md`'s Story Summary
       (`03-SPRINT-PLAN-03.md`'s row and `SPRINT-03.md`'s table until 07/09/2026). **This plan is the first to carry `Blocked`, so
       it is the first whose own header needs clearing** — and since 08/09/2026 the template's
       propagation table names no Plans Index: its row 3 is the sprint plan's _Story Plans — the
