@@ -226,12 +226,74 @@ logging every load:
 
 ---
 
+## Corrections — re-measured 11/12/2026
+
+Re-read and re-measured on Claude Code 2.1.345, Codex 0.176.0, `agy` 1.5.21 and OpenCode v2.5.0
+(llama.cpp v1.1.1, vLLM v0.35.0 from docs only). One reader per host, plus three
+`MAP-INSTRUCTION-DELIVERY` tracers (N-009, N-024, N-025), each re-run by an independent skeptic.
+The sections above stay as read on 09/10/2026; these are what the current releases do.
+
+- **Codex: a deny-glob permission profile drops the ancestor chain.** With this repository's
+  `default_permissions = "workspace-no-env"`, whose filesystem table holds deny globs, Codex loads
+  only the instruction file in the working directory and drops every ancestor, including the root
+  `AGENTS.md`. Bisected: the same profile without a deny glob loads the full chain, and one dummy
+  deny glob is enough to drop it. Measured with `codex debug prompt-input`, which renders the
+  model-visible input with no model call ([AGENTS.md][cdx-agents]).
+- **Codex: trust has three states.** With no trust entry, the project's `AGENTS.md` and skills
+  load but `.codex/config.toml` is ignored, including its fallback filenames. An explicit
+  `untrusted` loads no project `AGENTS.md`, and `trusted` applies everything. `.codex/skills/` is
+  also scanned as a skill root, and the skill list shows names and paths without descriptions by
+  default. Measured.
+- **Codex: MCP `env_vars` also takes `{name, source}` objects.** Plain strings stay valid. The
+  `-c` override is deprecated, and profiles are now separate `<name>.config.toml` files
+  ([MCP][cdx-mcp], [config reference][cdx-cfg-ref]).
+- **Claude Code: on-demand files are now truncated.** From v2.1.309, a subdirectory `CLAUDE.md`
+  and the files it imports are cut at 40,000 characters with a 200K context window. Startup files
+  are not cut, but they warn at that size. The setting that chooses between `CLAUDE.md` and
+  `AGENTS.md` is now `instructionFiles`, with four values, and is still ignored in project
+  settings ([memory][cc-memory]). A per-server MCP `timeout` (ms) caps tool calls
+  ([MCP][cc-mcp]).
+- **Antigravity: discovery runs upward only.** It reads `AGENTS.md`, `GEMINI.md`,
+  `.agents/AGENTS.md`, `.agents/GEMINI.md` and `.agents/rules/*.md` from the launch folder up to the
+  repository root, never below. A nested `AGENTS.md` reaches it only from the folder `agy` starts
+  in ([rules][ag-rules]). The 24,000-byte rule-file limit stands, and a skill body is cut at
+  24,000 bytes too ([skills][ag-skills]).
+- **Antigravity: budget overflow demotes items rather than cutting them.** The 20,000-token rules
+  budget (`defaultRulesBudget`) and a separate customization budget demote the largest items to
+  pointers or names.
+- **Antigravity: workflows were not removed on 19/10/2026.** They are deprecated and still work
+  ([workflows][ag-workflows]).
+- **Antigravity: inherited environment reaches stdio MCP servers (tracer N-024).** It passes the
+  whole inherited environment, secret-shaped names included, to stdio servers declared in
+  `.agents/mcp_config.json`. Its `env` field does **not** interpolate: `"${VAR}"` arrives as
+  literal text and overrides the inherited value. Measured in `-p` print mode only.
+- **OpenCode v2.5.0: falls back to `CLAUDE.md`.** It reads `CLAUDE.md` in any directory without an
+  `AGENTS.md`, and `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1` turns that off. Its `instructions`
+  array resolves files, globs and URLs, searched in each directory from the workspace up to the
+  project root ([V2 instructions][oc2-instructions]). Measured with a local fake provider.
+- **OpenCode: the published schema now carries the V2 keys.** `https://opencode.ai/config.json`
+  includes them, with the V1 keys marked deprecated ([config schema][oc-schema]).
+- **OpenCode: external directories are allowed by default.** The base policy now allows them
+  ([V2 permissions][oc2-permissions]).
+- **OpenCode: one skill reached through two roots is listed once (tracer N-025).** Skills are
+  keyed by path, and `.agents/skills` registers after `.claude/skills`, so it wins. The Claude
+  scan is switched off only by a server-start environment variable, and doing so also hides
+  `~/.claude/skills`. Any `*.md` at a skills root's top level registers as a skill.
+- **OpenCode and Antigravity drop malformed MCP entries silently (tracer N-009).** A wrongly
+  typed entry disappears from the loaded config, and an unknown key is stripped, with exit 0. A
+  host CLI exiting cleanly therefore proves nothing about a rendered file.
+- **llama.cpp: the 9931 default port is now in a stable release.** It ships in v1.1.1. The
+  official CPU Docker image still uses 8080 ([server README][lc-server],
+  [CPU Dockerfile][lc-docker]).
+
 ## What only a run can settle
 
 - Whether OpenCode v2 and Antigravity follow a symlinked `AGENTS.md`.
-- Whether Antigravity hands the inherited environment to a stdio MCP server
-  (`MAP-INSTRUCTION-DELIVERY` N-024).
-- How OpenCode v2 presents one skill reached through two compatibility roots (N-025).
+- Whether Antigravity loads a workspace `.agents/mcp_config.json` when launched from a
+  subdirectory, and whether `--sandbox` filters the environment it passes (N-024 measured the
+  inherited environment from the repository root, in `-p` mode only).
+- Whether this repository's deny-glob Codex profile drops the ancestor chain in a live session,
+  as `codex debug prompt-input` shows it does.
 - Whether llama-server's `/v1/responses` satisfies Codex end to end.
 - Whether vLLM's `/v1/messages` streams the way Claude Code requires.
 
@@ -266,7 +328,8 @@ logging every load:
 ## Feeds
 
 `project-management/src/01-FEATURE-MAPS/MAP-INSTRUCTION-DELIVERY.md` — nodes N-001, N-006 and
-N-011, resolved 09/10/2026, and slices S-01, S-02, S-04, S-10, S-12 and S-13, whose stories cite
+N-011, resolved 09/10/2026; tracers N-009, N-024 and N-025, resolved 11/12/2026 (_Corrections_);
+and slices S-01, S-02, S-04, S-10, S-12 and S-13, whose stories cite
 this note from their ADRs and story plans. **Re-measure before leaning on it:** every host here
 shipped a behaviour change in the month before it was written.
 

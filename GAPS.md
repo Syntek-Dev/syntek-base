@@ -1797,3 +1797,24 @@ Scoping `doc-references.sh` to changed files was rejected: a rename breaks citat
 **Blocked by / Action:** Nothing blocks it. Chart through `wayfinder` before cutting (house
 rule: map first, then cut). A parallel leg has to keep each audit's output whole and its exit
 status attributed. No map or story claims this entry.
+
+---
+
+## 11/12/2026 — Codex drops the ancestor instruction chain under this repository's permission profile
+
+**Type:** Active gap (defect)
+**Summary:** `.codex/config.toml` sets `default_permissions = "workspace-no-env"`, whose filesystem
+table holds the deny globs that keep live `.env` files unreadable (`.claude/CLAUDE.md` Section 6).
+Under Codex 0.176.0 that profile makes Codex load **only the working directory's own instruction
+file**. Started anywhere below the root, it drops the root `AGENTS.md` and every intermediate
+`CLAUDE.md` fallback, so a session in `project-management/` sees only
+`project-management/CLAUDE.md` and never the shared rules. This was bisected in scratch: the same
+profile without a deny glob loads the full chain, and one dummy deny glob is enough to drop it.
+Measured with `codex debug prompt-input`, which makes no model call, on 11/12/2026
+(`research/AI-HOST-CONFIG-CONVENTIONS.md` → _Corrections_). Not yet confirmed in a live session.
+The env read-deny must not be weakened to fix it: the deny is the non-negotiable, and the
+instruction chain is what is broken.
+**Blocked by / Action:** Nothing blocks it. Fix through `bugfix` when Sam asks: confirm it in a
+live session, then find a profile shape that keeps the deny and the chain, or report it upstream.
+`MAP-INSTRUCTION-DELIVERY` N-012 carries a frontier note, because the root-rules route for Codex
+depends on the chain loading. No map or story claims this entry.
