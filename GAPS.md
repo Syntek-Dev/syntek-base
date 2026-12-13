@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 10/12/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 13/12/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -1825,3 +1825,38 @@ retired or renamed tree under `code/src/` has the same blind spot. The same run 
 **modified** template file is deleted silently, with no conflict or `.rej`.
 **Blocked by / Action:** MAP-NATIVE-MOBILE-SURFACE S-01 extends the scan to the trees it retires;
 this entry holds the general case. Chart through `wayfinder` before cutting. No map claims it.
+
+---
+
+## 13/12/2026 — a freshly generated project fails its own gates, and generation needs perl
+
+**Type:** Active gap
+**Summary:** The MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-011 and N-012 tracers (13/12/2026, Copier
+9.19.1, each re-run by an independent verifier) measured four defects in today's default
+generation. **`doc-references.sh` is red at HEAD**, in the template and in a fresh render:
+`code/src/scripts/tests/pm-boards.sh:63` and `:606` cite `../17-STORY-PLANS/`, and
+`project-management/src/00-ASSETS/scripts/pm-lib.sh:296` is an instance citation (fe9f423e); a
+fresh render adds four citations of the gitignored `code/src/scripts/tests/reports/`. **A fresh
+render fails markdownlint and Prettier** (224 errors over 32 files; 36 files) though the
+unrendered template is clean: 200 MD060 where a rendered token un-aligns a padded table (e.g.
+`.copier/VERSION-HISTORY.md` aligned on `<%DATE%>`), 24 MD012 where a false conditional block
+leaves blank lines. **Generation hard-requires perl** (the `perl -0777` pyproject task), against
+N-009's "Copier and git only". **The `uv lock` task prints `uv not found`** whenever `uv lock`
+fails, uv installed or not (`A && B || C`).
+**Blocked by / Action:** Nothing blocks. Fix in a story of its own; a regression probe that renders
+the template and runs the docs gates over the result would keep it fixed. No map claims it.
+
+---
+
+## 13/12/2026 — two Claude guard hooks fail open without python3
+
+**Type:** Active gap
+**Summary:** `.claude/hooks/pre-pr-check.sh:32` and `template-docs-readonly.sh` parse the hook's
+JSON with `python3`. With python3 absent each exits 0 with no output and blocks nothing — the PR
+gate and the `TEMPLATE-GUIDE` read-only guard both fail open (MAP-FRAMEWORK-NEUTRAL-FOUNDATION
+N-011, verifier re-run, 13/12/2026). `post-pr-comment.sh` also calls python3. A guard that cannot
+look must block, not pass (`code/docs/GATE-REPORTING.md`). `context-threshold-handoff.sh` likewise
+exits 0 silently without `jq`.
+**Blocked by / Action:** Nothing blocks a shell fix now (fail closed when the parser is missing).
+MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-052 later moves the hooks behind the fail-closed
+`.claude/hooks/run` launcher; this entry is the interim defect. No map claims it.
