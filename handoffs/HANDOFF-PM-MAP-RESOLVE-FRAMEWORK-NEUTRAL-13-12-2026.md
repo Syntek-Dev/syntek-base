@@ -52,10 +52,11 @@ Worktrees removed: `deps/django-6.1.4` (branch deleted locally and on origin),
   `install-hooks.sh` needs `node`; `lint.sh`, `format.sh` and `api.sh` report pnpm's refusal as a
   false fail; 18 scripts and 122 workflow lines call pnpm; the trees list pnpm files. Evidence:
   journal `~/.claude/projects/-home-sam-desktop-Repos-syntek-syntek-base/76fe82cc-1d2a-4089-bef2-dd1c8aec3d2a/subagents/workflows/wf_6acd04ac-60e/journal.jsonl`.
-- **Speed results — record on the Bun map as input to N-016** (`MAP-BUN-TOPOLOGY.md:211`). CI
-  numbers are below; the **local benchmark** (workflow `wrn4b6q7f`) may have finished — read
-  `.../subagents/workflows/wf_8835641e-e2f/journal.jsonl`. Caveat: it ran while other agents were
-  using the machine, so re-run it quietly (guide below) before relying on it.
+- **Speed results — record on the Bun map as input to N-016** (`MAP-BUN-TOPOLOGY.md:211`). Both
+  sets are complete and agree: CI and local tables in the guide's section 5 below. The local run
+  was skeptic-confirmed at lighter load; full output in
+  `.../subagents/workflows/wf_8835641e-e2f/journal.jsonl`, raw JSON in
+  `/tmp/bunspeed-local/results/` and `/tmp/bunspeed-local-skeptic/`.
 - **N-037 is now takeable** (FN map `:318`): it waited on MAP-BUN-TOPOLOGY N-003/N-006, both now
   resolved. Grill it next on this map.
 - **Open question (unanswered):** log in `GAPS.md` that `.claude/hooks/pre-pr-check.sh` takes its
@@ -131,8 +132,40 @@ N-012's verdict question. Measure on a quiet machine, and on a CI runner, becaus
 | markdownlint-cli2  | 12.9 s        | 13.3 s        | even (1.03×)    |
 | Startup            | 3.6 ms        | 23.8 ms       | Bun ~6.5×       |
 
-Reading: the package manager saves time; Bun's runtime does not speed up the two slowest jobs
-(prettier is slower, markdownlint even) — which bears on N-016's "package manager only" option.
+**Local** (Intel i9-9900K, 16 threads, 31 GiB; Bun 1.4.5, Node 26.13.0, pnpm 12.18.0 via the
+spike's `packageManager`; hyperfine 2.0.0; independently re-run by a skeptic, every row confirmed):
+
+| Benchmark           | Bun              | Node / pnpm      | Bun ÷ other | Exit codes |
+| ------------------- | ---------------- | ---------------- | ----------- | ---------- |
+| Install, cold (5)   | 1.217 s ± 0.037  | 2.178 s ± 0.370  | 0.56        | —          |
+| Install, warm (10)  | 166.3 ms ± 2.6   | 496.6 ms ± 21.7  | 0.33        | —          |
+| eslint (10)         | 275.6 ms ± 10.4  | 410.2 ms ± 7.3   | 0.67        | 0 / 0      |
+| prettier `--check`  | 22.236 s ± 0.624 | 21.142 s ± 0.616 | 1.05        | 1 / 1      |
+| markdownlint-cli2   | 12.474 s ± 0.188 | 12.745 s ± 0.373 | 0.98        | 0 / 0      |
+| Startup `-e 0` (50) | 2.6 ms ± 0.2     | 23.6 ms ± 2.5    | 0.11        | —          |
+
+- **Memory:** `bun install` peaked at about 125–130 MiB cold and 19 MiB warm; pnpm at about
+  570–860 MiB cold and 240 MiB warm (hyperfine may not count child processes). Startup: Bun
+  21.3 MiB, Node 44.9 MiB.
+- **Caches were really filled:** Bun 333 MB; pnpm store 314 MB plus 106 MB metadata.
+- **Load:** the first run sat at load 6–15 (other agents, a browser, an RDP client); the repeat
+  and the skeptic's run (load 2–5) gave the same ratios, so the ratios are stable even though
+  the absolute times are a busy-desktop baseline.
+- **prettier exits 1 on both runtimes** only because the spike's `package.json` lacks a trailing
+  newline (an artefact of building the spike); timed with `-i`.
+- **Why the slow jobs do not gain:** prettier and markdownlint spend their time on the template's
+  large Markdown (`CHANGELOG.md` 499 KB, `RELEASES.md` 287 KB), so tool work dominates; eslint's
+  lint surface is small, so start-up and module loading dominate and Bun wins.
+- **Cold means a cold package cache**, not a cold network or page cache (dropping those needs
+  root). pnpm's cold timings varied ±17–31% with the network; Bun's ±3% on the repeat.
+- **The first local B run** survives only in `/tmp/bunspeed-local/results/BC.log` (the repeat
+  overwrote `B-*.json`): cold 1.325 s vs 2.183 s, warm 171.9 ms vs 413.7 ms.
+
+**Reading, on both machines:** the package manager is where Bun saves time — installs about 2–3×
+faster with far less memory. Bun's runtime does not speed up the two slowest jobs (prettier ~5–11%
+slower, markdownlint even), and they are about 35 of the ~37 measured tool seconds. This is
+evidence for N-016's **"degrade to package manager only"** option, not for switching the runtime.
+Not yet measured: macOS, Windows, WSL, aarch64, and a quiet-machine local run.
 
 ## Next skills
 
