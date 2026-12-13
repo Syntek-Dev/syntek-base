@@ -293,7 +293,7 @@ SPRINT_MEMBER = re.compile(r"(US\d{3})(?:\s*✓)?")
 
 def sprint_members(text):
     """The US### in a sprint's `## Story Summary`. An ID cell may carry the completion tick
-    (`US007 ✓`), which the `completion` skill writes when the story completes."""
+    (`US### ✓`), which the `completion` skill writes when the story completes."""
     found = (SPRINT_MEMBER.fullmatch(r[0].replace("`", "").strip())
              for r in table_rows(section(text, "Story Summary")))
     return [m.group(1) for m in found if m]
