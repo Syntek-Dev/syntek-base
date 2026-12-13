@@ -1860,3 +1860,23 @@ exits 0 silently without `jq`.
 **Blocked by / Action:** Nothing blocks a shell fix now (fail closed when the parser is missing).
 MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-052 later moves the hooks behind the fail-closed
 hook launcher, which does not exist yet; this entry is the interim defect. No map claims it.
+
+---
+
+## 13/12/2026 — the project MCP config fetches three servers unpinned, and mcp-mermaid cannot render on NixOS
+
+**Type:** Active gap
+**Summary:** `.mcp.json` (lines 14, 19, 26) and `.codex/config.toml` (lines 53, 58, 71) launch
+context7, mcp-mermaid and perplexity with `npx -y` and no version, so every session fetches
+whatever is latest — a supply-chain exposure no age gate or lock covers. On NixOS the mcp-mermaid
+route also fails: its Playwright 1.66 downloads its own Chromium, which lacks `libglib-2.0`,
+`libnss3`, `libX11` and more, so rendering fails on Node and on Bun alike (MAP-BUN-TOPOLOGY tracer
+run 3, N-012 local half, re-run by an independent skeptic, 13/12/2026). It works in Claude on the
+maintainer's machine only because a user-level install pinned to the nixpkgs Playwright browser
+bundle shadows the project entry; Codex has no such override, and a generated project on NixOS
+inherits the broken route.
+**Blocked by / Action:** Nothing blocks. Pin each server's version in both files (held in step by
+`audits/mcp-parity.sh`) and document the NixOS browser route — point Playwright at a provided
+browser bundle rather than letting it download one. MAP-BUN-TOPOLOGY S-02's "no unpinned `bunx`
+fetch" acceptance covers the launcher after a Bun switch; this entry holds today's `npx` launches
+and the NixOS rendering failure. No map claims it.
