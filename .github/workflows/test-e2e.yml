@@ -11,12 +11,14 @@ on:
     paths:
       - "code/src/django/**"
       - "code/src/docker/**"
+      - "code/src/env/**"
       - "pyproject.toml"
   pull_request:
     branches: [main, staging, dev, testing]
     paths:
       - "code/src/django/**"
       - "code/src/docker/**"
+      - "code/src/env/**"
       - "pyproject.toml"
   workflow_dispatch:
     inputs:
