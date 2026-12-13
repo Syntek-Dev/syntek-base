@@ -43,7 +43,7 @@ and code-quality standard (`CONTRIBUTING.md`), the base-template contract and it
   `raw` block, and generate into `/tmp` before committing. Per-file detail, including which four
   guides are wrapped today: `TEMPLATE-GUIDE/CLAUDE.md`.
 - **Never commit secrets or real credentials** — dev accounts live in the gitignored
-  `code/src/docker/.env.dev`; reference `.env.*.example` templates only.
+  `code/src/env/.env.dev`; reference `.env.*.example` templates only.
 - **Licence compatibility:** this project is licensed <%LICENCE%>. Do not introduce dependencies
   incompatible with it — where that licence is commercial or proprietary, GPL/AGPL needs prior
   written approval (per the Licensing section of `CONTRIBUTING.md`).

@@ -132,7 +132,7 @@ frontend upstream to size or route.
   `X-Forwarded-For`/`X-Real-IP` trust via the single `apps.core.utils.get_client_ip`
   helper (TBD — reconcile against this project's IP-trust helper); `TRUSTED_PROXIES`
   must always name exactly the proxy chain the backend actually sees
-  (`code/src/docker/.env.prod.example` — "never a public IP").
+  (`code/src/env/.env.production.example` — "never a public IP").
 - **Current status:** _TBD — set per deployment._ Design intent: zero inbound ports, CF
   terminates public TLS, the tunnel leg optionally on a Cloudflare origin cert, the
   container is plain HTTP on loopback/bridge.
@@ -267,7 +267,7 @@ frontend upstream to size or route.
   587, submission), `EMAIL_HOST_USER`/`EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, and
   `DEFAULT_FROM_EMAIL` (intended `noreply@<%PRIMARY_DOMAIN%>`). Deploy side:
   `deploy:code/src/modules/mail/` (Postfix submission relay + per-app DKIM).
-- **Not wired at baseline:** `code/src/docker/.env.prod.example` declares no `EMAIL_*`
+- **Not wired at baseline:** `code/src/env/.env.production.example` declares no `EMAIL_*`
   key, and `code/src/django/config/settings/base.py` reads none from the environment —
   so values supplied server-side are inert until a settings module reads them. Only
   `dev.py` (console backend) and `test.py` (locmem backend) set anything at all;

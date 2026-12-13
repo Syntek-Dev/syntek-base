@@ -57,6 +57,7 @@ code/
 ├── src/
 │   ├── django/      ← the application
 │   ├── docker/      ← Dockerfiles and Compose files per environment
+│   ├── env/         ← env files, one per environment (only .example tracked)
 │   ├── scripts/     ← every dev operation — you run these, not raw commands
 │   └── tests/       ← Bruno API collections
 └── workflows/       ← coding workflows, in four families:
