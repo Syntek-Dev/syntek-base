@@ -10,7 +10,7 @@
 #   docker compose \
 #     -f code/src/docker/docker-compose.dev.yml \
 #     -f code/src/docker/docker-compose.usNNN.dev.yml \
-#     --env-file code/src/docker/.env.dev \
+#     --env-file code/src/env/.env.dev \
 #     up -d
 #
 # Container names: <%PROJECT_SLUG%>-dev-usNNN-*-1

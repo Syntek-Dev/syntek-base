@@ -95,10 +95,10 @@ TEMPLATE_MODE=false
 #
 # The committed `.example` files are valid fallbacks: every value in them has a working
 # default, so a fresh clone runs the gate before copying anything.
-ENV_DEV="$PROJECT_ROOT/code/src/docker/.env.dev"
-ENV_TEST="$PROJECT_ROOT/code/src/docker/.env.test"
-[[ -f "$ENV_DEV" ]]  || ENV_DEV="$PROJECT_ROOT/code/src/docker/.env.dev.example"
-[[ -f "$ENV_TEST" ]] || ENV_TEST="$PROJECT_ROOT/code/src/docker/.env.test.example"
+ENV_DEV="$PROJECT_ROOT/code/src/env/.env.dev"
+ENV_TEST="$PROJECT_ROOT/code/src/env/.env.test"
+[[ -f "$ENV_DEV" ]]  || ENV_DEV="$PROJECT_ROOT/code/src/env/.env.dev.example"
+[[ -f "$ENV_TEST" ]] || ENV_TEST="$PROJECT_ROOT/code/src/env/.env.test.example"
 
 # Auto-detect worktree so Docker checks target the right container set.
 # shellcheck source=../../code/src/scripts/_lib/worktree-detect.sh

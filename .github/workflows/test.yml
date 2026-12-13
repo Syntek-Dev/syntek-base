@@ -64,8 +64,8 @@ jobs:
       - name: Create .env.test
         if: steps.detect.outputs.present == 'true'
         run: |
-          cp code/src/docker/.env.test.example code/src/docker/.env.test
-          echo "SECRET_KEY=${{ secrets.TEST_SECRET_KEY }}" >> code/src/docker/.env.test
+          cp code/src/env/.env.test.example code/src/env/.env.test
+          echo "SECRET_KEY=${{ secrets.TEST_SECRET_KEY }}" >> code/src/env/.env.test
 
       # The promotion tier, keyed off the PR's BASE branch: a PR into testing, staging or
       # main is promoting work that has already been merged once (a feature PR targets dev

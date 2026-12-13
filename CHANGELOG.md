@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The env files move to `code/src/env/`, one canonical name per environment (N-063).** The four `.example` templates leave `code/src/docker/` for a new `code/src/env/` beside it, with its own `CONTEXT.md`/`CLAUDE.md` pair, and `.env.prod.example` becomes `.env.production.example`; `.env.dev`, `.env.test`, `.env.staging` and `.env.production` are the names in use, and `.env.prod` and `.env.testing` are retired. Every `--env-file` in the scripts, the pre-PR hook, `install.sh`, the CI workflows, `check-template-parsers.sh` and the docs points at the new path; the deny lists still cover the retired names as defence in depth, and `.dockerignore` now excludes the env directory and any nested env file. A generated project is moved by a new before-stage Copier migration, `env-dir-move.sh`, which carries the live files across and moves the templates through the index (`git mv`), so an edited template survives as a whole-file add/add conflict rather than being dropped, renames the retired names, and refuses with nothing moved when a destination is taken. Its version key is pending until the release is cut, as the 18-TESTS split's is.
+
 ## [7.11.0] - 10/12/2026
 
 ### Added

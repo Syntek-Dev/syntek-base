@@ -82,8 +82,8 @@ jobs:
       - name: Create .env.dev
         if: steps.detect.outputs.present == 'true'
         run: |
-          cp code/src/docker/.env.dev.example code/src/docker/.env.dev
-          echo "SECRET_KEY=${{ secrets.TEST_SECRET_KEY || 'ci-ephemeral-not-for-production-0000000000' }}" >> code/src/docker/.env.dev
+          cp code/src/env/.env.dev.example code/src/env/.env.dev
+          echo "SECRET_KEY=${{ secrets.TEST_SECRET_KEY || 'ci-ephemeral-not-for-production-0000000000' }}" >> code/src/env/.env.dev
 
       # e2e-py.sh talks to the dev stack over HTTP on host port 81. It refuses to run
       # if the stack is unreachable, so bring it up first and let the compose

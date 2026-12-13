@@ -235,6 +235,7 @@ Two things to do on a freshly generated project:
 │   ├── src/
 │   │   ├── django/                      ← Django 6 + Django Ninja (apps, config, templates, components, static)
 │   │   ├── docker/                      ← Dockerfiles and Compose files
+│   │   ├── env/                         ← env files, one per environment (only .example tracked)
 │   │   ├── improvement-architecture/    ← /improve-codebase-architecture reports
 │   │   ├── logs/                        ← dev log file, host-mounted (dev only; gitignored)
 │   │   ├── scripts/                     ← audits, database, deployment, development, syntax, tests (+ shared _lib/)
@@ -457,10 +458,10 @@ The install script copies the example env files for you. Open each one and fill 
 values before starting Docker:
 
 ```text
-code/src/docker/.env.dev
-code/src/docker/.env.test
-code/src/docker/.env.staging
-code/src/docker/.env.production
+code/src/env/.env.dev
+code/src/env/.env.test
+code/src/env/.env.staging
+code/src/env/.env.production
 ```
 
 See `how-to/docs/DEVELOPMENT.md` for a full list of environment variables and their defaults.
