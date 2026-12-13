@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- **Django 6.1.3 → 6.1.4, and the floor raised to `django>=6.1.4` (02/12/2026 security release).** It clears the seven advisories `pip-audit` reported against 6.1.3. **High:** CVE-2026-132092, SQL injection in the `range` and `in` lookups through aliases or key transforms containing `%` (`range` now takes exactly two values); CVE-2026-124827, a server-side file write through `RasterField` assignment (PostGIS only). **Moderate:** CVE-2026-115868, XSS in `truncatechars_html` and `Truncator.chars(html=True)`. **Low:** CVE-2026-125673, cache poisoning through `.` and `..` path segments in `UpdateCacheMiddleware` and `cache_page()`; CVE-2026-119642 and CVE-2026-127929, admin changelist enumeration through the `pk` alias on a `OneToOneField` primary key and through reverse relations; CVE-2026-132809, a heap buffer overflow in `OGRGeometry.wkb`. Raising the floor in `pyproject.toml` means no generated project can lock a vulnerable 6.1 release. `uv.lock` was re-resolved for Django alone through `dependencies/update.sh --apply --ecosystem python --package django`; nothing else in the lock moved. Existing cache entries are not invalidated by the upgrade, so a deployed project using per-view or middleware caching should clear its cache after upgrading (CVE-2026-125673). The stack versions in `.claude/skills/stack-django/SKILL.md` and `how-to/docs/DEVELOPMENT.md` now read 6.1.4.
+
 ## [7.11.0] - 10/12/2026
 
 ### Added
