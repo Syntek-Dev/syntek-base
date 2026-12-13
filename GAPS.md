@@ -1859,4 +1859,4 @@ look must block, not pass (`code/docs/GATE-REPORTING.md`). `context-threshold-ha
 exits 0 silently without `jq`.
 **Blocked by / Action:** Nothing blocks a shell fix now (fail closed when the parser is missing).
 MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-052 later moves the hooks behind the fail-closed
-`.claude/hooks/run` launcher; this entry is the interim defect. No map claims it.
+hook launcher, which does not exist yet; this entry is the interim defect. No map claims it.
