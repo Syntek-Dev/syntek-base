@@ -1,10 +1,11 @@
-# Handoff — PM map resolve pass: FRAMEWORK-NEUTRAL-FOUNDATION, rounds 6–10 settled — 13/12/2026
+# Handoff — PM map resolve pass: FRAMEWORK-NEUTRAL-FOUNDATION, rounds 6–12 settled — 13/12/2026
 
 ## Goal
 
 Resolve every feature map, as far as feasible, **before** the cut plan is updated or any story is
-written (P16, `project-management/src/02-STORIES/CUT-PLAN.md`, the `| P16 |` row). This session
-pushed MAP-FRAMEWORK-NEUTRAL-FOUNDATION from 16 blocking nodes to 3.
+written (P16, `project-management/src/02-STORIES/CUT-PLAN.md`, the `| P16 |` row). Two sessions
+pushed MAP-FRAMEWORK-NEUTRAL-FOUNDATION from 16 blocking nodes to 2; no grilling node is
+takeable now.
 
 ## Done
 
@@ -13,7 +14,7 @@ Land the native-mobile PR first (this branch merged it locally, `c898b50a`). Oth
 unchanged: `pm/resolve-native-mobile-surface`, `pm/resolve-bun-topology`,
 `pm/resolve-instruction-delivery`.
 
-On `pm/resolve-framework-neutral-foundation`, this session's commits, oldest first:
+On `pm/resolve-framework-neutral-foundation`, commits, oldest first:
 
 - `f1072a80` round 6 — N-010, N-014, N-016, N-018, N-020, N-039 settled; N-064, N-065 opened.
 - `2b6dad2a` round 7 — N-015, N-022, N-033, N-042, N-065 settled; **D34** (syntek-base is layout
@@ -32,34 +33,42 @@ On `pm/resolve-framework-neutral-foundation`, this session's commits, oldest fir
   (one per deploy repo), every backend from day one; plugins → `syntek inspect`; Claude hooks via a
   fail-closed `.claude/hooks/run` launcher; Copier migrations rewritten in Python; servers get a
   multiplexer question (tmux, zellij, screen).
-- **Map state:** 25 open, 3 blocking (N-013, N-037, N-062), 43 resolved; scope D15–D35.
+- `d11f32a7` round 11 — **N-062 settled** (Sam: 3, 1, 4, 1, 1): the Copier answer sets the runtime,
+  an untracked per-machine override, refusal and never fallback; every stack command checks the
+  rootless stance; Kubernetes dev cluster a Copier choice of kind, minikube, k3d with no default;
+  Kustomize manifests; `server.sh` made runtime-neutral now — **N-069** opened (S-10, after N-061).
+  D32 amended; N-054 unblocked.
+- `ec87c0b6`, `4852df8d` round 12 — **N-063 settled** (all as recommended): `docker/` becomes
+  `containers/`; image files shared per package (`containers/django/`); orchestration in
+  `containers/{compose,quadlet,kustomize}/` **at the top, stack-wide, never under a package**
+  (Sam confirmed); Bruno `tests/api/<package>/`; `logs/<service>.log`. N-038 amended; N-041
+  unblocked. The rename touches 145 tracked files — build work, not done.
+- **Map state:** 24 open, 2 blocking (N-013, N-037), 45 resolved; scope D15–D35.
 
 ## In-flight
 
 All anchors are in `project-management/src/01-FEATURE-MAPS/MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md`.
 
-- **N-062** (`:324`) — the only grilling node takeable now: how syntek-ops selects the container
-  runtime (Copier answer, run-time detection, or both with refusal on mismatch); N-033 already made
-  Kubernetes a dev runtime too. Not yet asked.
-- **N-013** (`:305`) waits on tracers N-011 (`:302`) and N-012 (`:303`); **N-037** (`:316`) waits
-  on MAP-BUN-TOPOLOGY's tracer run 3 (on `pm/resolve-bun-topology`).
-- **Non-blocking, open:** N-063 (`:325`, shared `docker/`, `tests/`, `logs/` placement — waits on
-  N-062), N-068 (`:326`, cloud IaC — waits on MAP-REPLIT-SURFACE N-001/N-002), N-023 (`:304`, a
-  configuration tracer), N-061 (`:323`, runtime-neutral compose and nginx, build).
+- **No grilling node is takeable.** **N-013** (`:307`) waits on tracers N-011 (`:304`) and N-012
+  (`:305`); **N-037** (`:318`) waits on MAP-BUN-TOPOLOGY's tracer run 3 (on
+  `pm/resolve-bun-topology`); **N-068** (`:326`, cloud IaC, non-blocking) waits on
+  MAP-REPLIT-SURFACE N-001/N-002.
+- **Open, non-blocking:** N-023 (`:306`, configuration tracer), N-061 (`:325`, runtime-neutral
+  compose and nginx), N-069 (`:327`, `server.sh` runtime-neutral, after N-061).
 - **Offered, not answered:** adding the four shell-gate defects N-053 surfaced to `GAPS.md`
   (CRLF false positive in `docs-pairing.sh`; its exit 2 via `set -e`; non-ASCII paths quoted;
   `xargs dirname` on spaces) — recorded on the N-053 row only.
 - **Unmeasured, said so on the map:** GPUI's AccessKit support (N-043); the env-open `strace` for
-  the Rust CLI (blocked by permission rules; N-053); Azure-specific facts from the Azure question
-  (Perplexity key returns 401 — not recorded on the map).
+  the Rust CLI (blocked by permission rules; N-053); Azure-specific facts (Perplexity key 401 —
+  not recorded on the map).
 - **Leftover scratch, safe to remove with Sam's go-ahead:** `/tmp/n053` (clone, 12 fixture
   worktrees, harness), `~/.cache/cargo-target/n053`, `/tmp/podman-probe-n034` and its two
   `podprobe` Podman images, `/tmp/r6`.
 
 ## Next
 
-Ask N-062 in the grilling format, with settled lines first (N-033's composition, N-052's syntek-ops
-shape, N-060's port variable), then graduate the answer onto the map.
+Sam to choose: start **MAP-MUTATION-TESTING** (next in the P16 order), or run the **N-011/N-012
+tracers** (`prototype`) to unblock N-013 on this map.
 
 **After this map, the P16 order:** MUTATION-TESTING; NATIVE-DESIGN-TIER (its N-007 with
 DESIGN-HANDOFF N-014), then DESIGN-HANDOFF; SCRIPT-GUARDS, then SENTENCE-RULES; the three charting
@@ -74,19 +83,19 @@ on `pm/resolve-instruction-delivery`; delete it in the merge to `dev`. Ask Sam b
 
 ## Next skills
 
-- **To resolve:** `wayfinder` (resolve mode), `grill-with-docs`, `grilling`.
+- **To resolve:** `wayfinder` (resolve mode), `grill-with-docs`, `grilling`; tracers via `prototype`.
 - **For unknowns:** `research` (Perplexity is down — WebSearch plus `scrapling`), `prototype`.
 - **For commits and PRs:** `git`.
 
 ## Artefacts
 
 - **The map:** `project-management/src/01-FEATURE-MAPS/MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md` —
-  _Scope re-pinned_ (`:103`, D15–D35), _Resolved decisions_ (`:218`), _Frontier_ (`:295`),
-  _Session log_ (`:381`).
+  _Scope re-pinned_ (`:103`, D15–D35), _Resolved decisions_ (`:218`; N-062 `:265`, N-063 `:266`),
+  _Frontier_ (`:297`), _Session log_ (`:382`).
 - **Research notes:** `research/OBJECT-STORAGE-AND-IAC.md`,
   `research/COPIER-COMPOSITION-AND-RUNTIME-SERVICES.md`, `research/RUST-DESKTOP-TOOLKIT-LICENSING.md`.
 - **Evidence repos (read-only):** `~/Repos/syntek/i-had-dad-deployment/` (live `arwyn-1`),
   `~/Repos/personal/nix-config/`, `Syntek-Dev/syntek-nixos-client-deployment` (private) — see the
   `.claude/MEMORY.md` entry of 13/12/2026.
 - **Edge written:** `project-management/src/01-FEATURE-MAPS/MAP-REPLIT-SURFACE.md` N-001 (D35).
-- **Commits:** `f1072a80` … `534047cc` on `pm/resolve-framework-neutral-foundation`.
+- **Commits:** `f1072a80` … `4852df8d` on `pm/resolve-framework-neutral-foundation`.
