@@ -1,101 +1,156 @@
-# Handoff — PM map resolve pass: FRAMEWORK-NEUTRAL-FOUNDATION, rounds 6–12 settled — 13/12/2026
+# Handoff — PM map resolve pass: FRAMEWORK-NEUTRAL-FOUNDATION rounds 13+, Bun run 3, speed probes — 13/12/2026
 
 ## Goal
 
 Resolve every feature map, as far as feasible, **before** the cut plan is updated or any story is
-written (P16, `project-management/src/02-STORIES/CUT-PLAN.md`, the `| P16 |` row). Two sessions
-pushed MAP-FRAMEWORK-NEUTRAL-FOUNDATION from 16 blocking nodes to 2; no grilling node is
-takeable now.
+written (P16, `project-management/src/02-STORIES/CUT-PLAN.md`, the `| P16 |` row). This session
+took MAP-FRAMEWORK-NEUTRAL-FOUNDATION from 2 blocking nodes to 1, ran Bun tracer run 3 on
+MAP-BUN-TOPOLOGY, swept Replit's runtime versions, and measured Bun against Node for speed.
 
 ## Done
 
-**Nothing is pushed and nothing is merged**; push, PR and merge each wait on Sam's go-ahead.
-Land the native-mobile PR first (this branch merged it locally, `c898b50a`). Other branches are
-unchanged: `pm/resolve-native-mobile-surface`, `pm/resolve-bun-topology`,
-`pm/resolve-instruction-delivery`.
+**Pushed:** `pm/resolve-framework-neutral-foundation` up to `f0d126cf` (later commits below are
+local), `pm/resolve-bun-topology` at `6f813da7`. **Merged:** PR #49 (`deps/django-6.1.4`) into
+`dev` (`8b84b5ac`) — Django 6.1.3 to 6.1.4 for seven CVEs, floor `django>=6.1.4`.
 
-On `pm/resolve-framework-neutral-foundation`, commits, oldest first:
+On `pm/resolve-framework-neutral-foundation` (first-parent, oldest first):
 
-- `f1072a80` round 6 — N-010, N-014, N-016, N-018, N-020, N-039 settled; N-064, N-065 opened.
-- `2b6dad2a` round 7 — N-015, N-022, N-033, N-042, N-065 settled; **D34** (syntek-base is layout
-  and AI tooling; code lives in `syntek-nixos-client-deployment`, `syntek-ops`, `syntek-cms`,
-  `syntek-modules`); N-066 opened. `.claude/MEMORY.md` gained the live-deploy-repo entry.
-- `ce7a7b27` round 8 — N-040 (Rust split by type under `code/src/`), N-043 (egui default, GPUI
-  from git), N-064 (Java), N-066 (runnable skeletons) settled.
-- `98e63038` round 9 — N-067 (a language subdirectory per type directory).
-- `5a7ce0a7` — MinIO out, object store a full Copier choice (N-058 amended); **D35** (cloud targets
-  use managed services in Terraform or OpenTofu); N-068 opened. New note
-  `research/OBJECT-STORAGE-AND-IAC.md` (primary sources, adversarially re-read).
-- `2624724e` — **N-053 tracer measured**: three docs gates as Rust subcommands match the shell on
-  71/72 runs; Wine matches bar git-backed runs; CI steps pass locally.
-- `cd9c2db3`, `2c713bd5`, `534047cc` — **N-052 settled**: syntek-ops is one CLI (dev ops + server
-  ops) at `tools/syntek-ops/` outside the template; `dev-ops/` Rust, `ops-cli/{rust,python,go,java}/`
-  (one per deploy repo), every backend from day one; plugins → `syntek inspect`; Claude hooks via a
-  fail-closed `.claude/hooks/run` launcher; Copier migrations rewritten in Python; servers get a
-  multiplexer question (tmux, zellij, screen).
-- `d11f32a7` round 11 — **N-062 settled** (Sam: 3, 1, 4, 1, 1): the Copier answer sets the runtime,
-  an untracked per-machine override, refusal and never fallback; every stack command checks the
-  rootless stance; Kubernetes dev cluster a Copier choice of kind, minikube, k3d with no default;
-  Kustomize manifests; `server.sh` made runtime-neutral now — **N-069** opened (S-10, after N-061).
-  D32 amended; N-054 unblocked.
-- `ec87c0b6`, `4852df8d` round 12 — **N-063 settled** (all as recommended): `docker/` becomes
-  `containers/`; image files shared per package (`containers/django/`); orchestration in
-  `containers/{compose,quadlet,kustomize}/` **at the top, stack-wide, never under a package**
-  (Sam confirmed); Bruno `tests/api/<package>/`; `logs/<service>.log`. N-038 amended; N-041
-  unblocked. The rename touches 145 tracked files — build work, not done.
-- **Map state:** 24 open, 2 blocking (N-013, N-037), 45 resolved; scope D15–D35.
+- `5b30416d` — **N-070** opened: the `docs-pairing.sh` defects (now five) as a build node in S-15.
+- `6ac366b4` — **N-011** (standalone Rust CLI renders and updates with no Python, perl, uv or
+  Docker; a template move needs a `before`-stage migration or Copier silently deletes the
+  developer's edit) and **N-012** (Laravel slots in; gates and routing stay Django-bound) measured.
+- `2cab0340` — **N-013 settled** (Sam: 3, 1, 2, 2, 1, 3): the whole D15 matrix maintained first,
+  each profile admitted by proof; today's optional surfaces kept; `stack-` plus backend routing
+  token; x86_64 and aarch64. Live tracer defects to `GAPS.md`; profile-only ones opened **N-071**.
+- `42643810`, `db52df16` — **N-063 amended**: env files in `code/src/env/`, one per environment
+  (`dev`, `test`, `staging`, `production`, each with `.example`); seed data stays in each package.
+- `d944734e` — merged `chore/env-dir-move` (the env move, its Copier migration, every reference).
+- `42c06ce4` — **N-023 measured** (NixOS and Debian/Ansible: validation and recovery provable in
+  isolation, with conditions); `research/REPLIT-RUNTIME-VERSIONS.md`; MAP-REPLIT-SURFACE **N-023**
+  (facts), **N-024** (package-manager spike), **N-025** (skills carry no model on Replit).
+- `840a9379` — N-025 also blanks `context:` and `agent:` on a Replit target (Sam).
+- `11d0075c` — merged `origin/dev` (Django 6.1.4); `f0d126cf` — a `GAPS.md` citation fixed.
+- `2bc20fd7` — `GAPS.md`: project MCP config fetches three servers unpinned; mcp-mermaid fails on
+  NixOS. **Not pushed yet.**
+
+On `pm/resolve-bun-topology` (`6f813da7`): run 3 — **N-006 settled** with three S-01 conditions
+(Sam Q1); **N-003's gate** is now a per-entry age check, the re-resolve diff a notice (Q2);
+**N-009's web half settled**, the node narrowed to its Expo leg (Q3).
+
+**Map state:** FN 22 open, **1 blocking (N-037)**, 49 resolved. Bun 20 open, 13 blocking.
+**Housekeeping:** nix-config gained `ansible-lint`, `cloud-utils`, `hyperfine` (Sam, rebuilt).
+Worktrees removed: `deps/django-6.1.4` (branch deleted locally and on origin),
+`chore/env-dir-move` and `pm/framework-neutral-scope` (branches kept, by Sam's choice).
 
 ## In-flight
 
-All anchors are in `project-management/src/01-FEATURE-MAPS/MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md`.
-
-- **No grilling node is takeable.** **N-013** (`:307`) waits on tracers N-011 (`:304`) and N-012
-  (`:305`); **N-037** (`:318`) waits on MAP-BUN-TOPOLOGY's tracer run 3 (on
-  `pm/resolve-bun-topology`); **N-068** (`:326`, cloud IaC, non-blocking) waits on
-  MAP-REPLIT-SURFACE N-001/N-002.
-- **Open, non-blocking:** N-023 (`:306`, configuration tracer), N-061 (`:325`, runtime-neutral
-  compose and nginx), N-069 (`:327`, `server.sh` runtime-neutral, after N-061).
-- **Offered, not answered:** adding the four shell-gate defects N-053 surfaced to `GAPS.md`
-  (CRLF false positive in `docs-pairing.sh`; its exit 2 via `set -e`; non-ASCII paths quoted;
-  `xargs dirname` on spaces) — recorded on the N-053 row only.
-- **Unmeasured, said so on the map:** GPUI's AccessKit support (N-043); the env-open `strace` for
-  the Rust CLI (blocked by permission rules; N-053); Azure-specific facts (Perplexity key 401 —
-  not recorded on the map).
-- **Leftover scratch, safe to remove with Sam's go-ahead:** `/tmp/n053` (clone, 12 fixture
-  worktrees, harness), `~/.cache/cargo-target/n053`, `/tmp/podman-probe-n034` and its two
-  `podprobe` Podman images, `/tmp/r6`.
+- **N-012 (Bun) — Sam ruled PARTIAL, not yet written.** Anchor
+  `project-management/src/01-FEATURE-MAPS/MAP-BUN-TOPOLOGY.md:208` (row) and `:327` (_Tracer run
+  3_ notes) in `../syntek-base-pm-resolve-bun-topology`. Record: tool verdicts identical on Bun and
+  Node locally and on Ubuntu CI; PARTIAL because the call sites cannot run in a Bun project —
+  `lefthook.yml:8,29,79` and `code/src/scripts/tests/api.sh:177` use `pnpm exec`;
+  `install-hooks.sh` needs `node`; `lint.sh`, `format.sh` and `api.sh` report pnpm's refusal as a
+  false fail; 18 scripts and 122 workflow lines call pnpm; the trees list pnpm files. Evidence:
+  journal `~/.claude/projects/-home-sam-desktop-Repos-syntek-syntek-base/76fe82cc-1d2a-4089-bef2-dd1c8aec3d2a/subagents/workflows/wf_6acd04ac-60e/journal.jsonl`.
+- **Speed results — record on the Bun map as input to N-016** (`MAP-BUN-TOPOLOGY.md:211`). CI
+  numbers are below; the **local benchmark** (workflow `wrn4b6q7f`) may have finished — read
+  `.../subagents/workflows/wf_8835641e-e2f/journal.jsonl`. Caveat: it ran while other agents were
+  using the machine, so re-run it quietly (guide below) before relying on it.
+- **N-037 is now takeable** (FN map `:318`): it waited on MAP-BUN-TOPOLOGY N-003/N-006, both now
+  resolved. Grill it next on this map.
+- **Open question (unanswered):** log in `GAPS.md` that `.claude/hooks/pre-pr-check.sh` takes its
+  root from the session's directory, so a PR opened from a worktree is gated against the wrong
+  branch? Also `gh`'s active account is `SamBailey6194` (not a collaborator); PR commands need
+  `GH_TOKEN="$(gh auth token --user Syntek-Studio)"`.
 
 ## Next
 
-Sam to choose: start **MAP-MUTATION-TESTING** (next in the P16 order), or run the **N-011/N-012
-tracers** (`prototype`) to unblock N-013 on this map.
+Write N-012 (PARTIAL, with the call-site inventory) and the speed sets onto MAP-BUN-TOPOLOGY in
+its worktree, commit and push both branches, then grill FN N-037.
 
 **After this map, the P16 order:** MUTATION-TESTING; NATIVE-DESIGN-TIER (its N-007 with
 DESIGN-HANDOFF N-014), then DESIGN-HANDOFF; SCRIPT-GUARDS, then SENTENCE-RULES; the three charting
 maps (CLIENT-REQUIREMENTS-AND-FEEDBACK, PM-TOOL-NEUTRAL-SYNC, REPLIT-SURFACE); GENERATION-COVERAGE;
-the P4 rounds; then the cut-plan update. `MAP-FORGE-MIGRATION` is charted after the pass.
+the P4 rounds; then the cut-plan update.
 
-**Cross-branch notes:** `GAPS.md` gets appends from the INSTRUCTION-DELIVERY and BUN branches —
-keep both sides when merging. `HANDOFF-PM-MAP-RESOLVE-INSTRUCTION-DELIVERY-11-12-2026.md` lives only
-on `pm/resolve-instruction-delivery`; delete it in the merge to `dev`. Ask Sam before removing
-`pm/framework-neutral-scope` (worktree `../syntek-base-pm-framework-neutral-scope`) or
-`pm/replit-hive-compat`.
+## Guide — running the Bun vs Node speed comparison properly
+
+Speed is an **input to N-016** (go/no-go: proceed, package manager only, or stop) — never part of
+N-012's verdict question. Measure on a quiet machine, and on a CI runner, because they disagree.
+
+**1. Two trees from one commit.** `git -C ~/Repos/syntek/syntek-base archive dev | tar -x -C
+<dir>` twice into a `mktemp -d` scratch; never symlink to a checkout. In both drop
+`pnpm-lock.yaml`, `pnpm-workspace.yaml` and `code/src/mobile/`.
+- **Bun tree:** the 32 overrides moved into `package.json`, `trustedDependencies: []`,
+  `packageManager: bun@1.4.5`, `bunfig.toml` with `minimumReleaseAge = 604800`; `bun install`.
+- **pnpm tree:** the same tree, `pnpm-workspace.yaml` with `minimumReleaseAge: 10080` (equal
+  gates); `pnpm install --lockfile-only`.
+- Resolve both locks **in one sitting** (N-008's method). The run-3 spikes are at
+  `/tmp/bunr3-n006/spike-bun` and `spike-pnpm` if `/tmp` survived; copy with `cp -a`, delete
+  `node_modules`. Keep a trailing newline in `package.json` or prettier fails it.
+
+**2. The benchmarks** (`hyperfine`, now installed; export each with `--export-markdown`):
+
+| Set       | Command shape                                                                                                                                                                                   | Runs                         | Notes                                                                                           |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------- |
+| A tools   | `bun --bun node_modules/eslint/bin/eslint.js .` vs `node node_modules/eslint/bin/eslint.js .`; same for `prettier/bin/prettier.cjs --check .` and `markdownlint-cli2/markdownlint-cli2-bin.mjs` | `--warmup 1 --runs 10`, `-i` | **One install** for both runtimes; confirm the exit codes match                                 |
+| B cold    | `bun install --frozen-lockfile --ignore-scripts` vs `pnpm install --frozen-lockfile --ignore-scripts --store-dir $T/pnpm-store`                                                                 | `--runs 5`                   | `--prepare "rm -rf node_modules <cache>"`; Bun's cache via `BUN_INSTALL_CACHE_DIR=$T/bun-cache` |
+| B warm    | the same commands                                                                                                                                                                               | `--warmup 1 --runs 10`       | `--prepare "rm -rf node_modules"`, caches kept                                                  |
+| C startup | `bun -e 0` vs `node -e 0`                                                                                                                                                                       | `--warmup 3 --runs 30 -N`    | `-N` skips the shell                                                                            |
+
+**3. Fairness rules.**
+
+- Record `nproc`, `free -h` and `uptime` before and after; run nothing else on the machine.
+- Cold installs are network-bound: report the ± and min/max, and re-run an outlier.
+- Runtime parity checks (not speed) use a **Node-free PATH**: a directory of symlinks without
+  `node`, `npx`, `npm`, `pnpm`, `corepack`, `yarn`, run under `env -i`.
+- Tool results only count if both runtimes give the same exit code and output.
+
+**4. On CI (a throwaway branch — needs Sam's go-ahead each time).**
+
+- `git worktree add -b pm/<probe-name> /tmp/<dir>/wt origin/dev`; put the spike files under
+  `.github/bun-probe/{bun,pnpm}/` and copy them over each tree at run time, so other push-triggered
+  workflows see a normal tree.
+- Trigger on `push` to that branch only (`workflow_dispatch` needs the file on the default branch).
+- List the workflow in `.copier/README.md`'s tree, or `shipped-readme.sh` blocks the commit.
+- pnpm via `npm install -g pnpm@12.18.0`; `hyperfine` via `apt-get install hyperfine`.
+- Watch with `GH_TOKEN="$(gh auth token --user Syntek-Studio)" gh run watch <id>`.
+- Afterwards: `git push origin --delete <branch>`, remove the worktree, `git branch -D`. The push
+  also starts "Audit — Template Integrity" (it runs on every branch).
+- The last probe's workflow is `git show e749b038:.github/workflows/bun-speed-probe.yml` until git
+  garbage-collects it.
+
+**5. Results so far — CI** (`ubuntu-latest`, run `49167231964`, Bun 1.4.5, Node 26.13.1, pnpm 12.18.0):
+
+| Benchmark          | Bun           | Node / pnpm   | Faster          |
+| ------------------ | ------------- | ------------- | --------------- |
+| Install, cold      | 0.88 s ± 0.34 | 2.29 s ± 0.57 | Bun ~2.6×       |
+| Install, warm      | 208 ms ± 47   | 429 ms ± 8    | Bun ~2.1×       |
+| eslint             | 397 ms        | 616 ms        | Bun 1.55×       |
+| prettier `--check` | 25.2 s        | 22.7 s        | **Node ~1.11×** |
+| markdownlint-cli2  | 12.9 s        | 13.3 s        | even (1.03×)    |
+| Startup            | 3.6 ms        | 23.8 ms       | Bun ~6.5×       |
+
+Reading: the package manager saves time; Bun's runtime does not speed up the two slowest jobs
+(prettier is slower, markdownlint even) — which bears on N-016's "package manager only" option.
 
 ## Next skills
 
-- **To resolve:** `wayfinder` (resolve mode), `grill-with-docs`, `grilling`; tracers via `prototype`.
+- **To resolve:** `wayfinder` (resolve), `grill-with-docs`, `grilling`; tracers via `prototype`.
 - **For unknowns:** `research` (Perplexity is down — WebSearch plus `scrapling`), `prototype`.
 - **For commits and PRs:** `git`.
 
 ## Artefacts
 
-- **The map:** `project-management/src/01-FEATURE-MAPS/MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md` —
-  _Scope re-pinned_ (`:103`, D15–D35), _Resolved decisions_ (`:218`; N-062 `:265`, N-063 `:266`),
-  _Frontier_ (`:297`), _Session log_ (`:382`).
-- **Research notes:** `research/OBJECT-STORAGE-AND-IAC.md`,
-  `research/COPIER-COMPOSITION-AND-RUNTIME-SERVICES.md`, `research/RUST-DESKTOP-TOOLKIT-LICENSING.md`.
-- **Evidence repos (read-only):** `~/Repos/syntek/i-had-dad-deployment/` (live `arwyn-1`),
-  `~/Repos/personal/nix-config/`, `Syntek-Dev/syntek-nixos-client-deployment` (private) — see the
-  `.claude/MEMORY.md` entry of 13/12/2026.
-- **Edge written:** `project-management/src/01-FEATURE-MAPS/MAP-REPLIT-SURFACE.md` N-001 (D35).
-- **Commits:** `f1072a80` … `4852df8d` on `pm/resolve-framework-neutral-foundation`.
+- **Maps:** `project-management/src/01-FEATURE-MAPS/MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md`
+  (_Resolved_ `:218`, _Frontier_ `:301`, _Session log_ `:384`); `MAP-REPLIT-SURFACE.md` (N-023 to
+  N-025); `MAP-BUN-TOPOLOGY.md` on `pm/resolve-bun-topology` (worktree
+  `../syntek-base-pm-resolve-bun-topology`).
+- **Research:** `research/REPLIT-RUNTIME-VERSIONS.md`, `research/OBJECT-STORAGE-AND-IAC.md`,
+  `research/COPIER-COMPOSITION-AND-RUNTIME-SERVICES.md`.
+- **Registers:** `GAPS.md` entries of 13/12/2026 (fresh render fails its gates and generation
+  needs perl; two guard hooks fail open without python3; unpinned MCP launches and mermaid on NixOS).
+- **Scratch, safe to remove with Sam's go-ahead:** `/tmp/bunr3-n006*`, `/tmp/bunr3-n009*`,
+  `/tmp/bunr3-n012*`, `/tmp/n023-nixos*`, `/tmp/n023-debian*`, `/tmp/bunspeed-local*`,
+  `/tmp/verify-scripts`, `/tmp/verify-dl`, `/tmp/rpl-scripts`, `/tmp/wfout`, `/tmp/deps-pr`,
+  `/tmp/bunmap-edit`.
