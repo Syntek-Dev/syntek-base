@@ -1880,3 +1880,26 @@ inherits the broken route.
 browser bundle rather than letting it download one. MAP-BUN-TOPOLOGY S-02's "no unpinned `bunx`
 fetch" acceptance covers the launcher after a Bun switch; this entry holds today's `npx` launches
 and the NixOS rendering failure. No map claims it.
+
+---
+
+## 14/12/2026 — the pre-PR gate checks the session's checkout, not the PR's branch, and fires on text
+
+**Type:** Active gap
+**Summary:** Two defects in how the `PreToolUse` hook (`.claude/settings.json`) reaches
+`.claude/hooks/pre-pr-check.sh`. **Wrong tree:** the hook finds the script through
+`git rev-parse --show-toplevel` in the hook's working directory — the session's checkout — and the
+script takes `PROJECT_ROOT` from its own location (`:45-46`) and the branch and commit from there
+(`:124-125`). A PR raised for a worktree's branch (a leading `cd <worktree>`, or `--head <branch>`
+from the main checkout) is gated against whatever the main checkout has checked out; the PR's own
+branch is never examined, and the report names the wrong branch. Found by reading, not exercised.
+Worktrees are the documented route for parallel stories (`how-to/workflows/02-worktree-setup/`),
+so this is the normal path. **False trigger:** the fast-path guard (`:35`) greps the whole command
+string for the PR-create pattern, so any command merely containing that text — a heredoc writing
+this very entry, on 14/12/2026 — runs the full gate (it built and started the test stack) and is
+blocked.
+**Blocked by / Action:** Nothing blocks. Resolve the root from the command itself (a leading `cd`,
+`git -C`, or `--head` mapped to its worktree via `git worktree list`) and fail closed with a message
+when it cannot be resolved; match the PR-create command only in command position (first word of a
+pipeline segment), not inside quoted or heredoc text. A probe raising a dry-run PR from a worktree,
+and one echoing the pattern inside a heredoc, would pin both fixes. No map claims it.
