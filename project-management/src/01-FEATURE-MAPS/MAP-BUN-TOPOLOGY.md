@@ -2,7 +2,7 @@
 
 **Charted**: 11/09/2026 · **Charted by**: Sam · **Workflow**: `01-feature-map`
 **Status:** Resolving
-**Status note:** 13/12/2026 tracer run 3 settled N-006 (with three S-01 conditions) and N-009's web half, and moved N-003's gate to a per-entry age check (Sam); research node N-001 resolved 11/09/2026; 15/11/2026 edges to MAP-NATIVE-MOBILE-SURFACE and MAP-FRAMEWORK-NEUTRAL-FOUNDATION recorded; package manager made a Copier choice with Bun the default (FN D8) — no node moved; 11/12/2026 batch 1 settled N-002 to N-005 and restated Q1's Node boundary (Sam); N-014 and N-019 settled (Q6, Q7); tracer run 1 recorded, re-run ordered against a destination-shaped spike (Q8); Expo legs held on MAP-REPLIT-SURFACE N-022 (Q9); run 2 settled N-008 and N-010, widened N-003 to six repo checks, and parked N-006, N-009 and N-012 for run 3 (Q11 to Q14)
+**Status note:** 14/12/2026 N-012's run-3 evidence recorded as PARTIAL (Sam) with the call-site inventory, and the Bun-vs-Node speed sets recorded as N-016 input; 13/12/2026 tracer run 3 settled N-006 (with three S-01 conditions) and N-009's web half, and moved N-003's gate to a per-entry age check (Sam); research node N-001 resolved 11/09/2026; 15/11/2026 edges to MAP-NATIVE-MOBILE-SURFACE and MAP-FRAMEWORK-NEUTRAL-FOUNDATION recorded; package manager made a Copier choice with Bun the default (FN D8) — no node moved; 11/12/2026 batch 1 settled N-002 to N-005 and restated Q1's Node boundary (Sam); N-014 and N-019 settled (Q6, Q7); tracer run 1 recorded, re-run ordered against a destination-shaped spike (Q8); Expo legs held on MAP-REPLIT-SURFACE N-022 (Q9); run 2 settled N-008 and N-010, widened N-003 to six repo checks, and parked N-006, N-009 and N-012 for run 3 (Q11 to Q14)
 **Frontier open**: 20 · **Blocking open**: 13 · **Resolved**: 10 · **Provisional slices**: 5
 
 > **Committed here, never shipped.** This file is tracked, so it syncs across devices, and
@@ -198,7 +198,7 @@ Cuttable only when every node a slice names is `✅`. `Story` is back-filled by 
 
 ## Frontier
 
-Dependency order, unblocked first. **Takeable now (13/12/2026): N-012 once its run-3 evidence is recorded** — tracer run 3 settled N-006 and N-009's web half (Sam, 13/12/2026). N-007's mobile half, N-011, N-013 and N-009's Expo leg wait on MAP-REPLIT-SURFACE N-022 (Q9).
+Dependency order, unblocked first. **Takeable now (14/12/2026): N-012** — its run-3 evidence is recorded (PARTIAL: tool parity holds, the call sites are pnpm- and node-bound; _Tracer run 3_ under Frontier notes), and the speed sets are recorded there as input to N-016. Tracer run 3 settled N-006 and N-009's web half (Sam, 13/12/2026). N-007's mobile half, N-011, N-013 and N-009's Expo leg wait on MAP-REPLIT-SURFACE N-022 (Q9).
 
 | Node  | Decision                                                                                                                                                | Type     | Blocked by                                                        | Blocking a story? |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------- | ----------------- |
@@ -341,8 +341,48 @@ map's earlier text says pnpm 11), each leg re-run by an independent skeptic. N-0
   `pnpm update --latest` rewrites `packageManager` (12.18.0 to 12.27.0) even on a failed run — an
   input to N-019 for pnpm-choosing projects. The research note's "no warning even under
   `--verbose`" holds only for a `file:` parent. The repo sets no pnpm age gate today.
-- **N-012** — the first leg declined to run; its local half (Bruno, lefthook, mermaid) is re-running
-  and the Ubuntu CI leg ran on the throwaway branch `pm/bun-run3-ci-probe`. Recorded on arrival.
+- **N-012 — PARTIAL (Sam, 13/12/2026); the node stays open.** **Every tool verdict matched on Bun
+  and Node, locally and on the Ubuntu CI leg** (throwaway branch `pm/bun-run3-ci-probe`), so
+  nothing measured trips N-002's fallback: Bruno against the real test stack (clean and seeded, safe
+  and developer sandboxes), eslint, prettier, markdownlint-cli2 (whole tree and seeded files), the
+  lefthook verdicts, mermaid PNG/SVG and the MCP server startups. Two narrowings from the skeptic:
+  Bruno's error **text** differs between engines in the developer sandbox (V8 vs JavaScriptCore
+  wording; the verdicts do not), and mermaid PNG parity is proven in Debian 13 containers only — on
+  NixOS both runtimes fail alike (the `GAPS.md` entry of 13/12/2026). **PARTIAL, because the
+  shipped call sites cannot run in a Bun project:** `lefthook.yml:8,29,79` and
+  `code/src/scripts/tests/api.sh:179` call `pnpm exec` (exit 127 Node-free; pnpm 12 refuses with
+  `ERR_PNPM_OTHER_PM_EXPECTED` in a `packageManager: bun@…` tree); `install-hooks.sh` cannot arm
+  the hook without `node`, because `.bin/lefthook` is `index.js` under `#!/usr/bin/env node`
+  (`bun --bun node_modules/.bin/lefthook install` writes a byte-identical hook); `syntax/lint.sh`,
+  `format.sh` and `api.sh` report pnpm's refusal as a **false fail** (Node-free, `lint.sh` correctly
+  reports could-not-look, exit 3); 18 scripts and 122 workflow lines (119 whole-word) call pnpm; and
+  the `CONTEXT.md` and `.copier/README.md` trees list the pnpm files, so `sync-trees` and
+  `template-integrity` fail a clean commit. That inventory is the work S-02 and N-017 must cover.
+  Evidence kept outside the repo: `~/.local/share/syntek-base-evidence/13-12-2026/bun-run3/`.
+- **Speed — input to N-016, never to N-012's verdict** (13/12/2026; Bun 1.4.5, pnpm 12.18.0,
+  hyperfine; one install shared by both runtimes for the tool rows, exit codes matched). CI is
+  `ubuntu-latest` run `49167231964`, Node 26.13.1; local is an i9-9900K (16 threads, 31 GiB), Node
+  26.13.0, independently re-run by a skeptic at lighter load with every row confirmed.
+
+  | Benchmark          | CI: Bun       | CI: Node/pnpm | Local: Bun       | Local: Node/pnpm | Local Bun ÷ other |
+  | ------------------ | ------------- | ------------- | ---------------- | ---------------- | ----------------- |
+  | Install, cold      | 0.88 s ± 0.34 | 2.29 s ± 0.57 | 1.217 s ± 0.037  | 2.178 s ± 0.370  | 0.56              |
+  | Install, warm      | 208 ms ± 47   | 429 ms ± 8    | 166.3 ms ± 2.6   | 496.6 ms ± 21.7  | 0.33              |
+  | eslint             | 397 ms        | 616 ms        | 275.6 ms ± 10.4  | 410.2 ms ± 7.3   | 0.67              |
+  | prettier `--check` | 25.2 s        | 22.7 s        | 22.236 s ± 0.624 | 21.142 s ± 0.616 | 1.05              |
+  | markdownlint-cli2  | 12.9 s        | 13.3 s        | 12.474 s ± 0.188 | 12.745 s ± 0.373 | 0.98              |
+  | Startup `-e 0`     | 3.6 ms        | 23.8 ms       | 2.6 ms ± 0.2     | 23.6 ms ± 2.5    | 0.11              |
+
+  **Reading:** the package manager is where Bun saves time — installs 2–3× faster, with far less
+  memory (local peaks about 125–130 MiB cold and 19 MiB warm against pnpm's 570–860 MiB and
+  240 MiB). The runtime does not speed up the two slowest jobs, prettier (5–11% slower) and
+  markdownlint (even), which are about 35 of the ~37 measured tool seconds: they spend their time on
+  the large Markdown (`CHANGELOG.md`, `RELEASES.md`), while eslint's small surface is dominated by
+  start-up. **Evidence for N-016's "package manager only" option, not for switching the runtime.**
+  "Cold" is a cold package cache, not a cold network or page cache; pnpm's cold times varied
+  ±17–31% with the network. Unmeasured: macOS, Windows, WSL, aarch64, a quiet-machine local run.
+  The method is the handoff guide of 13/12/2026; raw results in
+  `~/.local/share/syntek-base-evidence/13-12-2026/speed-local/`.
 
 **Carried from `GAPS.md` on 01/11/2026**, when a claimed entry left the register
 (`.claude/CLAUDE.md` Section 9). Each was measured on the date it names; re-measure first.
@@ -434,6 +474,7 @@ map's earlier text says pnpm 11), each leg re-run by an independent skeptic. N-0
 | 11/12/2026 | none (tracers)                | Run 1 of N-006 to N-010 and N-012 (Bun 1.4.5) plus an independent skeptic: every verdict PARTIAL, none settles a node (evidence under Frontier notes). Sam: re-run against a destination-shaped spike (Q8); N-011, N-013 and N-009's Expo leg wait on MAP-REPLIT-SURFACE N-022 (Q9); three template defects to `GAPS.md` (Q10)                                                                           | [x]                 |
 | 11/12/2026 | N-008 · N-010                 | Tracer run 2 against a destination-shaped spike, skeptic-reviewed. N-008 settled (dedupe drift accepted, Q11); N-010 settled for the web path, its migration duties handed to N-021 (Q13); N-003 widened to six repo checks after three measured frozen false passes (Q12); N-006, N-009, N-012 parked with a run-3 spec (Q14). Research note corrected (two rows refuted on 1.4.5)                      | [x]                 |
 | 13/12/2026 | N-006 · N-009 (web)           | Tracer run 3 (Bun 1.4.5 vs pnpm 12.18.0), skeptic-reviewed. N-006 settled with three S-01 conditions (scoped-registry skip is could-not-look; a graph-aware ignore check; the skip check first) (Sam, Q1); N-003's gate becomes a per-entry age check with the re-resolve diff as a notice (Sam, Q2); N-009's web half settled and the node narrowed to its Expo leg (Sam, Q3). N-012's evidence pending | [x]                 |
+| 14/12/2026 | none (evidence recorded)      | N-012 run 3 recorded as PARTIAL (Sam, 13/12/2026): tool verdicts identical on Bun and Node locally and on Ubuntu CI, but the shipped call sites are pnpm- and node-bound (inventory under _Tracer run 3_); the node stays open. Bun-vs-Node speed sets (CI and local, skeptic-confirmed) recorded as input to N-016 — installs 2–3× faster, the slow tool jobs not faster                                | n/a — no node moved |
 
 ---
 
