@@ -56,7 +56,7 @@ Worktrees removed: `deps/django-6.1.4` (branch deleted locally and on origin),
   sets are complete and agree: CI and local tables in the guide's section 5 below. The local run
   was skeptic-confirmed at lighter load; full output in
   `.../subagents/workflows/wf_8835641e-e2f/journal.jsonl`, raw JSON in
-  `/tmp/bunspeed-local/results/` and `/tmp/bunspeed-local-skeptic/`.
+  `~/.local/share/syntek-base-evidence/13-12-2026/speed-local/` (results, skeptic results, run scripts).
 - **N-037 is now takeable** (FN map `:318`): it waited on MAP-BUN-TOPOLOGY N-003/N-006, both now
   resolved. Grill it next on this map.
 - **Open question (unanswered):** log in `GAPS.md` that `.claude/hooks/pre-pr-check.sh` takes its
@@ -87,7 +87,7 @@ N-012's verdict question. Measure on a quiet machine, and on a CI runner, becaus
 - **pnpm tree:** the same tree, `pnpm-workspace.yaml` with `minimumReleaseAge: 10080` (equal
   gates); `pnpm install --lockfile-only`.
 - Resolve both locks **in one sitting** (N-008's method). The run-3 spikes are at
-  `/tmp/bunr3-n006/spike-bun` and `spike-pnpm` if `/tmp` survived; copy with `cp -a`, delete
+  saved at `~/.local/share/syntek-base-evidence/13-12-2026/bun-spikes/{bun,pnpm}/` (lock, manifest, gate config only); copy with `cp -a`, delete
   `node_modules`. Keep a trailing newline in `package.json` or prettier fails it.
 
 **2. The benchmarks** (`hyperfine`, now installed; export each with `--export-markdown`):
@@ -118,8 +118,7 @@ N-012's verdict question. Measure on a quiet machine, and on a CI runner, becaus
 - Watch with `GH_TOKEN="$(gh auth token --user Syntek-Studio)" gh run watch <id>`.
 - Afterwards: `git push origin --delete <branch>`, remove the worktree, `git branch -D`. The push
   also starts "Audit — Template Integrity" (it runs on every branch).
-- The last probe's workflow is `git show e749b038:.github/workflows/bun-speed-probe.yml` until git
-  garbage-collects it.
+- Both probe workflows are saved: `~/.local/share/syntek-base-evidence/13-12-2026/bun-speed-probe.yml` and `bun-run3-probe.yml`.
 
 **5. Results so far — CI** (`ubuntu-latest`, run `49167231964`, Bun 1.4.5, Node 26.13.1, pnpm 12.18.0):
 
@@ -158,7 +157,7 @@ spike's `packageManager`; hyperfine 2.0.0; independently re-run by a skeptic, ev
   lint surface is small, so start-up and module loading dominate and Bun wins.
 - **Cold means a cold package cache**, not a cold network or page cache (dropping those needs
   root). pnpm's cold timings varied ±17–31% with the network; Bun's ±3% on the repeat.
-- **The first local B run** survives only in `/tmp/bunspeed-local/results/BC.log` (the repeat
+- **The first local B run** survives only in `~/.local/share/syntek-base-evidence/13-12-2026/speed-local/results/BC.log` (the repeat
   overwrote `B-*.json`): cold 1.325 s vs 2.183 s, warm 171.9 ms vs 413.7 ms.
 
 **Reading, on both machines:** the package manager is where Bun saves time — installs about 2–3×
@@ -183,7 +182,7 @@ Not yet measured: macOS, Windows, WSL, aarch64, and a quiet-machine local run.
   `research/COPIER-COMPOSITION-AND-RUNTIME-SERVICES.md`.
 - **Registers:** `GAPS.md` entries of 13/12/2026 (fresh render fails its gates and generation
   needs perl; two guard hooks fail open without python3; unpinned MCP launches and mermaid on NixOS).
-- **Scratch, safe to remove with Sam's go-ahead:** `/tmp/bunr3-n006*`, `/tmp/bunr3-n009*`,
-  `/tmp/bunr3-n012*`, `/tmp/n023-nixos*`, `/tmp/n023-debian*`, `/tmp/bunspeed-local*`,
-  `/tmp/verify-scripts`, `/tmp/verify-dl`, `/tmp/rpl-scripts`, `/tmp/wfout`, `/tmp/deps-pr`,
-  `/tmp/bunmap-edit`.
+- **Evidence kept out of `/tmp`** (cleared at shutdown, 13/12/2026): `~/.local/share/syntek-base-evidence/13-12-2026/` — the Bun and pnpm
+  spike files, run-3 tools (N-006 ignore verifier, N-009 age script, N-012 harness), both speed
+  result sets with their scripts, the N-023 NixOS flake and Debian deploy repo (throwaway keys
+  excluded), and both CI probe workflows. Not repo-tracked; everything else in `/tmp` is gone.
