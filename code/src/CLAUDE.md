@@ -9,7 +9,7 @@ Read order: `.claude/CLAUDE.md` → `.claude/MEMORY.md` → this folder's `CONTE
 ## Purpose (one line)
 
 The source root — all deployable code: the Django project (`django/`, backend +
-server-rendered frontend) and the `docker/`, `scripts/`, `tests/`, `logs/`, and
+server-rendered frontend) and the `docker/`, `env/`, `scripts/`, `tests/`, `logs/`, and
 gitignored `improvement-architecture/` reports that support it.
 
 ## How to work here
@@ -55,7 +55,8 @@ gitignored `improvement-architecture/` reports that support it.
 
 ## Output & naming
 
-- **Hand-written:** everything under `django/`, `docker/`, `scripts/`, `tests/`.
+- **Hand-written:** everything under `django/`, `docker/`, `scripts/`, `tests/`, and the
+  `.example` templates in `env/` (its live files are never committed).
 - **Generated / gitignored:** `logs/` runtime files,
   `improvement-architecture/*.html` review reports, and coverage/audit output under
   `scripts/reports/` and `scripts/tests/reports/`.

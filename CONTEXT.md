@@ -53,6 +53,7 @@ consumes this API; none of them changes the rule above for the web.
 │   │   ├── rust/                    ← RUST-ONLY — the Cargo workspace (PyO3, binaries, CLI)
 │   │   │                              ← incl. crates/desktop/ — DESKTOP-ONLY Slint app
 │   │   ├── docker/                  ← Dockerfiles and Compose files (dev/test/staging/prod)
+│   │   ├── env/                     ← env files, one per environment (only .example tracked)
 │   │   ├── improvement-architecture/ ← /improve-codebase-architecture reports
 │   │   ├── logs/                    ← dev log file, host-mounted (dev only; gitignored)
 │   │   ├── scripts/                 ← shell scripts — ALL dev operations run through here

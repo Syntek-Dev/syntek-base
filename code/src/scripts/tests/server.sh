@@ -26,7 +26,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
 COMPOSE_FILE="$PROJECT_ROOT/code/src/docker/docker-compose.test.yml"
-ENV_FILE="$PROJECT_ROOT/code/src/docker/.env.test"
+ENV_FILE="$PROJECT_ROOT/code/src/env/.env.test"
 ORIG_ARGS=("$@")
 
 # ── Helpers ───────────────────────────────────────────────────────────────────

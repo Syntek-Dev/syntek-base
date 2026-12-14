@@ -56,9 +56,9 @@ command -v uv > /dev/null 2>&1 || die "uv is not installed — see how-to/docs/D
 # from the environment. The e2e tests never touch the ORM, but the plugin still has to
 # import settings, so load the same env file compose gives the test stack.
 # Never commit these values.
-ENV_FILE="$PROJECT_ROOT/code/src/docker/.env.test"
-[[ -f "$ENV_FILE" ]] || ENV_FILE="$PROJECT_ROOT/code/src/docker/.env.test.example"
-[[ -f "$ENV_FILE" ]] || die "no .env.test or .env.test.example in code/src/docker/"
+ENV_FILE="$PROJECT_ROOT/code/src/env/.env.test"
+[[ -f "$ENV_FILE" ]] || ENV_FILE="$PROJECT_ROOT/code/src/env/.env.test.example"
+[[ -f "$ENV_FILE" ]] || die "no .env.test or .env.test.example in code/src/env/"
 
 # Parsed, not sourced: `set -a; source` executes the file, so one value carrying a shell
 # metacharacter aborts it partway and leaves the rest of the settings unset — pytest-django

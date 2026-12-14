@@ -571,15 +571,16 @@ st_cenv_base() {
 st_cfix() {
   local d
   st_cdir="$ST_TMP/callers"
-  mkdir -p "$st_cdir/bin" "$st_cdir/home" "$st_cdir/cfg" "$st_cdir/elsewhere" "$st_cdir/root/code/src/docker"
+  mkdir -p "$st_cdir/bin" "$st_cdir/home" "$st_cdir/cfg" "$st_cdir/elsewhere" "$st_cdir/root/code/src/docker" \
+    "$st_cdir/root/code/src/env"
   for d in _lib database development tests; do
     mkdir -p "$st_cdir/root/code/src/scripts/$d"
     cp -- "$SCRIPT_DIR/../$d"/*.sh "$st_cdir/root/code/src/scripts/$d/"
   done
   printf 'name: st-callers-dev\nservices: {}\n' >"$st_cdir/root/code/src/docker/docker-compose.dev.yml"
   printf 'name: st-callers-test\nservices: {}\n' >"$st_cdir/root/code/src/docker/docker-compose.test.yml"
-  st_cenv_base >"$st_cdir/root/code/src/docker/.env.dev"
-  st_cenv_base >"$st_cdir/root/code/src/docker/.env.test"
+  st_cenv_base >"$st_cdir/root/code/src/env/.env.dev"
+  st_cenv_base >"$st_cdir/root/code/src/env/.env.test"
   printf 'backup\n' >"$st_cdir/root/backup.dump"
   printf 'backup\n' >"$st_cdir/elsewhere/rel.dump"
   # shellcheck disable=SC2016  # the stub's own text
@@ -610,8 +611,8 @@ st_cfix() {
 st_call() {
   local label="$1" want="$2" posture="$3" script="$4" rc=0 ok=1 why="" pinned bad; shift 4
   printf 'DEPLOYMENT_POSTURE: %s\n' "$posture" >"$st_cdir/root/.copier-answers.yml"
-  { st_cenv_base; printf '%s' "${ST_CENV:-}"; } >"$st_cdir/root/code/src/docker/.env.dev"
-  { st_cenv_base; printf '%s' "${ST_CENV:-}"; } >"$st_cdir/root/code/src/docker/.env.test"
+  { st_cenv_base; printf '%s' "${ST_CENV:-}"; } >"$st_cdir/root/code/src/env/.env.dev"
+  { st_cenv_base; printf '%s' "${ST_CENV:-}"; } >"$st_cdir/root/code/src/env/.env.test"
   rm -f -- "$st_cdir/calls" "$st_cdir/stdin" "$st_cdir/envleak"
   (
     cd "$st_cdir/elsewhere" &&

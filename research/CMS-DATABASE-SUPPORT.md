@@ -51,6 +51,29 @@ drives real platform views from JavaScript. D1 and D2 rule both out as profiles.
 4. Whether Wix's Git integration is blocked on sites that use Velo packages. A search summary said
    so, but no primary page was read to confirm it.
 
+## Re-measured 11/12/2026
+
+These were re-read for `MAP-FRAMEWORK-NEUTRAL-FOUNDATION` N-044 on 11/12/2026. The claims above
+stand as read; these are the newer facts.
+
+- **WordPress 7.2 is current.** Its requirements are unchanged: MySQL 8.4+ or MariaDB 10.11+,
+  with no other engine listed ([requirements](https://wordpress.org/about/requirements/)).
+- **The PostgreSQL drop-in, PG4WP, was closed on wordpress.org on 04/11/2022**
+  ([plugin record](https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]=postgresql-for-wordpress)).
+  Its fork was last released in February 2024 and is tested only up to WordPress 6.5.3
+  ([repository](https://github.com/PostgreSQL-For-Wordpress/postgresql-for-wordpress)).
+- **The official SQLite Database Integration plugin emulates MySQL on SQLite, not PostgreSQL**
+  ([repository](https://github.com/WordPress/sqlite-database-integration)).
+- **Drupal 12.0.0 shipped on 11/12/2026.** It requires PHP 8.5+ and PostgreSQL 18+, and 11.5.0
+  requires PostgreSQL 16+
+  ([12.0.0 `INSTALL.txt`](https://raw.githubusercontent.com/drupal/drupal/12.0.0/core/INSTALL.txt)).
+- **Joomla 6.2.2 is current.** It needs PHP 8.3, and for PostgreSQL it recommends 17.6 with 12.0
+  as the minimum ([technical requirements](https://manual.joomla.org/docs/get-started/technical-requirements/)).
+  It is not on Packagist, so it installs from a zip.
+
+**Decision fed:** N-044 ships WordPress with a MariaDB 10.11+ exception scoped to it, Drupal 12
+on PostgreSQL, and Joomla 6 at the documented tier.
+
 ## Sources
 
 Primary sources were read on 24/11/2026: vendor requirements pages, Drupal core source at release

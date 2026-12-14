@@ -97,7 +97,7 @@ failure on a freshly generated project.
 
 ## Secrets
 
-Never in the repository. Locally they live in gitignored `code/src/docker/.env.*` files generated
+Never in the repository. Locally they live in gitignored `code/src/env/.env.*` files generated
 by `install.sh`. On the server they are age-encrypted and placed at `/etc/<org-slug>/.env.<env>`
 by the deploy repository.
 
