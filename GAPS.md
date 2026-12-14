@@ -1955,3 +1955,23 @@ blocked.
 when it cannot be resolved; match the PR-create command only in command position (first word of a
 pipeline segment), not inside quoted or heredoc text. A probe raising a dry-run PR from a worktree,
 and one echoing the pattern inside a heredoc, would pin both fixes. No map claims it.
+
+---
+
+## 14/12/2026 — `shipped-readme.sh` counts a directory holding only ignored files as shipping source
+
+**Type:** Active gap
+**Summary:** Check 12 (`.github/scripts/shipped-readme.sh:346-348`) globs `code/src/*/` on disk and
+skips a directory only when `is_generated` (`:155-157`) says `git check-ignore` matches it. A
+directory whose **contents** are ignored, but not the directory itself, passes that test, so it is
+treated as shipping source and must appear in `.copier/README.md`'s Project Tree. Measured
+14/12/2026: after switching from a branch carrying the env move to one without it, `code/src/env/`
+stayed on disk holding only the gitignored live env files (`git check-ignore code/src/env` exits 1
+with or without the trailing slash; `git status --ignored` lists it `!!`), and the pre-commit hook
+blocked an unrelated map commit with "Project Tree omits source directory: code/src/env". The
+script's own comment (`:145-150`) names this class — "whether the audit is red became a property of
+the developer's disk rather than of the repository" — but the directory case slips past its fix.
+**Blocked by / Action:** Nothing blocks. Treat a directory as shipping only when git tracks
+something under it (`git ls-files -- "$d" | head -1` non-empty, outside copier's `_exclude`), keeping
+`check-ignore` for files; a self-test case with a directory of ignored files only would pin it. No
+map claims it.
