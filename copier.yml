@@ -900,6 +900,24 @@ _migrations:
   - command: bash "<% _copier_conf.src_path %>/.copier/migrations/shared-ai-symlinks.sh"
     when: "<% _stage == 'before' %>"
 
+  # The env files leave code/src/docker/ for code/src/env/, and `.env.prod` / `.env.testing`
+  # become `.env.production` / `.env.test` (13/12/2026). The live files are gitignored, so
+  # Copier never moves them; the `.example` twins are template-owned, and Copier deletes a
+  # developer's edit to a template file the template moves (measured by the N-011 tracer). So
+  # this is a BEFORE-stage entry, the only stage at which the edited template copy still exists
+  # to carry. The templates move with `git mv`, because Copier diffs the INDEX (`git
+  # write-tree`): a plain `mv` drops the edit, measured on the probe. Moved that way, an edited
+  # template survives as a whole-file add/add conflict against the new one. It plans every move
+  # before making one and REFUSES (exit 1, nothing moved, update stopped intact) when a
+  # destination is taken — never an overwrite, never an rm.
+  #
+  # UNGATED, AND ITS VERSION KEY IS PENDING, as the 18-TESTS split below is: the release is
+  # chosen when it is cut, and a key written before its release is the mis-keying the v6.0.0
+  # entry names. The trigger is project state — an env file still under code/src/docker/ — so
+  # a moved tree is a no-op, and an update to an unreleased ref is reached too.
+  - command: bash "<% _copier_conf.src_path %>/.copier/migrations/env-dir-move.sh"
+    when: "<% _stage == 'before' %>"
+
   # v7.0.0 opens src/14 for the new 14-LOGGING artefact folder, shifting 14-DECISIONS and
   # everything after it up by one. That is the SECOND deliberate exercise of the exception to
   # the frozen-numbering rule in project-management/src/CONTEXT.md — a release may renumber

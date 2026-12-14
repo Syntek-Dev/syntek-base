@@ -19,7 +19,7 @@ description = "Workspace write, network off, live .env files unreadable"
 extends = ":workspace"
 
 # Linux expands `**` globs into bubblewrap masks with a depth-capped scan at each sandbox
-# launch; code/src/docker/.env.* is 4 path components deep, so 8 leaves headroom. macOS
+# launch; code/src/env/.env.* is 4 path components deep, so 8 leaves headroom. macOS
 # Seatbelt matches the globs natively.
 [permissions.workspace-no-env.filesystem]
 glob_scan_max_depth = 8

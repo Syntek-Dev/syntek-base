@@ -19,7 +19,7 @@ model: opus
 
 | Layer                 | Technology                                                                                                                                     | Container | Dev URL                                         |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------- |
-| **App (Django ASGI)** | Django 6.1.3, Python 3.14, Django Ninja API; django-components + Django templates + HTMX + Alpine + vanilla token CSS                          | `backend` | http://dev.<%PROJECT_SLUG%>.localhost:81        |
+| **App (Django ASGI)** | Django 6.1.4, Python 3.14, Django Ninja API; django-components + Django templates + HTMX + Alpine + vanilla token CSS                          | `backend` | http://dev.<%PROJECT_SLUG%>.localhost:81        |
 | **Admin area**        | The `/admin/` surface — Django templates + django-components + HTMX + Alpine, same as every other surface (Django admin itself is `/control/`) | `django`  | http://dev.<%PROJECT_SLUG%>.localhost:81/admin/ |
 | **Database**          | PostgreSQL 18                                                                                                                                  | `db`      | `localhost:5432` (internal)                     |
 | **Cache**             | Valkey (latest stable)                                                                                                                         | `valkey`  | `localhost:6379` (internal)                     |
@@ -51,7 +51,7 @@ cd <%PROJECT_SLUG%>
 # 2. Run installer (copies .env.dev.example → .env.dev, installs dependencies)
 bash code/src/scripts/development/install.sh
 
-# 3. Fill in CHANGE_ME values in code/src/docker/.env.dev
+# 3. Fill in CHANGE_ME values in code/src/env/.env.dev
 #    Set seed credentials: DJANGO_SUPERUSER_*, SEED_STAFF_*
 
 # 4. Build and start
@@ -200,7 +200,7 @@ CLOUDINARY_CLOUD_NAME=CHANGE_ME
 TRUSTED_PROXIES=
 ```
 
-Full var list with generation commands: `code/src/docker/.env.dev.example`.
+Full var list with generation commands: `code/src/env/.env.dev.example`.
 
 Non-negotiable rules: never hardcode secrets; `DJANGO_DEBUG=False` in all non-local environments;
 `CORS_ALLOWED_ORIGINS` must be an explicit allowlist; off-local `TRUSTED_PROXIES` must list the

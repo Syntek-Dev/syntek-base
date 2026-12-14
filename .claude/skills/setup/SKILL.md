@@ -52,7 +52,7 @@ bash code/src/scripts/development/server.sh status   # the dev stack's state
 
 ## Environment files
 
-- **Only templates are committed** — `.env.dev.example`, `.env.staging.example`,
+- **Only templates are committed**, in `code/src/env/` — `.env.dev.example`, `.env.staging.example`,
   `.env.production.example`, `.env.test.example` — with a separate database per environment.
 - Copy to a real `.env.*` for local work only. **Never commit a real `.env`.**
 - Every secret via an environment variable; `DEBUG=False` outside local;

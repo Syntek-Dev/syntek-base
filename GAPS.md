@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 10/12/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 13/12/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -1849,3 +1849,109 @@ stages, or Copier re-running the before and after passes. A migration that is no
 act twice on a real project.
 **Blocked by / Action:** Nothing blocks it. Diagnose through `bugfix` against a pinned Copier, with
 `copier.yml`'s `_migrations` block and the stage conditions read first. No map claims it.
+
+---
+
+## 11/12/2026 — the forge migration has no map
+
+**Type:** Planned feature
+**Summary:** The move off GitHub (Forgejo is the named target, `MAP-RULE-OWNERSHIP.md`) touches
+37 workflows and GitHub-specific required-check semantics, and no map or register entry held it.
+MAP-NATIVE-MOBILE-SURFACE N-005 (Sam, 11/12/2026) settled that it is charted as its own
+`MAP-FORGE-MIGRATION`. Its N-006 and N-007, and so slices S-03 and S-04, wait on that map;
+MAP-FRAMEWORK-NEUTRAL-FOUNDATION F-08 and the cut plan's S-03/S-04 rows cite the same dependency.
+**Blocked by / Action:** Nothing blocks the charting. Chart `MAP-FORGE-MIGRATION` through
+`wayfinder` after the P16 resolve pass; that map claims this entry and removes it.
+
+---
+
+## 11/12/2026 — the orphan audit cannot see `code/src/`
+
+**Type:** Active gap
+**Summary:** `template-orphans.sh` scans `project-management/src/` alone (`SCAN_ROOTS`). A
+`/prototype` run for MAP-NATIVE-MOBILE-SURFACE N-001 (11/12/2026, Copier 9.19.1) updated a
+mobile-true project to a template that retires the surface: the project's own
+`code/src/mobile/app/profile.tsx` was left behind and `template-update.sh` reported "No orphans
+predicted". Every optional surface (`mobile/`, `rust/`, `rust/crates/desktop/`) and any future
+retired or renamed tree under `code/src/` has the same blind spot. The same run showed a
+**modified** template file is deleted silently, with no conflict or `.rej`.
+**Blocked by / Action:** MAP-NATIVE-MOBILE-SURFACE S-01 extends the scan to the trees it retires;
+this entry holds the general case. Chart through `wayfinder` before cutting. No map claims it.
+
+---
+
+## 13/12/2026 — a freshly generated project fails its own gates, and generation needs perl
+
+**Type:** Active gap
+**Summary:** The MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-011 and N-012 tracers (13/12/2026, Copier
+9.19.1, each re-run by an independent verifier) measured four defects in today's default
+generation. **`doc-references.sh` is red at HEAD**, in the template and in a fresh render:
+`code/src/scripts/tests/pm-boards.sh:63` and `:606` cite `../17-STORY-PLANS/`, and
+`project-management/src/00-ASSETS/scripts/pm-lib.sh:296` is an instance citation (fe9f423e); a
+fresh render adds four citations of the gitignored `code/src/scripts/tests/reports/`. **A fresh
+render fails markdownlint and Prettier** (224 errors over 32 files; 36 files) though the
+unrendered template is clean: 200 MD060 where a rendered token un-aligns a padded table (e.g.
+`.copier/VERSION-HISTORY.md` aligned on `<%DATE%>`), 24 MD012 where a false conditional block
+leaves blank lines. **Generation hard-requires perl** (the `perl -0777` pyproject task), against
+N-009's "Copier and git only". **The `uv lock` task prints `uv not found`** whenever `uv lock`
+fails, uv installed or not (`A && B || C`).
+**Blocked by / Action:** Nothing blocks. Fix in a story of its own; a regression probe that renders
+the template and runs the docs gates over the result would keep it fixed. No map claims it.
+
+---
+
+## 13/12/2026 — two Claude guard hooks fail open without python3
+
+**Type:** Active gap
+**Summary:** `.claude/hooks/pre-pr-check.sh:32` and `template-docs-readonly.sh` parse the hook's
+JSON with `python3`. With python3 absent each exits 0 with no output and blocks nothing — the PR
+gate and the `TEMPLATE-GUIDE` read-only guard both fail open (MAP-FRAMEWORK-NEUTRAL-FOUNDATION
+N-011, verifier re-run, 13/12/2026). `post-pr-comment.sh` also calls python3. A guard that cannot
+look must block, not pass (`code/docs/GATE-REPORTING.md`). `context-threshold-handoff.sh` likewise
+exits 0 silently without `jq`.
+**Blocked by / Action:** Nothing blocks a shell fix now (fail closed when the parser is missing).
+MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-052 later moves the hooks behind the fail-closed
+hook launcher, which does not exist yet; this entry is the interim defect. No map claims it.
+
+---
+
+## 13/12/2026 — the project MCP config fetches three servers unpinned, and mcp-mermaid cannot render on NixOS
+
+**Type:** Active gap
+**Summary:** `.mcp.json` (lines 14, 19, 26) and `.codex/config.toml` (lines 53, 58, 71) launch
+context7, mcp-mermaid and perplexity with `npx -y` and no version, so every session fetches
+whatever is latest — a supply-chain exposure no age gate or lock covers. On NixOS the mcp-mermaid
+route also fails: its Playwright 1.66 downloads its own Chromium, which lacks `libglib-2.0`,
+`libnss3`, `libX11` and more, so rendering fails on Node and on Bun alike (MAP-BUN-TOPOLOGY tracer
+run 3, N-012 local half, re-run by an independent skeptic, 13/12/2026). It works in Claude on the
+maintainer's machine only because a user-level install pinned to the nixpkgs Playwright browser
+bundle shadows the project entry; Codex has no such override, and a generated project on NixOS
+inherits the broken route.
+**Blocked by / Action:** Nothing blocks. Pin each server's version in both files (held in step by
+`audits/mcp-parity.sh`) and document the NixOS browser route — point Playwright at a provided
+browser bundle rather than letting it download one. MAP-BUN-TOPOLOGY S-02's "no unpinned `bunx`
+fetch" acceptance covers the launcher after a Bun switch; this entry holds today's `npx` launches
+and the NixOS rendering failure. No map claims it.
+
+---
+
+## 14/12/2026 — the pre-PR gate checks the session's checkout, not the PR's branch, and fires on text
+
+**Type:** Active gap
+**Summary:** Two defects in how the `PreToolUse` hook (`.claude/settings.json`) reaches
+`.claude/hooks/pre-pr-check.sh`. **Wrong tree:** the hook finds the script through
+`git rev-parse --show-toplevel` in the hook's working directory — the session's checkout — and the
+script takes `PROJECT_ROOT` from its own location (`:45-46`) and the branch and commit from there
+(`:124-125`). A PR raised for a worktree's branch (a leading `cd <worktree>`, or `--head <branch>`
+from the main checkout) is gated against whatever the main checkout has checked out; the PR's own
+branch is never examined, and the report names the wrong branch. Found by reading, not exercised.
+Worktrees are the documented route for parallel stories (`how-to/workflows/02-worktree-setup/`),
+so this is the normal path. **False trigger:** the fast-path guard (`:35`) greps the whole command
+string for the PR-create pattern, so any command merely containing that text — a heredoc writing
+this very entry, on 14/12/2026 — runs the full gate (it built and started the test stack) and is
+blocked.
+**Blocked by / Action:** Nothing blocks. Resolve the root from the command itself (a leading `cd`,
+`git -C`, or `--head` mapped to its worktree via `git worktree list`) and fail closed with a message
+when it cannot be resolved; match the PR-create command only in command position (first word of a
+pipeline segment), not inside quoted or heredoc text. A probe raising a dry-run PR from a worktree,
+and one echoing the pattern inside a heredoc, would pin both fixes. No map claims it.

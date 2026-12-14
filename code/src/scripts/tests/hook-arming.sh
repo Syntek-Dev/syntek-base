@@ -1744,9 +1744,9 @@ fx_install_failure() {
   check ES-01 "the failure is an err line naming lefthook install" "no 'error: … lefthook install' line" \
     bash -c 'sed -E "s/\x1b\[[0-9;]*[A-Za-z]//g" "$1" | grep -qE "^error:.*lefthook install"' _ "$e/install.err"
   check ES-02 "the child install.sh exits 2" "it exited $crc" [ "$crc" -eq 2 ]
-  check ES-03 "Step 5 ran: .env.dev exists" "absent" test -f "$d/code/src/docker/.env.dev"
+  check ES-03 "Step 5 ran: .env.dev exists" "absent" test -f "$d/code/src/env/.env.dev"
   check ES-03 "Step 6 ran: .env.dev differs from its example (secrets generated; nothing printed)" "identical" \
-    bash -c '! cmp -s "$1/code/src/docker/.env.dev" "$1/code/src/docker/.env.dev.example"' _ "$d"
+    bash -c '! cmp -s "$1/code/src/env/.env.dev" "$1/code/src/env/.env.dev.example"' _ "$d"
   check ES-03 "Step 7 ran: the sentinel script is executable again" "still -x" test -x "$d/$sentinel"
   check ES-03 "Step 8 ran: MACHINE-SPEC.md exists" "absent" test -f "$d/code/docs/MACHINE-SPEC.md"
 }

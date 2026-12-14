@@ -102,6 +102,16 @@ only in a template or an artefact is a question, not a fact.
 
 syntek-base has no outside client: Sam is the client, so a decision that a generated project would put to a client is asked of Sam in the grilling round, and `/to-questionnaire` is never used here (Sam, 11/12/2026, `CUT-PLAN.md` P16). A node a session cannot settle goes to `/prototype` or `/research` instead.
 
+### The NixOS deploy repositories, and which one is live — 13/12/2026
+
+`Syntek-Dev/syntek-nixos-client-deployment` (private) is the NixOS server-management repository Sam
+will turn into the template for future servers; the only deployed server is
+`~/Repos/syntek/i-had-dad-deployment/` (host `arwyn-1`, Hetzner, real users). Read the deployed one
+as evidence for deploy-repository decisions (MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-014, N-015, N-033):
+nixos-anywhere + disko, `nixos-rebuild --target-host` behind a `Justfile`, the `syntek-ops` Rust
+CLI, NixOS VM tests, Docker Compose per app with PostgreSQL, Valkey and MinIO as host services
+(Sam, 13/12/2026).
+
 ### Never write the retired health-test name anywhere — 02/11/2026
 
 TruffleHog 3.96.0's Lob detector "verifies" any `test_` + 35 word characters as a Lob key, and
