@@ -1994,3 +1994,20 @@ intended; the script is what leaves no compliant route.
 **Blocked by / Action:** Nothing blocks. Give `server.sh` (and its siblings that read the same
 file) a fallback to the `.example` twin when the live file is absent, as `.claude/hooks/pre-pr-check.sh:98-101`
 already does, reporting which file it used; the deny rules stay as they are. No map claims it.
+
+---
+
+## 17/12/2026 — the first page added to `OVERFLOW_PAGES` breaks e2e collection
+
+**Type:** Active gap
+**Summary:** `code/src/django/tests/e2e/test_e2e_marketing_overflow.py:52-53` builds a test id with
+`viewport['width']`, but the `VIEWPORTS` values it is given are `Viewport` dataclass instances
+(`code/src/django/tests/e2e/browser_types.py:44`). The table ships empty, so nothing fails here and
+all 6 e2e tests skip; a project that adds a row the way the file's own comment shows gets
+`TypeError: 'Viewport' object is not subscriptable` and pytest exits 2 at collection (reproduced
+twice in scratch, MAP-MUTATION-TESTING N-051 tracer and its skeptic, 17/12/2026). Line 76 also
+passes the dataclass straight to `set_viewport_size`, which expects the mapping
+`Viewport.to_playwright()` returns.
+**Blocked by / Action:** Nothing blocks. Read `viewport.width`, pass `viewport.to_playwright()`, and
+correct the `dict[str, int]` annotations; a self-test that collects the module with one row would
+pin it. No map claims it.
