@@ -60,8 +60,8 @@
 #   sprint tick A Story Summary ID cell reading `US### ✓` (the completion tick) still names its
 #              member, so pm-archive.sh SPRINT-## judges the sprint by that story's status; a
 #              cell naming a US### in any other shape refuses the archive rather than dropping it.
-#   self folder A moved plan's link to its own folder (`../17-STORY-PLANS/`) is re-pointed as
-#              `../../17-STORY-PLANS/`, not `../`, so --check admits the move.
+#   self folder A moved plan's link to its own folder (../17-STORY-PLANS/) is re-pointed as
+#              ../../17-STORY-PLANS/, not ../, so --check admits the move.
 #   elided path A frozen file citing `…/src/03-SPRINTS/SPRINT-43.md` admits pm-archive.sh's
 #              `archive/` rewrite of it when the sprint archives.
 #   templates  only the shipped template names (…-US000-TEMPLATE, …-000-TEMPLATE, …-00-TEMPLATE,
@@ -603,7 +603,7 @@ probe_self_folder() {  # a moved plan's link to its own folder keeps the folder'
   local out rc plan="02-STORY-PLAN-US042-SELF-FOLDER"
   echo "self folder"
   printf '# US042: A story\n\n**Status:** Completed\n' > "$SRC/02-STORIES/US042.md"
-  printf '# STORY-PLAN-US042\n\n| Record | Destination |\n| ------ | ----------- |\n| This plan | `../17-STORY-PLANS/` |\n' \
+  printf '# STORY-PLAN-US042\n\n| Record | Destination |\n| ------ | ----------- |\n| This plan | `%s` |\n' '../17-STORY-PLANS/' \
     > "$SRC/17-STORY-PLANS/$plan.md"
   board --write --quiet --root "$FX"; fgit add -A; fgit commit -q -m self-folder
   archive US042 --date 01/02/2026 >/dev/null 2>&1
