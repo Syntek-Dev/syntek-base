@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Rust: the yanked `owned_ttf_parser` 0.25.1 is replaced by 0.25.3, with `ab_glyph` 0.2.32 → 0.2.33 alongside it.** The yank failed `cargo-deny` in CI's dependency audit. 0.25.3 makes `PreParsedSubtables::face` private, which `ab_glyph` 0.2.32 reads directly, so the two move together as their same-day releases do. `Cargo.lock` was re-resolved for those two crates alone through `dependencies/update.sh --apply --ecosystem rust --package`.
+
 - **Two pre-PR gate failures that stood on `dev` are cleared, and a third is reported honestly.** `doc-references.sh` no longer flags `code/src/scripts/tests/pm-boards.sh` (a fixture path is passed to `printf` rather than backticked, and the self-folder comment drops its backticks) or the `pm-lib.sh` docstring, whose completion-tick example now reads `US### ✓` rather than a real story number. `.github/scripts/check-template-parsers.sh` now asks each probe's tool for `--version` from the manifest's directory before probing: a tool that is installed but will not run — a rustup toolchain whose patched glibc path a Nix garbage collection removed — is reported as a tool that could not look, with its own footer, never as a template that does not parse. It still fails.
 
 ## [7.11.0] - 10/12/2026
