@@ -1800,6 +1800,58 @@ status attributed. No map or story claims this entry.
 
 ---
 
+## 11/12/2026 — a web-only render ships a `pnpm-lock.yaml` with an importer for the absent mobile tree
+
+**Type:** Active gap
+**Summary:** `pnpm-lock.yaml:225` lists the `code/src/mobile` importer, and Copier excludes the
+tree but not its lock entry, so every default-answer project carries an importer for a directory it
+does not have. pnpm 12 tolerates it; `bun pm migrate` refuses it (`InvalidLockfile`) and a plain
+`bun install` then re-resolves silently with exit 0 (MAP-BUN-TOPOLOGY tracer run 1, 11/12/2026).
+**Blocked by / Action:** MAP-BUN-TOPOLOGY S-01 deletes `pnpm-lock.yaml` and decides how the shipped
+lock is produced per render (N-020); until then the defect stands. No map claims it yet.
+
+---
+
+## 11/12/2026 — `dependency-drift.sh` reports "no drift" when it cannot parse `package.json`
+
+**Type:** Active gap
+**Summary:** In a `copier update` preview whose `package.json` came out conflict-marked, the audit
+read the incoming side without `package.json` and printed "No dependency drift" — while the
+`packageManager` pin was changing (MAP-BUN-TOPOLOGY tracer run 1, N-010, 11/12/2026). An unreadable
+manifest reported as clean is the false clean `code/docs/GATE-REPORTING.md` forbids, and it affects
+every preview `template-update.sh` runs today, not only a Bun swap.
+**Blocked by / Action:** Nothing blocks it. Fix through `bugfix`: an unparseable manifest reports
+could-not-read and a non-zero exit. MAP-BUN-TOPOLOGY N-022 also needs it. No map claims it.
+
+---
+
+## 11/12/2026 — `check-security.sh`'s severity grep matches nothing on pnpm 12
+
+**Type:** Active gap
+**Summary:** `.claude/hooks/lib/check-security.sh:50` greps `[0-9]+ (low|moderate|high|critical)
+severity`, which matches **0** lines of pnpm 12.18's audit output (`Severity: 1 low | 6 moderate |
+1 high`) and of Bun's (MAP-BUN-TOPOLOGY tracer run 1, N-006, 11/12/2026). The leg fails only because
+pnpm exits 1 on findings, so the grep is dead code and the leg's stated mechanism is not the one
+working.
+**Blocked by / Action:** Nothing blocks it. Fix through `bugfix`: gate on the exit code and parse
+structured output, or remove the grep. MAP-BUN-TOPOLOGY N-026 re-points the gate later. No map
+claims it.
+
+---
+
+## 11/12/2026 — the `v7.7.0-pm-boards` migration ran twice in one update
+
+**Type:** Active gap
+**Summary:** Updating a real v7.5.0 project to a tagged spike v8.0.0 with Copier 9.19.1
+(MAP-BUN-TOPOLOGY tracer run 2, N-010, 11/12/2026), the `v7.7.0-pm-boards` migration ran twice in
+the one update. The cause is not known: a duplicated `_migrations` entry, a `when:` that matches both
+stages, or Copier re-running the before and after passes. A migration that is not idempotent would
+act twice on a real project.
+**Blocked by / Action:** Nothing blocks it. Diagnose through `bugfix` against a pinned Copier, with
+`copier.yml`'s `_migrations` block and the stage conditions read first. No map claims it.
+
+---
+
 ## 11/12/2026 — the forge migration has no map
 
 **Type:** Planned feature
@@ -1903,3 +1955,23 @@ blocked.
 when it cannot be resolved; match the PR-create command only in command position (first word of a
 pipeline segment), not inside quoted or heredoc text. A probe raising a dry-run PR from a worktree,
 and one echoing the pattern inside a heredoc, would pin both fixes. No map claims it.
+
+---
+
+## 14/12/2026 — `shipped-readme.sh` counts a directory holding only ignored files as shipping source
+
+**Type:** Active gap
+**Summary:** Check 12 (`.github/scripts/shipped-readme.sh:346-348`) globs `code/src/*/` on disk and
+skips a directory only when `is_generated` (`:155-157`) says `git check-ignore` matches it. A
+directory whose **contents** are ignored, but not the directory itself, passes that test, so it is
+treated as shipping source and must appear in `.copier/README.md`'s Project Tree. Measured
+14/12/2026: after switching from a branch carrying the env move to one without it, `code/src/env/`
+stayed on disk holding only the gitignored live env files (`git check-ignore code/src/env` exits 1
+with or without the trailing slash; `git status --ignored` lists it `!!`), and the pre-commit hook
+blocked an unrelated map commit with "Project Tree omits source directory: code/src/env". The
+script's own comment (`:145-150`) names this class — "whether the audit is red became a property of
+the developer's disk rather than of the repository" — but the directory case slips past its fix.
+**Blocked by / Action:** Nothing blocks. Treat a directory as shipping only when git tracks
+something under it (`git ls-files -- "$d" | head -1` non-empty, outside copier's `_exclude`), keeping
+`check-ignore` for files; a self-test case with a directory of ignored files only would pin it. No
+map claims it.
