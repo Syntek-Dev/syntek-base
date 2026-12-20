@@ -25,7 +25,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$SCRIPT_DIR"
 COMPOSE_DEV="$PROJECT_ROOT/code/src/docker/docker-compose.dev.yml"
-ENV_DIR="$PROJECT_ROOT/code/src/docker"
+ENV_DIR="$PROJECT_ROOT/code/src/env"
 SPEC_FILE="$PROJECT_ROOT/code/docs/MACHINE-SPEC.md"
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -452,8 +452,8 @@ for example in "$ENV_DIR"/.env.*.example; do
   fi
 done
 
-for f in "${COPIED[@]+"${COPIED[@]}"}";   do ok "created  code/src/docker/$f"; done
-for f in "${SKIPPED[@]+"${SKIPPED[@]}"}"; do log "skipped  code/src/docker/$f  (already exists)"; done
+for f in "${COPIED[@]+"${COPIED[@]}"}";   do ok "created  code/src/env/$f"; done
+for f in "${SKIPPED[@]+"${SKIPPED[@]}"}"; do log "skipped  code/src/env/$f  (already exists)"; done
 
 # ── Phase 1 · Step 6 — Auto-generate dev secrets ──────────────────────────────
 section "Dev secrets (.env.dev)"
@@ -499,7 +499,7 @@ else
 fi
 
 # Warn about prod/staging env files that still contain change_me
-for env_file in "$ENV_DIR"/.env.prod "$ENV_DIR"/.env.staging; do
+for env_file in "$ENV_DIR"/.env.production "$ENV_DIR"/.env.staging; do
   [[ -f "$env_file" ]] || continue
   count=$(grep -c '=change_me$' "$env_file" || true)
   if [[ "$count" -gt 0 ]]; then
@@ -547,7 +547,7 @@ if [[ "$FULL" == "false" ]]; then
   bold "✓ Phase 1 complete."
   log ""
   log "Next steps:"
-  log "  1. Review code/src/docker/.env.dev and fill in any remaining secrets"
+  log "  1. Review code/src/env/.env.dev and fill in any remaining secrets"
   log "  2. Start the dev stack:   bash code/src/scripts/development/server.sh up --build"
   log "  3. Apply migrations:      bash code/src/scripts/database/migrate.sh run"
   log "  4. Create a superuser:    bash code/src/scripts/database/manageusers.sh create-superuser"

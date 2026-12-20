@@ -20,14 +20,14 @@ on:
     branches: [main, staging, dev, testing]
     paths:
       - "code/src/docker/docker-compose.usXXX.dev.yml.example"
-      - "code/src/docker/.env.dev.example"
+      - "code/src/env/.env.dev.example"
       - "code/src/scripts/audits/worktree-overlay.sh"
       - ".github/workflows/audit-worktree-overlay.yml"
   pull_request:
     branches: [main, staging, dev, testing]
     paths:
       - "code/src/docker/docker-compose.usXXX.dev.yml.example"
-      - "code/src/docker/.env.dev.example"
+      - "code/src/env/.env.dev.example"
       - "code/src/scripts/audits/worktree-overlay.sh"
       - ".github/workflows/audit-worktree-overlay.yml"
   workflow_dispatch:

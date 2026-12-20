@@ -83,10 +83,10 @@ bash install.sh --full
 `install.sh` creates them; the secrets it cannot invent are yours to add:
 
 ```text
-code/src/docker/.env.dev
-code/src/docker/.env.test
-code/src/docker/.env.staging
-code/src/docker/.env.production
+code/src/env/.env.dev
+code/src/env/.env.test
+code/src/env/.env.staging
+code/src/env/.env.production
 ```
 
 Cloudinary credentials, mail settings, and any third-party keys go here. **Never commit these** —

@@ -51,7 +51,7 @@
 #   pnpm ls -r --depth -1      the JS workspace and every member package.json
 #   docker compose config      each compose file, interpolated — NOT the shell-word case
 #
-# The compose probe passes each file its matching `.env.<env>.example`. Without one, compose
+# The compose probe passes each file its matching `code/src/env/.env.<env>.example`. Without one, compose
 # fails on unset required variables rather than on anything to do with tokens, and a gate that
 # fails for the wrong reason is worse than no gate. The side-effect is worth having: this also
 # proves every example env file is complete enough to render its own compose file.
@@ -152,19 +152,22 @@ run_probes() {
 
   # Compose files are enumerated rather than globbed into one probe, so a failure names the
   # environment that broke instead of "one of four".
-  local f e
+  # The compose file keeps the short `prod` suffix; its env file carries the canonical
+  # `production` name (code/src/env/CONTEXT.md), so the two are paired here, not derived.
+  local f e n
   for e in dev test staging prod; do
     f="code/src/docker/docker-compose.$e.yml"
+    n="$e"; [[ "$e" == prod ]] && n=production
     if [[ ! -f "$f" ]]; then
       skip "Docker — $e" "no $f"
       continue
     fi
-    if [[ ! -f "code/src/docker/.env.$e.example" ]]; then
-      fail "Docker — $e" "$f has no .env.$e.example; compose cannot be interpolated"
+    if [[ ! -f "code/src/env/.env.$n.example" ]]; then
+      fail "Docker — $e" "$f has no code/src/env/.env.$n.example; compose cannot be interpolated"
       continue
     fi
     probe "Docker — $e" "$f" docker \
-      docker compose --env-file "code/src/docker/.env.$e.example" -f "$f" config
+      docker compose --env-file "code/src/env/.env.$n.example" -f "$f" config
   done
 }
 

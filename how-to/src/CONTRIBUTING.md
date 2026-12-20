@@ -51,7 +51,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 ## Dev user accounts
 
 The development database ships with two pre-seeded accounts created by `reset.sh --seed`.
-Credentials live in `code/src/docker/.env.dev` (gitignored).
+Credentials live in `code/src/env/.env.dev` (gitignored).
 
 | Account    | Django flag               | Purpose                                                 |
 | ---------- | ------------------------- | ------------------------------------------------------- |
