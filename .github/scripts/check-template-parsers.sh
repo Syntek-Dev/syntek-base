@@ -97,6 +97,11 @@ STATUS=0
 pass() { printf '  \033[32m✓\033[0m %-28s %s\n' "$1" "$2"; }
 skip() { printf '  \033[2m–\033[0m %-28s %s\n' "$1" "$2"; }
 fail() { printf '  \033[31m✗\033[0m %-28s %s\n' "$1" "$2"; STATUS=1; }
+# A tool failure is still a failure, but it says nothing about the template: the footer
+# names it separately so "could not look" is never read as "looked, and it broke".
+TOOL_FAILED=false
+PARSE_FAILED=false
+tool_fail() { fail "$@"; TOOL_FAILED=true; }
 
 # $1 label · $2 manifest that must exist · $3 tool · $4… the probe
 probe() {
@@ -106,14 +111,24 @@ probe() {
     return 0
   fi
   if ! command -v "$tool" >/dev/null 2>&1; then
-    fail "$label" "$manifest exists but '$tool' is not installed — cannot verify"
+    tool_fail "$label" "$manifest exists but '$tool' is not installed — cannot verify"
     return 0
   fi
+  # Installed is not the same as runnable. On NixOS a rustup toolchain's binaries are patched
+  # to one glibc store path, and a garbage collection that removes it leaves `cargo` on PATH
+  # but failing to exec (20/12/2026). Asked from the manifest's own directory, so rustup reads
+  # the pinned toolchain there. Still a failure, but named as the tool, never as the template.
   local out
+  if ! out=$(cd "$(dirname "$manifest")" && "$tool" --version 2>&1); then
+    tool_fail "$label" "$manifest exists but '$tool' is installed and does not run — cannot verify:"
+    printf '%s\n' "$out" | sed -n '1,3p' | sed 's/^/      /'
+    return 0
+  fi
   if out=$("$@" 2>&1); then
     pass "$label" "parses"
   else
     fail "$label" "$tool could not parse it:"
+    PARSE_FAILED=true
     printf '%s\n' "$out" | sed -n '1,6p' | sed 's/^/      /'
   fi
 }
@@ -215,7 +230,12 @@ run_probes
 printf '\n'
 if [[ $STATUS -eq 0 ]]; then
   printf '\033[1m\033[32m✓\033[0m Every present surface parses in the template.\033[0m\n\n'
-else
+fi
+if $TOOL_FAILED; then
+  printf '\033[31mA probe tool is missing or does not run on this host.\033[0m That surface was not\n'
+  printf 'checked: install or repair the tool and re-run. Nothing here says the template is wrong.\n\n'
+fi
+if [[ $STATUS -ne 0 ]] && { $PARSE_FAILED || ! $TOOL_FAILED; }; then
   printf '\033[31mA surface does not parse in the template.\033[0m Its gates cannot run here, and\n'
   printf 'will look correct only after generation. Move the token out of the validated position\n'
   printf '— house constant here, branded by a copier _task — as pyproject.toml does.\n'
