@@ -2011,3 +2011,19 @@ passes the dataclass straight to `set_viewport_size`, which expects the mapping
 **Blocked by / Action:** Nothing blocks. Read `viewport.width`, pass `viewport.to_playwright()`, and
 correct the `dict[str, int]` annotations; a self-test that collects the module with one row would
 pin it. No map claims it.
+
+---
+
+## 21/12/2026 — `export-pm-files.sh` hard-codes Chrome paths and carries a fourth token copy
+
+**Type:** Active gap
+**Summary:** `project-management/src/00-ASSETS/scripts/export-pm-files.sh` prints PDFs through
+hard-coded Chrome or Chromium paths absent on NixOS (research `NATIVE-DESIGN-TIER-TOOLING.md`
+N-001.7), and its inline CSS carries 18 literal hex colours (e.g. `:627`), in effect a fourth copy of
+the design tokens. `00-ASSETS/scripts/CONTEXT.md:14`, `:43` also say it produces a delivery zip; it
+produces a PDF (`:2`). Nothing in a script, workflow or CI job calls it (re-measured 21/12/2026).
+**Blocked by / Action:** Nothing blocks. MAP-NATIVE-DESIGN-TIER N-014 (S-03) removes its `database`
+and `user-flow` types; this entry holds its other types (stories, GDPR and the rest): find the
+browser the way `render-slop.sh` does or print through syntek-design, read colours from the token
+layer, and correct the `CONTEXT.md` wording. MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-052 ports
+`00-ASSETS/scripts/` to syntek-ops, so a fix may land as that port. No map claims it.
