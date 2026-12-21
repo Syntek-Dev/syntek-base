@@ -2042,3 +2042,35 @@ and keys can do, an agent can.
 **Blocked by / Action:** Nothing blocks; host and GitHub settings are Sam's call (`GAPS.md`
 21/11/2026). Options: a separate `gh` profile or keyring for agent sessions, a fine-grained token
 for agents, or keys loaded only on demand. No map claims it.
+
+---
+
+## 21/12/2026 — the design tier cannot compare a DB-IMPL ERD with the models, because no model exists
+
+**Type:** Active gap
+**Summary:** MAP-NATIVE-DESIGN-TIER F-01. The design tier's ERD source is the column and FK tables in the `04` stage files (N-009); comparing a shipped story's DB-IMPL record with the Django models or the migration state needs a model to compare with, and the template has none. The comparison **reports differences as information, never failing**: a design scopes and agrees the work, and the build may legitimately differ (Sam, 21/12/2026).
+**Blocked by / Action:** Trigger: the first Django model lands in syntek-base (likely the `design_tokens` app, MAP-NATIVE-DESIGN-TIER N-010/N-029). syntek-design is Rust (N-030), so the check needs the migration state or a Python leg. No map claims it.
+
+---
+
+## 21/12/2026 — no gallery of the real django-components, because none exists
+
+**Type:** Active gap
+**Summary:** MAP-NATIVE-DESIGN-TIER F-02. A gallery of the real django-components is a code-layer surface outside the design tier's `04`-`08`; the design-side component sheet is S-03 there (N-014). The template ships zero components.
+**Blocked by / Action:** Trigger: the first django-component ships (the same trigger as the 01/11/2026 entry on component rungs). No map claims it.
+
+---
+
+## 21/12/2026 — design apps over MCP wait for a need the CLI cannot meet
+
+**Type:** Active gap
+**Summary:** MAP-NATIVE-DESIGN-TIER F-07. VectorCraft (asset inspection, the palette check through `color.used`) or FigCraft (token-bound exploration) over their stdio MCP, confined to read and write roots, as a per-developer set-up and never a copier-written `.mcp.json` entry (N-019). The CLI route (N-008) needs no MCP today.
+**Blocked by / Action:** Trigger: N-008's re-evaluation (VectorCraft 1.0 with a stable native format or token-bound fills; FigCraft once MAP-DESIGN-HANDOFF N-020 emits DTCG) or N-019 Q12's (an agent needs structured design reads the CLI cannot give), whichever fires first. No map claims it.
+
+---
+
+## 21/12/2026 — no check runs at the 360 px minimum width
+
+**Type:** Active gap
+**Summary:** `code/docs/responsive/BREAKPOINTS.md:36-55` makes 360 the smallest supported width, but the e2e suite tests 375/768/1280 (`code/src/django/tests/e2e/conftest.py:41-45`), `render-slop.sh` reuses 1280, and MAP-NATIVE-DESIGN-TIER N-027 keeps the design tier on the same set, so 360 to 374 px is never measured (re-measured 21/12/2026).
+**Blocked by / Action:** Nothing blocks. Add 360 to the e2e viewport set, or record why 375 stands for it. No map claims it.

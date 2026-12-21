@@ -11,8 +11,8 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | -------------- | ----- |
 | Charting       | 5     |
 | Resolving      | 5     |
-| Blockers Clear | 6     |
-| Complete       | 9     |
+| Blockers Clear | 5     |
+| Complete       | 10    |
 | Closed         | 0     |
 
 ## Charting
@@ -41,7 +41,6 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | ------------------------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------- |
 | MAP-INSTRUCTION-DELIVERY | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md) |
 | MAP-MUTATION-TESTING     | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)         |
-| MAP-NATIVE-DESIGN-TIER   | a script-first design tier with no Claude Design                        | Blockers Clear | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)     |
 | MAP-PIN-DETECT-MOVE      | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)           |
 | MAP-REGISTER-INDEXES     | an index per register, and a gate that keeps it true                    | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)         |
 | MAP-RULE-OWNERSHIP       | one rule, one home, and a guard that keeps it there                     | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)             |
@@ -54,6 +53,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | MAP-CAP-POSTURE             | what each dependency gives up, written down before it is needed     | Complete | [MAP-CAP-POSTURE.md](MAP-CAP-POSTURE.md)                         |
 | MAP-CLAUDE-DESIGN-HANDOFF   | the design tier's client-facing half                                | Complete | [MAP-CLAUDE-DESIGN-HANDOFF.md](MAP-CLAUDE-DESIGN-HANDOFF.md)     |
 | MAP-GATE-PARITY             | a gate authored here must mean the same thing downstream            | Complete | [MAP-GATE-PARITY.md](MAP-GATE-PARITY.md)                         |
+| MAP-NATIVE-DESIGN-TIER      | a script-first design tier with no Claude Design                    | Complete | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)           |
 | MAP-NAVIGATION              | Can this repository describe itself to a cold agent?                | Complete | [MAP-NAVIGATION.md](MAP-NAVIGATION.md)                           |
 | MAP-PROGRESSIVE-ENHANCEMENT | the technology ladder, the no-JS floor, and the browser contract    | Complete | [MAP-PROGRESSIVE-ENHANCEMENT.md](MAP-PROGRESSIVE-ENHANCEMENT.md) |
 | MAP-RETRY-AND-IDEMPOTENCY   | a repeated call is safe, and exactly one layer decides to repeat it | Complete | [MAP-RETRY-AND-IDEMPOTENCY.md](MAP-RETRY-AND-IDEMPOTENCY.md)     |
