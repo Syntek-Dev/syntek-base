@@ -152,7 +152,12 @@ git -C "$PROJECT_ROOT" archive --format=tar HEAD > "$ARCHIVE" \
 
 # A shadow of every executable on PATH except the two graph tools, so "absent" is real absence
 # and the real tools cannot be reached by accident. Links point at system binaries, never here.
+# LAYERED, not flattened: layer N holds each name's Nth occurrence on PATH, and SYSPATH lists the
+# layers in order. A stand-in that delegates to "the next NAME on PATH" (a session's rm guard, put
+# first on PATH) then still finds the real one; flattened, it found none, every `rm` the hook ran
+# exited 127, and its run marker outlived every run (21/12/2026).
 SYSBIN="$TMP/sysbin"
+SYS_LAYERS=("$SYSBIN")
 mkdir -p "$SYSBIN"
 declare -A SEEN=()
 IFS=: read -r -a PATH_DIRS <<< "$PATH"
@@ -160,13 +165,16 @@ for dir in "${PATH_DIRS[@]}"; do
   [[ -d "$dir" && "$dir" != "$PROJECT_ROOT"* ]] || continue
   for f in "$dir"/*; do
     name="${f##*/}"
-    [[ -n "${SEEN[$name]:-}" || ! -x "$f" || -d "$f" ]] && continue
+    [[ ! -x "$f" || -d "$f" ]] && continue
     case "$name" in graphify|graphify-mcp|code-review-graph) continue ;; esac
-    SEEN[$name]=1
-    ln -s "$f" "$SYSBIN/$name"
+    n=$((${SEEN[$name]:-0} + 1))
+    SEEN[$name]=$n
+    if [[ $n -gt ${#SYS_LAYERS[@]} ]]; then SYS_LAYERS+=("$SYSBIN.$n"); mkdir -p "$SYSBIN.$n"; fi
+    ln -s "$f" "${SYS_LAYERS[$((n - 1))]}/$name"
   done
 done
 unset SEEN
+SYSPATH="$(IFS=:; printf '%s' "${SYS_LAYERS[*]}")"
 [[ -e "$SYSBIN/git" && -e "$SYSBIN/bash" ]] || { echo "graph-update.sh: shadow PATH lacks git or bash" >&2; exit 2; }
 
 # make_fixture NAME — a fresh scratch repository; sets FX (the repo) and SB (its stub bin).
@@ -256,13 +264,17 @@ kill_run() {
   sleep 0.5
 }
 
-# shadow_without NAME — a copy of the shadow PATH lacking NAME; prints its directory.
+# shadow_without NAME — a copy of the layered shadow PATH lacking NAME in every layer; prints it.
 shadow_without() {
-  local dir f
-  dir="$TMP/$(basename "$(dirname "$SB")")/sysbin-no-$1"
-  mkdir -p "$dir"
-  for f in "$SYSBIN"/*; do [[ "${f##*/}" == "$1" ]] || ln -s "$(readlink "$f")" "$dir/${f##*/}"; done
-  printf '%s' "$dir"
+  local base dir f layer i=0 out=""
+  base="$TMP/$(basename "$(dirname "$SB")")/sysbin-no-$1"
+  for layer in "${SYS_LAYERS[@]}"; do
+    i=$((i + 1)); dir="$base.$i"
+    mkdir -p "$dir"
+    for f in "$layer"/*; do [[ "${f##*/}" == "$1" ]] || ln -s "$(readlink "$f")" "$dir/${f##*/}"; done
+    out="${out:+$out:}$dir"
+  done
+  printf '%s' "$out"
 }
 
 started() { if [[ -f "$1/graphify.argv" ]]; then grep -c . "$1/graphify.argv" || true; else echo 0; fi; }
@@ -282,7 +294,7 @@ wait_done() {
 HOOK_PATH=""
 HOOK_ENV=()
 hook() {
-  local t0 t1 path="${HOOK_PATH:-$SB:$SYSBIN}"
+  local t0 t1 path="${HOOK_PATH:-$SB:$SYSPATH}"
   t0="$(date +%s%N)"
   RC=0
   OUT="$(cd "$FX" && printf '{"hook_event_name":"PostToolUse","tool_name":"Edit"}' \
@@ -521,11 +533,7 @@ probe_commit() {
 
 probe_nolock() {
   make_fixture nolock; graphify_stub ok
-  local nolock="$TMP/nolock/sysbin"
-  mkdir -p "$nolock"
-  local f
-  for f in "$SYSBIN"/*; do [[ "${f##*/}" == flock ]] || ln -s "$(readlink "$f")" "$nolock/${f##*/}"; done
-  HOOK_PATH="$SB:$nolock"
+  HOOK_PATH="$SB:$(shadow_without flock)"
   hook
   check "exits 0 with no flock on PATH" rc0
   check "  reports graphify unmeasured" bash -c 'grep -qi graphify <<< "$1" && grep -qi unmeasured <<< "$1"' _ "$OUT"
