@@ -9,8 +9,19 @@ MAP-DESIGN-HANDOFF; the rest of batch 1 (N-008, N-009, N-010) is next.
 
 ## Done
 
-- **Branch `pm/resolve-native-design-tier`**, cut from `dev` at `14d22426`, carrying one commit
-  (round 1, below) and pushed. Both maps and this handoff are in it.
+- **Branch `pm/resolve-native-design-tier`**, cut from `dev` at `14d22426`, pushed and tracking
+  `origin`. It carries two commits:
+  - `96b12338` — round 1 on both maps, plus this handoff;
+  - `97201dd2` — the `graph-update.sh` test fix (below).
+- **A pre-push blocker was fixed (21/12)** with the `bugfix` skill, root cause first and then an
+  independent QA pass.
+  - **Fault:** `code/src/scripts/tests/graph-update.sh` flattened PATH into one shadow directory.
+    Claude Code's rm guard (`~/.claude/rm-guard/<id>/rm`, which runs the next `rm` on PATH) then
+    had nothing to call, so every `rm` in the hook exited 127.
+  - **Effect:** 30 of 199 probes failed, which blocked every push made from a Claude shell.
+  - **Fix:** the shadow PATH is layered. The hook is unchanged.
+  - **Result:** 199 passed, 0 failed; shellcheck clean.
+  - **Bug report:** `project-management/src/21-BUGS/BUG-US013-GRAPH-UPDATE-SHADOW-PATH-BREAKS-DELEGATING-RM-21-12-2026.md`.
 - **Host (20/12):** `~/.cache/cargo-target` and `~/.cache/cargo-target-fresh-20-12` were deleted on
   Sam's word, so the next Rust build is cold. Sam said not to delete the merged branches. A
   measurer's `nix-store --query --roots` pruned dangling auto-GC-root links (no store paths
@@ -45,8 +56,13 @@ MAP-DESIGN-HANDOFF; the rest of batch 1 (N-008, N-009, N-010) is next.
 
 ## In-flight
 
-- **Nothing is half-edited.** Round 1 is recorded, committed and pushed to
-  `origin/pm/resolve-native-design-tier` (no PR raised yet).
+- **Nothing is half-edited.** Both commits are on `origin/pm/resolve-native-design-tier`.
+  **No PR has been raised;** when one is, its base is `dev`.
+- **The bug report is still `Open`** (`BUG-US013-GRAPH-UPDATE-SHADOW-PATH-BREAKS-DELEGATING-RM-21-12-2026.md:15`).
+  Set it to `Fixed` once the fix merges, then run `pm-board.sh --write`.
+- **Optional QA follow-ups**, none of them blocking:
+  - a one-line startup check that `rm` works inside the shadow PATH;
+  - drop duplicate PATH directories before building the layers.
 - **Known stale text, held by P16.** These are deliberately not repaired now, because the repair
   is S-01's acceptance and P16 holds CUT-PLAN edits until the maps resolve:
   - `CUT-PLAN.md:773` (the S-01 row) still says S-01 amends the ADR;
@@ -65,7 +81,8 @@ the whole round at once, opening with Settled lines. Sam answers by number.
 ## Next skills
 
 - `wayfinder` (RESOLVE Steps 3-6), `grill-with-docs` and `grilling`.
-- `git` for the commit and PR. Commit and push only on Sam's word.
+- `git` for the commit and PR (`pr` to raise it). Commit and push only on Sam's word.
+- The pre-push leg takes about 2.5 minutes; give `git push` a 10-minute timeout.
 - Earlier notes still hold:
   - `gh` PR commands need `GH_TOKEN="$(gh auth token --user Syntek-Studio)"`; the default login
     is now `SamBailey6194`;
