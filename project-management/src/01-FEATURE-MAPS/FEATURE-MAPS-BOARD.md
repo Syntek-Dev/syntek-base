@@ -10,8 +10,8 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | Column         | Items |
 | -------------- | ----- |
 | Charting       | 5     |
-| Resolving      | 6     |
-| Blockers Clear | 5     |
+| Resolving      | 5     |
+| Blockers Clear | 6     |
 | Complete       | 9     |
 | Closed         | 0     |
 
@@ -32,7 +32,6 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | MAP-BUN-TOPOLOGY                 | Bun replaces pnpm, and Node wherever Node is not needed          | Resolving | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                 |
 | MAP-DESIGN-HANDOFF               | Optional external design-tool hand-off                           | Resolving | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                             |
 | MAP-FRAMEWORK-NEUTRAL-FOUNDATION | Shared engineering guidance and composable project generation    | Resolving | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md) |
-| MAP-NATIVE-DESIGN-TIER           | a script-first design tier with no Claude Design                 | Resolving | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)                     |
 | MAP-NATIVE-MOBILE-SURFACE        | Retire React Native; the mobile surface becomes Kotlin and Swift | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md)               |
 | MAP-SCRIPT-GUARDS                | Declared doctrine gains its script-layer enforcement             | Resolving | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                               |
 
@@ -42,6 +41,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | ------------------------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------- |
 | MAP-INSTRUCTION-DELIVERY | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md) |
 | MAP-MUTATION-TESTING     | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)         |
+| MAP-NATIVE-DESIGN-TIER   | a script-first design tier with no Claude Design                        | Blockers Clear | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)     |
 | MAP-PIN-DETECT-MOVE      | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)           |
 | MAP-REGISTER-INDEXES     | an index per register, and a gate that keeps it true                    | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)         |
 | MAP-RULE-OWNERSHIP       | one rule, one home, and a guard that keeps it there                     | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)             |

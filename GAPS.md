@@ -2027,3 +2027,18 @@ and `user-flow` types; this entry holds its other types (stories, GDPR and the r
 browser the way `render-slop.sh` does or print through syntek-design, read colours from the token
 layer, and correct the `CONTEXT.md` wording. MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-052 ports
 `00-ASSETS/scripts/` to syntek-ops, so a fix may land as that port. No map claims it.
+
+---
+
+## 21/12/2026 — the human's `gh` token and SSH keys are in every agent's reach
+
+**Type:** Active gap
+**Summary:** Agents run as the same OS user as the developer, so `gh auth token --user Syntek-Studio`
+returns the human's token and the SSH agent socket (`/run/user/1000/ssh-agent`, mode 600, owned by
+that user) signs and pushes with every loaded key (re-measured 21/12/2026; research
+`NATIVE-DESIGN-TIER-TOOLING.md` N-005.9). MAP-NATIVE-DESIGN-TIER N-017 makes design approval a
+security-key signature with touch and PIN, which an agent cannot produce; everything else the token
+and keys can do, an agent can.
+**Blocked by / Action:** Nothing blocks; host and GitHub settings are Sam's call (`GAPS.md`
+21/11/2026). Options: a separate `gh` profile or keyring for agent sessions, a fine-grained token
+for agents, or keys loaded only on demand. No map claims it.
