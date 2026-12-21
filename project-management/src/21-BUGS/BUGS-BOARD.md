@@ -9,7 +9,7 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 
 | Column   | Items |
 | -------- | ----- |
-| Open     | 7     |
+| Open     | 8     |
 | Fixed    | 11    |
 | Verified | 4     |
 
@@ -24,6 +24,7 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 | BUG-US002-DOCS-PAIRING-UNSTAGED-DELETION-03-11-2026                   | `docs-pairing.sh` mis-reports an unstaged deletion of a tracked half                            | Open   | [BUG-US002-DOCS-PAIRING-UNSTAGED-DELETION-03-11-2026.md](BUG-US002-DOCS-PAIRING-UNSTAGED-DELETION-03-11-2026.md)                                     |
 | BUG-US008-DOC-REFERENCES-NO-GIT-16-11-2026                            | `doc-references.sh` outside a git work tree reports "Nothing to check" and exits 0              | Open   | [BUG-US008-DOC-REFERENCES-NO-GIT-16-11-2026.md](BUG-US008-DOC-REFERENCES-NO-GIT-16-11-2026.md)                                                       |
 | BUG-US010-TIMING-PROBES-LOAD-SENSITIVE-21-11-2026                     | `shipped-boards.sh`'s three 2 s timing probes fail under load                                   | Open   | [BUG-US010-TIMING-PROBES-LOAD-SENSITIVE-21-11-2026.md](BUG-US010-TIMING-PROBES-LOAD-SENSITIVE-21-11-2026.md)                                         |
+| BUG-US013-GRAPH-UPDATE-SHADOW-PATH-BREAKS-DELEGATING-RM-21-12-2026    | `graph-update.sh`'s shadow PATH breaks a stand-in that delegates to the next `rm`               | Open   | [BUG-US013-GRAPH-UPDATE-SHADOW-PATH-BREAKS-DELEGATING-RM-21-12-2026.md](BUG-US013-GRAPH-UPDATE-SHADOW-PATH-BREAKS-DELEGATING-RM-21-12-2026.md)       |
 
 ## Fixed
 

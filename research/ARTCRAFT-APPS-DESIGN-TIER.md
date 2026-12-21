@@ -241,6 +241,31 @@ No ADR or story plan consumes this note yet. Candidate decisions:
 
 ---
 
+## Addendum - re-inventory, 21/12/2026
+
+Read-only re-measure for MAP-NATIVE-DESIGN-TIER N-008 (`--help`, `--version`, `commands`, and
+`strings` over the store extracts; no GUI opened, so GUI runtime on this host stays unverified).
+Install route: `~/Repos/personal/nix-config/modules/software/craft-apps.nix` →
+`pkgs/craft-apps/default.nix` + `sources.json`, AppImages wrapped with `appimageTools.wrapType2`.
+
+- **Sixteen apps are installed, each with `<app>-cli` on `PATH`** — this reverses the Verdict's
+  "the wrapper puts no CLI on `PATH`". FigCraft is now installed (0.21.0).
+- **Versions:** VectorCraft 0.7 → 0.26.0; PhotoCraft 0.8.2 → 0.24.6; EffectCraft 0.9.2 → 0.27.0;
+  DesignCraft 0.6.0 → 0.23.0; LightCraft 0.23.0; PdfCraft 0.23.2; AniCraft 0.3.0.
+- **FigCraft reads and writes DTCG 2025.10** (`figcraft-cli variable.export` formats `json`, `css`,
+  `tailwind`, `dart`, `uno`, `dtcg`; `variable.import` reads them back) and binds fills to
+  variables. Its MCP now requires both automation roots unless attached, and publishing from a
+  confined headless session needs `--automation-allow-server`; the `--control` port is still
+  unauthenticated. This reverses Section 3's "none reads or writes DTCG" and the confinement finding.
+- **VectorCraft** parses `currentColor` on import but no evidence shows it writing it, so exported
+  fills are still literal hex. `color.used`, `swatch.*` and `recolor.*` can list and remap a
+  document's colours.
+- **Roles settled from this** (Sam, 21/12/2026; MAP-NATIVE-DESIGN-TIER N-008): agents drive the apps
+  over their CLIs first, other routes being the fallback. VectorCraft for logo SVGs; PhotoCraft and
+  LightCraft for brand imagery; FigCraft for uncommitted `07`/`08` exploration; PdfCraft as an
+  optional human PDF check; EffectCraft at a brand-motion trigger; DesignCraft excluded (one PDF
+  engine); the rest unused.
+
 ## Sources
 
 **Repositories, pinned.** Line citations above are against these commits:
