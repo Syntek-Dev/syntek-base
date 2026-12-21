@@ -73,6 +73,17 @@ US010's re-cut took `Triaged` from `FINDING-US000-TEMPLATE.md` and presented it 
 lists a status value as settled, read it in `.claude/skills/completion/SKILL.md`; a value found
 only in a template or an artefact is a question, not a fact.
 
+### Design artefacts scope and agree the work; the implementation may differ from them — 21/12/2026
+
+Sam, closing MAP-NATIVE-DESIGN-TIER batch 5: the design tier and the planning chain exist so the
+implementation is **properly scoped and agreed**, not so it matches them exactly. An ERD may differ
+from the models, SQL, tables and columns that ship; a wireframe from the built screen; the same for
+flows, component sheets and plans. So a check comparing a design artefact with what was built
+**reports differences as information**, never fails the build for them, and an approved design is
+an agreement on scope, not a fidelity contract. Record a material divergence where its owner says
+(a finding at workflow `22`) so the next story starts from the truth; do not bend the build to
+the drawing, and do not quietly rewrite the drawing to match the build either.
+
 ---
 
 ## Project Patterns
