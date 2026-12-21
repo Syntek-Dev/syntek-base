@@ -29,8 +29,12 @@ rather than to write them from scratch. **This is the last gate in the per-story
 
 ## When to run
 
-- **Once per story**, after `14-logging-checks` and before `16-sprint-plans` /
-  `17-story-plans` — both cite the settled ADR set as a constraint on the plan they produce
+- **Once per story**, after `14-logging-checks`; when the **last** story in its sprint clears
+  this gate, `16-sprint-plans` and `17-story-plans` run for that sprint — both cite the
+  settled ADR set as a constraint on the plan they produce
+- **The story's provisional estimate from `02` is re-checked here.** A size change is
+  absorbed into the sprint's grace first; only overflow moves to the next sprint, and `03`
+  re-runs only if that push breaks a dependency (`project-management/docs/planning/CADENCE.md`)
 - When a decision surfaced mid-loop was never recorded — this gate writes it
 - When two of the story's ADRs disagree — raise a **new** ADR superseding the loser; never
   edit an Accepted record in place
@@ -51,6 +55,8 @@ rather than to write them from scratch. **This is the last gate in the per-story
 - `src/15-DECISIONS/ADR-US###-<DECISION>-DD-MM-YYYY.md` — one immutable record per
   decision, flat, named for the driving story and the date it was made
 - A confirmed, internally consistent ADR set for the story — the gate's actual product
+- The story's re-checked estimate (`## Story Points` in `US###.md`), and its sprint record
+  adjusted if the size moved
 
 ## Key decisions
 

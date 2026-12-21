@@ -19,52 +19,79 @@ Consult `project-management/REFERENCES.md` as you work through these steps:
 | Step | Section                                                                                                                   |
 | ---- | ------------------------------------------------------------------------------------------------------------------------- |
 | 2–3  | **External — Agile & Project Management** → MoSCoW prioritisation, Story point estimation (Fibonacci), Definition of Done |
-| 1    | **Internal — Live Artefacts** → src/02-STORIES/                                                                           |
+| 0–1  | **Internal — Live Artefacts** → src/01-FEATURE-MAPS/, src/02-STORIES/                                                     |
 | 1, 4 | **Internal — Live Artefacts** → src/03-SPRINTS/                                                                           |
 
 ---
 
 ## Steps
 
-### Step 1 — Review the Backlog, then Grill
+**This workflow runs once, for the whole backlog** — every sprint is built in one pass, after
+every map is cut. The cadence, and the one case that re-runs it (a `15` re-estimate whose push
+breaks a dependency): `project-management/docs/planning/CADENCE.md` → _Then cut, then sprint,
+then specify story by story_.
+
+### Step 0 — Confirm every map is cut
 
 > **Model:** opus
 
-Read the open stories in `project-management/src/02-STORIES/` (`Closed` stories sit in its
-`archive/` and are never candidates, though a dependency is still resolved by ID there), the open `SPRINT-##.md` record in
-`project-management/src/03-SPRINTS/`, and the capacity table in
-`project-management/docs/planning/CADENCE.md` → _Sprint capacity — the trigger_, then identify
-candidates. **Capacity is a fact read from that table, not a question.**
+**Precondition: no ready slice is left without a story.** Every Slices row of every
+`MAP-*.md` in `project-management/src/01-FEATURE-MAPS/` carries a `US###` in its `Story` column —
+maps under its `archive/` are excluded. A row still reading `—` means `02-story-creation` is not
+finished: go back and cut that map's batch rather than sprinting around it.
+`src/02-STORIES/CUT-PLAN.md` reading `Cut` on every row is the same check from the other side.
 
-**Then grill** (`.claude/CLAUDE.md` Section 10): load `.claude/skills/grill-with-docs` and
-interview <%DEVELOPER_NAME%> about the sprint goal and the candidate stories.
+_Done when no live map has an uncut slice._
+
+### Step 1 — Review the backlog, then grill once
+
+> **Model:** opus
+
+Read every open story in `project-management/src/02-STORIES/` (`Closed` stories sit in its
+`archive/` and are never scheduled, though a dependency is still resolved by ID there), any
+existing `SPRINT-##.md` in `project-management/src/03-SPRINTS/`, and the capacity table in
+`project-management/docs/planning/CADENCE.md` → _Sprint capacity — the ceiling_. **Capacity is a
+fact read from that table, not a question.**
+
+**Then grill once** (`.claude/CLAUDE.md` Section 10): load `.claude/skills/grill-with-docs` and
+interview <%DEVELOPER_NAME%> in **one round for all sprints** — each sprint's goal, any release
+deadline, and every MoSCoW or dependency conflict the backlog raises.
 
 **Recorded answers** (`.claude/skills/grilling/SKILL.md` → _A decision already recorded is a fact_):
-the open `SPRINT-##.md` record, each candidate's `## MoSCoW Priority` and `## Dependencies`, and
+any existing `SPRINT-##.md` record, each story's `## MoSCoW Priority` and `## Dependencies`, and
 the capacity table in `project-management/docs/planning/CADENCE.md`.
 
-### Step 2 — Generate Sprint Plan
+### Step 2 — Generate every sprint
 
 ```text
-sprint [describe sprint goal and available stories]
+sprint [the whole backlog, the sprint goals, and the capacity]
 ```
 
 > **↳ New dispatch:** `general-purpose` · **Skill:** `sprint` · **Model:** opus · **MCP:** none
 
-### Step 3 — Review and Balance
+**One dispatch builds every `SPRINT-##.md`** — the whole backlog slotted into numbered sprints in
+dependency order, each to capacity.
 
-Check the generated sprint for:
+### Step 3 — Review and balance across all sprints
 
-- Realistic scope given the sprint length
-- MoSCoW prioritisation applied
-- Dependencies between stories noted
+Check the generated sprints, together, for:
+
+- Each sprint at or under capacity; grace used only where a story would split badly
+- MoSCoW applied — Must-Have led, Won't Have documented and never scheduled
+- No story scheduled before its blocker, within a sprint or across sprints
+- Build order consistent across every record, and each sprint a coherent slice
+
+A story's estimate is provisional until `15-decisions` re-checks it; the re-estimate rule is
+`CADENCE.md`'s, not this workflow's.
 
 ### Step 4 — Save
 
-Save to `project-management/src/03-SPRINTS/SPRINT-##.md`, numbered after every `SPRINT-##` in
-that folder **and** its `archive/`, with `**Status:** Planned` — the sprint lifecycle
-(`Planned` → `In Progress` → `Done` → `Closed`) is `.claude/skills/completion/SKILL.md`'s. Then
-regenerate the board: `bash project-management/src/00-ASSETS/scripts/pm-board.sh --write`.
+Save each record to `project-management/src/03-SPRINTS/SPRINT-##.md`, numbered after every
+`SPRINT-##` in that folder **and** its `archive/`, with `**Status:** Planned` — the sprint
+lifecycle (`Planned` → `In Progress` → `Done` → `Closed`) is `.claude/skills/completion/SKILL.md`'s.
+Write the backlog register identically into every copy (`docs/planning/SPRINTS.md` → _The backlog
+register_). Then regenerate the board once:
+`bash project-management/src/00-ASSETS/scripts/pm-board.sh --write`.
 
 ### Step 5 — Commit
 
@@ -73,6 +100,8 @@ git
 ```
 
 > **↳ New dispatch:** `general-purpose` · **Skill:** `git` · **Model:** opus · **MCP:** none
+
+**One commit for every sprint record and the board.** Then sprint 1's first story enters `04`.
 
 ---
 

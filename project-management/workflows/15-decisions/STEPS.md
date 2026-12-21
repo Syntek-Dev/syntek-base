@@ -135,7 +135,16 @@ trade-off). Once <%DEVELOPER_NAME%> signs off, flip Status from `Proposed` to `A
 this is the point the record becomes immutable. **The gate closes when the story's whole ADR
 set is Accepted and mutually consistent**, not when the last one is written.
 
-### Step 13 — Commit
+### Step 13 — Re-check the story's estimate
+
+The specify tier is done, so the story's size is now known. Re-estimate it against
+`project-management/docs/planning/STORIES.md` → _Story point estimation_ and update `US###.md`
+if it moved. A changed size is absorbed into the sprint's grace first; only what overflows grace
+moves to the next sprint, pushing the tail (`docs/planning/CADENCE.md` → _Sprint capacity — the
+ceiling_). A push edits every affected `SPRINT-##.md` record in the same change, per
+`src/03-SPRINTS/CLAUDE.md`. Re-run `03-sprint-planning` only if the push breaks a dependency.
+
+### Step 14 — Commit
 
 ```text
 git

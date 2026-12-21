@@ -134,7 +134,7 @@ tooling; plugin references were rewritten to internal paths.
 | `pr`                            | A finished story branch is ready to propose, or an open PR needs promoting through the chain                                                          |
 | `release`                       | A tested branch is ready to ship — the bump, the suite, the version commit, the handover                                                              |
 | `story`                         | A requirement has to become one testable `US###` — role, MoSCoW, Gherkin criteria, tasks, estimate                                                    |
-| `sprint`                        | Written stories have to be sliced into the next sprint — capacity, MoSCoW mix, dependency order                                                       |
+| `sprint`                        | Every map is cut and the whole backlog has to be slotted into sprints, once — capacity, MoSCoW mix, dependency order                                  |
 | `planner`                       | A design has to be settled before code — scope, system impact, phases, interfaces, risks                                                              |
 | `syntax`                        | The tree is mechanically broken or a syntax gate is red — lint, format, types, strictly behaviour-preserving                                          |
 | `completion`                    | A story, sprint or map status transition needs recording, with its history row — archiving is `pm-archive.sh`'s                                       |

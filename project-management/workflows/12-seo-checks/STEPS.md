@@ -114,5 +114,5 @@ into `15-decisions`.
 - Keep the story's `### SEO Acceptance Criteria` consistent with this plan
 - Satisfy `CHECKLIST.md`
 
-Next in the per-story loop: `13-api-design/`, then `15-decisions/`.
+Next in the per-story loop: `13-api-design/`, then `14-logging-checks/`, then `15-decisions/`.
 Verification of the built page happens later, in `22-implementation-documentation/`.

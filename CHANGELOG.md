@@ -1,6 +1,6 @@
 # Changelog
 
-**Last Updated**: 10/12/2026 **Version**: 7.11.0 **Maintained By**: <%ORG_NAME%>
+**Last Updated**: 21/12/2026 **Version**: 7.12.0 **Maintained By**: <%ORG_NAME%>
 **Language**: British English (en_GB)
 
 All notable changes to this project will be documented in this file.
@@ -12,7 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.12.0] - 21/12/2026
+
 ### Changed
+
+- **Planning runs cut, then sprint, then specify story by story.** `project-management/docs/planning/CADENCE.md` replaces the one-story-at-a-time loop through `02`–`15` with three passes. `02-story-creation` cuts every ready slice of one resolved map in a single batch — one grilling round over the residue, one `story` dispatch per slice in parallel, one commit — leaving each story complete with a **provisional** estimate. Once every map is cut, `03-sprint-planning` runs once and slots the whole backlog into numbered sprints against `<%SPRINT_CAPACITY_SP%>`. The specify tier, `04`–`15`, stays per story and runs sprint by sprint; `16` and `17` run when the sprint's last story clears `15`, and `18` once the last sprint clears `17`. `15-decisions` gains a Step 13 that re-checks the estimate: a moved size is absorbed into the sprint's grace first, only the overflow pushes the tail, and `03` re-runs only if that push breaks a dependency. `16-sprint-plans` confirms and sequences the slotted stories rather than selecting them. The `story` and `sprint` skills, workflows `01`–`03` and `15`–`18`, the `03-SPRINTS` to `08-WIREFRAMES` folder pairs, the planning guides, `copier.yml`'s `SPRINT_CAPACITY_SP`/`SPRINT_GRACE_SP` help, `how-to/src/TEMPLATE-TOKENS.md`, the template guide and the seeded README follow.
 
 - **The env files move to `code/src/env/`, one canonical name per environment (N-063).** The four `.example` templates leave `code/src/docker/` for a new `code/src/env/` beside it, with its own `CONTEXT.md`/`CLAUDE.md` pair, and `.env.prod.example` becomes `.env.production.example`; `.env.dev`, `.env.test`, `.env.staging` and `.env.production` are the names in use, and `.env.prod` and `.env.testing` are retired. Every `--env-file` in the scripts, the pre-PR hook, `install.sh`, the CI workflows, `check-template-parsers.sh` and the docs points at the new path; the deny lists still cover the retired names as defence in depth, and `.dockerignore` now excludes the env directory and any nested env file. A generated project is moved by a new before-stage Copier migration, `env-dir-move.sh`, which carries the live files across and moves the templates through the index (`git mv`), so an edited template survives as a whole-file add/add conflict rather than being dropped, renames the retired names, and refuses with nothing moved when a destination is taken. Its version key is pending until the release is cut, as the 18-TESTS split's is.
 

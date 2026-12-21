@@ -1,6 +1,6 @@
 # Your First Feature — Idea to Merged PR
 
-**Last Updated**: 31/10/2026
+**Last Updated**: 21/12/2026
 
 A walk through the whole process once, so the numbered workflows stop being abstract. Assumes a
 generated project with the stack running (`04-QUICKSTART.md`), and that you have read
@@ -19,12 +19,11 @@ Three properties make this work, and all three are easy to get wrong:
 - **Work starts with a feature, not a story.** `01-feature-map` charts the decision frontier and
   settles it. Stories are then _cut from_ the resolved map, which is why they stop rediscovering
   the same cross-cutting questions.
-- **Specify is a per-story loop, not a batch.** One story goes all the way from `02` to
-  `15-decisions` before the next begins, so each is planned against everything the previous ones
-  settled.
-- **Sprint planning fires on fill, not per story.** Each finished story is slotted into the open
-  sprint record; when it reaches the point ceiling, `16-sprint-plans` and `17-story-plans` run for
-  that sprint's stories, then planning resumes.
+- **Cut and sprint in batches; specify per story.** Stories are cut a whole map at a time, and
+  `03` builds every sprint once every map is cut. Then, sprint by sprint, one story goes through
+  the design gates to `15-decisions` before the next begins, so each builds on what came before.
+- **Sprint plans fire per sprint.** When a sprint's last story clears `15`, `16-sprint-plans` and
+  `17-story-plans` run for it. The rule: `project-management/docs/planning/CADENCE.md`.
 
 The rule underneath it all: **a code workflow is never entered directly from a design gate.**
 Implementation is reached only through the PM build phases `19`–`21`, themselves gated on
@@ -119,35 +118,33 @@ feature that must be fully known before any story is written is a feature that n
 **Skip this only for a single, well-understood story.** If you cannot yet list the decisions the
 work depends on, that _is_ the signal to chart it.
 
-## 1. Write the story
+## 1. Cut the stories
 
-Cut from the map — not from a conversation.
+Cut from the map — not from a conversation — and the whole map in one batch.
 
 ```text
-Use the `story` skill to write a user story for <what you want>.
+Use the `story` skill to cut the stories from MAP-<FEATURE>.md.
 ```
 
-Produces `project-management/src/02-STORIES/US###.md` (US001.md, for a first story) via
-`project-management/workflows/02-story-creation/`.
+Produces one `project-management/src/02-STORIES/US###.md` per slice (US001.md, for a first story)
+via `project-management/workflows/02-story-creation/`, committed together.
 
-The `story` skill opens with a **grilling pass** — in rounds, each carrying a recommended
-answer. Expect to be asked about the specific role, the measurable benefit, the edge cases, and
-the MoSCoW split. Answer properly; everything downstream inherits these decisions.
+It opens with **one grilling round** over what the map has not already answered, grouped by slice,
+each question carrying a recommended answer — the specific role, the measurable benefit, the edge
+cases, the MoSCoW split. Answer properly; everything downstream inherits these decisions.
 
-A finished story has: role, goal, benefit, MoSCoW priority, Gherkin acceptance criteria, tasks,
-an estimate, and a status.
+A finished story has: role, goal, benefit, MoSCoW priority, Gherkin acceptance criteria, all 13
+FLAGS rows, tasks, a **provisional** estimate, and a status.
 
-## 2. Slot it into the open sprint
+## 2. Build the sprints
 
 `project-management/workflows/03-sprint-planning/` → `src/03-SPRINTS/SPRINT-##.md` (SPRINT-01.md,
-for a first sprint).
+for a first sprint). It runs **once, after every map is cut**: one grilling round over the sprint
+goals and any MoSCoW or dependency conflict, then the whole backlog slotted into numbered sprints
+against the capacity ceiling.
 
-A running ledger, not a plan: the sprint goal, and each story added with its points as it clears
-`15-decisions`. When the total reaches the capacity ceiling the sprint is **full**, and that is
-what triggers `16-sprint-plans`.
-
-For your first story the sprint will not be full — so you carry straight on to the design gates,
-and come back to `16`/`17` later.
+For a first feature that is the only map, so you run it straight after the cut. The estimates are
+re-checked at `15-decisions`; growth is absorbed by the sprint's grace first.
 
 ## 3. Work the design gates
 
@@ -166,7 +163,8 @@ Only the ones your story actually touches:
 | SEO             | `12-seo-checks/`        | New public pages                                      |
 | API design      | `13-api-design/`        | New or changed Ninja endpoints                        |
 
-Each writes its artefact under the matching numbered `src/` folder, tied to US001.
+Each writes its artefact under the matching numbered `src/` folder, tied to US001. US001 clears
+every gate it needs, through `15`, before US002 starts.
 
 Specification is where thinking is cheapest — spend the effort here, before code exists.
 
@@ -176,7 +174,7 @@ Specification is where thinking is cheapest — spend the effort here, before co
 review six weeks later.
 
 **Sprint plan** (`16-sprint-plans/`) — the definitive assignments and per-phase breakdown, written
-_after_ the gates because they constrain it.
+once the sprint's last story clears `15`, because the gates constrain it.
 
 **Story plan** (`17-story-plans/`) — `<exec-order>-STORY-PLAN-US001-<DESCRIPTOR>.md`; the 2-digit
 prefix is the story's place in the settled build order across the backlog, so a first feature with

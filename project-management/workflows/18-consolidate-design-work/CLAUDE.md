@@ -8,7 +8,7 @@ Read order: `.claude/CLAUDE.md` → `.claude/MEMORY.md` → this folder's `CONTE
 
 ## Purpose (one line)
 
-The design-consolidation gate — once every story is planned, reconcile the per-story
+The design-consolidation gate — once the last sprint clears `17`, reconcile the per-story
 schema, flow, brand, component, and wireframe work accumulated in `USER-STORY-IDEAS/`
 into one coherent design under `CONSOLIDATED-IDEAS/`, before any code is written.
 
@@ -50,8 +50,9 @@ into one coherent design under `CONSOLIDATED-IDEAS/`, before any code is written
 - **Never edit a `USER-STORY-IDEAS/` artefact.** Stage 1 is frozen the moment this
   workflow starts — it is the audit trail of what each story asked for. Consolidation is
   additive: it writes to `CONSOLIDATED-IDEAS/` and cross-links back.
-- **Runs once, after every story is planned.** Consolidating with stories still to plan
-  means doing it again — and the second pass silently invalidates the first.
+- **Runs once, after the last sprint clears `17`** (`docs/planning/CADENCE.md` → _Then
+  consolidate_). Consolidating with stories still to plan means doing it again — and the second
+  pass silently invalidates the first.
 - **This workflow unifies; it never adds scope.** A gap discovered here that needs new
   capability is a new user story through `02-story-creation/`, not a quiet addition.
 - **Schema first, and schema is the expensive one.** A fragmented schema gets costlier

@@ -26,6 +26,8 @@ folder **and** `archive/`.
 A high-level record only — goal, status, timeline, capacity (`used / total SP`), a story table
 (ID · Title · MoSCoW · SP), and dependency notes (what blocks it, what it unblocks). The
 detailed execution plan lives in `16-SPRINT-PLANS/`. Full scaffold: `SPRINT-00-TEMPLATE.md`.
+Every record is written at once, by one `03` pass after the last map is cut
+(`docs/planning/CADENCE.md`); a record is not opened per story.
 
 Each record also carries the **backlog register** — one table listing every live record, its
 members and its capacity, identical in all of them and updated in every copy whenever membership
