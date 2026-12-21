@@ -12,8 +12,8 @@
 | **Found during** | debug session — the pre-push leg failed on a Markdown-only commit (`96b12338`)            |
 | **Reporter**     | Claude, with Sam                                                                          |
 
-**Status:** Open
-**Status note:** fix written in the test harness (the hook was correct throughout); Fixed when it merges
+**Status:** Fixed
+**Status note:** fix merged to `dev` in PR #54 (21/12/2026), regression probes 199 passed; Verified once it reaches `main`
 
 ---
 
