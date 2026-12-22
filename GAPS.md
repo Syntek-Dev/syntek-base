@@ -2091,7 +2091,8 @@ for agents, or keys loaded only on demand. No map claims it.
 **Summary:** `how-to/src/CLAUDE.md:40` and `:65` and `how-to/src/CONTEXT.md:39` say `copier.yml`
 excludes nothing in `how-to/src/`. That has been false since `STORE-LISTING.md` was gated on
 `INCLUDE_MOBILE` (`copier.yml:266`), and MAP-DESIGN-HANDOFF N-012 (21/12/2026) adds a second gated
-folder, `how-to/src/DESIGN-HANDOFF/`. Found by that node's re-measure.
+folder, the per-tool guide folder its S-02 will create under `how-to/src/`. Found by that node's
+re-measure.
 **Blocked by / Action:** Nothing blocks it. Correct the three lines; MAP-DESIGN-HANDOFF S-01 or S-02
 touches the same files and may carry it. No map claims it.
 
