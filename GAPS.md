@@ -2140,3 +2140,17 @@ stay SHA-256. Workaround for a generated project: `how-to/src/TEMPLATE-GUIDE/15-
 **Blocked by / Action:** Blocked by a Copier release carrying #2963. Then raise the Copier floor
 to it, remove the pin, run the fixtures under SHA-256 as well as SHA-1, and delete the
 troubleshooting entry. No map claims it.
+
+## 22/12/2026 — `TRUSTED_PROXIES` is documented on every target and implemented on none
+
+**Type:** Active gap
+**Summary:** `how-to/docs/DEVELOPMENT.md:197-207` and `EDGE-REQUIREMENTS.md` Section 6 describe a
+`TRUSTED_PROXIES` setting — the `REMOTE_ADDR` values allowed to set `X-Forwarded-For` /
+`X-Real-IP`, default `[]`, set per environment — and cite `.env.production.example` for it. No
+code under `code/src/**/*.py` reads it, and no `.env.*.example` carries it. So per-IP rate
+limiting and audit-IP hashing have no trusted client-IP source on any deployed target, and the
+citation to the env example is wrong. Found re-measuring MAP-REPLIT-SURFACE N-004 (22/12/2026);
+it bites wider than Replit, which has no documented forwarded-header behaviour at all.
+**Blocked by / Action:** Nothing blocks it. Implement the setting and its client-IP helper (or
+retract the documentation), add it to the deployed `.env.*.example` files, and correct the
+citation. No map claims it; MAP-REPLIT-SURFACE N-004 reads it as an input.
