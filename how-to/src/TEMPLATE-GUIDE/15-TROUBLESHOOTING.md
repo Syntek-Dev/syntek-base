@@ -310,6 +310,25 @@ git diff --name-only --diff-filter=U
 
 To reduce it next time, see the _Keeping updates cheap_ section of `11-CUSTOMISING.md`.
 
+### `fatal: malformed index info` during `copier update`
+
+Your repository uses the SHA-256 object format (`git rev-parse --show-object-format` prints
+`sha256`), and the update hit a conflict. Copier 9.19.1 stages a conflict with a SHA-1-sized null
+object ID, which a SHA-256 index rejects. The fix is merged upstream (copier-org/copier #2963) but
+not yet released, and a repository's object format cannot be changed in place.
+
+Until a Copier release carries it, either wait, or run that one update with Copier pinned to the
+upstream fix commit:
+
+```bash
+git restore --staged --worktree .
+uvx --from 'git+https://github.com/copier-org/copier@1fa8cf268' copier update
+```
+
+The first line discards the half-applied update's edits to tracked files; delete any new file it
+left behind (`git status` lists them) before running the second. That commit carries both
+upstream SHA-256 fixes.
+
 ### Deleted files came back
 
 `copier update` restores anything the template still ships. Delete again, or fork and add them to

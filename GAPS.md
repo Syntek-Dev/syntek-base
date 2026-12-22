@@ -2121,3 +2121,22 @@ settles it; correct the comment either way. No map claims it.
 check. Found by MAP-DESIGN-HANDOFF N-012's re-measure.
 **Blocked by / Action:** Nothing blocks it. Add the check, or correct the sentence to name review
 as the enforcement point. No map claims it.
+
+---
+
+## 22/12/2026 — Copier 9.19.1 cannot update a SHA-256 repository, so `shipped-ai` pins its fixtures to SHA-1
+
+**Type:** Active gap
+**Summary:** On a conflicted update Copier 9.19.1 stages the conflict with a 40-zero null object ID
+(`copier/_main.py:1682`), which only a SHA-1 index accepts; a SHA-256 repository fails with
+`fatal: malformed index info`. Any host whose `init.defaultObjectFormat` is `sha256` hit it in
+`.github/scripts/shipped-ai.sh --self-test` (the `ungated-seed-task` case), and so will any
+generated project kept in a SHA-256 repository on its first conflicted `copier update`. Upstream
+fixed both halves on `master` — `e02798b27` (11/12/2026, updating SHA-256 repositories) and
+`1fa8cf268` (#2963, 15/12/2026, the null object ID) — neither in a release yet. Interim:
+`shipped-ai.py` sets `GIT_DEFAULT_HASH=sha1` for its fixture repositories (in `os.environ` and
+plumbum's `local.env`, which copies the environment at import); the developer's own repositories
+stay SHA-256. Workaround for a generated project: `how-to/src/TEMPLATE-GUIDE/15-TROUBLESHOOTING.md`.
+**Blocked by / Action:** Blocked by a Copier release carrying #2963. Then raise the Copier floor
+to it, remove the pin, run the fixtures under SHA-256 as well as SHA-1, and delete the
+troubleshooting entry. No map claims it.
