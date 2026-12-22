@@ -10,8 +10,8 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | Column         | Items |
 | -------------- | ----- |
 | Charting       | 5     |
-| Resolving      | 5     |
-| Blockers Clear | 5     |
+| Resolving      | 4     |
+| Blockers Clear | 6     |
 | Complete       | 10    |
 | Closed         | 0     |
 
@@ -30,7 +30,6 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | ID                               | Title                                                            | Status    | File                                                                       |
 | -------------------------------- | ---------------------------------------------------------------- | --------- | -------------------------------------------------------------------------- |
 | MAP-BUN-TOPOLOGY                 | Bun replaces pnpm, and Node wherever Node is not needed          | Resolving | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                 |
-| MAP-DESIGN-HANDOFF               | Optional external design-tool hand-off                           | Resolving | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                             |
 | MAP-FRAMEWORK-NEUTRAL-FOUNDATION | Shared engineering guidance and composable project generation    | Resolving | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md) |
 | MAP-NATIVE-MOBILE-SURFACE        | Retire React Native; the mobile surface becomes Kotlin and Swift | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md)               |
 | MAP-SCRIPT-GUARDS                | Declared doctrine gains its script-layer enforcement             | Resolving | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                               |
@@ -39,6 +38,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 | ID                       | Title                                                                   | Status         | File                                                       |
 | ------------------------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------- |
+| MAP-DESIGN-HANDOFF       | Optional external design-tool hand-off                                  | Blockers Clear | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)             |
 | MAP-INSTRUCTION-DELIVERY | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md) |
 | MAP-MUTATION-TESTING     | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)         |
 | MAP-PIN-DETECT-MOVE      | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)           |
