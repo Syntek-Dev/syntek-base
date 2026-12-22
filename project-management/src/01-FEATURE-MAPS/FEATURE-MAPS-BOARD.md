@@ -11,8 +11,8 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | -------------- | ----- |
 | Charting       | 5     |
 | Resolving      | 4     |
-| Blockers Clear | 6     |
-| Complete       | 10    |
+| Blockers Clear | 5     |
+| Complete       | 11    |
 | Closed         | 0     |
 
 ## Charting
@@ -38,7 +38,6 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 | ID                       | Title                                                                   | Status         | File                                                       |
 | ------------------------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------- |
-| MAP-DESIGN-HANDOFF       | Optional external design-tool hand-off                                  | Blockers Clear | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)             |
 | MAP-INSTRUCTION-DELIVERY | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md) |
 | MAP-MUTATION-TESTING     | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)         |
 | MAP-PIN-DETECT-MOVE      | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)           |
@@ -52,6 +51,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | MAP-ABSENCE                 | Absence is not one thing                                            | Complete | [MAP-ABSENCE.md](MAP-ABSENCE.md)                                 |
 | MAP-CAP-POSTURE             | what each dependency gives up, written down before it is needed     | Complete | [MAP-CAP-POSTURE.md](MAP-CAP-POSTURE.md)                         |
 | MAP-CLAUDE-DESIGN-HANDOFF   | the design tier's client-facing half                                | Complete | [MAP-CLAUDE-DESIGN-HANDOFF.md](MAP-CLAUDE-DESIGN-HANDOFF.md)     |
+| MAP-DESIGN-HANDOFF          | Optional external design-tool hand-off                              | Complete | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                   |
 | MAP-GATE-PARITY             | a gate authored here must mean the same thing downstream            | Complete | [MAP-GATE-PARITY.md](MAP-GATE-PARITY.md)                         |
 | MAP-NATIVE-DESIGN-TIER      | a script-first design tier with no Claude Design                    | Complete | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)           |
 | MAP-NAVIGATION              | Can this repository describe itself to a cold agent?                | Complete | [MAP-NAVIGATION.md](MAP-NAVIGATION.md)                           |
