@@ -1198,6 +1198,9 @@ F-029 in "project-management/src/20-FINDINGS/archive/FINDING-US008-HOST-ONLY-COO
 order, each saying whether it acts or advises. The file is a protected path
 (`.claude/hooks/CONTEXT.md`), so the edit goes through that rule. No map or story claims this
 entry.
+**Re-measured 21/12/2026 (MAP-DESIGN-HANDOFF N-010):** wider than recorded. `copier.yml` declares
+13 migration scripts; `env-dir-move.sh`, `cookie-domain-conflict.sh` and
+`v7.10.0-host-only-cookies.sh` are also absent from the register, beside the three above.
 
 ---
 
@@ -1849,6 +1852,11 @@ stages, or Copier re-running the before and after passes. A migration that is no
 act twice on a real project.
 **Blocked by / Action:** Nothing blocks it. Diagnose through `bugfix` against a pinned Copier, with
 `copier.yml`'s `_migrations` block and the stage conditions read first. No map claims it.
+**Re-measured 21/12/2026 (MAP-DESIGN-HANDOFF N-010):** the cause is in the template, not Copier.
+`copier.yml:1057-1068` declares the script twice on purpose, keyed v7.7.0 and v7.8.0, and Copier
+runs a migration whose key is above the old version and at or below the new, so an update crossing
+both runs it twice. The comment states every step is idempotent. Closing this entry is workflow
+`22`'s.
 
 ---
 
@@ -2074,3 +2082,42 @@ for agents, or keys loaded only on demand. No map claims it.
 **Type:** Active gap
 **Summary:** `code/docs/responsive/BREAKPOINTS.md:36-55` makes 360 the smallest supported width, but the e2e suite tests 375/768/1280 (`code/src/django/tests/e2e/conftest.py:41-45`), `render-slop.sh` reuses 1280, and MAP-NATIVE-DESIGN-TIER N-027 keeps the design tier on the same set, so 360 to 374 px is never measured (re-measured 21/12/2026).
 **Blocked by / Action:** Nothing blocks. Add 360 to the e2e viewport set, or record why 375 stands for it. No map claims it.
+
+---
+
+## 21/12/2026 — `how-to/src/` says `copier.yml` excludes nothing there
+
+**Type:** Active gap
+**Summary:** `how-to/src/CLAUDE.md:40` and `:65` and `how-to/src/CONTEXT.md:39` say `copier.yml`
+excludes nothing in `how-to/src/`. That has been false since `STORE-LISTING.md` was gated on
+`INCLUDE_MOBILE` (`copier.yml:266`), and MAP-DESIGN-HANDOFF N-012 (21/12/2026) adds a second gated
+folder, the per-tool guide folder its S-02 will create under `how-to/src/`. Found by that node's
+re-measure.
+**Blocked by / Action:** Nothing blocks it. Correct the three lines; MAP-DESIGN-HANDOFF S-01 or S-02
+touches the same files and may carry it. No map claims it.
+
+---
+
+## 21/12/2026 — `INCLUDE_CLICKUP`'s reason for defaulting true may not hold on Copier 9.19.1
+
+**Type:** Active gap
+**Summary:** `copier.yml:328-331` says defaulting `INCLUDE_CLICKUP` to false "would delete a working
+workflow out of every existing project on its next `copier update`". On update Copier 9.19.1
+renders the old copy from the old answers against the new template's exclude patterns
+(`copier/_main.py:1418-1427`); an answer the old copy never recorded is undefined there, so falsy,
+and `not INCLUDE_CLICKUP` would then exclude the workflow from both copies, deleting nothing.
+Inference from the source, not measured (MAP-DESIGN-HANDOFF N-010 re-measure, 21/12/2026).
+**Blocked by / Action:** Nothing blocks it. A generate-then-update probe against a pinned Copier
+settles it; correct the comment either way. No map claims it.
+
+---
+
+## 21/12/2026 — OPERATOR-DOC-CRAFT says the audits flag a raw `npx`, and none does
+
+**Type:** Active gap
+**Summary:** `how-to/docs/OPERATOR-DOC-CRAFT.md:58-60` says a raw `docker`, `pnpm`, `npm`, `npx`,
+`pip`, `uv` or `python manage.py` invocation in a guide is flagged by "the audits". A grep over
+`code/src/scripts/audits/*.sh`, `.claude/hooks/*.sh` and `lefthook.yml` (21/12/2026) finds no such
+check. Found by MAP-DESIGN-HANDOFF N-012's re-measure.
+**Blocked by / Action:** Nothing blocks it. Add the check, or correct the sentence to name review
+as the enforcement point. No map claims it.

@@ -10,9 +10,9 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | Column         | Items |
 | -------------- | ----- |
 | Charting       | 5     |
-| Resolving      | 5     |
+| Resolving      | 4     |
 | Blockers Clear | 5     |
-| Complete       | 10    |
+| Complete       | 11    |
 | Closed         | 0     |
 
 ## Charting
@@ -30,7 +30,6 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | ID                               | Title                                                            | Status    | File                                                                       |
 | -------------------------------- | ---------------------------------------------------------------- | --------- | -------------------------------------------------------------------------- |
 | MAP-BUN-TOPOLOGY                 | Bun replaces pnpm, and Node wherever Node is not needed          | Resolving | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                 |
-| MAP-DESIGN-HANDOFF               | Optional external design-tool hand-off                           | Resolving | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                             |
 | MAP-FRAMEWORK-NEUTRAL-FOUNDATION | Shared engineering guidance and composable project generation    | Resolving | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md) |
 | MAP-NATIVE-MOBILE-SURFACE        | Retire React Native; the mobile surface becomes Kotlin and Swift | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md)               |
 | MAP-SCRIPT-GUARDS                | Declared doctrine gains its script-layer enforcement             | Resolving | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                               |
@@ -52,6 +51,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | MAP-ABSENCE                 | Absence is not one thing                                            | Complete | [MAP-ABSENCE.md](MAP-ABSENCE.md)                                 |
 | MAP-CAP-POSTURE             | what each dependency gives up, written down before it is needed     | Complete | [MAP-CAP-POSTURE.md](MAP-CAP-POSTURE.md)                         |
 | MAP-CLAUDE-DESIGN-HANDOFF   | the design tier's client-facing half                                | Complete | [MAP-CLAUDE-DESIGN-HANDOFF.md](MAP-CLAUDE-DESIGN-HANDOFF.md)     |
+| MAP-DESIGN-HANDOFF          | Optional external design-tool hand-off                              | Complete | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                   |
 | MAP-GATE-PARITY             | a gate authored here must mean the same thing downstream            | Complete | [MAP-GATE-PARITY.md](MAP-GATE-PARITY.md)                         |
 | MAP-NATIVE-DESIGN-TIER      | a script-first design tier with no Claude Design                    | Complete | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)           |
 | MAP-NAVIGATION              | Can this repository describe itself to a cold agent?                | Complete | [MAP-NAVIGATION.md](MAP-NAVIGATION.md)                           |
