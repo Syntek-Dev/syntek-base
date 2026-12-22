@@ -2154,3 +2154,19 @@ it bites wider than Replit, which has no documented forwarded-header behaviour a
 **Blocked by / Action:** Nothing blocks it. Implement the setting and its client-IP helper (or
 retract the documentation), add it to the deployed `.env.*.example` files, and correct the
 citation. No map claims it; MAP-REPLIT-SURFACE N-004 reads it as an input.
+
+## 22/12/2026 — no document says migrations run once per release, and every container migrates at boot
+
+**Type:** Active gap
+**Summary:** Each `code/src/docker/django/entrypoint.*.sh` runs `migrate` at container start
+(`entrypoint.prod.sh:6-7`), and its `exec "$@"` hook (`:12-18`), kept so a worker or one-off task
+container can reuse the image, runs only after it — so every web replica, worker and scheduler
+built from it migrates too, unserialised. No guide states that a migration runs once per
+release and never per instance or from a worker (`code/docs/DATABASE.md`,
+`code/docs/data-structures/SCHEMA-MIGRATIONS.md` and `MIGRATION-GATES.md` all assume a single
+step). Found re-measuring MAP-REPLIT-SURFACE N-007 (22/12/2026); it binds every target — a
+multi-replica OCI deploy (Azure Container Apps, Kubernetes) needs a release job, not boot-time
+migration.
+**Blocked by / Action:** Nothing blocks it. State the rule in `DATABASE.md`, give the image a
+release mode (or a separate release command) so only that step migrates, and keep workers and
+schedulers from migrating. No map claims it.
