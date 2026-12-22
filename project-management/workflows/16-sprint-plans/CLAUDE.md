@@ -8,24 +8,24 @@ then `CHECKLIST.md`.
 
 ## Purpose (one line)
 
-The detailed sprint-planning workflow — after GDPR, security, and QA checks are
-complete, select and sequence the stories entering a sprint into a
-`<exec-order>-SPRINT-PLAN-<sprint-number>.md` in `src/16-SPRINT-PLANS/`, assigning each to the
-backend → API → frontend phase chain.
+The detailed sprint-planning workflow — once the sprint's last story clears `15`, confirm and
+sequence the stories `03` slotted into it as a `<exec-order>-SPRINT-PLAN-<sprint-number>.md` in
+`src/16-SPRINT-PLANS/`, assigning each to the backend → API → frontend phase chain. It never
+selects (`docs/planning/CADENCE.md` → _When a sprint plan is written_).
 
 ## How to work here
 
 - **Routing:** run `STEPS.md` in order; drive with the `sprint`
   skill. The hard gate `docs/PLANNING-GUIDE.md` (MoSCoW + phase
-  breakdown) must be read before Step 1. Prerequisites: GDPR
-  (`workflows/09-gdpr-compliance`), security (`10`), and QA (`11`) all complete, and
-  every in-scope story with full acceptance criteria.
+  breakdown) must be read before Step 1. Prerequisites: every story in the sprint has cleared
+  `15-decisions` — so GDPR (`workflows/09-gdpr-compliance`), security (`10`) and QA (`11`) are
+  complete wherever its flags name them — and carries full acceptance criteria.
 - **Model:** Opus throughout — the plan is substantive judgement; version-header bumps and
   status flips are mechanical touches.
 - **Concrete steps:** grill <%DEVELOPER_NAME%> on the Step 0 questions
   (`.claude/skills/grill-with-docs`), drawing the round from the recorded answers
   (`.claude/skills/grilling/SKILL.md` → _A decision already recorded is a fact_)
-  → read `docs/PLANNING-GUIDE.md` → select stories, prioritise
+  → read `docs/PLANNING-GUIDE.md` → confirm the slotted stories, prioritise
   MoSCoW, record goal, phase breakdown, acceptance criteria, QA scenarios, and
   definition of done per story → write `<exec-order>-SPRINT-PLAN-<sprint-number>.md` into
   `src/16-SPRINT-PLANS/` → satisfy `CHECKLIST.md`.

@@ -19,24 +19,24 @@ project-management/workflows/18-consolidate-design-work/
 ## Purpose
 
 Turn the design and schema work that accumulated **one story at a time** into a single
-coherent system. Workflows `02`–`15` run per story, so each story produces its own
-tables, flows, tokens, components, and screens in the `USER-STORY-IDEAS/` folder of
-`src/04-DATABASE` … `src/08-WIREFRAMES`. That is deliberate — it keeps each story
+coherent system. Workflows `04`–`15` run per story, sprint by sprint, so each story
+produces its own tables, flows, tokens, components, and screens in the `USER-STORY-IDEAS/`
+folder of `src/04-DATABASE` … `src/08-WIREFRAMES`. That is deliberate — it keeps each story
 thinking end-to-end — but it guarantees drift: two stories will name the same concept
 differently, invent the same button twice, or model the same entity two ways.
 
-This workflow is the second half of that bargain. It runs **once, after every story is
-planned**, reconciles the accumulated per-story work into `CONSOLIDATED-IDEAS/`, and
-produces the design a developer actually builds against.
+This workflow is the second half of that bargain. It runs **once, after the last sprint
+clears `17-story-plans`**, reconciles the accumulated per-story work into
+`CONSOLIDATED-IDEAS/`, and produces the design a developer actually builds against.
 
 ## When to use this
 
-- Every story in the planning cycle has cleared `17-story-plans/`
+- The **last** sprint has cleared `17-story-plans/` — every story in every sprint planned
 - Before `19-backend-code/` — no implementation starts from unconsolidated design
 
 ## When NOT to use this
 
-- Mid-cycle, with stories still to plan — consolidating early means doing it twice
+- Mid-cycle, with a sprint still to plan — consolidating early means doing it twice
 - For a single story's design work — that belongs in its `USER-STORY-IDEAS/` pass
 - To add new scope — this workflow unifies what exists; new capability is a new story
 
@@ -89,7 +89,7 @@ produces the design a developer actually builds against.
 - `project-management/src/18-TESTS/MANUAL/` — the manual testing guides whose `Flow` column this
   workflow sets, and whose invalidated rows it corrects
 - `project-management/src/15-DECISIONS/` — where a hard-to-reverse resolution lands
-- `project-management/docs/PLANNING-GUIDE.md` — the per-story cadence this closes
+- `project-management/docs/planning/CADENCE.md` — the cadence this closes (_Then consolidate_)
 - `code/docs/ACCESSIBILITY.md` — WCAG 2.2 AA on the consolidated component set
 - `project-management/workflows/19-backend-code/` — the downstream phase this unblocks
 

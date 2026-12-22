@@ -43,6 +43,9 @@ model: opus
       record's `Supersedes`, the old record's `Superseded by` and Status)
 - [ ] Driving `US###.md` (and spec document, where relevant) references every ADR in the set
 - [ ] Status flipped from `Proposed` to `Accepted` only once <%DEVELOPER_NAME%> has signed off
+- [ ] **Estimate re-checked** against `docs/planning/STORIES.md` — a size change absorbed into
+      grace first; any overflow pushed to the next sprint with every affected `SPRINT-##.md`
+      edited in the same change; `03` re-run only where the push broke a dependency
 
 ---
 

@@ -1,6 +1,6 @@
 # Answering the Questions
 
-**Last Updated**: 23/11/2026
+**Last Updated**: 21/12/2026
 
 Copier asks **thirty-eight questions** on a web-only project. The optional surfaces add four more
 between them: two for mobile, one to offer the desktop surface once Rust is on, and one for the
@@ -208,24 +208,24 @@ every project and are never asked about.
 
 ## Planning cadence
 
-Four questions: two set the story-point ceiling that drives the planning loop, and two set the
+Four questions: two set the story-point ceiling each sprint is built against, and two set the
 windows a finished story waits through before it counts as complete. **Press Enter on all
 four** — the defaults are the house values, and you cannot sensibly pick a number before your
 team has a measured velocity or a client has shown how long it takes to review.
 
 | Question                | Default | Means                                                                 |
 | ----------------------- | ------- | --------------------------------------------------------------------- |
-| `SPRINT_CAPACITY_SP`    | `11`    | Points that fill a sprint and trigger the `16`+`17` pass              |
-| `SPRINT_GRACE_SP`       | `13`    | Hard ceiling, for when the next story would split badly               |
+| `SPRINT_CAPACITY_SP`    | `11`    | Points that fill a sprint when `03` builds the sprints                |
+| `SPRINT_GRACE_SP`       | `13`    | Hard ceiling: a badly-splitting story, or a `15` re-estimate          |
 | `CUSTOMER_REVIEW_WEEKS` | `2`     | Weeks a story may sit in `Customer Review` on staging                 |
 | `FEEDBACK_WEEKS`        | `4`     | Weeks after acceptance before a story is `Completed` and change costs |
 
-These drive the cadence in `project-management/docs/PLANNING-GUIDE.md`: you plan one story
-at a time through workflows `02`–`14`, and when the open sprint reaches the capacity figure you
-run `16-sprint-plans` and `17-story-plans` for that sprint before starting the next story.
+These drive the cadence in `project-management/docs/planning/CADENCE.md`: once every map is cut
+to stories, `03-sprint-planning` slots the whole backlog into sprints against the capacity figure,
+and the grace absorbs a story whose estimate grows when it is re-checked at `15-decisions`.
 
 Revisit them after two sprints, once you know what you actually deliver. Changing them later is a
-one-line edit in `project-management/docs/PLANNING-GUIDE.md` — no regeneration needed.
+one-line edit in `project-management/docs/planning/CADENCE.md` — no regeneration needed.
 
 The two week counts drive the story lifecycle's clock. A story is ready for `Completed` once
 `FEEDBACK_WEEKS` have passed since the customer accepted it, and never sooner than

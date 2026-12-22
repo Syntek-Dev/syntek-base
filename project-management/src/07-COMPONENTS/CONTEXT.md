@@ -1,10 +1,10 @@
 # project-management/src/07-COMPONENTS
 
-The component library, in **three stages** over one cumulative deliverable. Each story records
-the components it needs (`USER-STORY-IDEAS/`); once every story is planned,
-`18-consolidate-design-work` merges the duplicates into one component set
-(`CONSOLIDATED-IDEAS/`) and re-runs the generator; after the code ships, each story records what
-actually landed in the django-components library (`IMPLEMENTATION/`).
+The component library, in **three stages** over one cumulative deliverable. Each story records the
+components it needs (`USER-STORY-IDEAS/`); once the last sprint clears `17`,
+`18-consolidate-design-work` merges the duplicates into one component set (`CONSOLIDATED-IDEAS/`)
+and re-runs the generator; after the code ships, each story records what actually landed in the
+django-components library (`IMPLEMENTATION/`).
 
 The **PDF stays one document**. `component-build/` is the cumulative deliverable, regenerated at
 consolidation — there is no per-story component sheet.

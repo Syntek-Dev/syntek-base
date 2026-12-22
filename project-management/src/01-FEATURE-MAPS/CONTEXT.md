@@ -22,10 +22,10 @@ project-management/src/01-FEATURE-MAPS/
 
 ## Why this exists
 
-Everything from `02-story-creation` to `15-decisions` is a **per-story loop**. Without a map, each
-story rediscovers the same cross-cutting questions — the auth model, the tenancy boundary, where
-state lives — and answers them slightly differently, because each story sees only its own slice.
-The consolidation gate at `18` then has to unpick five inconsistent answers.
+Every story is cut at `02` and specified through `04`–`15` on its own (`docs/planning/CADENCE.md`).
+Without a map, each story rediscovers the same cross-cutting questions — the auth model, the tenancy
+boundary, where state lives — and answers them slightly differently, because each story sees only
+its own slice. The consolidation gate at `18` then has to unpick five inconsistent answers.
 
 Charting first inverts that. The questions are asked once, before any story exists, and every
 story is cut from the settled answers.

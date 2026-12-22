@@ -7,26 +7,30 @@ Read order: `.claude/CLAUDE.md` → `.claude/MEMORY.md` → this folder's `CONTE
 
 ## Purpose (one line)
 
-The first PM gate — write a well-formed `US###` user story with clear acceptance
-criteria before any design or code begins; every feature starts here.
+The first PM gate after the map — cut every ready slice of **one** resolved map into
+well-formed `US###` stories in one batch, before any design or code begins.
 
 ## How to work here
 
 - **Routing:** run `STEPS.md` against `CHECKLIST.md`; load `story`
   for the drafting. Story creation is pre-code — no hard safety gates apply.
-- **Input:** the resolved map's **Slices** row (`src/01-FEATURE-MAPS/MAP-<FEATURE>.md`) — its
-  title and flag manifest. Stories are cut from the map, never invented from a conversation
-  (`docs/planning/STORIES.md`).
-- **Charting a big epic first:** when the input is a large, ambiguous epic rather than
-  one story, chart its decision frontier with `.claude/skills/wayfinder/SKILL.md` (a
-  decision map resolved across sessions) before decomposing it into `US###` stories.
+- **Input:** one resolved map (`src/01-FEATURE-MAPS/MAP-<FEATURE>.md`), the next in the cut
+  order (`src/02-STORIES/CUT-PLAN.md`) — **every** Slices row still reading `—` whose nodes are
+  resolved, each with its title, flag manifest and Carries cell. Stories are cut from the map,
+  never invented from a conversation (`docs/planning/STORIES.md`).
+- **No map, no cut:** an epic without a resolved map goes back to `01-feature-map/` to be
+  charted with `.claude/skills/wayfinder/SKILL.md` before any `US###` is cut from it.
 - **Model:** Opus throughout.
-- **Concrete steps:** confirm role/goal/criteria are understood → draft the story in
-  the Connextra format → surface GDPR, security, and SEO acceptance criteria per the
-  `docs/` guides → save as `US###.md` in `project-management/src/02-STORIES/`, numbered across
-  that folder and its `archive/` → `pm-board.sh --write` to regenerate `STORIES-BOARD.md`.
-- **Definition of done:** story named `US###.md`, acceptance criteria testable and
-  complete enough to seed `code/workflows/02-tdd-cycle/`, checklist satisfied.
+- **Concrete steps:** load every ready slice row of the map → **one** grilling round for the
+  batch, grouped by slice → **one `story` dispatch per slice, in parallel** → fill each story's
+  FLAGS table, surfacing GDPR, security, and SEO acceptance criteria per the `docs/` guides →
+  number in slice and dependency order, across `project-management/src/02-STORIES/` and its
+  `archive/` → save each `US###.md`, back-fill the map and `CUT-PLAN.md` →
+  `pm-board.sh --write` once → **one commit per map**. Then the next map; `03` waits for the last.
+- **Definition of done:** every ready slice of the map is a `US###.md` with testable acceptance
+  criteria complete enough to seed `code/workflows/02-tdd-cycle/`, all 13 FLAGS rows filled, and
+  a **provisional** estimate re-checked at `15-decisions` (`docs/planning/CADENCE.md` → _Then
+  cut, then sprint, then specify story by story_); checklist satisfied.
 - **Routing frontmatter:** this folder's `STEPS.md` and `CHECKLIST.md` carry `workflow`/`phase`/`skills`/`model` frontmatter — read it first (see `.claude/CLAUDE.md` Section 2.5).
 
 ## Guardrails

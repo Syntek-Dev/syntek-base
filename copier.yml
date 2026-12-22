@@ -681,25 +681,24 @@ LEGAL_APP:
 # is a claim that a choice exists. See how-to/src/TEMPLATE-TOKENS.md.
 
 # ── Planning cadence ─────────────────────────────────────────────────────────
-# The sprint point ceiling that triggers the sprint-planning pass. Stories are
-# planned one at a time through workflows 02–14; when the open sprint's accepted
-# story points reach SPRINT_CAPACITY_SP, workflows 16 and 17 run for that sprint
-# before the next story is planned. The grace value is the hard ceiling a sprint
-# may reach to avoid splitting a story badly — never a routine target.
+# The sprint point ceiling. Once every map is cut to stories, workflow 03 slots
+# the whole backlog into sprints of up to SPRINT_CAPACITY_SP points. The grace
+# value is the hard ceiling a sprint may reach to avoid splitting a story badly,
+# or to absorb a story re-estimated at workflow 15 — never a routine target.
 # Rules: project-management/docs/PLANNING-GUIDE.md (planning/CADENCE.md).
 
 SPRINT_CAPACITY_SP:
   type: int
   help: >-
-    Story points that fill a sprint and trigger the sprint-planning pass
-    (workflows 16 + 17). Tune to your team's measured velocity after two sprints.
+    Story points that fill a sprint when workflow 03 builds the sprints.
+    Tune to your team's measured velocity after two sprints.
   default: 11
 
 SPRINT_GRACE_SP:
   type: int
   help: >-
-    Hard ceiling a sprint may stretch to when the next story would otherwise
-    split badly. Must be greater than the capacity.
+    Hard ceiling a sprint may stretch to when a story would otherwise split
+    badly, or grows at re-estimate. Must be greater than the capacity.
   default: 13
   validator: >-
     <: if SPRINT_GRACE_SP <= SPRINT_CAPACITY_SP :>

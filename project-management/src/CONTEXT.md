@@ -26,12 +26,12 @@ surface. Interaction tiers and the page-vs-API split: `code/docs/RENDERING.md` �
 
 ## The three tiers
 
-| Tier                       | Folders | What happens                                                                                                                                                      |
-| -------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Specify**                | 02–14   | Write the story, organise sprints, and produce every design & compliance spec — DB, user flow, brand, components, wireframes, GDPR, security, QA, SEO, API design |
-| **Decide & plan**          | 15–17   | Make the architectural decisions (ADRs), then plan each sprint, then plan each story — all **before any code**                                                    |
-| **Implement & record**     | 18–22   | After code ships: record tests, reviews, findings, bugs, and refactoring, **per story**                                                                           |
-| **Record (not per story)** | 23      | The PII-free incident register — declared incidents, their severity and outcome. No story anchor, and no workflow: an incident is unplanned                       |
+| Tier                       | Folders | What happens                                                                                                                                           |
+| -------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Specify**                | 02–14   | Cut stories per map, build every sprint once, then spec each story — DB, user flow, brand, components, wireframes, GDPR, security, QA, SEO, API design |
+| **Decide & plan**          | 15–17   | Make the architectural decisions (ADRs), then plan each sprint, then plan each story — all **before any code**                                         |
+| **Implement & record**     | 18–22   | After code ships: record tests, reviews, findings, bugs, and refactoring, **per story**                                                                |
+| **Record (not per story)** | 23      | The PII-free incident register — declared incidents, their severity and outcome. No story anchor, and no workflow: an incident is unplanned            |
 
 The **story plan (17) is the master reference the developer codes from** — it points
 back up to its sprint plan (16), the decisions (15), and every 02–14 spec. Sprint plans
@@ -175,9 +175,9 @@ an extra stage, because design fragments across stories in a way compliance does
 
 ### Three-stage — `04-DATABASE` … `08-WIREFRAMES`
 
-Stories are planned **one at a time** (`workflows/CONTEXT.md` → _The planning cadence_), so each
-story designs the schema, flows, tokens, components, and screens it needs in isolation. That
-drifts by construction. `18-consolidate-design-work` reconciles it once every story is planned.
+Stories are specified **one at a time** (`docs/planning/CADENCE.md`), so each story designs the
+schema, flows, tokens, components, and screens it needs in isolation. That drifts by construction.
+`18-consolidate-design-work` reconciles it once the last sprint has cleared `17`.
 
 | Sub-folder            | When           | Holds                                            |
 | --------------------- | -------------- | ------------------------------------------------ |

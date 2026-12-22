@@ -1,6 +1,6 @@
 # Releases — <%PROJECT_NAME%>
 
-**Last Updated**: 10/12/2026 **Version**: 7.11.0 **Maintained By**: <%ORG_NAME%>
+**Last Updated**: 21/12/2026 **Version**: 7.12.0 **Maintained By**: <%ORG_NAME%>
 **Language**: British English (en_GB)
 
 User-facing release notes for each published version.
@@ -8,6 +8,40 @@ User-facing release notes for each published version.
 ---
 
 ## Unreleased
+
+## v7.12.0 — 21/12/2026
+
+**Status:** Minor — planning gets faster: stories are written a whole feature at a time and every
+sprint is laid out in one sitting, while the detailed design work still happens one story at a
+time. The project's settings files move to a folder of their own with one clear name per
+environment, and the building blocks pick up the latest security fixes.
+Nothing you have built stops working. **If you keep local settings files**, read "Settings files
+have a new home" before you next update.
+
+### Planning in fewer, larger steps
+
+Writing stories used to mean taking one story through every planning stage before starting the
+next. Now, once a feature has been mapped out, all of its stories are written together in one
+pass, each with a first estimate of its size. When every feature has its stories, all the sprints
+are laid out at once. The detailed design for each story — data, screens, privacy, security,
+testing — still happens one story at a time, sprint by sprint, so each story builds on what the
+last one settled. Once that design is done the story's size is checked again; a small change is
+absorbed by the sprint's allowance, and only a larger one moves work into the next sprint.
+
+### Settings files have a new home
+
+The per-environment settings files now live in `code/src/env/`, with one name for each
+environment: development, test, staging and production. Updating an existing project moves your
+files across for you, and stops without moving anything if a file is already in the way.
+
+### Security and reliability
+
+- The web framework is updated to its latest security release, fixing seven reported issues, and
+  new projects can no longer pick up an older, affected version.
+- A text-processing library used by the development tools is updated to fix a slow-down attack.
+- A font library that its publisher withdrew is replaced with the fixed release.
+- Two pre-submission checks stop reporting problems that were not there, and a check that cannot
+  run now says so rather than reporting a failure.
 
 ## v7.11.0 — 10/12/2026
 

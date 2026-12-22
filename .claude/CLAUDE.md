@@ -92,8 +92,8 @@ A task enters through the **skill** whose description matches it, which routes t
 
 **Four things run once per project, before anything else** — the brief, the brand voice, the
 visual direction, the sizing envelope, in that order because each depends on the last
-(`how-to/workflows/01-first-time-setup/` Steps 7 to 10). Say so if any is still `TBD`. **PM
-planning is a per-story loop, never a phase batch** (`project-management/workflows/CONTEXT.md`).
+(`how-to/workflows/01-first-time-setup/` Steps 7 to 10). Say so if any is still `TBD`. **PM cutting
+and sprinting batch; `04`–`15` run per story** (`project-management/docs/planning/CADENCE.md`).
 
 ### 2.3 Skills — one category, two shapes
 
