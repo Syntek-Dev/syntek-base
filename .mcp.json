@@ -22,10 +22,9 @@
         "npm_config_ignore_scripts": "true"
       }
     },
-    "perplexity": {
-      "command": "npx",
-      "args": ["-y", "@perplexity-ai/mcp-server"],
-      "env": { "PERPLEXITY_API_KEY": "${PERPLEXITY_API_KEY}" }
+    "perplexity-computer": {
+      "type": "http",
+      "url": "https://www.perplexity.ai/rest/computer/mcp"
     },
     "scrapling": {
       "command": "uvx",

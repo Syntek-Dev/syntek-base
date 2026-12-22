@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Lookup tier 3 moves from the Perplexity API to Perplexity Computer.** Perplexity now keeps the API as a separate, prepaid-credit product, so `.mcp.json` and `.codex/config.toml` drop `npx -y @perplexity-ai/mcp-server` and its `PERPLEXITY_API_KEY` for `perplexity-computer`, the remote server at `https://www.perplexity.ai/rest/computer/mcp`. It signs in once with the developer's own Perplexity account (OAuth) and draws on the plan's Computer usage. No key or secret is involved. Computer can also act on connected services, so it is research only: `.claude/CLAUDE.md` Section 3.2 says so, `confirm_action_approve` is denied in `.claude/settings.json` and disabled in Codex, and the doctrine names `incognito: true` and `mode: light` for lookups. `audits/mcp-parity.sh` now compares a remote server's `url` as well as `command` and `args`. The research skill, `AGENTS.md`, both READMEs, the tooling guide and template guides `03` and `08` follow.
+
 ## [7.12.0] - 21/12/2026
 
 ### Changed

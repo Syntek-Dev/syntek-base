@@ -1927,7 +1927,7 @@ hook launcher, which does not exist yet; this entry is the interim defect. No ma
 
 **Type:** Active gap
 **Summary:** `.mcp.json` (lines 14, 19, 26) and `.codex/config.toml` (lines 53, 58, 71) launch
-context7, mcp-mermaid and perplexity with `npx -y` and no version, so every session fetches
+context7 and mcp-mermaid (and, until 22/12/2026, perplexity) with `npx -y` and no version, so every session fetches
 whatever is latest — a supply-chain exposure no age gate or lock covers. On NixOS the mcp-mermaid
 route also fails: its Playwright 1.66 downloads its own Chromium, which lacks `libglib-2.0`,
 `libnss3`, `libX11` and more, so rendering fails on Node and on Bun alike (MAP-BUN-TOPOLOGY tracer

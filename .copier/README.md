@@ -382,7 +382,7 @@ Two things to do on a freshly generated project:
 ├── pnpm-workspace.yaml
 ├── pyproject.toml                       ← Python tooling (ruff, basedpyright, uv)
 ├── skills-lock.json                     ← vendored Claude Code skills — source, version, content hash
-├── .mcp.json                            ← project MCP servers (code-review-graph, graphify, context7, mcp-mermaid, perplexity, scrapling)
+├── .mcp.json                            ← project MCP servers (code-review-graph, graphify, context7, mcp-mermaid, perplexity-computer, scrapling)
 ├── .copier-answers.yml                  ← your generation answers — keep committed, `copier update` needs it
 └── uv.lock                              ← generated at project creation; commit it (Dockerfiles build --frozen)
 ```
@@ -945,8 +945,8 @@ The physical sources remain under `.claude/`, except for vendored Cloudinary ski
 
 Codex project settings and MCP servers live in `.codex/config.toml`; trust the project and
 start a fresh session to load them. The model inherits your personal settings. Context7 uses
-`CONTEXT7_API_KEY` and Perplexity uses `PERPLEXITY_API_KEY` from the environment; the Perplexity
-key is optional, and without it only that one server fails to start. `/mcp` and `/skills` show
+`CONTEXT7_API_KEY` from the environment; Perplexity Computer needs no key, only a one-time sign-in
+with your Perplexity account (`codex mcp login perplexity-computer`). `/mcp` and `/skills` show
 available integrations.
 Claude-specific model metadata and hooks are interpreted as described in `.ai/INSTRUCTIONS.md`.
 Codex hooks are not installed by this setup. Existing Git and CI checks remain in place.
@@ -1024,18 +1024,18 @@ inspect the local environment for context. They do **not** run dev operations �
 
 ### MCP servers
 
-| Server              | Scope              | Always available                                                                                                                                      |
-| ------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `code-review-graph` | Repo — `.mcp.json` | Yes — auto-loaded for all contributors                                                                                                                |
-| `graphify`          | Repo — `.mcp.json` | Advisory — runs through `uvx`, but reads a `graphify-out/` store only the host-provided CLI builds; without one the agent reports graphify unmeasured |
-| `context7`          | Repo — `.mcp.json` | Yes — reads `CONTEXT7_API_KEY` from the environment                                                                                                   |
-| `mcp-mermaid`       | Repo — `.mcp.json` | Yes                                                                                                                                                   |
-| `perplexity`        | Repo — `.mcp.json` | Only with `PERPLEXITY_API_KEY` set — the key is optional; without it this server alone fails to start                                                 |
-| `scrapling`         | Repo — `.mcp.json` | Yes — `get` needs no browser; the browser tiers depend on the host                                                                                    |
-| `claude-in-chrome`  | Machine-global     | Only if installed locally                                                                                                                             |
+| Server                | Scope              | Always available                                                                                                                                      |
+| --------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `code-review-graph`   | Repo — `.mcp.json` | Yes — auto-loaded for all contributors                                                                                                                |
+| `graphify`            | Repo — `.mcp.json` | Advisory — runs through `uvx`, but reads a `graphify-out/` store only the host-provided CLI builds; without one the agent reports graphify unmeasured |
+| `context7`            | Repo — `.mcp.json` | Yes — reads `CONTEXT7_API_KEY` from the environment                                                                                                   |
+| `mcp-mermaid`         | Repo — `.mcp.json` | Yes                                                                                                                                                   |
+| `perplexity-computer` | Repo — `.mcp.json` | After a one-time sign-in with your Perplexity account (OAuth, `/mcp`); draws on the plan's Computer usage, no API key                                 |
+| `scrapling`           | Repo — `.mcp.json` | Yes — `get` needs no browser; the browser tiers depend on the host                                                                                    |
+| `claude-in-chrome`    | Machine-global     | Only if installed locally                                                                                                                             |
 
 All six repo-scoped servers are also declared in `.codex/config.toml`, and
-`code/src/scripts/audits/mcp-parity.sh` holds the two files to the same set. `perplexity` is tier 3
+`code/src/scripts/audits/mcp-parity.sh` holds the two files to the same set. `perplexity-computer` is tier 3
 of the lookup order; how its answers may be used is `.claude/CLAUDE.md` Section 3.2.
 
 ---

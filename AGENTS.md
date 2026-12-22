@@ -38,14 +38,14 @@ under `.claude/`; follow the shared instructions before editing those sources.
 
 Project settings load only when Codex trusts the project. Start a fresh session after
 installing this setup so it can discover the skills and settings. The configured MCP
-servers need `uvx` and `npx` on the host; Context7 receives `CONTEXT7_API_KEY` and
-Perplexity receives `PERPLEXITY_API_KEY` from the launching environment, with no secret value
-stored in the repository. The Perplexity key is optional: without it only that one server fails
-to start, and the others load as normal.
+servers need `uvx` and `npx` on the host; Context7 receives `CONTEXT7_API_KEY` from the
+launching environment, with no secret value stored in the repository.
 
-`perplexity` is tier 3 of the lookup order, between Context7 and web search; how its answers may
-be used is `.claude/CLAUDE.md` Section 3.2. Its Codex `tool_timeout_sec` matches the server's own
-300-second request deadline, because `perplexity_research` runs for minutes.
+`perplexity-computer` is tier 3 of the lookup order, between Context7 and web search; how its
+answers may be used is `.claude/CLAUDE.md` Section 3.2. It is a remote server Perplexity hosts,
+so it needs no key: sign in once with your own Perplexity account (`codex mcp login
+perplexity-computer`), and it draws on your plan's Computer usage. Until you do, only that one
+server is unavailable. Approving a Computer action is disabled — it is used to research, never to act.
 
 `scrapling` is the tier-4 reader in that lookup order: it returns a page's own markdown, or a `css_selector` fragment of it, so a claim is cited to text that
 was actually read. **Default to `get`** — it needs no browser. Climb only on failure:

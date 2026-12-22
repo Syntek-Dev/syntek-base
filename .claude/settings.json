@@ -164,6 +164,7 @@
       "Bash(/*/code/src/scripts/development/shell.sh*)",
       "Edit(project-management/export/clickup/US*-CLIENT.md)",
       "AskUserQuestion",
+      "mcp__perplexity-computer__confirm_action_approve",
       "EnterPlanMode",
       "ExitPlanMode",
       "ReportFindings",
