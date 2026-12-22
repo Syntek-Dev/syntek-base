@@ -10,8 +10,8 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | Column         | Items |
 | -------------- | ----- |
 | Charting       | 4     |
-| Resolving      | 5     |
-| Blockers Clear | 5     |
+| Resolving      | 4     |
+| Blockers Clear | 6     |
 | Complete       | 11    |
 | Closed         | 0     |
 
@@ -26,23 +26,23 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 ## Resolving
 
-| ID                               | Title                                                                        | Status    | File                                                                       |
-| -------------------------------- | ---------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------- |
-| MAP-BUN-TOPOLOGY                 | Bun replaces pnpm, and Node wherever Node is not needed                      | Resolving | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                 |
-| MAP-FRAMEWORK-NEUTRAL-FOUNDATION | Shared engineering guidance and composable project generation                | Resolving | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md) |
-| MAP-NATIVE-MOBILE-SURFACE        | Retire React Native; the mobile surface becomes Kotlin and Swift             | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md)               |
-| MAP-REPLIT-SURFACE               | the deploy target is a per-project choice, and Replit is the first one built | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md)                             |
-| MAP-SCRIPT-GUARDS                | Declared doctrine gains its script-layer enforcement                         | Resolving | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                               |
+| ID                        | Title                                                                        | Status    | File                                                         |
+| ------------------------- | ---------------------------------------------------------------------------- | --------- | ------------------------------------------------------------ |
+| MAP-BUN-TOPOLOGY          | Bun replaces pnpm, and Node wherever Node is not needed                      | Resolving | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                   |
+| MAP-NATIVE-MOBILE-SURFACE | Retire React Native; the mobile surface becomes Kotlin and Swift             | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md) |
+| MAP-REPLIT-SURFACE        | the deploy target is a per-project choice, and Replit is the first one built | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md)               |
+| MAP-SCRIPT-GUARDS         | Declared doctrine gains its script-layer enforcement                         | Resolving | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                 |
 
 ## Blockers Clear
 
-| ID                       | Title                                                                   | Status         | File                                                       |
-| ------------------------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------- |
-| MAP-INSTRUCTION-DELIVERY | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md) |
-| MAP-MUTATION-TESTING     | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)         |
-| MAP-PIN-DETECT-MOVE      | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)           |
-| MAP-REGISTER-INDEXES     | an index per register, and a gate that keeps it true                    | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)         |
-| MAP-RULE-OWNERSHIP       | one rule, one home, and a guard that keeps it there                     | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)             |
+| ID                               | Title                                                                   | Status         | File                                                                       |
+| -------------------------------- | ----------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------- |
+| MAP-FRAMEWORK-NEUTRAL-FOUNDATION | Shared engineering guidance and composable project generation           | Blockers Clear | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md) |
+| MAP-INSTRUCTION-DELIVERY         | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md)                 |
+| MAP-MUTATION-TESTING             | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)                         |
+| MAP-PIN-DETECT-MOVE              | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)                           |
+| MAP-REGISTER-INDEXES             | an index per register, and a gate that keeps it true                    | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)                         |
+| MAP-RULE-OWNERSHIP               | one rule, one home, and a guard that keeps it there                     | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)                             |
 
 ## Complete
 
