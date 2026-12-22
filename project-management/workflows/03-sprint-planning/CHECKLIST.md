@@ -14,19 +14,28 @@ model: opus
 
 > **See** `project-management/REFERENCES.md` → **External — Agile & Project Management** (MoSCoW, Definition of Done) · **Internal — Live Artefacts** (src/03-SPRINTS/) for supporting references.
 
+## Precondition
+
+- [ ] **Every map is cut** — every Slices row of every live `MAP-*.md` (excluding `archive/`)
+      carries a `US###` in its `Story` column
+- [ ] One grilling round covered every sprint; one `sprint` dispatch built every record
+
 ## Flags
 
-- [ ] The FLAGS table is the **union** of the member stories' flags, computed from the Story Summary
+- [ ] Each sprint's FLAGS table is the **union** of its member stories' flags, computed from the
+      Story Summary
 - [ ] No row is narrower than a member story's, except for an explicit Part A / Part B split
 - [ ] All 13 rows carry a value or `N/A`
 
 ## Execution Checklist
 
-- [ ] Sprint goal is clear and achievable
-- [ ] Stories are MoSCoW prioritised
-- [ ] Scope is realistic for the sprint duration
-- [ ] Dependencies between stories identified
-- [ ] Sprint saved at correct path: `project-management/src/03-SPRINTS/SPRINT-##.md`, numbered across `03-SPRINTS/` and its `archive/`
+- [ ] Every sprint goal is clear and achievable
+- [ ] Every open story is in exactly one sprint; stories are MoSCoW prioritised
+- [ ] Every sprint is at or under capacity, grace used only where a story would split badly
+- [ ] No story is scheduled before its blocker, within or across sprints
+- [ ] Every sprint saved at correct path: `project-management/src/03-SPRINTS/SPRINT-##.md`,
+      numbered across `03-SPRINTS/` and its `archive/`
+- [ ] The backlog register is identical in every `SPRINT-##.md`
 - [ ] `**Status:** Planned`; board regenerated (`pm-board.sh --write`)
 
 ---
@@ -42,5 +51,5 @@ model: opus
 
 ## Definition of Done
 
-- [ ] Sprint plan committed and pushed
+- [ ] Every sprint record committed as **one** commit, and pushed
 - [ ] Team has reviewed and agreed on scope

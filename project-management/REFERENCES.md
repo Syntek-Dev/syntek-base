@@ -82,8 +82,8 @@ Each workflow `CONTEXT.md` with path and purpose.
 | Workflow path                                          | Purpose                                                             |
 | ------------------------------------------------------ | ------------------------------------------------------------------- |
 | `workflows/01-feature-map/CONTEXT.md`                  | Chart a feature's decision frontier with wayfinder, then resolve it |
-| `workflows/02-story-creation/CONTEXT.md`               | Write a well-formed user story with acceptance criteria             |
-| `workflows/03-sprint-planning/CONTEXT.md`              | Organise stories into a balanced sprint using MoSCoW                |
+| `workflows/02-story-creation/CONTEXT.md`               | Cut one map's slices into stories, one batch per map                |
+| `workflows/03-sprint-planning/CONTEXT.md`              | Slot the whole backlog into sprints, once every map is cut          |
 | `workflows/04-database-schema/CONTEXT.md`              | Design and sign off a database schema before any coding begins      |
 | `workflows/05-user-flow-design/CONTEXT.md`             | Map user journeys and data touchpoints before wireframing           |
 | `workflows/06-brand-guides/CONTEXT.md`                 | Define and document the visual brand identity and token system      |
@@ -93,10 +93,10 @@ Each workflow `CONTEXT.md` with path and purpose.
 | `workflows/10-security-checks/CONTEXT.md`              | STRIDE threat modelling and security review of designs              |
 | `workflows/11-qa-checks/CONTEXT.md`                    | QA planning from wireframes — test scenarios before any code        |
 | `workflows/12-seo-checks/CONTEXT.md`                   | Verify SEO on all public-facing pages before story closes           |
-| `workflows/13-api-design/CONTEXT.md`                   | Design the Django Ninja API contract before sprint planning         |
+| `workflows/13-api-design/CONTEXT.md`                   | Design the Django Ninja API contract for the story                  |
 | `workflows/14-logging-checks/CONTEXT.md`               | Set the story's log surface and its exclusion list before code      |
 | `workflows/15-decisions/CONTEXT.md`                    | Author an Architectural Decision Record (ADR)                       |
-| `workflows/16-sprint-plans/CONTEXT.md`                 | Write detailed sprint plans after GDPR, security, and QA checks     |
+| `workflows/16-sprint-plans/CONTEXT.md`                 | When a sprint's last story clears `15`: the detailed sprint plan    |
 | `workflows/17-story-plans/CONTEXT.md`                  | Write the story plan (the code master) and its manual testing guide |
 | `workflows/18-consolidate-design-work/CONTEXT.md`      | Unify the per-story design and schema work into one system          |
 | `workflows/19-backend-code/CONTEXT.md`                 | Implement Django models, services, and business logic (TDD)         |

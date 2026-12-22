@@ -1,6 +1,6 @@
 # Repository Tour
 
-**Last Updated**: 19/11/2026
+**Last Updated**: 21/12/2026
 
 You have generated a project and it has a lot of directories. This is what they are and how to
 find your way.
@@ -106,10 +106,11 @@ project-management/src/
 ├── 00-ASSETS/                    ← logos, export scripts — reference, not a stage
 │   ── discover, once per feature (01) ──
 ├── 01-FEATURE-MAPS/              ← the wayfinder decision maps
-│   ── specify (02–14) ──
-├── 02-STORIES/ 03-SPRINTS/ 04-DATABASE/ 05-USER-FLOW/ 06-BRAND-GUIDE/
-├── 07-COMPONENTS/ 08-WIREFRAMES/ 09-GDPR/ 10-SECURITY/ 11-QA/ 12-SEO/ 13-API-DESIGN/
-├── 14-LOGGING/
+│   ── cut, one batch per map (02); sprint, every sprint once (03) ──
+├── 02-STORIES/ 03-SPRINTS/
+│   ── specify, one story at a time, sprint by sprint (04–14) ──
+├── 04-DATABASE/ 05-USER-FLOW/ 06-BRAND-GUIDE/ 07-COMPONENTS/ 08-WIREFRAMES/
+├── 09-GDPR/ 10-SECURITY/ 11-QA/ 12-SEO/ 13-API-DESIGN/ 14-LOGGING/
 │   ── decide & plan (15–17) ──
 ├── 15-DECISIONS/ 16-SPRINT-PLANS/ 17-STORY-PLANS/
 │   ── record, per story (18–22) ──
@@ -123,8 +124,8 @@ of the folder by status — and an `archive/` sub-folder where finished artefact
 (`09-PROJECT-MANAGEMENT.md` → _Status and boards_).
 
 The numbered `src/` folders mirror the numbered `workflows/` up to `17`. **`17-STORY-PLANS/` is
-what a developer actually codes from** — it references the sprint plan, the decisions, and every
-02–14 specification.
+what a developer actually codes from** — it references its story, the sprint plan, the decisions,
+and every 04–14 specification.
 
 **These numbers are frozen — append only, never renumber.** They hold artefacts you wrote, and
 Copier tracks only what it generated, so renumbering one strands your work silently on the next

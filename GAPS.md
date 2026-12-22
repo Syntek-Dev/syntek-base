@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 13/12/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 21/12/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -395,7 +395,7 @@ pass has cleared it.
 **Type:** Active gap
 **Summary:** Every `SPRINT-##.md` under `project-management/src/03-SPRINTS/` now carries the same
 backlog register — one row per live record, its members in build order, its capacity and its
-admission posture — and every copy is meant to be identical. <!-- 20/09/2026: read "and the five
+specify posture — and every copy is meant to be identical. <!-- 20/09/2026: read "and the five
      copies" until the register reached seven. --> **Nothing checks that they are.** `code/src/scripts/audits/doctrine-drift.sh` is the audit built for exactly this defect
 class, "a rule restated in two guides is not redundancy, it is a fork", and it cannot see these
 tables on two independent counts: it reads **fenced code blocks only** by design ("Prose is free;

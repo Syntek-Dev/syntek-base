@@ -647,14 +647,18 @@ the source of truth regardless: the board mirrors `02-STORIES/`, never the rever
 
 Sprint work follows a two-stage process:
 
-**Stage 1 — Early sprint record** (`project-management/src/03-SPRINTS/`, `SPRINT-##.md`):
-A high-level record capturing the sprint goal and candidate stories. Written at the start of a
-cycle using `project-management/workflows/03-sprint-planning/`.
+**Stage 1 — Sprint record** (`project-management/src/03-SPRINTS/`, `SPRINT-##.md`):
+The sprint goal and its slotted stories. Written once for **every** sprint, after every map is
+cut, using `project-management/workflows/03-sprint-planning/`.
 
 **Stage 2 — Detailed sprint plan** (`project-management/src/16-SPRINT-PLANS/`, `SPRINT-PLAN-##.md`):
-Written _after_ GDPR, security, and QA checks are complete. Records the definitive story
-assignments, per-phase breakdown (backend → API → frontend → PR), developer constraints from the
-checks, and the sprint definition of done. Use `project-management/workflows/16-sprint-plans/`.
+Written when the sprint's last story clears `15-decisions`, its specify tier (GDPR, security, QA
+and the rest its flags name) done story by story. Confirms and sequences the slotted stories —
+never selects them — and records the per-phase breakdown (backend → API → frontend → PR),
+developer constraints from the checks, and the sprint definition of done. Use
+`project-management/workflows/16-sprint-plans/`.
+
+The order these run in is `project-management/docs/planning/CADENCE.md`.
 
 A sprint runs `Planned → In Progress → Done → Closed`: `Done` once every story in it is `Accepted`
 or later, `Closed` once every story is `Closed`, when `pm-archive.sh SPRINT-##` archives it with its

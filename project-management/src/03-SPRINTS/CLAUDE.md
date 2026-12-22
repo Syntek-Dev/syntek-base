@@ -33,7 +33,7 @@ folder along in `16-SPRINT-PLANS/`.
 - **Respect the team capacity ceiling** — record capacity as `used / total SP`; call out
   an under-capacity sprint in the notes. Capacity full and the sprint plan owed are two
   different questions: `docs/planning/SPRINTS.md` → _Capacity_ has the split.
-- **Admitting a story, moving one, or changing a capacity figure edits EVERY record.**
+- **Slotting a story, moving one, or changing a capacity figure edits EVERY record.**
   Every live record carries the same backlog register, byte-identical, and nothing gates
   them — update them in the one change or they disagree silently. **Check the register
   against each record's own capacity line, not only against its siblings**: on 20/09/2026 every
