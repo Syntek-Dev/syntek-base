@@ -139,8 +139,12 @@ def check_settings(project: Path) -> None:
     servers = codex["mcp_servers"]
     require(servers.keys() == claude.keys(), "The coding tools expose different MCP servers")
     for name, server in claude.items():
-        require(servers[name]["command"] == server["command"], f"MCP command differs: {name}")
-        require(servers[name]["args"] == server["args"], f"MCP arguments differ: {name}")
+        # A remote server (Claude `"type": "http"`, Codex streamable HTTP) has a `url` and no
+        # command; parity binds the url instead, as `audits/mcp-parity.sh` does.
+        require(servers[name].get("url") == server.get("url"), f"MCP url differs: {name}")
+        same_command = servers[name].get("command") == server.get("command")
+        require(same_command, f"MCP command differs: {name}")
+        require(servers[name].get("args") == server.get("args"), f"MCP arguments differ: {name}")
         # Claude's `${KEY}` and `${KEY:-}` both mean what Codex's `env_vars` means: forward the
         # host's variable. The empty-default form only changes what an UNSET variable becomes (an
         # empty string, not the literal reference), so it is still a forward. Any other default is
