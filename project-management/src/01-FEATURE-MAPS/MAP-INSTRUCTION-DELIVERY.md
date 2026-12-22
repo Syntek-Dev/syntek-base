@@ -199,7 +199,7 @@ N-024 and N-025 can run today, against the current layout.
 
 ## Fog of war
 
-- **F-01 → MAP-REPLIT-SURFACE N-014 (route 1, sharpened cross-map, 10/12/2026).** Replit Agent is opt-in per project, the one-host-only trigger this item named; N-014 there decides whether `INCLUDE_<HOST>` generalises to every host.
+- **F-01 → MAP-REPLIT-SURFACE N-014 (route 1, sharpened cross-map, 10/12/2026).** Replit Agent is opt-in per project, the one-host-only trigger this item named; N-014 there decides whether `INCLUDE_<HOST>` generalises to every host. _Edge 22/12/2026: it settled that it does not — Replit's host files ship on that map's `WORKSPACE = Replit` answer, and every other host ships whole. Replit Agent is an instruction-only host entered through a header-gated `replit.md`._
 
 - **F-02 — `.claude/plugins/`** — six Python inspection helpers whose name collides with Claude Code
   plugins and with the future `.ai/plugins/`; whether they move into `.ai/`, and under what name.

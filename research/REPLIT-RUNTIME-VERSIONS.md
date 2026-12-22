@@ -162,6 +162,9 @@ Columns: **pin** is syntek-base's; **floor** is the framework minimum at the cit
   Simulator or Android Emulator.** [rp-mobile]
 - **EAS CLI and EAS Build are not supported on Replit, and Google Play publishing is not yet
   supported.** [rp-mobile]
+  - _Observed contrary, 22/12/2026 (Sam, first-hand, not a primary source): EAS CLI runs from
+    Replit Agent and the Replit shell. MAP-REPLIT-SURFACE N-022 records EAS as working but
+    unsupported on that basis; the docs claim above stands as what Replit commits to._
 - **Every Node module meets Expo 58's Node range**, including `nodejs-26`. [nm-flake] [npm-expo]
 - **npm `latest` for expo is 58.1.3** (13/12/2026), so our `~58.0.23` sits one minor behind
   upstream. [npm-expo]

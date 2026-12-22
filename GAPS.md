@@ -2140,3 +2140,33 @@ stay SHA-256. Workaround for a generated project: `how-to/src/TEMPLATE-GUIDE/15-
 **Blocked by / Action:** Blocked by a Copier release carrying #2963. Then raise the Copier floor
 to it, remove the pin, run the fixtures under SHA-256 as well as SHA-1, and delete the
 troubleshooting entry. No map claims it.
+
+## 22/12/2026 — `TRUSTED_PROXIES` is documented on every target and implemented on none
+
+**Type:** Active gap
+**Summary:** `how-to/docs/DEVELOPMENT.md:197-207` and `EDGE-REQUIREMENTS.md` Section 6 describe a
+`TRUSTED_PROXIES` setting — the `REMOTE_ADDR` values allowed to set `X-Forwarded-For` /
+`X-Real-IP`, default `[]`, set per environment — and cite `.env.production.example` for it. No
+code under `code/src/**/*.py` reads it, and no `.env.*.example` carries it. So per-IP rate
+limiting and audit-IP hashing have no trusted client-IP source on any deployed target, and the
+citation to the env example is wrong. Found re-measuring MAP-REPLIT-SURFACE N-004 (22/12/2026);
+it bites wider than Replit, which has no documented forwarded-header behaviour at all.
+**Blocked by / Action:** Nothing blocks it. Implement the setting and its client-IP helper (or
+retract the documentation), add it to the deployed `.env.*.example` files, and correct the
+citation. No map claims it; MAP-REPLIT-SURFACE N-004 reads it as an input.
+
+## 22/12/2026 — no document says migrations run once per release, and every container migrates at boot
+
+**Type:** Active gap
+**Summary:** Each `code/src/docker/django/entrypoint.*.sh` runs `migrate` at container start
+(`entrypoint.prod.sh:6-7`), and its `exec "$@"` hook (`:12-18`), kept so a worker or one-off task
+container can reuse the image, runs only after it — so every web replica, worker and scheduler
+built from it migrates too, unserialised. No guide states that a migration runs once per
+release and never per instance or from a worker (`code/docs/DATABASE.md`,
+`code/docs/data-structures/SCHEMA-MIGRATIONS.md` and `MIGRATION-GATES.md` all assume a single
+step). Found re-measuring MAP-REPLIT-SURFACE N-007 (22/12/2026); it binds every target — a
+multi-replica OCI deploy (Azure Container Apps, Kubernetes) needs a release job, not boot-time
+migration.
+**Blocked by / Action:** Nothing blocks it. State the rule in `DATABASE.md`, give the image a
+release mode (or a separate release command) so only that step migrates, and keep workers and
+schedulers from migrating. No map claims it.
