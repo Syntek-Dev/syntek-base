@@ -70,6 +70,12 @@ allowBuilds:
 #   audit.ignore  →  1 low (1 ignored) | 6 moderate (6 ignored) | 1 high (1 ignored)   clean
 #   neither key   →  1 low | 6 moderate | 1 high                                     VULNERABLE
 # Every entry now resolves, so the `(N ignored)` total equals the list length.
+# Re-measured 24/12/2026 when the six domutils entries were added: before them, 8 found
+# with 7 ignored (1 low | 5 moderate | 1 high) — the 8 being the six domutils advisories
+# and the axios pair the floor raise cleared; after, clean with 13 ignored (1 low |
+# 9 moderate | 3 high). So all six are load-bearing, but the list now holds 15 entries
+# against 13 ignored: two of the nine entries already present match nothing in this
+# lockfile and are owed the stranded-entry deletion — not done in this change.
 #
 # Two @grpc/grpc-js entries — GHSA-5375-pq7m-f5r2 and GHSA-99f4-grh7-6pcq —
 # were DELETED on 15/08/2026 rather than documented, because a patched release
@@ -267,6 +273,30 @@ audit:
     # prebuild), absent from every deployed artefact. Re-check when simple-plist or xcode
     # move to plist ^5.0.1; delete when no locked plist is <5.0.1.
     - GHSA-rwwr-mcmf-whxp
+    #
+    # Added 24/12/2026, on the same terms.
+    #
+    # domutils — NO FIX IN ANY CONSUMER'S MAJOR. Six advisories, each a blanket <=4.0.2
+    # fixed only in 4.1.0: GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr (high: removeSubsets
+    # CPU, getFeed media multiplication), and GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762,
+    # GHSA-5pwf-qwq7-cwxj and GHSA-pvqx-4ghw-x6gp (moderate: quadratic find/position
+    # comparison and stack overflow on deeply nested documents). Locked: 3.2.2, the newest
+    # 3.x, required ^3 by cheerio 1.2.0, cheerio-select 2.1.0, css-select 5.2.2 and
+    # htmlparser2 10.1.0. cheerio 1.2.0 and cheerio-select 2.1.0 are each their newest
+    # release (registry, 24/12/2026), so no refresh reaches 4.x. An override would cross a
+    # major onto an ESM-only line (`type: module`, no `require` export) built on domhandler
+    # 6, while cheerio stays on domhandler ^5 — two DOM node models in one parser. Reached
+    # only through @usebruno/cli > @usebruno/js > cheerio, which Bruno exposes to test
+    # scripts; no `.bru` file under code/src/tests/ uses it, and the documents parsed would
+    # be this project's own dev API responses. Dev-only, absent from every deployed artefact.
+    # Re-check when cheerio or cheerio-select declare domutils ^4.1.0; delete when no
+    # locked domutils is <=4.0.2.
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr
+    - GHSA-qx47-vpjg-465w
+    - GHSA-f3vc-4w2g-4762
+    - GHSA-5pwf-qwq7-cwxj
+    - GHSA-pvqx-4ghw-x6gp
 # Each entry names a version this lockfile actually resolves to. One that matches
 # nothing exempts nothing, so it is deleted with the bump that stranded it
 # (02/11/2026: nine such, from the 14/10/2026 floors). Empty since 11/11/2026: the
@@ -297,7 +327,10 @@ overrides:
   # a pnpm-lock.yaml untouched since 02/09. Floors raised in place below; qs and shell-quote
   # bounded for the first time — shell-quote's old floor, 1.8.4, was the very version
   # that introduced its critical (GHSA-pqg4-j6r4-53mv).
-  axios: ">=1.20.0 <2"
+  # axios raised 24/12/2026 from ">=1.20.0": GHSA-6746-99mh-37fc (high, prototype-polluted
+  # unsubscribe, fixed 1.21.0) and GHSA-26pv-57r2-4g6r (moderate, allowAbsoluteUrls bypass,
+  # fixed 1.22.0). Every consumer is @usebruno/* and declares ^1, so the floor stays in-major.
+  axios: ">=1.22.0 <2"
   # GHSA-c83g-rgw3-j3cx and the normalizeStats prototype-write advisory, both high,
   # both naming ">=4.28.7". Reached dev-time only, through @usebruno/cli >
   # @usebruno/converters > jscodeshift > @babel/* — the Bruno API test runner, absent
