@@ -180,6 +180,14 @@ over one.
 
 **Unblocked now (22/12/2026):** N-001 and N-002, then N-003. MAP-REPLIT-SURFACE N-022 settled 22/12/2026 (Sam): the RN tree is **re-gated, not retired** — `MOBILE_STACK` (none / react-native / native) replaces `INCLUDE_MOBILE`, react-native only with a Replit workspace, and EAS ships, so their provisional retire-and-delete answers must be re-decided against a kept RN tree. N-006 and N-007 wait on `MAP-FORGE-MIGRATION`.
 
+_Edge 24/12/2026 — evidence for N-003, no node moved (MAP-BUN-TOPOLOGY tracer run 4, skeptic-reviewed):_
+under Bun the root `"workspaces": ["code/src/*"]` glob replaces `pnpm-workspace.yaml`'s glob cleanly —
+directories without a `package.json` are ignored, as pnpm ignores them — and with the mobile member
+absent the glob passes fresh, frozen and `bun ci` installs, where an explicit `code/src/mobile` entry
+fails a fresh install (`Workspace not found`). Expo's `expo install` picks the package manager from the
+workspace root's lockfile, so a kept RN tree must stay a root workspace member. Evidence:
+`~/.local/share/syntek-base-evidence/24-12-2026/bun-run4/n007-skeptic/`.
+
 **Types:** `research` (looked up, no human) · `tracer` · `grilling` (one `/grill-with-docs`
 surface) · `build`. Manual unblocking work is not a node — provisioning the Mac is a `GAPS.md`
 blocker once N-006 settles, not a decision.
