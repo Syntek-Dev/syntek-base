@@ -14,6 +14,7 @@ co-located there would ship as a screen.
 ```text
 __tests__/
 ├── app.test.tsx            ← the baseline route renders
+├── babel-runtime-declared.test.ts ← @babel/runtime is declared, not reached via pnpm's NODE_PATH
 ├── error-classes.test.ts   ← each failure lands in the right class
 ├── invariant.test.ts       ← the guard raises, and the union is exhausted
 ├── CONTEXT.md              ← this file
