@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 21/12/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 26/12/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -2173,3 +2173,39 @@ migrations table (`:200-211`) also omits v7.7.0, v7.8.0, `env-dir-move`, `split-
 citations. Found by MAP-BUN-TOPOLOGY's N-021 research (26/12/2026), which cleared its F-03.
 **Blocked by / Action:** Nothing blocks it. Correct the three statements and the migrations table
 (`06-GENERATION.md` is a protected template guide, edited as template work). No map claims it.
+
+## 26/12/2026 — a Hive webhook waits for a deployed HTTP-serving package
+
+**Type:** Active gap (event-triggered)
+**Summary:** MAP-PM-TOOL-NEUTRAL-SYNC N-005 settled Hive's inbound path as a nightly CI poll that
+opens one rolling bot PR, because Hive documents a closed trigger list with no delete or comment
+trigger (v1 Webhook Object) and a fresh project has no deployed receiver. A webhook would cut the
+delay from a night to seconds for action inserts and updates. It is deferred, not ruled out. When
+built it implements the sync seam's Receiver interface (that map's N-003, later syntek-cli's
+`pm/`) in whichever HTTP-serving package the project has, of any framework profile
+(MAP-FRAMEWORK-NEUTRAL-FOUNDATION) — a plain Django view is only the Django profile's form of it
+(`code/docs/api-design/WEBHOOKS.md:15-32`). The poll stays as the fallback for deletes, comments
+and missed deliveries.
+**Blocked by / Action:** **Trigger: the project has a deployed HTTP-serving package** (posture above
+`development` on a web or API surface, `how-to/src/DEPLOYMENT-POSTURE.md`). Then decide
+authenticity with security sign-off (that map's N-006): Hive signs nothing and offers only a static
+`additionalHeaders` secret, which any workspace admin can read back through the GraphQL `webhooks`
+query, so `WEBHOOKS.md`'s HMAC and signed-timestamp steps (`:105-133`) need a recorded exception or
+an amendment, as does `.claude/skills/pm-tool-sync/SKILL.md:121`; re-fetching the action by ID
+(`WEBHOOKS.md` step 6) stays. Webhook drift is detectable only with an admin credential. Not
+claimed by a map — it waits for its trigger.
+
+## 26/12/2026 — a lone small item has two routes into a story
+
+**Type:** Active gap
+**Summary:** `.claude/skills/wayfinder/SKILL.md:286-287` routes a single small gap "to
+`02-story-creation`" rather than charting a map, and several entries here say "cut as a story
+through `02-story-creation`". That workflow accepts only a resolved map's Slices row
+(`project-management/workflows/02-story-creation/STEPS.md:28-41`, `CHECKLIST.md:21-22`), runs as a
+batch per map, and fills the story's FLAGS from the slice manifest (`US000-TEMPLATE.md:36-37`).
+`docs/planning/STORIES.md:90-91` adds a third source — a change after `Completed` is "cut as a new
+story" — with no route named. Found re-measuring MAP-PM-TOOL-NEUTRAL-SYNC N-002 (26/12/2026), which
+sends a new Hive item through a `REQ-###` and a map instead.
+**Blocked by / Action:** Nothing blocks it. Decide whether `02-story-creation` gains a single-item
+entry (and where its flags come from) or wayfinder and the register entries route a lone item
+through a one-slice map; then align the three sites. No map claims it.
