@@ -9,27 +9,27 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 | Column         | Items |
 | -------------- | ----- |
-| Charting       | 4     |
-| Resolving      | 2     |
+| Charting       | 3     |
+| Resolving      | 3     |
 | Blockers Clear | 8     |
 | Complete       | 13    |
 | Closed         | 0     |
 
 ## Charting
 
-| ID                                   | Title                                                                                                   | Status   | File                                                                               |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------- |
-| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                                                | Charting | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
-| MAP-GENERATION-COVERAGE              | Every valid offered configuration generates a complete, gated project                                   | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)                           |
-| MAP-PERCEIVED-PERFORMANCE            | A useful first view early and honest feedback after, balanced across UX, UI and backend on every device | Charting | [MAP-PERCEIVED-PERFORMANCE.md](MAP-PERCEIVED-PERFORMANCE.md)                       |
-| MAP-SLOP-GATING                      | Machine-authored tells stated once, tiered and gated on every surface, every framework                  | Charting | [MAP-SLOP-GATING.md](MAP-SLOP-GATING.md)                                           |
+| ID                        | Title                                                                                                   | Status   | File                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------ |
+| MAP-GENERATION-COVERAGE   | Every valid offered configuration generates a complete, gated project                                   | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)     |
+| MAP-PERCEIVED-PERFORMANCE | A useful first view early and honest feedback after, balanced across UX, UI and backend on every device | Charting | [MAP-PERCEIVED-PERFORMANCE.md](MAP-PERCEIVED-PERFORMANCE.md) |
+| MAP-SLOP-GATING           | Machine-authored tells stated once, tiered and gated on every surface, every framework                  | Charting | [MAP-SLOP-GATING.md](MAP-SLOP-GATING.md)                     |
 
 ## Resolving
 
-| ID                        | Title                                                                         | Status    | File                                                         |
-| ------------------------- | ----------------------------------------------------------------------------- | --------- | ------------------------------------------------------------ |
-| MAP-NATIVE-MOBILE-SURFACE | The native mobile surface: Kotlin and Swift beside a Replit-only React Native | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md) |
-| MAP-REPLIT-SURFACE        | the deploy target is a per-project choice, and Replit is the first one built  | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md)               |
+| ID                                   | Title                                                                         | Status    | File                                                                               |
+| ------------------------------------ | ----------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------- |
+| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                      | Resolving | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
+| MAP-NATIVE-MOBILE-SURFACE            | The native mobile surface: Kotlin and Swift beside a Replit-only React Native | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md)                       |
+| MAP-REPLIT-SURFACE                   | the deploy target is a per-project choice, and Replit is the first one built  | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md)                                     |
 
 ## Blockers Clear
 

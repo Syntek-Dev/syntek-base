@@ -2215,3 +2215,32 @@ usable moment, and the consent and PECR question they raise. Handed off by
 MAP-PERCEIVED-PERFORMANCE F-02 (route 5).
 **Blocked by / Action:** Trigger: a surface's posture leaves `development`
 (`how-to/src/DEPLOYMENT-POSTURE.md`).
+
+---
+
+## 26/12/2026 — grill-with-docs routes decisions into story-plan sections that do not exist
+
+**Type:** Active gap
+**Summary:** `.claude/skills/grill-with-docs/SKILL.md:21` records a scope or requirement decision
+in "the `### Requirements` / `### Open Questions` sections of the story plan", but
+`project-management/src/17-STORY-PLANS/00-STORY-PLAN-US000-TEMPLATE.md` has neither heading
+(`rg -c 'Open Questions'` returns 0; the nearest are Problem Statement, Key Decisions and
+Dependencies), so the route points nowhere. Found while re-measuring
+`MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md` N-003, 26/12/2026; unrelated to that map.
+**Blocked by / Action:** Nothing blocks it. Repoint the skill's row at the template's real
+sections, or add the two headings to the template. Decide which, then edit the other in the same change.
+
+---
+
+## 26/12/2026 — syntek-base adopts its own requirements register once the intake slice ships
+
+**Type:** Planned feature
+**Summary:** `MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md` N-008 (Sam, Q11 → 2 "for now") leaves
+syntek-base's own `REQUIREMENTS-REGISTER.md` empty while S-02 (the requirements intake) is built.
+Once it ships, Sam, as syntek-base's client (`.claude/MEMORY.md`, 11/12/2026), adopts the register
+and enters his own requirements through `intake`. syntek-base's copy never travels, because
+`copier.yml` excludes `project-management/src/**` and the generated register comes from the blank
+`.copier/` seed. <!-- doc-references: template-only -->
+**Blocked by / Action:** Blocked on S-02's story reaching `Completed`. Then run
+`01-client-requirements` against Sam's sources, and update the MEMORY entry that says
+`/to-questionnaire` is never used here if adoption changes that.

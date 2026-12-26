@@ -121,6 +121,22 @@ Beside each plan, `17` also authors the story's **manual testing guide** into
 - A release is not ready until `workflows/24-release/` is followed
 - Every new directory in any layer must have a `CONTEXT.md` (and a `CLAUDE.md`)
 
+## Glossary
+
+**Client** — the party that commissions the project and accepts its work: who answers a
+questionnaire, reviews a story on `staging`, and signs off. A project with no outside client has the
+developer as its client. _Avoid_ "customer" for the party in prose, and "client" for the product's own users.
+
+**Customer Review** — the name of the status gate in which the **client** reviews a story on
+`staging`, with its outcomes `Customer Accepted` and `Customer Rejected`. The word stays because
+these are coded values that scripts, the PM-tool status map and every story's status history
+match. The values and the clock are owned by `.claude/skills/completion/SKILL.md`. _Avoid_
+coining a parallel "client review" status.
+
+**User** — a person who uses the product being built. _Avoid_ "customer" or "client" for them;
+the commissioning party is the **client**. An HTTP or API "client" is a technical sense, not
+a party, and keeps its usual meaning.
+
 ## Key docs
 
 | Guide                       | When to read                                         |
