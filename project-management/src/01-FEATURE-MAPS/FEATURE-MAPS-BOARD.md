@@ -10,9 +10,9 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | Column         | Items |
 | -------------- | ----- |
 | Charting       | 4     |
-| Resolving      | 3     |
+| Resolving      | 2     |
 | Blockers Clear | 7     |
-| Complete       | 11    |
+| Complete       | 12    |
 | Closed         | 0     |
 
 ## Charting
@@ -30,7 +30,6 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | ------------------------- | ----------------------------------------------------------------------------- | --------- | ------------------------------------------------------------ |
 | MAP-NATIVE-MOBILE-SURFACE | The native mobile surface: Kotlin and Swift beside a Replit-only React Native | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md) |
 | MAP-REPLIT-SURFACE        | the deploy target is a per-project choice, and Replit is the first one built  | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md)               |
-| MAP-SCRIPT-GUARDS         | Declared doctrine gains its script-layer enforcement                          | Resolving | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                 |
 
 ## Blockers Clear
 
@@ -57,6 +56,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | MAP-NAVIGATION              | Can this repository describe itself to a cold agent?                | Complete | [MAP-NAVIGATION.md](MAP-NAVIGATION.md)                           |
 | MAP-PROGRESSIVE-ENHANCEMENT | the technology ladder, the no-JS floor, and the browser contract    | Complete | [MAP-PROGRESSIVE-ENHANCEMENT.md](MAP-PROGRESSIVE-ENHANCEMENT.md) |
 | MAP-RETRY-AND-IDEMPOTENCY   | a repeated call is safe, and exactly one layer decides to repeat it | Complete | [MAP-RETRY-AND-IDEMPOTENCY.md](MAP-RETRY-AND-IDEMPOTENCY.md)     |
+| MAP-SCRIPT-GUARDS           | Declared doctrine gains its script-layer enforcement                | Complete | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                     |
 | MAP-SUBDOMAIN-ROUTING       | which surface answers on which host                                 | Complete | [MAP-SUBDOMAIN-ROUTING.md](MAP-SUBDOMAIN-ROUTING.md)             |
 | MAP-UPSTREAM-TRACKING       | watching what this template pins                                    | Complete | [MAP-UPSTREAM-TRACKING.md](MAP-UPSTREAM-TRACKING.md)             |
 
