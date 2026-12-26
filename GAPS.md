@@ -612,23 +612,6 @@ this entry.
 
 ---
 
-## 03/11/2026 — `copy-slop.sh` says `exclamation-count` cannot be annotated, and its code annotates it
-
-**Type:** Active gap
-**Summary:** `code/src/scripts/audits/copy-slop.sh`'s header comment (`:130`) and its `--help`
-text (`:217`) both say `exclamation-count` is the one clause that cannot be annotated. Its code
-(`:725-733`) implements a file-scoped annotation for exactly that clause:
-`slop-allow: exclamation-count` anywhere in the file silences it (proven by US002's QA pass: 14
-marks warn, a file-level annotation clears). A reader who trusts the header or `--help` concludes a
-warning has no answer, against `code/src/scripts/audits/CLAUDE.md`'s rule to answer each warning
-with an annotation. `code/src/scripts/audits/slop-family/CONTEXT.md`'s member-to-scope mapping
-already states the code's behaviour. Finding F-011 in
-"project-management/src/20-FINDINGS/archive/FINDING-US002-AUDITS-REGISTER-HEADROOM-03-11-2026.md".
-**Blocked by / Action:** Nothing blocks it. Reword both to "a file-scoped annotation naming the
-clause". No map or story claims this entry.
-
----
-
 ## 03/11/2026 — workflow 23 requires GDPR and Security implementation records that workflow 22 makes conditional
 
 **Type:** Active gap
@@ -894,20 +877,6 @@ F-006 in "project-management/src/20-FINDINGS/archive/FINDING-US003-ABSENCE-GUIDE
 **Blocked by / Action:** Nothing blocks it. Exempt a caller-scoped lookup from CLIENT-PATTERNS'
 403 row, and state once in _Anti-Enumeration_ which single answer absent and not-owned share. No
 map or story claims this entry.
-
----
-
-## 05/11/2026 — the `#status` region's `announce` trigger has no listener
-
-**Type:** Active gap
-**Summary:** `code/docs/accessibility/TESTING-AND-COMPONENTS.md` → _Announcing dynamic updates_
-writes the base template's `#status` live region only through a server
-`HX-Trigger: {"announce": …}`, and no listener for `announce` ships anywhere under
-`code/src/django/`, so the documented path announces nothing. `code/docs/ABSENCE.md` no longer
-depends on it. Finding F-009 in "project-management/src/20-FINDINGS/archive/FINDING-US003-ABSENCE-GUIDE-05-11-2026.md".
-**Blocked by / Action:** Nothing blocks it. Ship the listener with the first base template that
-loads htmx, or state in the guide that the path is declared, not wired. No map or story claims this
-entry.
 
 ---
 
@@ -2209,3 +2178,40 @@ sends a new Hive item through a `REQ-###` and a map instead.
 **Blocked by / Action:** Nothing blocks it. Decide whether `02-story-creation` gains a single-item
 entry (and where its flags come from) or wayfinder and the register entries route a lone item
 through a one-slice map; then align the three sites. No map claims it.
+
+---
+
+## 26/12/2026 — the Antislop slop lists claim MIT but their repository carries no licence
+
+**Type:** Active gap
+**Summary:** The Antislop paper (arXiv 2510.15061, CC BY 4.0) says its code and slop lists are MIT,
+but its repository carries no licence file, so the lists are unlicensed and give facts only: no
+adapted wording and no list text (`research/AI-SLOP-TELLS.md` Section 8). Handed off by
+MAP-SLOP-GATING F-06 (route 5).
+**Blocked by / Action:** Trigger: the repository gains a licence file, or its owner states one there.
+Then re-check; if permissive, the lists may be adapted with a `README.md` Influences row in the
+same change.
+
+---
+
+## 26/12/2026 — measured first-view timing gates wait for the first real page or screen
+
+**Type:** Planned feature
+**Summary:** Lighthouse, throttled-Playwright and platform-tracing gates for both moments (first
+useful view, fully usable) on every surface are in scope (Sam, 26/12/2026), but nothing can be
+measured yet: no `base.html`, no component, no mobile or desktop screen beyond the baseline. Until
+then `code/docs/PERFORMANCE.md` rule 4's "enforced in CI" has no gate behind it. Handed off by
+MAP-PERCEIVED-PERFORMANCE F-01 (route 5).
+**Blocked by / Action:** Trigger: the first real page or screen exists. Then build the gate per
+surface against the budgets the map settles.
+
+---
+
+## 26/12/2026 — field measurement of the two moments waits for a deployed surface
+
+**Type:** Planned feature
+**Summary:** Real-user Web Vitals and startup telemetry for the first useful view and the fully
+usable moment, and the consent and PECR question they raise. Handed off by
+MAP-PERCEIVED-PERFORMANCE F-02 (route 5).
+**Blocked by / Action:** Trigger: a surface's posture leaves `development`
+(`how-to/src/DEPLOYMENT-POSTURE.md`).
