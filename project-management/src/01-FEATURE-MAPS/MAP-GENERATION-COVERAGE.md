@@ -150,6 +150,7 @@ other node is taken.
 | ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | 19/11/2026 | —            | Charted; N-001 to N-004 arrived settled; eight nodes open, five blocking                                                                                                                                                                                                                                                              | [x]              |
 | 26/12/2026 | none (edge)  | MAP-NATIVE-MOBILE-SURFACE batch 4 (Sam): `INCLUDE_MOBILE` is **not** deleted — it becomes `MOBILE_STACK` (none / react-native / native, with `INCLUDE_ANDROID` and `INCLUDE_IOS` under native) via MAP-REPLIT-SURFACE S-06, so F-01's premise is inverted: the matrix grows rather than halves. F-01 stays open for this map to route | n/a              |
+| 26/12/2026 | none (edge)  | MAP-PM-TOOL-NEUTRAL-SYNC N-004 (Sam): `pm_tool` (`none` / `clickup` / `hive`) replaces the asked `INCLUDE_CLICKUP`, which becomes a computed flag, so the ClickUp axis of N-001's matrix is three-valued and the `C0`/`C1` case IDs re-key; `hive` is the default under a Replit `WORKSPACE`. No node here moved                      | n/a              |
 
 ---
 

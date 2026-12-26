@@ -181,11 +181,12 @@ first batch:** A (N-001 → N-002, N-003), since it unblocks the most nodes down
 
 ## Session log
 
-| Date       | Node settled | Outcome                                                                                                                                                                                              | Frontier redrawn    |
-| ---------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| 23/11/2026 | N-013        | Charted, and N-013 researched: destination confirmed, 23 nodes in five batches, 11 fog items, `GAPS.md` 02/11/2026 claimed                                                                           | [x]                 |
-| 10/12/2026 | —            | Scope widened (Sam, Q9, Q10, Q12) and N-028 researched: N-024 to N-029 and S-06 opened; F-04 sharpened into N-026; F-12 reopened from Out of scope; the one-way bound narrowed for Hive              | [x]                 |
-| 21/12/2026 | —            | Edge recorded from MAP-DESIGN-HANDOFF N-013: design-tool comment decisions land in the `*-CONSOLIDATED` record; raw comment threads stay with N-014 and N-015 here. No node, count or status changes | n/a — no node moved |
+| Date       | Node settled | Outcome                                                                                                                                                                                                                                                                                         | Frontier redrawn    |
+| ---------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
+| 23/11/2026 | N-013        | Charted, and N-013 researched: destination confirmed, 23 nodes in five batches, 11 fog items, `GAPS.md` 02/11/2026 claimed                                                                                                                                                                      | [x]                 |
+| 10/12/2026 | —            | Scope widened (Sam, Q9, Q10, Q12) and N-028 researched: N-024 to N-029 and S-06 opened; F-04 sharpened into N-026; F-12 reopened from Out of scope; the one-way bound narrowed for Hive                                                                                                         | [x]                 |
+| 21/12/2026 | —            | Edge recorded from MAP-DESIGN-HANDOFF N-013: design-tool comment decisions land in the `*-CONSOLIDATED` record; raw comment threads stay with N-014 and N-015 here. No node, count or status changes                                                                                            | n/a — no node moved |
+| 26/12/2026 | —            | Edge recorded from MAP-PM-TOOL-NEUTRAL-SYNC N-001 (Sam): a Hive write-back arrives as a bot pull request the markdown still authorises, so a client comment that crosses from Hive (that map's N-014) reaches `24-CLIENT-FEEDBACK` only through a reviewed PR. No node, count or status changes | n/a — no node moved |
 
 ---
 
