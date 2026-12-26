@@ -360,6 +360,93 @@ only, never quoted or derived.
 | QEMU              | [QEMU `docs/devel/llm-usage.rst`](https://github.com/qemu/qemu/blob/master/docs/devel/llm-usage.rst)                                                                                                        | Unstated in file (project GPL-2.0-or-later)  | facts              |
 | NETBSD            | [NetBSD commit guidelines](https://www.netbsd.org/developers/commit-guidelines.html)                                                                                                                        | All rights reserved                          | facts              |
 
+**Added by the Addendum (26/12/2026).** Tool facts marked "measured" were read from the tool's own
+output in a `/tmp` probe; the licence is the tool's repository licence.
+
+| ID              | Source                                                                                                                                                                                                            | Licence                                        | Wording |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ------- |
+| RUFF-CLI        | Ruff 0.17.4 rule index (`ruff rule <id>`, `ruff rule --all`), measured                                                                                                                                            | MIT                                            | adapt   |
+| ESLINT-SRC      | [ESLint 10.16.0 `lib/rules/no-empty.js`](https://github.com/eslint/eslint/blob/main/lib/rules/no-empty.js) and rule metadata                                                                                      | MIT                                            | adapt   |
+| TSESLINT        | [typescript-eslint 8.74.0 rule sources](https://github.com/typescript-eslint/typescript-eslint)                                                                                                                   | MIT                                            | adapt   |
+| GO-VET          | Go toolchain `go build` and `go tool vet help`, measured                                                                                                                                                          | BSD-3-Clause (nixpkgs meta)                    | adapt   |
+| STATICCHECK     | staticcheck 2026.2.2 `-explain`, measured                                                                                                                                                                         | MIT (nixpkgs meta)                             | adapt   |
+| RUSTC-LINTS     | `rustc -W help`, measured                                                                                                                                                                                         | MIT OR Apache-2.0                              | adapt   |
+| CLIPPY          | Clippy 0.1.97 `clippy-driver -W help`, `cargo clippy --explain`, measured                                                                                                                                         | MIT OR Apache-2.0 (nixpkgs meta)               | adapt   |
+| PHPSTAN-IDS     | [PHPStan error identifier `catch.neverThrown`](https://phpstan.org/error-identifiers/catch.neverThrown)                                                                                                           | MIT (nixpkgs meta)                             | adapt   |
+| RUBOCOP         | RuboCop 1.80.2 `--show-cops`, measured                                                                                                                                                                            | MIT                                            | adapt   |
+| DETEKT          | detekt 1.23.8 `--generate-config`, measured                                                                                                                                                                       | Apache-2.0 (nixpkgs meta)                      | adapt   |
+| KTLINT          | [ktlint standard rules](https://pinterest.github.io/ktlint/latest/rules/standard/); 2.0.0 probe                                                                                                                   | MIT                                            | adapt   |
+| SWIFTLINT       | SwiftLint 0.65.1 `swiftlint rules`, measured                                                                                                                                                                      | MIT (nixpkgs meta)                             | adapt   |
+| CLANG-TIDY      | clang-tidy (LLVM 21.1.8) `-list-checks -checks='*'`, measured                                                                                                                                                     | Apache-2.0 WITH LLVM-exception                 | adapt   |
+| SHELLCHECK      | ShellCheck 0.11.0 probe and `--list-optional`, measured                                                                                                                                                           | GPL-3.0                                        | facts   |
+| STATIX          | statix `statix list`, measured                                                                                                                                                                                    | MIT (nixpkgs meta)                             | adapt   |
+| DEADNIX         | deadnix 1.3.2 `--help`, measured                                                                                                                                                                                  | GPL-3.0                                        | facts   |
+| PIP-AUDIT       | pip-audit 2.10.1 probe, measured                                                                                                                                                                                  | Apache-2.0 (nixpkgs meta)                      | adapt   |
+| OSV-SCANNER     | osv-scanner 2.7.0 probe, measured                                                                                                                                                                                 | Apache-2.0 (nixpkgs meta)                      | adapt   |
+| PYPI-API        | [PyPI JSON API](https://docs.pypi.org/api/json/) and [API overview](https://docs.pypi.org/api/)                                                                                                                   | Unstated                                       | facts   |
+| NPM-REG         | [npm/registry `docs/responses/package-metadata.md`](https://github.com/npm/registry/blob/main/docs/responses/package-metadata.md)                                                                                 | Unstated                                       | facts   |
+| CRATES-DATA     | [crates.io data access policy](https://crates.io/data-access)                                                                                                                                                     | Unstated                                       | facts   |
+| GO-MOD          | [Go modules reference](https://go.dev/ref/mod), GOPROXY protocol; [proxy.golang.org](https://proxy.golang.org/)                                                                                                   | CC BY 4.0 per site footer (not verified)       | facts   |
+| PACKAGIST       | [Packagist API](https://packagist.org/apidoc)                                                                                                                                                                     | Unstated                                       | facts   |
+| RUBYGEMS        | [RubyGems.org API](https://guides.rubygems.org/rubygems-org-api/) and [rate limits](https://guides.rubygems.org/rubygems-org-rate-limits/)                                                                        | Unstated                                       | facts   |
+| MAVEN           | [Central search REST API](https://central.sonatype.org/search/rest-api-guide/) and [429 FAQ](https://central.sonatype.org/faq/429-error/)                                                                         | Unstated                                       | facts   |
+| GRADLE-LOCK     | [Gradle dependency locking](https://docs.gradle.org/current/userguide/dependency_locking.html)                                                                                                                    | Unstated                                       | facts   |
+| SOCKET          | [Socket alert types](https://docs.socket.dev/docs/alert-types)                                                                                                                                                    | Unstated (CLI licence unknown)                 | facts   |
+| C2PA-SPEC       | [C2PA Technical Specification 2.2](https://spec.c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html)                                                                                         | CC BY 4.0                                      | adapt   |
+| C2PA-RS         | [contentauth/c2pa-rs](https://github.com/contentauth/c2pa-rs) README and `docs/supported-formats.md`                                                                                                              | MIT OR Apache-2.0                              | adapt   |
+| C2PATOOL        | [contentauth/c2patool](https://github.com/contentauth/c2patool)                                                                                                                                                   | MIT OR Apache-2.0                              | adapt   |
+| C2PA-PY         | [contentauth/c2pa-python](https://github.com/contentauth/c2pa-python)                                                                                                                                             | MIT and Apache-2.0                             | adapt   |
+| IPTC-DST        | [IPTC NewsCodes Digital Source Type](https://cv.iptc.org/newscodes/digitalsourcetype/)                                                                                                                            | CC BY 4.0                                      | adapt   |
+| IPTC-PMD        | [IPTC Photo Metadata Standard 2025.1](https://www.iptc.org/std/photometadata/specification/IPTC-PhotoMetadata#digital-source-type), Section 11.13                                                                 | CC BY 4.0                                      | adapt   |
+| EXIFTOOL        | [ExifTool](https://exiftool.org/) (13.71), features and supported file types                                                                                                                                      | Perl terms (Artistic or GPL)                   | facts   |
+| CLD-IMGOPT      | [Cloudinary image optimisation: metadata stripping and DigitalSourceType preservation](https://cloudinary.com/documentation/image_optimization)                                                                   | Proprietary                                    | facts   |
+| CLD-C2PA        | [Cloudinary content provenance and authenticity](https://cloudinary.com/documentation/content_provenance_and_authenticity)                                                                                        | Proprietary                                    | facts   |
+| CF-CC           | [Cloudflare Images: preserve Content Credentials](https://developers.cloudflare.com/images/optimization/preserve-content-credentials/)                                                                            | CC BY 4.0 (docs repository; not re-checked)    | facts   |
+| OPENAI-PROV     | [OpenAI Help 8912793, provenance signals](https://help.openai.com/en/articles/8912793)                                                                                                                            | Proprietary                                    | facts   |
+| GOOGLE-CC       | [Google Cloud: Content Credentials](https://docs.cloud.google.com/gemini/platform/models/safety/content-credentials)                                                                                              | CC BY 4.0                                      | adapt   |
+| SYNTHID-IMG     | [Google DeepMind: SynthID](https://deepmind.google/models/synthid/)                                                                                                                                               | Proprietary                                    | facts   |
+| ADOBE-FIREFLY   | [Adobe Help: Content Credentials overview (Firefly)](https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/content-credentials-overview.html)                                                          | Proprietary                                    | facts   |
+| MJ-AUTH         | [Midjourney Docs: Content Authenticity](https://docs.midjourney.com/hc/en-us/articles/48207461163661-Content-Authenticity)                                                                                        | Proprietary                                    | facts   |
+| WAGTAIL-SRC     | [wagtail/wagtail at `v8.1.1`](https://github.com/wagtail/wagtail/tree/v8.1.1)                                                                                                                                     | BSD-3-Clause                                   | adapt   |
+| WAGTAIL-DOCS    | [Wagtail documentation (stable)](https://docs.wagtail.org/en/stable/) — hooks, page editing interface, panels, StreamField validation, custom tasks                                                               | BSD-3-Clause (docs in the wagtail repository)  | adapt   |
+| WP-HOOKS        | [WordPress `wp_insert_post_data`](https://developer.wordpress.org/reference/hooks/wp_insert_post_data/) and `pre_post_update`                                                                                     | Code GPL-2.0+; page text unstated              | facts   |
+| DRUPAL-ENTITY   | [Drupal core `entity.api.php` (11.x)](https://git.drupalcode.org/project/drupal/-/blob/11.x/core/lib/Drupal/Core/Entity/entity.api.php)                                                                           | GPL-2.0+                                       | facts   |
+| DRUPAL-VALID    | [Drupal Entity Validation API overview](https://www.drupal.org/docs/drupal-apis/entity-api/entity-validation-api/entity-validation-api-overview)                                                                  | CC BY-SA 2.0                                   | facts   |
+| ANDROID-STR     | [Android string resources](https://developer.android.com/guide/topics/resources/string-resource)                                                                                                                  | Apache-2.0                                     | adapt   |
+| COMPOSE-RES     | [Compose resources](https://developer.android.com/develop/ui/compose/resources)                                                                                                                                   | Apache-2.0                                     | adapt   |
+| APPLE-XCSTRINGS | [Apple: localizing text with a string catalog](https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog)                                                                 | Apple proprietary                              | facts   |
+| APPLE-STRINGS   | [Apple archive: strings files](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/LoadingResources/Strings/Strings.html)                                                                  | Apple proprietary                              | facts   |
+| I18NEXT-CLI     | [i18next-cli](https://www.i18next.com/cli) and [lint command](https://www.i18next.com/cli/commands/lint)                                                                                                          | MIT                                            | adapt   |
+| FORMATJS        | [FormatJS CLI](https://formatjs.github.io/docs/tooling/cli)                                                                                                                                                       | Not confirmed                                  | facts   |
+| BABEL           | [@babel/parser](https://babeljs.io/docs/babel-parser)                                                                                                                                                             | MIT                                            | adapt   |
+| SLINT-TR        | [Slint translations guide](https://docs.slint.dev/latest/docs/slint/guide/development/translations/)                                                                                                              | Docs MIT                                       | adapt   |
+| EGUI            | [egui `Ui`](https://docs.rs/egui/latest/egui/struct.Ui.html)                                                                                                                                                      | MIT OR Apache-2.0                              | adapt   |
+| ICED            | [iced `text`](https://docs.rs/iced/latest/iced/widget/fn.text.html)                                                                                                                                               | MIT                                            | adapt   |
+| GPUI            | [GPUI `IntoElement`](https://docs.rs/gpui/latest/gpui/trait.IntoElement.html)                                                                                                                                     | Not confirmed                                  | facts   |
+| SYN             | [syn](https://docs.rs/syn/latest/syn/)                                                                                                                                                                            | MIT OR Apache-2.0                              | adapt   |
+| TREE-SITTER     | [tree-sitter](https://tree-sitter.github.io/tree-sitter/)                                                                                                                                                         | MIT                                            | adapt   |
+| CLAP            | [clap derive reference](https://docs.rs/clap/latest/clap/_derive/index.html) and [`Command`](https://docs.rs/clap/latest/clap/struct.Command.html)                                                                | MIT OR Apache-2.0                              | adapt   |
+| RATATUI         | [ratatui `text`](https://docs.rs/ratatui/latest/ratatui/text/index.html)                                                                                                                                          | MIT                                            | adapt   |
+| VUE-SFC         | [vuejs/core `compiler-sfc` README](https://github.com/vuejs/core/blob/main/packages/compiler-sfc/README.md)                                                                                                       | MIT                                            | adapt   |
+| VUE-SCOPED      | [Vue SFC CSS features](https://vuejs.org/api/sfc-css-features.html)                                                                                                                                               | Docs site licence unread                       | facts   |
+| SVELTE          | [svelte/compiler](https://svelte.dev/docs/svelte/svelte-compiler) and [scoped styles](https://svelte.dev/docs/svelte/scoped-styles)                                                                               | MIT                                            | adapt   |
+| ASTRO-COMPILER  | [withastro/compiler](https://github.com/withastro/compiler) (archived) and [withastro/compiler-rs](https://github.com/withastro/compiler-rs)                                                                      | compiler-rs MIT; archived compiler NOASSERTION | facts   |
+| ASTRO-STYLING   | [Astro styling guide](https://docs.astro.build/en/guides/styling/)                                                                                                                                                | Unread                                         | facts   |
+| ANGULAR-ESLINT  | [angular-eslint template-parser](https://github.com/angular-eslint/angular-eslint/blob/main/packages/template-parser/README.md)                                                                                   | MIT                                            | adapt   |
+| ANGULAR-STYLING | [Angular component styling](https://angular.dev/guide/components/styling)                                                                                                                                         | MIT                                            | adapt   |
+| BLADE           | [Laravel Blade (12.x)](https://laravel.com/docs/12.x/blade)                                                                                                                                                       | Unread                                         | facts   |
+| BLADE-PARSER    | [stillat/blade-parser](https://github.com/stillat/blade-parser)                                                                                                                                                   | MIT                                            | adapt   |
+| HERB            | [marcoroth/herb](https://github.com/marcoroth/herb)                                                                                                                                                               | MIT                                            | adapt   |
+| TEMPL           | [templ `parser/v2`](https://pkg.go.dev/github.com/a-h/templ/parser/v2) and [CSS style management](https://templ.guide/syntax-and-usage/css-style-management/)                                                     | MIT                                            | adapt   |
+| LEPTOS          | [Leptos book: basic component](https://book.leptos.dev/view/01_basic_component.html)                                                                                                                              | MIT                                            | adapt   |
+| RSTML           | [rs-tml/rstml](https://github.com/rs-tml/rstml)                                                                                                                                                                   | MIT                                            | adapt   |
+| DJANGO-TEMPLATE | [django/django `django/template/base.py`](https://github.com/django/django/blob/main/django/template/base.py)                                                                                                     | BSD-3-Clause                                   | adapt   |
+| DJLINT          | [djLint](https://www.djlint.com/)                                                                                                                                                                                 | GPL-3.0                                        | facts   |
+| PHP-PARSER      | [nikic/PHP-Parser `Stmt/InlineHTML.php`](https://github.com/nikic/PHP-Parser/blob/master/lib/PhpParser/Node/Stmt/InlineHTML.php)                                                                                  | BSD-3-Clause                                   | adapt   |
+| WP-THEMES       | [WordPress theme templates](https://developer.wordpress.org/themes/templates/introduction-to-templates/) and [colour settings](https://developer.wordpress.org/themes/global-settings-and-styles/settings/color/) | Handbook licence unread                        | facts   |
+| TWIG            | [Twig internals (3.x)](https://twig.symfony.com/doc/3.x/internals.html)                                                                                                                                           | BSD-3-Clause                                   | adapt   |
+| TAILWIND        | [Tailwind: styling with utility classes](https://tailwindcss.com/docs/styling-with-utility-classes)                                                                                                               | MIT                                            | adapt   |
+
 ### Scouts, not cited
 
 Read as leads only; no claim above rests on them.
@@ -398,3 +485,468 @@ decision frontier, chiefly the survey's open decisions D1 (engineering prose in 
 vocabulary or two), D7 (fail against warn), D9 (comment rules), D14 (deterministic only) and
 D15 (attribution). Written 26/12/2026. **Re-profile every lexicon row, and re-check every vendor
 row, before the slice that implements it** — Section 5.2 is why.
+
+---
+
+## Addendum — CHART Step 7 research nodes (26/12/2026)
+
+Seven research nodes from `MAP-SLOP-GATING.md` Batch B, each answered on 26/12/2026 and recorded
+here so the map's Resolved decisions can link one place. The conventions above hold: every row is
+re-authored, **this addendum quotes nothing verbatim**, facts-only sources (proprietary vendor
+docs, CC BY-SA, GPL tool documentation) are cited for facts alone, and every new source is in the
+Sources table above with its licence. Repository paths are measured at HEAD `50e766ff`.
+
+### N-010 — False-positive baseline per surface
+
+**Question.** How often does each candidate warn-tier tell in Sections 1 and 4 fire on this
+repository's own text, per surface, in hits per 1,000 words, so density thresholds can be
+calibrated rather than guessed?
+
+**Answer.**
+
+- Over **868,444 words on nine surfaces**, only two patterns fire at a rate a density gate would
+  notice: **P8 bold-label list items** (3.24 per 1k overall, 9.12 in `CONTEXT.md`/`CLAUDE.md`
+  pairs) and **P6 "rather than"** (1.19 per 1k overall, 3.60 in Python comments).
+- **P2 vocabulary is engineering homonyms here**: of 78 hits, 50 are "harness", 10 "underscore"
+  and 9 "landscape" (the CSS orientation). Without those three words the rate is about 0.01 per 1k.
+- **Never fired**: P5 significance frames, P6 "less X, more Y", P10 summary closers. **Near zero**
+  (0.001 to 0.02 per 1k): P1, P3, P4, P6 "not just ... but", P6 "it is not X, it is Y", P6 "not X
+  but Y", P9 and hedging stacks. P1's five hits are the AI dictionary defining "knowledge cutoff".
+- **What the numbers measure.** Much of this repository was written with AI assistance and then
+  edited under its own house gates (`copy-slop.sh`, BRAND-VOICE, the sentence rules). This is a
+  baseline for **this mixed corpus**, not a human rate; earlier enforcement and genuine absence
+  cannot be told apart from it.
+
+**Method.** A read-only corpus was built in `/tmp`; no repository file was touched.
+
+| Surface                                                      | Files | Words   |
+| ------------------------------------------------------------ | ----- | ------- |
+| `code/docs/**/*.md`                                          | 185   | 173,473 |
+| `how-to/docs`                                                | 33    | 30,818  |
+| `workflows/**/STEPS.md`                                      | 46    | 40,871  |
+| `.claude/skills/**/SKILL.md`                                 | 62    | 68,908  |
+| every `CONTEXT.md` and `CLAUDE.md`                           | 415   | 182,001 |
+| `research/*.md`                                              | 27    | 93,330  |
+| `MAP-*.md`                                                   | 27    | 227,534 |
+| `git log -500 --format=%B`, trailers removed                 | —     | 39,295  |
+| Python comments and docstrings under `code/src` (`tokenize`) | 96    | 12,214  |
+
+- Fenced code blocks were blanked with line numbers kept; Markdown tables were included; this note
+  and `MAP-SLOP-GATING.md` were excluded because they quote the tells.
+- Engine `rg --hidden -P -o` (`-U` for multi-line runs); a line start stands in for a paragraph
+  start. All patterns are case-insensitive except the hedging stack.
+
+```text
+P2   \b(delv(e|es|ed|ing)|underscor(e|es|ed|ing)|showcas(e|es|ed|ing)|tapestry|intricate|palpable|camaraderie|elevat(e|es|ed|ing)|empower(s|ed|ing|ment)?|foster(s|ed|ing)?|harness(es|ed|ing)?|seamless(ly)?|robust(ly|ness)?|pivotal|transformative|multifaceted|landscapes?|boast(s|ed|ing)?)\b
+P3   ,\s+(highlighting|underscoring|showcasing|emphasi[sz]ing|reflecting|demonstrating|illustrating|signall?ing|fostering|reinforcing|ensuring)\b
+P4   \b(serv(es|ed|ing|e) as|st(ands|ood|anding) as|boast\w*|(is|are|was|stands as) a testament to)\b
+P5   pivotal (moment|role|point)|rich tapestry|plays? an? (crucial|pivotal|vital|key|significant|central) role|(crucial|vital|pivotal) role|enduring legacy|indelible mark|game[- ]chang(er|ing)|paradigm shift|testament to|cornerstone|ever[- ](evolving|changing) landscape
+P6a  \bnot (just|only|merely|simply)\b[^.\n]{1,80}?\b(but|it'?s|it is|they'?re)\b
+P6b  \b(it'?s|it is|this is|that'?s|that is) not\b[^.\n]{1,60}?[,;:—]\s*(it'?s|it is|this is|that'?s|but)\b
+P6c  \bless [a-z-]+(,| and) more [a-z-]+
+P6d  \bnot (a |an |the )?[a-z-]+( [a-z-]+)?,? but\b
+P6e  \brather than\b
+P8   ^\s*([-*+]|\d+\.)\s+\*\*[^*\n]+?(:\*\*|\*\*\s*(:|—|–| - ))      (runs: the same, 3+ consecutive lines)
+P9   ^\s*(#{1,6}|[-*+]|\d+\.)\s*\p{Extended_Pictographic}
+P1   great question|I hope this helps|would you like me to|let me know if you('d| would)? (like|want|need)|happy to help|feel free to (ask|reach)|as an AI|I'?d be happy to|knowledge cut-?off|\[insert …\]|^\s*(Certainly|Sure|Absolutely|Of course)[,!]|^\s*Here('s| is) (a|an|the) (revised|updated|improved|quick|brief|summary)\b|^\s*Based on the (provided|above|information)
+P10  ^\s*([-*]\s+)?(In conclusion|In summary|To summari[sz]e|To sum up|All in all|In short|Overall|Ultimately),
+HS   two of copy-slop.sh's hedge words (code/src/scripts/audits/copy-slop.sh:613-617) within 4 tokens, as copy-slop.sh:648
+```
+
+**Rates** — hits, then hits per 1,000 words.
+
+| Pattern            | code-docs   | howto-docs | wf-STEPS   | SKILL.md    | CONTEXT/CLAUDE | research    | PM maps     | commits    | py comments | ALL          |
+| ------------------ | ----------- | ---------- | ---------- | ----------- | -------------- | ----------- | ----------- | ---------- | ----------- | ------------ |
+| P2 vocab           | 16 / 0.092  | 26 / 0.844 | 1 / 0.024  | 8 / 0.116   | 8 / 0.044      | 6 / 0.064   | 12 / 0.053  | 1 / 0.025  | 0           | 78 / 0.090   |
+| P3 participle      | 0           | 0          | 0          | 1 / 0.015   | 0              | 0           | 0           | 0          | 0           | 1 / 0.001    |
+| P4 copula          | 4 / 0.023   | 0          | 0          | 1 / 0.015   | 2 / 0.011      | 5 / 0.054   | 2 / 0.009   | 1 / 0.025  | 0           | 15 / 0.017   |
+| P5 significance    | 0           | 0          | 0          | 0           | 0              | 0           | 0           | 0          | 0           | 0            |
+| P6a not just…but   | 1 / 0.006   | 0          | 1 / 0.024  | 0           | 4 / 0.022      | 0           | 1 / 0.004   | 0          | 0           | 7 / 0.008    |
+| P6b not X, it is Y | 5 / 0.029   | 0          | 0          | 0           | 0              | 0           | 3 / 0.013   | 0          | 0           | 8 / 0.009    |
+| P6c less X, more Y | 0           | 0          | 0          | 0           | 0              | 0           | 0           | 0          | 0           | 0            |
+| P6d not X but Y    | 2 / 0.012   | 0          | 1 / 0.024  | 2 / 0.029   | 2 / 0.011      | 3 / 0.032   | 3 / 0.013   | 0          | 0           | 13 / 0.015   |
+| P6e rather than    | 277 / 1.597 | 39 / 1.265 | 43 / 1.052 | 101 / 1.466 | 222 / 1.220    | 39 / 0.418  | 256 / 1.125 | 12 / 0.305 | 44 / 3.602  | 1033 / 1.189 |
+| P8 bold-label item | 314 / 1.810 | 88 / 2.855 | 72 / 1.762 | 305 / 4.426 | 1660 / 9.121   | 218 / 2.336 | 158 / 0.694 | 0          | 1 / 0.082   | 2816 / 3.243 |
+| P8 runs of 3+      | 9           | 4          | 5          | 17          | 22             | 8           | 0           | 0          | 0           | 65           |
+| P9 emoji lead      | 0           | 0          | 0          | 0           | 0              | 0           | 4 / 0.018   | 0          | 0           | 4 / 0.005    |
+| P1 chatbot residue | 0           | 5 / 0.162  | 0          | 0           | 0              | 0           | 0           | 0          | 0           | 5 / 0.006    |
+| P10 summary closer | 0           | 0          | 0          | 0           | 0              | 0           | 0           | 0          | 0           | 0            |
+| HS hedging stack   | 0           | 0          | 0          | 0           | 0              | 0           | 1 / 0.004   | 0          | 0           | 1 / 0.001    |
+
+P2 by word: harness forms 50, underscore 10, landscape 9, robust forms 4, elevated 2, seamless forms
+2, empower 1; none for delve, tapestry, showcase, pivotal, foster, multifaceted or transformative.
+The 65 P8 runs are a floor: a wrapped bullet breaks the consecutive-line run.
+
+**Findings.**
+
+| Claim                                                                                                                                                                                                                                                                   | Primary source                                                                                                                                                                                                                                                                                  | Licence    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **P2 is engineering noise here**: "harness" is a test or agent harness, "underscore" an identifier prefix, "landscape" a CSS orientation. The one style use found is an example phrase in `code/docs/VISUAL-DESIGN.md:333`. Section 1 already rates P2 high-FP per word | `how-to/docs/ai-dictionary/THE-MODEL.md:71`; `code/docs/BACKEND-CODING-PRINCIPLES.md:311`; `code/docs/responsive/MEDIA-QUERIES.md:81`; P2 row above                                                                                                                                             | repo (MIT) |
+| **P3: one hit**, a legitimate caption                                                                                                                                                                                                                                   | `.claude/skills/improve-codebase-architecture/SKILL.md:85`                                                                                                                                                                                                                                      | repo (MIT) |
+| **P4: 15 hits, mostly "served as" in the HTTP sense**, plus "stands as" in a research note and a commit                                                                                                                                                                 | `code/docs/discoverability/ROOT-SURFACE.md:84`; `code/docs/performance/FRONTEND-PERFORMANCE.md:109`; `research/REPLIT-RUNTIME-VERSIONS.md:167`; commit `ee8caa78`                                                                                                                               | repo (MIT) |
+| **P5, P6c and P10 never fired** on any surface                                                                                                                                                                                                                          | measured                                                                                                                                                                                                                                                                                        | repo (MIT) |
+| **P6a and P6b fire on the repository's own corrective-framing idiom**, the very shape the tell describes; one hit is meta-text naming the pattern                                                                                                                       | `code/docs/discoverability/CONTENT-STRUCTURE.md:31`; `code/docs/data-structures/TYPES-TYPESCRIPT.md:308`; `code/docs/api-design/AUTH-AND-ERRORS.md:85`; `project-management/src/01-FEATURE-MAPS/MAP-NAVIGATION.md:213`; `code/src/mobile/CLAUDE.md:64`; `code/src/scripts/audits/CONTEXT.md:95` | repo (MIT) |
+| **P6d: 13 hits, all precise contrasts**                                                                                                                                                                                                                                 | `code/docs/MANAGEMENT-COMMANDS.md:62`; `.claude/skills/teach/SKILL.md:14`; `code/src/rust/crates/nativecore/CLAUDE.md:30`                                                                                                                                                                       | repo (MIT) |
+| **"rather than" is the densest phrase**, and Section 1 already rates it high-FP                                                                                                                                                                                         | `code/docs/security/SUPPLY-CHAIN.md:99`; `code/src/django/tests/e2e/test_e2e_a11y.py:55`; commit `234d73dc`                                                                                                                                                                                     | repo (MIT) |
+| **P8 bold-label items are house style**: the project manual asks for the load-bearing words in bold (`.claude/CLAUDE.md` Section 1), and they are densest in the pairs and skills                                                                                       | `project-management/src/10-SECURITY/CLAUDE.md:25`; `.claude/skills/stack-rust/SKILL.md:176`; runs at `how-to/docs/FEATURE-DEPLOY.md:202`, `how-to/docs/OPERATOR-DOC-CRAFT.md:52`                                                                                                                | repo (MIT) |
+| **P9: four hits, all red-circle severity markers in one map**; the map status markers are not list-leading and did not match                                                                                                                                            | `project-management/src/01-FEATURE-MAPS/MAP-PROGRESSIVE-ENHANCEMENT.md:262-268`                                                                                                                                                                                                                 | repo (MIT) |
+| **P1: five hits, all the AI dictionary defining "knowledge cutoff"**; no residue in commits or shipped docs                                                                                                                                                             | `how-to/docs/ai-dictionary/FAILURE-MODES.md:25`; `how-to/docs/ai-dictionary/THE-MODEL.md:31`; `how-to/docs/AI-DICTIONARY.md:27`                                                                                                                                                                 | repo (MIT) |
+| **HS: one hit, a false positive** — "could-not-look" splits on non-word characters; a tokeniser keeping hyphens would drop it                                                                                                                                           | `project-management/src/01-FEATURE-MAPS/MAP-MUTATION-TESTING.md:164`                                                                                                                                                                                                                            | repo (MIT) |
+| **Existing house gates already ban part of this vocabulary**, so low rates may reflect earlier clean-up                                                                                                                                                                 | `code/src/scripts/audits/copy-slop.sh:613-648`; `how-to/src/BRAND-VOICE.md`                                                                                                                                                                                                                     | repo (MIT) |
+| **Tells are population estimates**, and 31% of expert false-positive explanations cite AI words present in human text                                                                                                                                                   | D10 and D15 above                                                                                                                                                                                                                                                                               | as cited   |
+
+**Noise on this corpus**: P6e "rather than", P8 bold-label items, P2 "harness", "underscore" and
+"landscape", P4 "served as", P1 "knowledge cutoff". **Not noise**: P5, P10, P6c, P3 and hedging
+stacks sit near zero; P6a and P6b are rare (about 0.01 per 1k) but are deliberate house idiom, so
+even a low threshold fires on house style; P9 fires only on severity markers.
+
+**Unavailable.**
+
+- No web source was read: the question is a repository measurement, and the tell definitions come
+  from the sections above, which cite their own primaries.
+- No human-only subset exists, so authorship is unmeasured.
+- Method limits: line starts stand in for paragraph starts; wrapped bullets break P8 runs; HS is
+  lower-case only; Python string literals other than docstrings were excluded; the 500 commits
+  include merge commits.
+
+**Feeds.** N-019 (tier matrix and density thresholds); also N-003 to N-008 and N-017 under S-02.
+
+### N-011 — Linter rule inventory per matrix language (C3, C4, C6, C8, C9, C11, C13)
+
+**Question.** For each matrix language, which existing linter rule decides each code tell, under
+what licence, and with what false-positive notes?
+
+**Answer.**
+
+- **Existing linters already decide C3 (exceptions), C6 (unused code) and C11 (deferred work) in
+  every language except Shell and Nix.** Shell has no exception construct and ShellCheck has no
+  TODO rule.
+- **No tool examined has a rule for C13 (duplication), C8 (over-mocking) or C9's "test with no
+  assertion".** The pytest-style rules check how assertions are written, not whether one exists.
+- **C4's loophole is not JavaScript-only**: ESLint `no-empty`, RuboCop `Lint/SuppressedException`
+  (comments allowed by default) and `Lint/EmptyBlock` all accept an empty block holding a comment.
+- **What runs here today**: ruff selects `E,W,F,I,B,C4,UP,DJ,S,N,TID` (so E722, F401, F841, S110,
+  S112, B017 on; BLE001, ERA001, FIX, TD, PT, ARG, TRY off); root ESLint is `js.configs.recommended`
+  only; Clippy denies `todo`, `unimplemented`, `unwrap_used`, `expect_used` but not `map_err_ignore`
+  or `let_underscore_must_use`; ShellCheck is wired into no gate.
+- **ShellCheck and deadnix are GPL-3.0-only**; every other tool is MIT, BSD-3-Clause, Apache-2.0 or
+  Apache-2.0 WITH LLVM-exception.
+
+**Findings.**
+
+| Claim                                                                                                                                                                                                                                                                                                                    | Primary source                                                                        | Licence                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- | ------------------------------ |
+| **Ruff, C3**: E722 bare except, S110 and S112 (pass or continue in a handler), BLE001 blind except (not raised when logged with `exc_info`), TRY203, SIM105, B014 and B025; all stable. S110 has a typed-exception option                                                                                                | RUFF-CLI (`ruff rule <id>`, 0.17.4)                                                   | MIT                            |
+| **Ruff, C6**: F401, F841, F811, F842, RUF059, B007, ARG001-ARG005, RUF100                                                                                                                                                                                                                                                | RUFF-CLI                                                                              | MIT                            |
+| **Ruff, C11**: ERA001 commented-out code, whose own docs flag false positives on code-like prose; FIX001-FIX004 for FIXME, TODO, XXX and HACK; TD001-TD007 for TODO format                                                                                                                                               | RUFF-CLI                                                                              | MIT                            |
+| **Ruff, C9 and C8**: PT009-PT030, B011, B017, F631, PLW0129 and RUF018 shape assertions; a name search found **no** rule for a test without one. Mocking has only PT008 and PGH005; no over-mocking or duplication rule                                                                                                  | RUFF-CLI (`ruff rule --all`)                                                          | MIT                            |
+| **Ruff selection here**, with S105 ignored and S101/S105/S106 exempt in tests                                                                                                                                                                                                                                            | `pyproject.toml:136-151`, `:160`                                                      | repo                           |
+| **ESLint core**: `no-empty` is recommended but its source skips any block holding a comment, with `allowEmptyCatch` as an option; `no-useless-catch`, `no-unused-vars`, `no-unreachable`, `no-unused-private-class-members` recommended; `no-warning-comments`, `no-empty-function`, `no-unused-expressions` not         | ESLINT-SRC (`lib/rules/no-empty.js:73-74`, 10.16.0)                                   | MIT                            |
+| **Root ESLint here** is recommended rules only, no TypeScript                                                                                                                                                                                                                                                            | `eslint.config.mjs:34`                                                                | repo                           |
+| **typescript-eslint 8.74.0**: `no-unused-vars`, `no-unused-expressions`, `no-floating-promises` in recommended; `no-empty-function` stylistic; `use-unknown-in-catch-callback-variable` strict. Mobile uses recommended plus an underscore-ignore `no-unused-vars`                                                       | TSESLINT; `code/src/mobile/eslint.config.mjs:26,32-35`                                | MIT                            |
+| **Go**: the compiler rejects unused imports and locals; `go vet` has `unusedresult`, `unreachable` and `tests`, nothing for swallowed errors or TODOs                                                                                                                                                                    | GO-VET (probe)                                                                        | BSD-3-Clause                   |
+| **staticcheck 2026.2.2**: U1000 unused code, SA4006 value never read, SA9003 empty branch (non-default), SA4017 discarded pure result; no TODO or assertion check                                                                                                                                                        | STATICCHECK (`-explain`)                                                              | MIT                            |
+| **rustc**: unused imports, variables, dead code and unused `must_use` warn by default; `unused-results` and `let-underscore-drop` are allow                                                                                                                                                                              | RUSTC-LINTS (`rustc -W help`)                                                         | MIT OR Apache-2.0              |
+| **Clippy 0.1.97** restriction lints (allow by default): `todo`, `unimplemented`, `map_err_ignore`, `let_underscore_must_use`, `let_underscore_untyped`, `unwrap_used`, `expect_used`, `dbg_macro`; `let_underscore_future` warns                                                                                         | CLIPPY (`--explain`)                                                                  | MIT OR Apache-2.0              |
+| **Clippy here**: `all` deny, `pedantic` warn, four restriction lints deny                                                                                                                                                                                                                                                | `code/src/rust/crates/nativecore/Cargo.toml:39-58`; `crates/desktop/Cargo.toml:42-58` | repo                           |
+| **PHPStan**: `catch.neverThrown` flags a dead catch (can misfire without a `@throws` tag); nine `catch.*` and one `deadCode.*` identifiers exist, names not read                                                                                                                                                         | PHPSTAN-IDS                                                                           | MIT                            |
+| **RuboCop 1.80.2**: `Lint/SuppressedException` on with comments and nil allowed; `Lint/RescueException`, `Style/RescueStandardError`, `Lint/UselessAssignment`, unused-argument cops, `Lint/UnreachableCode`, `Style/CommentAnnotation` on; `Lint/EmptyBlock` and `Lint/UselessRescue` pending                           | RUBOCOP (`--show-cops`)                                                               | MIT                            |
+| **detekt 1.23.8**: `SwallowedException`, `TooGenericExceptionCaught`, `EmptyCatchBlock`, unused private member, property and parameter, `UnreachableCode`, `ForbiddenComment` active; `UnusedImports` inactive                                                                                                           | DETEKT (`--generate-config`)                                                          | Apache-2.0                     |
+| **ktlint**: `no-unused-imports` has been off by default since 1.7.0 for false results; a 2.0.0 probe confirmed it silent                                                                                                                                                                                                 | KTLINT                                                                                | MIT                            |
+| **SwiftLint 0.65.1**: `todo` and `xctfail_message` on; `expiring_todo`, `no_empty_block`, `empty_xctest_method`, `unused_parameter`, `untyped_error_in_catch` opt-in; `unused_import` and `unused_declaration` analyzer-only; no empty-catch or duplication rule                                                         | SWIFTLINT (`swiftlint rules`)                                                         | MIT                            |
+| **clang-tidy (LLVM 21.1.8)**: `bugprone-empty-catch`, `bugprone-unused-return-value`, `bugprone-unused-local-non-trivial-variable`, `bugprone-unused-raii`, `misc-unused-parameters`, `misc-unused-using-decls`, `misc-include-cleaner`, `clang-analyzer-deadcode.DeadStores`, `google-readability-todo`, `cert-err33-c` | CLANG-TIDY (`-list-checks`)                                                           | Apache-2.0 WITH LLVM-exception |
+| **ShellCheck 0.11.0**: SC2034 unused variable and SC2317 unreachable command fired on a probe; optional `check-set-e-suppressed`; nothing for TODOs or commented-out code                                                                                                                                                | SHELLCHECK (probe, `--list-optional`)                                                 | GPL-3.0                        |
+| **ShellCheck runs in no gate here**: only `# shellcheck source=` directives, nothing in `lefthook.yml` or `.github/workflows`                                                                                                                                                                                            | `code/src/scripts/syntax/lint.sh:37`                                                  | repo                           |
+| **Nix**: statix W01-W23 are idiom lints, none for unused code; deadnix finds unused lambda arguments, pattern names and let bindings, and exits 1 under `--fail`                                                                                                                                                         | STATIX (`statix list`); DEADNIX (`--help`)                                            | statix MIT; deadnix GPL-3.0    |
+
+**Unavailable.**
+
+- PHPStan identifier names beyond `catch.neverThrown`: the index page would not render under a
+  selector; no PHPStan empty-catch rule was confirmed.
+- Not researched: assertion rules in Jest, RSpec, JUnit or XCTest plugins (for example
+  `eslint-plugin-jest` `expect-expect`, not installed here), golangci-lint (`errcheck`, `godox`)
+  and clone detectors (jscpd, PMD CPD).
+- Licences recorded from nixpkgs metadata were not checked against each upstream licence file.
+
+**Feeds.** N-028 (with N-019 and N-022 still open).
+
+### N-012 — Lockfile and registry facts per ecosystem (C1)
+
+**Question.** Per ecosystem, what is the lockfile format, can existence be checked offline, what
+are the registry API terms, and how are private packages handled?
+
+**Answer.**
+
+- **Every registry checked answers 404 for a missing name over anonymous HTTPS** (nine endpoints
+  probed live). Only crates.io publishes a numeric limit on its API (one request a second, with a
+  User-Agent); its sparse index and the PyPI JSON API state no rate limit; RubyGems allows ten a
+  second; Maven Central throttles by egress IP with escalating blocks. npm's policy page did not
+  render.
+- **A missing name already fails at lock time**, so the live risk is a name that exists because it
+  was squatted, which an existence check cannot catch. **Creation-time fields can**: npm
+  `time.created`, Packagist `published-time`, the Go index `Timestamp`, PyPI `upload_time`.
+- **pip-audit skips an unknown package and exits 0 unless `--strict`**, which this repository does
+  not pass; osv-scanner exits 127 on an unresolvable name; cargo-deny checks only that the source
+  registry is allowlisted.
+- **Socket is the only tool found with typosquat, recently-published and new-author alerts**, with
+  coverage varying by ecosystem.
+
+**Findings.**
+
+| Claim                                                                                                                                                                                                                                                                        | Primary source                                                         | Licence                            |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------- |
+| **`uv.lock`** is TOML (`version = 1`, `revision = 5`) and each of its 115 packages names its registry source, so a gate can diff the lock and query each new entry                                                                                                           | `uv.lock:1-2,8-11`                                                     | repo                               |
+| **`pnpm-lock.yaml`** is YAML, lockfile version 9.0; **`Cargo.lock`** is TOML version 4                                                                                                                                                                                       | `pnpm-lock.yaml:1-2`; `code/src/rust/Cargo.lock:1-3`                   | repo                               |
+| **PyPI**: the JSON API returns releases with ISO upload times and ownership; no edge rate limit, an identifying User-Agent and serial requests asked for, RSS preferred for polling; a missing name 404s on JSON and simple                                                  | PYPI-API; live probe                                                   | unstated (facts)                   |
+| **npm**: the package document (abbreviated via an install `Accept` header) carries `time.created`, `modified` and per-version times; a missing name 404s                                                                                                                     | NPM-REG; live probe                                                    | unstated (facts)                   |
+| **crates.io**: the sparse index needs no rate limit; the API allows one request a second with a User-Agent; a new-crates RSS feed and a daily database dump exist; a missing name 404s on index and API                                                                      | CRATES-DATA; live probe                                                | unstated (facts)                   |
+| **Go**: the GOPROXY protocol serves version lists, per-version `Time` and an optional latest; a proxy 404s or 410s an unknown module; `index.golang.org` lists path, version and timestamp; `GOPRIVATE` bypasses the proxy                                                   | GO-MOD; live probe                                                     | CC BY 4.0 (not verified)           |
+| **Packagist**: the static `p2` metadata carries per-version `published-time`; the dynamic API is cached twelve hours and carries creation `time`; a missing name 404s                                                                                                        | PACKAGIST; live probe                                                  | unstated (facts)                   |
+| **RubyGems**: the gem JSON endpoint; load-balancer limits of ten a second (fifteen for the dependency API), with `Retry-After`; a missing name 404s                                                                                                                          | RUBYGEMS; live probe                                                   | unstated (facts)                   |
+| **Maven Central**: a Solr search REST API; a missing `maven-metadata.xml` 404s; 429s by egress IP escalate to blocks of up to 30 days, and retrying harder is advised against                                                                                                | MAVEN; live probe                                                      | unstated (facts)                   |
+| **Gradle**: locking is opt-in; `gradle.lockfile` lines record coordinates and configurations but **no repository**; a strict lock mode and ignored dependencies exist                                                                                                        | GRADLE-LOCK                                                            | unstated (facts)                   |
+| **pip-audit 2.10.1** reports an unknown package as not auditable and exits 0; `--strict` makes it exit 1                                                                                                                                                                     | PIP-AUDIT (probe)                                                      | Apache-2.0                         |
+| **This repository's pip-audit call has no `--strict`**                                                                                                                                                                                                                       | `code/src/scripts/audits/security.sh:204`                              | repo                               |
+| **osv-scanner 2.7.0** fails resolution on an unknown name with exit 127 and zero packages; it checks vulnerabilities, not existence or age                                                                                                                                   | OSV-SCANNER (probe)                                                    | Apache-2.0                         |
+| **cargo-deny here** denies unknown registries and git sources and allows only the crates.io index — a source restriction, not a newness or squat check                                                                                                                       | `code/src/rust/deny.toml:124-127`; `code/src/scripts/rust/audit.sh:55` | Apache-2.0 (tool)                  |
+| **Socket**: a critical typosquat alert on npm, Packagist, PyPI, Maven, NuGet, crates and Hugging Face (Go and RubyGems pending); a medium recently-published alert on every package ecosystem but Hugging Face; new and non-existent author alerts on npm and Packagist only | SOCKET                                                                 | docs unstated; CLI licence unknown |
+
+**Unavailable.**
+
+- npm's crawler and acceptable-use policy page returned an empty body over HTTP and the browser,
+  so no npm rate-limit facts; a search-engine summary was not cited.
+- SwiftPM's `Package.resolved` and the registry specification (SE-0292); composer.lock,
+  Gemfile.lock, go.sum and bun.lock formats; the RubyGems endpoint body and Packagist's own rate
+  limits; private-package handling beyond Go's `GOPRIVATE`; Socket's auth and pricing.
+
+**Feeds.** N-029 (with N-022 still open).
+
+### N-013 — Visual-asset provenance (C2PA Content Credentials, IPTC `DigitalSourceType`)
+
+**Question.** What do C2PA Content Credentials and IPTC `DigitalSourceType` record, which formats
+carry them, which open tools read them, what generators embed by default, and how easily are they
+stripped?
+
+**Answer.**
+
+- **A script can decide presence of a declared AI source type**: a C2PA `c2pa.actions` assertion
+  whose `digitalSourceType` is IPTC `trainedAlgorithmicMedia` (created with generative AI) or
+  `compositeWithTrainedAlgorithmicMedia` (edited with it), or the XMP property
+  `Iptc4xmpExt:DigitalSourceType` with the same value.
+- **Readers**: `exiftool` (Perl licence) reads both but does not validate C2PA signatures;
+  `c2patool`, `c2pa-rs` and `c2pa-python` (MIT OR Apache-2.0) read and validate C2PA.
+- **Defaults**: OpenAI adds C2PA plus SynthID to ChatGPT and API images except `gpt-image-1`,
+  `gpt-image-1.5` and `sora-2`; Google's Vertex and Gemini image models sign C2PA and add SynthID;
+  Adobe Firefly applies credentials only where every pixel is generated; Midjourney embeds an
+  undisclosed identifier not documented as C2PA or IPTC.
+- **Absence proves nothing.** Cloudinary, OpenAI and Midjourney each document that screenshots,
+  edits, conversion and most platforms remove the metadata. Cloudinary strips nearly all metadata
+  by default but keeps `DigitalSourceType`, and preserves C2PA only when enabled on the account.
+
+**Findings.**
+
+| Claim                                                                                                                                                                                                                                                                                       | Primary source                                                 | Licence                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------- |
+| **Mandatory actions**: an asset created de novo, generative AI included, opens its first actions assertion with `c2pa.created` carrying `digitalSourceType`; an edited asset opens with `c2pa.opened`, which needs none                                                                     | C2PA-SPEC, Section 18.14.2                                     | CC BY 4.0                    |
+| **Allowed values** are IPTC terms or C2PA-specific ones; the spec's own generative example uses `c2pa.created` with `trainedAlgorithmicMedia`                                                                                                                                               | C2PA-SPEC, Section 18.14.4.5                                   | CC BY 4.0                    |
+| **Embeddable formats**: JPEG, JPEG XL, PNG, SVG, GIF, TIFF/DNG, RIFF (WebP), BMFF (HEIF, MP4; AVIF falls under it), PDF, fonts, ZIP-based formats                                                                                                                                           | C2PA-SPEC, Annex A.1                                           | CC BY 4.0                    |
+| **`c2pa-rs`** names AVIF, JPEG, PNG, SVG, WebP, GIF, HEIC/HEIF, JXL, TIFF and PDF among others and picks format by extension first; it creates, signs, embeds, parses and validates; beta 0.x, breaking roughly bimonthly, MSRV 1.96                                                        | C2PA-RS (`docs/supported-formats.md`, README)                  | MIT OR Apache-2.0            |
+| **`c2patool`** prints a JSON summary or a detailed manifest report and can add manifests; it has its own repository                                                                                                                                                                         | C2PATOOL                                                       | MIT OR Apache-2.0            |
+| **`c2pa-python`** reads, validates and signs; Python 3.10+, built on a native `c2pa-rs` library                                                                                                                                                                                             | C2PA-PY                                                        | MIT and Apache-2.0           |
+| **IPTC vocabulary**: 20 terms; `trainedAlgorithmicMedia` means generative creation, `compositeWithTrainedAlgorithmicMedia` generative editing, `compositeSynthetic` a composite with a generative element; `composite` is neutral; three terms retired                                      | IPTC-DST                                                       | CC BY 4.0                    |
+| **XMP property** `Iptc4xmpExt:DigitalSourceType`, a URI, cardinality 0..1; exiftool tag `XMP-iptcExt:DigitalSourceType`                                                                                                                                                                     | IPTC-PMD, Section 11.13                                        | CC BY 4.0                    |
+| **exiftool 13.71** reads XMP and C2PA JUMBF in JPEG, PNG, WebP, AVIF and HEIC (SVG read-only), cannot write C2PA but can delete it, and lists no validation                                                                                                                                 | EXIFTOOL                                                       | Perl terms (Artistic or GPL) |
+| **Cloudinary** strips all but a few metadata fields on any delivered transformation; `DigitalSourceType` survives even forced stripping, is never added or altered, and reaches JPG, PNG, still AVIF, WebP and GIF but **not SVG** or animated AVIF/PNG; generative transformations drop it | CLD-IMGOPT                                                     | proprietary (facts)          |
+| **Cloudinary C2PA** is off until support enables it; it then preserves an existing manifest and adds a signed one for AVIF, HEIC/HEIF, JPG, PNG, SVG, TIFF and WebP; generative transformations start a new chain; Cloudinary says a missing manifest does not prove absent provenance      | CLD-C2PA                                                       | proprietary (facts)          |
+| **Cloudflare Images** preservation is a per-zone or account toggle; off drops credentials on re-encode, and on never creates them                                                                                                                                                           | CF-CC                                                          | CC BY 4.0 (not re-checked)   |
+| **OpenAI** embeds C2PA and SynthID in PNG, JPEG, WebP and GIF, excluding three models, and says everyday actions remove C2PA and a missing signal does not rule OpenAI out                                                                                                                  | OPENAI-PROV                                                    | proprietary (facts)          |
+| **Google** signs images from supported Gemini image models automatically; Imagen is not on its C2PA list                                                                                                                                                                                    | GOOGLE-CC                                                      | CC BY 4.0                    |
+| **SynthID for images** is a pixel watermark meant to survive cropping, filters and lossy compression; detection needs Google's detector                                                                                                                                                     | SYNTHID-IMG                                                    | proprietary (facts)          |
+| **Adobe Firefly** applies credentials automatically only to fully generated pixels, recording created or other-edit actions, with an optional cloud copy                                                                                                                                    | ADOBE-FIREFLY                                                  | proprietary (facts)          |
+| **Midjourney** hides an identifier in every delivered image, checkable only through its own verify page, and says screenshots, edits and most social sites remove it                                                                                                                        | MJ-AUTH                                                        | proprietary (facts)          |
+| **This repository**: public media goes to Cloudinary; Wagtail renditions are made in-process by Willow/Pillow with Cloudinary as storage only, so Cloudinary's preservation rules do not cover them                                                                                         | `code/docs/OBJECT-STORAGE.md:38`; `code/docs/WAGTAIL.md:51-53` | repo                         |
+| **No provenance tooling exists here** (no `exiftool`, `c2patool`, `c2pa` or `DigitalSourceType` outside the map and `research/`); V15 is already `[judgement]`                                                                                                                              | rg over repo; V15 above                                        | repo                         |
+
+**For a gate.** A script **can** decide that a generative source-type value is present (XMP via
+`exiftool`, C2PA via `c2patool` or `c2pa-python`) and whether a present manifest validates (C2PA
+tools only). It **cannot** decide that an unmarked asset is not machine-made, whether SynthID is
+present, what Midjourney's identifier says, or anything about an SVG delivered through Cloudinary.
+
+**Unavailable.**
+
+- No primary-source rate of stripping by CDNs or optimisers; only documented defaults.
+- The normative text read is C2PA 2.2; `c2pa-rs` links 2.4 as current, and the 2.3 and 2.4 actions
+  sections were not re-read.
+- Whether Willow/Pillow re-encoding keeps XMP or JUMBF was not checked.
+- Midjourney's identifier format; the Content Authenticity Initiative's own `c2pa.actions.v2`
+  docs; Cloudflare's docs licence was assumed, not re-read.
+
+**Feeds.** N-033 (the visual-asset leg; N-019 is separate).
+
+### N-014 — Wagtail 8's publish-time validation surface
+
+**Question.** Where can Wagtail 8 refuse or warn on content at publish, what does the editor see,
+and can StreamField text be read for a check? (Context7 first; source read at tag `v8.1.1`.)
+
+**Answer.**
+
+- **Two documented points refuse at publish only, and behave differently**:
+  - **Form `clean()` on a custom `base_form_class`, guarded by `is_deferred_validation`** runs for
+    publish, schedule and workflow submit but not draft save, and refuses with field errors in the
+    form.
+  - **`before_publish_page(request, page)`** runs only in the admin create and edit views, **after**
+    the revision is saved. Returning a response object stops the publish; adding a warning message
+    and returning nothing lets it proceed with a visible warning — the warn-only route.
+- **`Page.clean()` / `full_clean()`** runs on every route that sets the page live (the publish
+  action saves with cleaning on), so it is the only layer covering every route; outside a form a
+  `ValidationError` surfaces as an exception, not an editor message. Block `clean()` with
+  `is_deferred_validation` gives per-block, publish-only errors.
+- **Text access**: `StreamField.get_searchable_content(value)` collects plain text recursively,
+  stripping rich-text HTML, but skips any block marked `search_index=False`; iterating the stream
+  or `raw_data` reaches every block.
+- **WordPress and Drupal both have a pre-save point**; Drupal's entity validation constraints run
+  on every save, separate from forms, and are the closest match.
+
+**Findings.**
+
+| Claim                                                                                                                                                                                                                                                                         | Primary source                                                                                                                                          | Licence                                   |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| **Version**: latest Wagtail 8 tag `v8.1.1`; `main` reports 8.2 alpha; citations below are at `v8.1.1`                                                                                                                                                                         | WAGTAIL-SRC (`wagtail/__init__.py:9`, tags)                                                                                                             | BSD-3-Clause                              |
+| **`before_publish_page`**: a returned object with a status code becomes the response and the rest of the view is skipped; it fires from the create and edit views only, not bulk actions, and the docs point to Django `pre_save` for every route                             | WAGTAIL-DOCS (hooks reference)                                                                                                                          | BSD-3-Clause                              |
+| **Edit view order**: valid form, save, save revision, the hook, then the publish action — so a refusal leaves the new revision saved as the draft                                                                                                                             | WAGTAIL-SRC (`admin/views/pages/edit.py:703-726`)                                                                                                       | BSD-3-Clause                              |
+| **Create view order**: the page is added to the tree and a revision saved before the hook, so blocking a first publish leaves an unpublished page in the tree                                                                                                                 | WAGTAIL-SRC (`admin/views/pages/create.py:320-341`)                                                                                                     | BSD-3-Clause                              |
+| **Draft save defers required fields; publish does not**                                                                                                                                                                                                                       | WAGTAIL-SRC (`edit.py:558-568`)                                                                                                                         | BSD-3-Clause                              |
+| **On a form or model refusal** the editor sees a validation-error message and the re-rendered form with field errors; autosave and JSON requests get a validation-error payload                                                                                               | WAGTAIL-SRC (`edit.py:997-1018`)                                                                                                                        | BSD-3-Clause                              |
+| **Warn path**: `wagtail.admin.messages.warning(request, message, buttons=None, extra_tags="")` exists; the documented hook example warns then redirects to block                                                                                                              | WAGTAIL-SRC (`admin/messages.py:30-31`); WAGTAIL-DOCS                                                                                                   | BSD-3-Clause                              |
+| **Publish-only form validation**: `is_deferred_validation` is readable in the form's `clean()`; set up through a `WagtailAdminPageForm` subclass and `add_error`                                                                                                              | WAGTAIL-DOCS (page editing interface, deferred validation)                                                                                              | BSD-3-Clause                              |
+| **Required fields** are skipped on draft save and enforced on publish, schedule or workflow submit; `required_on_save` reverses this                                                                                                                                          | WAGTAIL-DOCS (panels reference; 7.0 release notes)                                                                                                      | BSD-3-Clause                              |
+| **`Page.save(clean=True)`** calls `full_clean()` when live and only title-and-slug `minimal_clean()` otherwise; `Page.clean()` adds slug uniqueness                                                                                                                           | WAGTAIL-SRC (`models/pages.py:736-756, 803-808`)                                                                                                        | BSD-3-Clause                              |
+| **Every publish route goes through `object.save()`** with cleaning on, so model `clean()` runs for workflow approval, scheduled and bulk publishing, then the published signals fire                                                                                          | WAGTAIL-SRC (`actions/publish_revision.py:95-101, 175`); WAGTAIL-DOCS (signals)                                                                         | BSD-3-Clause                              |
+| **Inference, untested**: Django's ModelForm post-clean also calls `full_clean()` on draft saves, so a rule in `Page.clean()` would block drafts unless moved to the form, and a non-form route would raise uncaught                                                           | derived from the rows above                                                                                                                             | n/a                                       |
+| **Block `clean()`** sees `is_deferred_validation` true during draft validation; `StructBlockValidationError(block_errors=...)` attaches an error to one child                                                                                                                 | WAGTAIL-DOCS (StreamField validation); WAGTAIL-SRC (`blocks/base.py:180-215`)                                                                           | BSD-3-Clause                              |
+| **Text access**: `get_searchable_content` recurses through stream children; char and text blocks return the string; rich text returns HTML-stripped text; each returns nothing under `search_index=False`; the method is documented in source, not the public block reference | WAGTAIL-SRC (`fields.py:78-81, 293-294`; `blocks/stream_block.py:406-413`; `blocks/field_block.py:182-183, 217-218, 818-823`; `blocks/base.py:426-430`) | BSD-3-Clause                              |
+| **All stream text is indexed by default and `search_index=False` excludes a block**, so a validator built on search content is blind to excluded blocks                                                                                                                       | WAGTAIL-DOCS (StreamField, search considerations)                                                                                                       | BSD-3-Clause                              |
+| **Other routes to the text**: iterate blocks by type and value, or `raw_data` (`stream_data` deprecated); rendering gives HTML                                                                                                                                                | WAGTAIL-DOCS (2.12 release notes; StreamField); WAGTAIL-SRC (`blocks/base.py:638`)                                                                      | BSD-3-Clause                              |
+| **Rich-text length validation** counts text without markup; blocks accept `validators`                                                                                                                                                                                        | WAGTAIL-SRC (`fields.py:70-76`); WAGTAIL-DOCS (blocks reference)                                                                                        | BSD-3-Clause                              |
+| **Custom workflow tasks** can override actions, action handling, forms and locking; no built-in content-check task exists                                                                                                                                                     | WAGTAIL-DOCS (custom tasks)                                                                                                                             | BSD-3-Clause                              |
+| **Repository blind spot**: `copy-slop.sh` scans `.py` and `.html` only, database content is outside it, and the named fix is a publish hook or page-model validation running the same clauses                                                                                 | `code/docs/WAGTAIL.md:92-101`; `code/src/scripts/audits/copy-slop.sh:66-74`                                                                             | repo                                      |
+| **No Wagtail code or dependency in this tree**; `pyproject.toml` mentions it in a comment only                                                                                                                                                                                | `pyproject.toml:53`; rg over `code/` and `.claude/skills/stack-wagtail`                                                                                 | repo                                      |
+| **WordPress**: `wp_insert_post_data` filters post data just before insertion and can rewrite it; `pre_post_update` is an action before an existing post updates; neither documents refusal or warning                                                                         | WP-HOOKS                                                                                                                                                | code GPL-2.0+; page text unstated (facts) |
+| **Drupal**: `hook_entity_presave` acts before create or update and returns nothing; entity validation constraints run on every save, independent of forms, with violations shown as form errors where applicable                                                              | DRUPAL-ENTITY (`entity.api.php:208-216, 1162-1180`); DRUPAL-VALID                                                                                       | core GPL-2.0+; docs CC BY-SA 2.0 (facts)  |
+
+**Unavailable.**
+
+- api.drupal.org returned an empty JS shell; the hook was read from core's own `entity.api.php`.
+- Django's ModelForm post-clean behaviour was not re-read in Django's docs, hence the inference row.
+- No live Wagtail instance was run; editor-facing rendering of the warning and the blocked first
+  publish is unobserved.
+- The "stable" docs pages showed no version string; assumed to match the 8.1 line.
+
+**Feeds.** N-034 (the CMS publish hook) and S-09, alongside N-003 and N-019.
+
+### N-015 — Copy-string extraction on devices
+
+**Question.** Where do user-facing strings live on Android, iOS, React Native, Slint, Rust GUI and
+CLI/TUI surfaces, and what can a script extract reliably without a compiler?
+
+**Answer.**
+
+- **Resource files parse reliably**: Android `res/values*/strings.xml` (XML `<string>`,
+  `<string-array>`, `<plurals>` under `<resources>`); iOS `Localizable.strings` (quoted key-value
+  pairs with C comments); Slint `@tr("...")`, whose argument must be a plain literal and which
+  `slint-tr-extractor` writes to a gettext `.pot`.
+- **Literals in code are the unreliable part**: Compose text bypassing `stringResource`, inline JSX
+  text, plain `.slint` `text:` values, egui, iced and GPUI literals, ratatui spans. A real parser
+  (Babel or SWC for TS; `syn` or tree-sitter for Rust) finds every literal; none settles which are
+  user-facing.
+- **Two traps**: Xcode fills `.xcstrings` catalogs at build time, so the checked-in file is only as
+  fresh as the last build, and Apple publishes no schema; clap help is attribute literals or `///`
+  doc comments, which clap reshapes before display, so faithful text needs the built binary.
+
+**Findings.**
+
+| Claim                                                                                                                                                                                     | Primary source                                          | Licence                                                            |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------ |
+| **Android** strings are XML resources with string, string-array and plurals elements; apostrophes and quotes need escaping; styling tags allowed                                          | ANDROID-STR                                             | Apache-2.0                                                         |
+| **Compose** reads resources through `stringResource`; a literal passed straight to a composable never reaches `strings.xml` (inference)                                                   | COMPOSE-RES                                             | Apache-2.0                                                         |
+| **String catalogs** are populated on each build as Xcode discovers localisable strings; SwiftUI view strings localise automatically; text through non-localisable APIs is absent          | APPLE-XCSTRINGS                                         | Apple proprietary (facts)                                          |
+| **`.strings`** is quoted key-value pairs with block comments, UTF-8 recommended, effectively a property list; `genstrings` extracts `NSLocalizedString` from C, Objective-C and Java only | APPLE-STRINGS (archived, 2016)                          | Apple proprietary (facts)                                          |
+| **i18next-cli** parses with SWC, extracts keys to JSON, and its lint reports JSX text and attributes not wrapped in its translation calls, with a baseline and an ignore directive        | I18NEXT-CLI                                             | MIT                                                                |
+| **FormatJS** `extract` covers JS/TS including JSX/TSX (Node or native Rust CLI)                                                                                                           | FORMATJS                                                | not confirmed                                                      |
+| **Babel's parser** yields JSX text and attribute literals with error recovery; copy routed through variables, props, ternaries or concatenation needs data-flow analysis (inference)      | BABEL                                                   | MIT                                                                |
+| **Slint** `@tr()` takes a plain literal with plural and context forms; the extractor reads annotated strings only, following imports from a project file                                  | SLINT-TR                                                | docs MIT; framework GPL-3.0-only OR Royalty-free-2.0 OR commercial |
+| **egui** `label`, `heading` and `button` take any Rust string expression                                                                                                                  | EGUI                                                    | MIT OR Apache-2.0                                                  |
+| **iced** `text` takes any fragment-convertible value                                                                                                                                      | ICED                                                    | MIT                                                                |
+| **GPUI** builds elements from anything convertible into an element, strings included                                                                                                      | GPUI                                                    | not confirmed                                                      |
+| **`syn`** parses Rust tokens into a syntax tree for procedural macros; **tree-sitter** builds concrete syntax trees with many bindings                                                    | SYN; TREE-SITTER                                        | syn MIT OR Apache-2.0; tree-sitter MIT                             |
+| **clap** help comes from `about`/`help` attributes or doc comments (attributes win); doc comments are joined into paragraphs and lose a single trailing period unless kept verbatim       | CLAP (derive reference)                                 | MIT OR Apache-2.0                                                  |
+| **clap** `render_help()` yields the final help text, from a compiled binary only                                                                                                          | CLAP (`Command`)                                        | MIT OR Apache-2.0                                                  |
+| **ratatui** text is `Span`, `Line` or `Text`, and widgets take `&str` or `String` through `From`                                                                                          | RATATUI                                                 | MIT                                                                |
+| **This repository's prose leg** reads only `*.py` pagedata and `*.html` templates                                                                                                         | `code/src/scripts/audits/copy-slop.sh:71, 148, 308-315` | repo                                                               |
+
+**Unavailable.**
+
+- Apple's `.xcstrings` schema: none published was found, the Apple forum thread was behind a
+  human-verification wall, and vendor descriptions are scouts only — so "the catalog is JSON" is
+  **not primary-cited**.
+- The `genstrings` man page and Swift-source extraction; Android lint's `HardcodedText` for
+  Compose; the GPUI crate licence (workspace manifest unread); FormatJS's SPDX licence; React
+  Native on Replit specifics.
+
+**Feeds.** N-031 (mobile and desktop copy legs, with N-021 and N-030) and S-07.
+
+### N-016 — Markup and stylesheet input per framework template language
+
+**Question.** For each framework template language in the matrix, what parser exposes text and
+attributes, and what can a line-oriented scan decide given the PE gate's structural limit?
+
+**Answer.**
+
+- **Every listed language except Django templates has a maintained parser on its own side** that
+  returns text nodes and attributes; all are MIT or BSD-3-Clause except djLint (GPL-3.0) and
+  lightningcss (MPL-2.0, unread).
+- **Django's own lexer is not HTML-aware**: its tokens are text, variable, block and comment, with
+  HTML opaque inside text. A Django scan needs a second HTML pass or stays line-oriented — the PE
+  gate's recorded limit (`GAPS.md:256-262`). Twig's lexer is the same shape.
+- **CSS comes in three shapes**: separate files (Django, Blade, ERB, Twig, WordPress classic,
+  Leptos); scoped `<style>` in the component file (Vue opt-in; Svelte and Astro by default;
+  Angular emulated encapsulation by default; templ `css` components); and **utility classes in
+  markup** (Tailwind), where there is no stylesheet value for a `var(--token)` check to read.
+- **WordPress block themes** define tokens in `theme.json` and emit `--wp--preset--{type}--{slug}`
+  custom properties.
+
+**Findings.**
+
+| Claim                                                                                                                                                                                                                          | Primary source                                                               | Licence                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------- |
+| **JSX/TSX**: `@babel/parser` with JSX and TypeScript plugins gives a located AST with error recovery; the TypeScript compiler is the alternative                                                                               | BABEL                                                                        | MIT; TypeScript Apache-2.0            |
+| **Vue SFC**: `compiler-sfc` parses into template, script and style blocks and compiles scoped and module styles; scoped styles apply to the current component through a PostCSS transform                                      | VUE-SFC; VUE-SCOPED                                                          | MIT                                   |
+| **Svelte**: `svelte/compiler` `parse` (modern mode) gives a root with fragment, CSS and instance; text, attribute, class and style directive nodes; `parseCss` and loose parsing exist; styles scoped by default               | SVELTE                                                                       | MIT                                   |
+| **Astro**: the Go/WASM compiler is archived and its text node mixes HTML and JS/TS; `@astrojs/compiler-rs` returns an ESTree-compatible AST; styles scoped by default; Tailwind 4 via the Vite plugin                          | ASTRO-COMPILER; ASTRO-STYLING                                                | compiler-rs MIT; docs unread          |
+| **Angular**: `@angular-eslint/template-parser` parses templates for ESLint; styles inline or separate, emulated encapsulation rewrites selectors, and custom property names are rewritten only in compiled styles and bindings | ANGULAR-ESLINT; ANGULAR-STYLING                                              | MIT                                   |
+| **Blade** compiles to PHP and allows raw PHP; Livewire is Blade components; the third-party `stillat/blade-parser` gives nodes, a component API and a validate command                                                         | BLADE; BLADE-PARSER                                                          | blade-parser MIT; Laravel docs unread |
+| **ERB**: Herb is an HTML-aware ERB parser in C with Ruby, JS, Java, Rust and WASM bindings, linter and formatter; Rails 8.2 renders with it by default                                                                         | HERB                                                                         | MIT                                   |
+| **templ**: the Go `parser/v2` module; styling via static attributes, Go expressions, `templ.KV`, `css` components with generated class names, and pass-through `<style>`                                                       | TEMPL                                                                        | MIT                                   |
+| **Leptos** `view!` is a JSX-like macro with mostly quoted text; `rstml` parses the macro's tokens into element, attribute and text nodes, recoverably                                                                          | LEPTOS; RSTML                                                                | MIT                                   |
+| **Django templates**: `TokenType` text, variable, block, comment, with `Lexer`, `DebugLexer` and `Parser`; HTML not parsed                                                                                                     | DJANGO-TEMPLATE (`django/template/base.py:100-104, 436, 586, 606`)           | BSD-3-Clause                          |
+| **djLint** notes generic HTML tools cannot parse template tags, and lints and formats with Django, Jinja, Twig, Nunjucks, Handlebars, Liquid and Go-template profiles                                                          | DJLINT                                                                       | GPL-3.0 (facts)                       |
+| **WordPress classic themes**: PHP-Parser puts markup outside PHP tags into an inline-HTML node holding a string; HTML inside it is opaque                                                                                      | PHP-PARSER (`Stmt/InlineHTML.php:7-9`)                                       | BSD-3-Clause                          |
+| **WordPress block themes**: templates are block-markup `.html`; `theme.json` presets emit preset custom properties and `.has-{slug}-color` classes; custom colours can be turned off                                           | WP-THEMES                                                                    | handbook unread (facts)               |
+| **Twig/Drupal**: the lexer tokenises into a token stream (15 types) before parsing a node tree; like Django, HTML is not parsed (inference)                                                                                    | TWIG                                                                         | BSD-3-Clause                          |
+| **Tailwind** styles with single-purpose utility classes in markup                                                                                                                                                              | TAILWIND                                                                     | MIT                                   |
+| **Fallbacks**: tree-sitter across languages; CSS parsers PostCSS, CSSTree (MIT), `@eslint/css` (Apache-2.0), lightningcss (MPL-2.0) — licence metadata only                                                                    | TREE-SITTER; GitHub licence metadata                                         | as listed                             |
+| **This repository** is token-first: component CSS consumes only `var(--token)`                                                                                                                                                 | `code/docs/DESIGN-TOKENS.md:59`                                              | repo                                  |
+| **This repository's legs**: `template-slop.sh` scans `*.html` with an awk scanner; `css-slop.sh` scans `*.css` under `static/css` and components, token layer exempt                                                           | `code/src/scripts/audits/template-slop.sh:50, 219, 279`; `css-slop.sh:33-38` | repo                                  |
+| **The PE gate is awk and grep** because no HTML or Django-template AST exists here; it decides presence clauses, not structure                                                                                                 | `GAPS.md:256-262`                                                            | repo                                  |
+
+**Unavailable.**
+
+- Drupal's "Twig in Drupal" page: the plain fetch returned nothing and a browser fetch needing
+  Cloudflare solving was blocked.
+- Angular's own `@angular/compiler` template-parser API (not public); Laravel, Astro, Vue and
+  WordPress docs-site licences; Rails ERB/Turbo docs and WordPress `parse_blocks`; tree-sitter
+  grammar coverage per language.
+- D13 and D20 above are slop subjectivity and vendor guidance drift, not the token rule, which is
+  `code/docs/DESIGN-TOKENS.md:59`.
+
+**Feeds.** N-032 (markup, CSS and rendered layout, with N-021) and S-08.
