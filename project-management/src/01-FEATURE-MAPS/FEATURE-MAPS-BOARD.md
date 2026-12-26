@@ -9,20 +9,19 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 | Column         | Items |
 | -------------- | ----- |
-| Charting       | 4     |
+| Charting       | 3     |
 | Resolving      | 2     |
 | Blockers Clear | 7     |
-| Complete       | 12    |
+| Complete       | 13    |
 | Closed         | 0     |
 
 ## Charting
 
-| ID                                   | Title                                                                                   | Status   | File                                                                               |
-| ------------------------------------ | --------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------- |
-| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                                | Charting | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
-| MAP-GENERATION-COVERAGE              | Every valid offered configuration generates a complete, gated project                   | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)                           |
-| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways                               | Charting | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
-| MAP-SENTENCE-RULES                   | Text a reader acts on gets eight sentence rules, one owner, and a gate on changed lines | Charting | [MAP-SENTENCE-RULES.md](MAP-SENTENCE-RULES.md)                                     |
+| ID                                   | Title                                                                 | Status   | File                                                                               |
+| ------------------------------------ | --------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------- |
+| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back              | Charting | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
+| MAP-GENERATION-COVERAGE              | Every valid offered configuration generates a complete, gated project | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)                           |
+| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways             | Charting | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
 
 ## Resolving
 
@@ -45,20 +44,21 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 ## Complete
 
-| ID                          | Title                                                               | Status   | File                                                             |
-| --------------------------- | ------------------------------------------------------------------- | -------- | ---------------------------------------------------------------- |
-| MAP-ABSENCE                 | Absence is not one thing                                            | Complete | [MAP-ABSENCE.md](MAP-ABSENCE.md)                                 |
-| MAP-CAP-POSTURE             | what each dependency gives up, written down before it is needed     | Complete | [MAP-CAP-POSTURE.md](MAP-CAP-POSTURE.md)                         |
-| MAP-CLAUDE-DESIGN-HANDOFF   | the design tier's client-facing half                                | Complete | [MAP-CLAUDE-DESIGN-HANDOFF.md](MAP-CLAUDE-DESIGN-HANDOFF.md)     |
-| MAP-DESIGN-HANDOFF          | Optional external design-tool hand-off                              | Complete | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                   |
-| MAP-GATE-PARITY             | a gate authored here must mean the same thing downstream            | Complete | [MAP-GATE-PARITY.md](MAP-GATE-PARITY.md)                         |
-| MAP-NATIVE-DESIGN-TIER      | a script-first design tier with no Claude Design                    | Complete | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)           |
-| MAP-NAVIGATION              | Can this repository describe itself to a cold agent?                | Complete | [MAP-NAVIGATION.md](MAP-NAVIGATION.md)                           |
-| MAP-PROGRESSIVE-ENHANCEMENT | the technology ladder, the no-JS floor, and the browser contract    | Complete | [MAP-PROGRESSIVE-ENHANCEMENT.md](MAP-PROGRESSIVE-ENHANCEMENT.md) |
-| MAP-RETRY-AND-IDEMPOTENCY   | a repeated call is safe, and exactly one layer decides to repeat it | Complete | [MAP-RETRY-AND-IDEMPOTENCY.md](MAP-RETRY-AND-IDEMPOTENCY.md)     |
-| MAP-SCRIPT-GUARDS           | Declared doctrine gains its script-layer enforcement                | Complete | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                     |
-| MAP-SUBDOMAIN-ROUTING       | which surface answers on which host                                 | Complete | [MAP-SUBDOMAIN-ROUTING.md](MAP-SUBDOMAIN-ROUTING.md)             |
-| MAP-UPSTREAM-TRACKING       | watching what this template pins                                    | Complete | [MAP-UPSTREAM-TRACKING.md](MAP-UPSTREAM-TRACKING.md)             |
+| ID                          | Title                                                                                   | Status   | File                                                             |
+| --------------------------- | --------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------- |
+| MAP-ABSENCE                 | Absence is not one thing                                                                | Complete | [MAP-ABSENCE.md](MAP-ABSENCE.md)                                 |
+| MAP-CAP-POSTURE             | what each dependency gives up, written down before it is needed                         | Complete | [MAP-CAP-POSTURE.md](MAP-CAP-POSTURE.md)                         |
+| MAP-CLAUDE-DESIGN-HANDOFF   | the design tier's client-facing half                                                    | Complete | [MAP-CLAUDE-DESIGN-HANDOFF.md](MAP-CLAUDE-DESIGN-HANDOFF.md)     |
+| MAP-DESIGN-HANDOFF          | Optional external design-tool hand-off                                                  | Complete | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                   |
+| MAP-GATE-PARITY             | a gate authored here must mean the same thing downstream                                | Complete | [MAP-GATE-PARITY.md](MAP-GATE-PARITY.md)                         |
+| MAP-NATIVE-DESIGN-TIER      | a script-first design tier with no Claude Design                                        | Complete | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)           |
+| MAP-NAVIGATION              | Can this repository describe itself to a cold agent?                                    | Complete | [MAP-NAVIGATION.md](MAP-NAVIGATION.md)                           |
+| MAP-PROGRESSIVE-ENHANCEMENT | the technology ladder, the no-JS floor, and the browser contract                        | Complete | [MAP-PROGRESSIVE-ENHANCEMENT.md](MAP-PROGRESSIVE-ENHANCEMENT.md) |
+| MAP-RETRY-AND-IDEMPOTENCY   | a repeated call is safe, and exactly one layer decides to repeat it                     | Complete | [MAP-RETRY-AND-IDEMPOTENCY.md](MAP-RETRY-AND-IDEMPOTENCY.md)     |
+| MAP-SCRIPT-GUARDS           | Declared doctrine gains its script-layer enforcement                                    | Complete | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                     |
+| MAP-SENTENCE-RULES          | Text a reader acts on gets eight sentence rules, one owner, and a gate on changed lines | Complete | [MAP-SENTENCE-RULES.md](MAP-SENTENCE-RULES.md)                   |
+| MAP-SUBDOMAIN-ROUTING       | which surface answers on which host                                                     | Complete | [MAP-SUBDOMAIN-ROUTING.md](MAP-SUBDOMAIN-ROUTING.md)             |
+| MAP-UPSTREAM-TRACKING       | watching what this template pins                                                        | Complete | [MAP-UPSTREAM-TRACKING.md](MAP-UPSTREAM-TRACKING.md)             |
 
 ## Closed
 
