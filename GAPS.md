@@ -2033,9 +2033,9 @@ the design tokens. `00-ASSETS/scripts/CONTEXT.md:14`, `:43` also say it produces
 produces a PDF (`:2`). Nothing in a script, workflow or CI job calls it (re-measured 21/12/2026).
 **Blocked by / Action:** Nothing blocks. MAP-NATIVE-DESIGN-TIER N-014 (S-03) removes its `database`
 and `user-flow` types; this entry holds its other types (stories, GDPR and the rest): find the
-browser the way `render-slop.sh` does or print through syntek-design, read colours from the token
+browser the way `render-slop.sh` does or print through `syntek design`, read colours from the token
 layer, and correct the `CONTEXT.md` wording. MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-052 ports
-`00-ASSETS/scripts/` to syntek-ops, so a fix may land as that port. No map claims it.
+`00-ASSETS/scripts/` to syntek-cli, so a fix may land as that port. No map claims it.
 
 ---
 
@@ -2058,7 +2058,7 @@ for agents, or keys loaded only on demand. No map claims it.
 
 **Type:** Active gap
 **Summary:** MAP-NATIVE-DESIGN-TIER F-01. The design tier's ERD source is the column and FK tables in the `04` stage files (N-009); comparing a shipped story's DB-IMPL record with the Django models or the migration state needs a model to compare with, and the template has none. The comparison **reports differences as information, never failing**: a design scopes and agrees the work, and the build may legitimately differ (Sam, 21/12/2026).
-**Blocked by / Action:** Trigger: the first Django model lands in syntek-base (likely the `design_tokens` app, MAP-NATIVE-DESIGN-TIER N-010/N-029). syntek-design is Rust (N-030), so the check needs the migration state or a Python leg. No map claims it.
+**Blocked by / Action:** Trigger: the first Django model lands in syntek-base (likely the `design_tokens` app, MAP-NATIVE-DESIGN-TIER N-010/N-029). syntek-cli's `design/` folder is Rust (N-030), so the check needs the migration state or a Python leg. No map claims it.
 
 ---
 
