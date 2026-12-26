@@ -10,7 +10,7 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 | Column   | Items |
 | -------- | ----- |
 | Open     | 7     |
-| Fixed    | 12    |
+| Fixed    | 13    |
 | Verified | 4     |
 
 ## Open
@@ -30,6 +30,7 @@ One row per bug report in `21-BUGS/` and `21-BUGS/archive/`, filed under its sta
 | ID                                                                 | Title                                                                                                    | Status | File                                                                                                                                           |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | BUG-DOC-REFERENCES-FULL-RUN-SLOW-10-12-2026                        | `doc-references.sh` takes nearly eight minutes for a full run, on forks per token                        | Fixed  | [BUG-DOC-REFERENCES-FULL-RUN-SLOW-10-12-2026.md](BUG-DOC-REFERENCES-FULL-RUN-SLOW-10-12-2026.md)                                               |
+| BUG-MOBILE-BABEL-RUNTIME-UNDECLARED-24-12-2026                     | the mobile app never declared `@babel/runtime`, and pnpm's `NODE_PATH` hid it                            | Fixed  | [BUG-MOBILE-BABEL-RUNTIME-UNDECLARED-24-12-2026.md](BUG-MOBILE-BABEL-RUNTIME-UNDECLARED-24-12-2026.md)                                         |
 | BUG-PM-ARCHIVE-SELF-FOLDER-LINK-11-12-2026                         | `pm-archive.sh` re-points a plan's link to its own folder as a bare `../`, which `--check` refuses       | Fixed  | [BUG-PM-ARCHIVE-SELF-FOLDER-LINK-11-12-2026.md](BUG-PM-ARCHIVE-SELF-FOLDER-LINK-11-12-2026.md)                                                 |
 | BUG-PM-BOARD-ELIDED-PATH-REWRITE-11-12-2026                        | `pm-board.sh --check` refuses `pm-archive.sh`'s rewrite of an elided path in a frozen file               | Fixed  | [BUG-PM-BOARD-ELIDED-PATH-REWRITE-11-12-2026.md](BUG-PM-BOARD-ELIDED-PATH-REWRITE-11-12-2026.md)                                               |
 | BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026            | the pre-PR hook runs two integrity checks without their required arguments, so every PR is blocked       | Fixed  | [BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026.md](BUG-PRE-PR-HOOK-AUDITS-RUN-WITHOUT-ARGUMENTS-23-11-2026.md)                       |

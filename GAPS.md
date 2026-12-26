@@ -2112,18 +2112,6 @@ settles it; correct the comment either way. No map claims it.
 
 ---
 
-## 21/12/2026 — OPERATOR-DOC-CRAFT says the audits flag a raw `npx`, and none does
-
-**Type:** Active gap
-**Summary:** `how-to/docs/OPERATOR-DOC-CRAFT.md:58-60` says a raw `docker`, `pnpm`, `npm`, `npx`,
-`pip`, `uv` or `python manage.py` invocation in a guide is flagged by "the audits". A grep over
-`code/src/scripts/audits/*.sh`, `.claude/hooks/*.sh` and `lefthook.yml` (21/12/2026) finds no such
-check. Found by MAP-DESIGN-HANDOFF N-012's re-measure.
-**Blocked by / Action:** Nothing blocks it. Add the check, or correct the sentence to name review
-as the enforcement point. No map claims it.
-
----
-
 ## 22/12/2026 — Copier 9.19.1 cannot update a SHA-256 repository, so `shipped-ai` pins its fixtures to SHA-1
 
 **Type:** Active gap
@@ -2170,3 +2158,17 @@ migration.
 **Blocked by / Action:** Nothing blocks it. State the rule in `DATABASE.md`, give the image a
 release mode (or a separate release command) so only that step migrates, and keep workers and
 schedulers from migrating. No map claims it.
+
+## 26/12/2026 — three documents say `_tasks` never run on update, and Copier runs them
+
+**Type:** Active gap
+**Summary:** `how-to/src/TEMPLATE-GUIDE/06-GENERATION.md:22` ("no `_tasks` at all") and its
+`rm -rf .copier` row (`:210`), and the header of `.copier/migrations/v6.0.0-rename-feature-surfaces.sh`
+(`:33-34`), say Copier runs no `_tasks` on update. Copier's documentation, `copier.yml:84-87` and
+`:1117-1120`, `06-GENERATION.md:146` and `14-UPDATING.md:33-35` say it runs them on copy and update,
+which is why the template copy-gates some tasks and leaves `uv lock` ungated. The same guide's
+migrations table (`:200-211`) also omits v7.7.0, v7.8.0, `env-dir-move`, `split-18-tests` and
+`shared-ai-symlinks`, and lists v6.0.0 as advisory where the script acts on directories and
+citations. Found by MAP-BUN-TOPOLOGY's N-021 research (26/12/2026), which cleared its F-03.
+**Blocked by / Action:** Nothing blocks it. Correct the three statements and the migrations table
+(`06-GENERATION.md` is a protected template guide, edited as template work). No map claims it.
