@@ -26,11 +26,11 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 ## Resolving
 
-| ID                        | Title                                                                        | Status    | File                                                         |
-| ------------------------- | ---------------------------------------------------------------------------- | --------- | ------------------------------------------------------------ |
-| MAP-NATIVE-MOBILE-SURFACE | Retire React Native; the mobile surface becomes Kotlin and Swift             | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md) |
-| MAP-REPLIT-SURFACE        | the deploy target is a per-project choice, and Replit is the first one built | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md)               |
-| MAP-SCRIPT-GUARDS         | Declared doctrine gains its script-layer enforcement                         | Resolving | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                 |
+| ID                        | Title                                                                         | Status    | File                                                         |
+| ------------------------- | ----------------------------------------------------------------------------- | --------- | ------------------------------------------------------------ |
+| MAP-NATIVE-MOBILE-SURFACE | The native mobile surface: Kotlin and Swift beside a Replit-only React Native | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md) |
+| MAP-REPLIT-SURFACE        | the deploy target is a per-project choice, and Replit is the first one built  | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md)               |
+| MAP-SCRIPT-GUARDS         | Declared doctrine gains its script-layer enforcement                          | Resolving | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                 |
 
 ## Blockers Clear
 

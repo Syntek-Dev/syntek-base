@@ -1883,8 +1883,9 @@ mobile-true project to a template that retires the surface: the project's own
 predicted". Every optional surface (`mobile/`, `rust/`, `rust/crates/desktop/`) and any future
 retired or renamed tree under `code/src/` has the same blind spot. The same run showed a
 **modified** template file is deleted silently, with no conflict or `.rej`.
-**Blocked by / Action:** MAP-NATIVE-MOBILE-SURFACE S-01 extends the scan to the trees it retires;
-this entry holds the general case. Chart through `wayfinder` before cutting. No map claims it.
+**Blocked by / Action:** MAP-NATIVE-MOBILE-SURFACE S-01 was to extend the scan to the trees it
+retired; it dissolved on 26/12/2026 (the React Native tree is kept, so nothing is retired), and
+this entry now holds the whole case. Chart through `wayfinder` before cutting. No map claims it.
 
 ---
 

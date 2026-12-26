@@ -120,7 +120,8 @@ other node is taken.
 
 - **F-01 — `INCLUDE_MOBILE` may be deleted** — MAP-NATIVE-MOBILE-SURFACE S-01 would halve the
   matrix to 36; the selector-drift probe is what makes that land in the same change. Sharpens
-  when that map resolves.
+  when that map resolves. _Edge 26/12/2026: it resolved the other way — the key becomes
+  `MOBILE_STACK` (MAP-REPLIT-SURFACE S-06), so the case count grows; see the session log._
 - **F-02 — the sweep residue's export-README presence item** — whether S-01's optional-paths gate
   retires F-025 of the `GAPS.md` 12/11/2026 entry, or that item stays with the entry. Sam's call
   at the first RESOLVE batch.
@@ -145,9 +146,10 @@ other node is taken.
 
 ## Session log
 
-| Date       | Node settled | Outcome                                                                  | Frontier redrawn |
-| ---------- | ------------ | ------------------------------------------------------------------------ | ---------------- |
-| 19/11/2026 | —            | Charted; N-001 to N-004 arrived settled; eight nodes open, five blocking | [x]              |
+| Date       | Node settled | Outcome                                                                                                                                                                                                                                                                                                                               | Frontier redrawn |
+| ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| 19/11/2026 | —            | Charted; N-001 to N-004 arrived settled; eight nodes open, five blocking                                                                                                                                                                                                                                                              | [x]              |
+| 26/12/2026 | none (edge)  | MAP-NATIVE-MOBILE-SURFACE batch 4 (Sam): `INCLUDE_MOBILE` is **not** deleted — it becomes `MOBILE_STACK` (none / react-native / native, with `INCLUDE_ANDROID` and `INCLUDE_IOS` under native) via MAP-REPLIT-SURFACE S-06, so F-01's premise is inverted: the matrix grows rather than halves. F-01 stays open for this map to route | n/a              |
 
 ---
 
