@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 26/12/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 29/12/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -2244,3 +2244,18 @@ and enters his own requirements through `intake`. syntek-base's copy never trave
 **Blocked by / Action:** Blocked on S-02's story reaching `Completed`. Then run
 `01-client-requirements` against Sam's sources, and update the MEMORY entry that says
 `/to-questionnaire` is never used here if adoption changes that.
+
+---
+
+## 29/12/2026 — a local-model redaction script waits for an engagement that needs one
+
+**Type:** Planned feature
+**Summary:** `MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md` N-011 (Sam, Q2, Q10 → 3) lets the
+developer redact client material by hand **or** with a local model running offline with no network
+call, so unredacted client data reaches no AI service and no new processor. The owning guide
+(S-05) states that constraint only; no runtime is named and no script ships, so the template has
+no runtime to track. Handed off by the map as an event-triggered outcome.
+**Blocked by / Action:** Trigger: the first engagement whose source volume makes hand redaction
+the bottleneck. Then build an optional drafting script that uses a locally installed runtime,
+reports "could not look" when none is present, never calls a network endpoint, and leaves the
+developer's confirmation as the gate.
