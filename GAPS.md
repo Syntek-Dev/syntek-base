@@ -974,23 +974,6 @@ or story claims this entry.
 
 ---
 
-## 11/11/2026 — the FastMCP doctrine describes 3.x, and 4.x is the current major
-
-**Type:** Planned feature
-**Summary:** FastMCP 4.0.0 shipped on 31/08/2026, and 4.1.6 was current at the 09/11/2026
-sweep. 4.x moves to MCP Python SDK v2, removes server-initiated sampling and roots and every
-3.x deprecation shim, makes model fields snake_case, and moves background tasks into a separate
-`fastmcp-tasks` package. `fastmcp` is not a declared dependency and nothing imports it, but
-`code/docs/MCP-SERVER.md`, its `mcp-server/` sub-docs, the `stack-fastmcp` skill and the
-`FastMCP 3.x` row in `REFERENCES.md` all describe the 3.x API. Ruling D10 (09/11/2026) kept the
-docs on 3.x for the sweep.
-**Blocked by / Action:** Nothing blocks it. It is a docs-and-skill rewrite against FastMCP's
-"Upgrading from FastMCP 3" guide, cut as its own story, and never a version bump folded into
-another change. Do it before the first story that builds the `/mcp/` surface, so that story is
-not built on a superseded API. No map or story claims this entry.
-
----
-
 ## 11/11/2026 — upgrades held at the 09/11/2026 sweep, each with its trigger
 
 **Type:** Active gap
