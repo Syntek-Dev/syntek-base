@@ -95,7 +95,7 @@ by hand. _(Confirmed by Sam, this conversation, 15/10/2026 (Q14).)_
 - **N-004, N-006 and N-009 on MAP-FRAMEWORK-NEUTRAL-FOUNDATION** (composition, selection, where a
   tool sits) are inputs to N-010 here, never blockers.
 - **N-001 on MAP-REGISTER-INDEXES** and `US010` owned the map index, now the generated board.
-- **N-014 and N-015 on MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK** (the feedback record's unit and shape, still Charting) own where a **raw client comment thread** is recorded. N-013 here settled only that the **decision** a comment produces is transcribed into the family's `*-CONSOLIDATED` record citing the register row ID (21/12/2026); an edge, never a blocker, recorded on both maps.
+- **N-014 and N-015 on MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK** (settled 29/12/2026: one record per client contact, in `FEEDBACK-REGISTER.md`) own where a **raw client comment thread** is recorded. N-013 here settled only that the **decision** a comment produces is transcribed into the family's `*-CONSOLIDATED` record citing the register row ID (21/12/2026); an edge, never a blocker, recorded on both maps.
 
 ---
 

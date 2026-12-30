@@ -185,6 +185,7 @@ as a reasonable call under N-013 noted for override. The record, not open items:
 | 01/09/2026 | N-014, N-020, N-021        | Grilled: `18` gains the flagged handoff step; both diagram renders regenerate at `18`; `18` owns the designed diagram                                                                                                        | yes — **all seven story-blockers resolved**; 4 nodes left                     |
 | 01/09/2026 | N-010, N-011, N-022, N-023 | Grilled: brief routes; generated `## Design system` block; tokenised brief template ships; Optional rows in both guides                                                                                                      | **frontier + fog empty — 23/23; five slices cut**                             |
 | 26/12/2026 | —                          | Edge recorded from MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK N-031 and N-037 (Sam): a signed client gate on the design package after `18`; N-037 there decides whether its S-07 absorbs S3 here. No node, count or status changes | n/a — no node moved                                                           |
+| 30/12/2026 | —                          | MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK N-037 settled (Sam): nothing to absorb from S3, since this map was superseded 21/12/2026 and its live decisions moved to MAP-DESIGN-HANDOFF. No node, count or status changes           | n/a — no node moved                                                           |
 
 ---
 
