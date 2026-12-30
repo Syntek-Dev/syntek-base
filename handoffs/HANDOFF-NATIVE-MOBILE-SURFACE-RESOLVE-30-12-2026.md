@@ -6,8 +6,9 @@ Resolve the last two blocking nodes on `MAP-NATIVE-MOBILE-SURFACE`, N-006 and N-
 (Android) and S-04 (iOS) can be cut. This continues the `CUT-PLAN.md` P16 pass: every map is resolved,
 as far as feasible, before any story is cut.
 
-**Read this first: neither node is takeable as recorded.** Both wait on `MAP-FORGE-MIGRATION`, which
-has never been charted. See Next.
+**Read this first:** both nodes are recorded as waiting on `MAP-FORGE-MIGRATION`, which has never been
+charted. **Sam settled the route on 30/12/2026: re-open standing preference 3**, because Forgejo is a
+while off. The map does not say so yet; recording it is the first edit.
 
 ## Done this session (PR #67, merged to `dev` as `7513e2c2`)
 
@@ -33,11 +34,16 @@ has never been charted. See Next.
 
 ## Next
 
-Run `/wayfinder resolve MAP-NATIVE-MOBILE-SURFACE`, and before any survey put the route to Sam:
+Run `/wayfinder resolve MAP-NATIVE-MOBILE-SURFACE` with N-006 and N-007 as one batch, on today's forge
+(GitHub Actions). Do not ask the route again. Re-measure first, then grill:
 
-1. **Re-open standing preference 3**, so N-007 (and perhaps N-006) settles without the forge map.
-2. **Chart `MAP-FORGE-MIGRATION` first**, then return here. This changes the order `GAPS.md` records.
-3. **Leave both nodes parked** until that map exists, and take MAP-GENERATION-COVERAGE instead.
+- **Standing preference 3:** its new wording, and what the CI built now owes a later forge move.
+- **N-007:** Android on Linux CI, independent of any Mac decision.
+- **N-006:** the macOS runner. GitHub-hosted macOS runners are a candidate the node does not list; look
+  up their current terms and cost before the round.
+- **F-04** (the migration deferred indefinitely) is probably answered by the same decision.
+- **Follow the change through:** the Destination, the S-03 and S-04 rows, the gate checkbox,
+  `GAPS.md:1832` and the S-03 and S-04 rows in `CUT-PLAN.md` all cite the forge dependency.
 
 ## Next skills
 
