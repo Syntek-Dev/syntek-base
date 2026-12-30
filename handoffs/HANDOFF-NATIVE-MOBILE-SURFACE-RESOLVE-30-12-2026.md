@@ -16,8 +16,8 @@ has never been charted. See Next.
 - **Edges recorded** on MAP-NATIVE-DESIGN-TIER, MAP-DESIGN-HANDOFF, MAP-CLAUDE-DESIGN-HANDOFF,
   MAP-PM-TOOL-NEUTRAL-SYNC and MAP-FRAMEWORK-NEUTRAL-FOUNDATION.
 - **Dependency advisories cleared** in `pnpm-lock.yaml` and `code/src/rust/Cargo.lock` (`19787833`).
-- **CI on PR #67:** no check had failed when this was written, but 8 were still pending at the merge
-  (template tokens and generation, tests, Rust, hook-arming). Their result was not seen.
+- **CI on PR #67:** no check had failed when this was written, but 2 of the 8 pending at the merge had
+  not finished. Check with `gh pr checks 67`.
 
 ## In-flight
 
@@ -28,14 +28,16 @@ has never been charted. See Next.
 - `…MAP-NATIVE-MOBILE-SURFACE.md:47`: standing preference 3, native after the forge migration. This is
   the source of both blockers.
 - `…MAP-NATIVE-MOBILE-SURFACE.md:237`: F-04, a forge migration deferred indefinitely. Still in the fog.
-- `GAPS.md:1832`: the forge migration has no map. Its action says nothing blocks the charting.
+- `GAPS.md:1832`: the forge migration has no map. Its action says to chart it
+  **after** the P16 resolve pass, though nothing blocks it sooner.
 
 ## Next
 
 Run `/wayfinder resolve MAP-NATIVE-MOBILE-SURFACE`, and before any survey put the route to Sam:
 
 1. **Re-open standing preference 3**, so N-007 (and perhaps N-006) settles without the forge map.
-2. **Chart `MAP-FORGE-MIGRATION` first**, then return here.
+2. **Chart `MAP-FORGE-MIGRATION` first**, then return here. This changes the order `GAPS.md` records.
+3. **Leave both nodes parked** until that map exists, and take MAP-GENERATION-COVERAGE instead.
 
 ## Next skills
 
