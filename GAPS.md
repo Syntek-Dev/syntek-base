@@ -864,22 +864,6 @@ No map or story claims this entry.
 
 ---
 
-## 05/11/2026 — two owners disagree on what absent and not-owned answer for a caller-scoped lookup
-
-**Type:** Active gap
-**Summary:** `code/docs/api-design/CLIENT-PATTERNS.md` → _Errors_ sends HTMX "Not permitted" as a
-403 with nothing to swap, so for a caller-scoped lookup absent (a 200 not-found partial) and
-not-owned (a 403) differ on the wire — the oracle `code/docs/security/AUTH-AND-AUTHZ.md` →
-_Anti-Enumeration_ forbids. And _Anti-Enumeration_ prescribes `"Access denied."` / `"FORBIDDEN"`
-for both, against the 404 and `not_found` that `code/docs/api-design/AUTH-AND-ERRORS.md` and
-`code/docs/ABSENCE.md` use. A documentation conflict with no shipped endpoint behind it. Finding
-F-006 in "project-management/src/20-FINDINGS/archive/FINDING-US003-ABSENCE-GUIDE-05-11-2026.md".
-**Blocked by / Action:** Nothing blocks it. Exempt a caller-scoped lookup from CLIENT-PATTERNS'
-403 row, and state once in _Anti-Enumeration_ which single answer absent and not-owned share. No
-map or story claims this entry.
-
----
-
 ## 05/11/2026 — `doc-references.sh` does not test file-relative Markdown link targets
 
 ✅ CLOSED 06/11/2026 — fixed in US004's workflow 23 fix rounds (findings F-035 and F-037 to F-040 in
