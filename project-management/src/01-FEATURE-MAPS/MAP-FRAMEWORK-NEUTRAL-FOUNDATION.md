@@ -366,7 +366,8 @@ against the current tree; no claim was refuted.
   becomes a node only when a project needs it.
 - **F-08 — Forge choice** — A self-hosted forge (Forgejo Actions) as a CI option for generated
   projects. MAP-NATIVE-MOBILE-SURFACE N-005 owns where the forge migration is charted; this item
-  waits on that answer.
+  waits on that answer. _Edge 30/12/2026:_ native mobile no longer waits on the migration (its standing
+  preference 3 is now a portability rule), and Forgejo Runner has no official macOS support.
 
 ---
 

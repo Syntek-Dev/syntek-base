@@ -607,7 +607,13 @@ states none (:112-113). N-007 cites this section by line (see **Owed**).
 
 ---
 
-## MAP-NATIVE-MOBILE-SURFACE — blocked (P5, first)
+## MAP-NATIVE-MOBILE-SURFACE — blockers clear (30/12/2026)
+
+**Amended 30/12/2026:** the map is `Blockers Clear` with no node open, S-01 dissolved into
+MAP-REPLIT-SURFACE S-06 on 26/12/2026, and S-03 and S-04 no longer wait on the forge migration. Only
+those two rows are updated here. The paragraph below, the S-01 and S-02 rows, and the rows elsewhere
+that hold on S-01 deleting the React Native tree predate this and are restated at the cut-plan update
+P16 schedules.
 
 `Resolving`, chart drawn and no node resolved (MAP-NATIVE-MOBILE-SURFACE.md:4-6). **The blocking count disagrees with itself:** 9 in
 the header and gate (:6, :246), 11 `yes` in the frontier, 13 nodes marked `⛔` in the slice table.
@@ -619,12 +625,12 @@ MAP-PIN-DETECT-MOVE S-09 builds on**, which holds that slice (P11; MAP-PIN-DETEC
 this map gains the edge at its next sitting (see **Owed**). **S-01's story also carries the `INCLUDE_MOBILE`
 criteria count and test code** from US009 to US012, all shipped (P15, Q3; see **Owed**).
 
-| Order | Slice(s) | Working title                           | SP  | MoSCoW | Depends on                                                                                                         | Status    | Story |
-| ----- | -------- | --------------------------------------- | --- | ------ | ------------------------------------------------------------------------------------------------------------------ | --------- | ----- |
-| 1     | S-01     | Retire the React Native surface         | —   | —      | N-001 to N-003 (blocking), and N-005 (blocking in the frontier); "the only slice cuttable in the near term" (:129) | `Blocked` | —     |
-| 2     | S-02     | The cross-native doctrine layer         | —   | —      | two to five blocking nodes (frontier vs slice table); may proceed ahead of the forge (:130)                        | `Blocked` | —     |
-| 3     | S-03     | The Android surface (`INCLUDE_ANDROID`) | —   | —      | the forge migration, N-005 (:130-131); its own `⛔` N-007 to N-009, N-007 after N-005 (:124, :149)                 | `Blocked` | —     |
-| 4     | S-04     | The iOS surface (`INCLUDE_IOS`)         | —   | —      | S-03 (:133-135) and the forge migration; its own `⛔` N-006 and N-010 (:125)                                       | `Blocked` | —     |
+| Order | Slice(s) | Working title                           | SP  | MoSCoW | Depends on                                                                                                         | Status     | Story |
+| ----- | -------- | --------------------------------------- | --- | ------ | ------------------------------------------------------------------------------------------------------------------ | ---------- | ----- |
+| 1     | S-01     | Retire the React Native surface         | —   | —      | N-001 to N-003 (blocking), and N-005 (blocking in the frontier); "the only slice cuttable in the near term" (:129) | `Blocked`  | —     |
+| 2     | S-02     | The cross-native doctrine layer         | —   | —      | two to five blocking nodes (frontier vs slice table); may proceed ahead of the forge (:130)                        | `Blocked`  | —     |
+| 3     | S-03     | The Android surface (`INCLUDE_ANDROID`) | —   | —      | S-02; no longer the forge migration, and N-007 settled (30/12/2026)                                                | `Proposed` | —     |
+| 4     | S-04     | The iOS surface (`INCLUDE_IOS`)         | —   | —      | S-03; no longer the forge migration, and N-006 settled (30/12/2026); needs no owned Mac                            | `Proposed` | —     |
 
 ---
 

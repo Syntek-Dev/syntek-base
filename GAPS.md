@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 29/12/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 30/12/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -1833,10 +1833,13 @@ both runs it twice. The comment states every step is idempotent. Closing this en
 
 **Type:** Planned feature
 **Summary:** The move off GitHub (Forgejo is the named target, `MAP-RULE-OWNERSHIP.md`) touches
-37 workflows and GitHub-specific required-check semantics, and no map or register entry held it.
-MAP-NATIVE-MOBILE-SURFACE N-005 (Sam, 11/12/2026) settled that it is charted as its own
-`MAP-FORGE-MIGRATION`. Its N-006 and N-007, and so slices S-03 and S-04, wait on that map;
-MAP-FRAMEWORK-NEUTRAL-FOUNDATION F-08 and the cut plan's S-03/S-04 rows cite the same dependency.
+44 workflows (measured 30/12/2026; this entry said 37, the count at 20/09/2026) and GitHub-specific
+required-check semantics, and no map holds it. MAP-NATIVE-MOBILE-SURFACE N-005 (Sam, 11/12/2026)
+settled that it is charted as its own `MAP-FORGE-MIGRATION`. **Native mobile no longer waits on it**
+(Sam, 30/12/2026): Forgejo is a while off, so that map's standing preference 3 became a portability
+rule. MAP-FRAMEWORK-NEUTRAL-FOUNDATION F-08 still cites this migration.
+**Input for the map:** Forgejo Runner has no official macOS support — it is tested on Linux only
+(read 30/12/2026) — so the iOS job needs its own answer at the move.
 **Blocked by / Action:** Nothing blocks the charting. Chart `MAP-FORGE-MIGRATION` through
 `wayfinder` after the P16 resolve pass; that map claims this entry and removes it.
 
@@ -2259,3 +2262,50 @@ no runtime to track. Handed off by the map as an event-triggered outcome.
 the bottleneck. Then build an optional drafting script that uses a locally installed runtime,
 reports "could not look" when none is present, never calls a network endpoint, and leaves the
 developer's confirmation as the gate.
+
+---
+
+## 30/12/2026 — no Mac exists for the self-hosted iOS runner
+
+**Type:** Blocker
+**Summary:** MAP-NATIVE-MOBILE-SURFACE N-006 (Sam, 30/12/2026) runs iOS CI in generated projects on
+an owned Mac, one fresh macOS virtual machine per job, and Sam owns no Mac. Until one exists, a
+generated project's iOS job reports as not run. S-04 is not held: this public repository proves the
+iOS tree on a GitHub-hosted macOS runner. The virtual-machine tooling is unchecked. Apple's licence
+allows two macOS virtual machines per Mac for development and testing (macOS 27 licence, Section
+2B(iii)).
+**Blocked by / Action:** Blocked on buying a Mac. Then choose and prove the per-job virtual-machine
+tooling, register the runner for private repositories only, and write the operator guide through
+`how-to/workflows/09-write-operator-guide/`. Re-check GitHub's self-hosted runner charge first: a fee
+for private repositories was postponed, not withdrawn.
+
+---
+
+## 30/12/2026 — the template guides say a binary breaks generation, and Copier copies it unchanged
+
+**Type:** Active gap
+**Summary:** `11-CUSTOMISING.md` (_Binaries and `_templates_suffix`_), `02-STACK.md` (_Why Expo rather
+than bare React Native_, constraint 1), `12-EXTENDING.md` and the comment above `*.pdf` in
+`copier.yml` say a binary must be excluded or generation fails. Measured 30/12/2026 on Copier 9.19.3 <!-- doc-references: template-only -->
+with an empty `_templates_suffix`: a 60 KB random-byte JAR and a small PNG were copied
+byte-for-byte, exit 0. An exclusion entry would instead stop the file reaching the project, which
+matters to the Gradle wrapper in MAP-NATIVE-MOBILE-SURFACE S-03. Not tested: the template's minimum
+Copier version, and a binary that happens to decode as UTF-8, which would still go through Jinja.
+**Blocked by / Action:** Nothing blocks it. Test the minimum supported Copier version, then correct
+all four places. `02-STACK.md` calls this the deciding reason for Expo, so restate that reasoning
+rather than only deleting the line. No map claims it.
+
+---
+
+## 30/12/2026 — the required-checks guide says a skipped job never reports, and GitHub says it reports success
+
+**Type:** Active gap
+**Summary:** `project-management/docs/git/PR-AND-REQUIRED-CHECKS.md` (_The guard's level matters_) says
+a job-level surface guard makes the job skip "rather than report, and the check never arrives".
+GitHub's _Troubleshooting required status checks_ page (read 30/12/2026) says a job skipped by a
+conditional reports "Success"; only a workflow skipped by path, branch or commit-message filtering
+stays pending. The step-level rule may still stand on the reason `test.yml` gives, that "never ran" is
+not "nothing to run", but its stated mechanism is wrong. The same guide says 20 of 26 audits are
+path-filtered; its own command gives 26 of 34 on 30/12/2026.
+**Blocked by / Action:** Nothing blocks it. Correct the mechanism, decide whether the step-level rule
+stands on the remaining reason, and replace the count. No map claims it.

@@ -10,8 +10,8 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | Column         | Items |
 | -------------- | ----- |
 | Charting       | 3     |
-| Resolving      | 2     |
-| Blockers Clear | 9     |
+| Resolving      | 1     |
+| Blockers Clear | 10    |
 | Complete       | 13    |
 | Closed         | 0     |
 
@@ -25,24 +25,24 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 ## Resolving
 
-| ID                        | Title                                                                         | Status    | File                                                         |
-| ------------------------- | ----------------------------------------------------------------------------- | --------- | ------------------------------------------------------------ |
-| MAP-NATIVE-MOBILE-SURFACE | The native mobile surface: Kotlin and Swift beside a Replit-only React Native | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md) |
-| MAP-REPLIT-SURFACE        | the deploy target is a per-project choice, and Replit is the first one built  | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md)               |
+| ID                 | Title                                                                        | Status    | File                                           |
+| ------------------ | ---------------------------------------------------------------------------- | --------- | ---------------------------------------------- |
+| MAP-REPLIT-SURFACE | the deploy target is a per-project choice, and Replit is the first one built | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md) |
 
 ## Blockers Clear
 
-| ID                                   | Title                                                                   | Status         | File                                                                               |
-| ------------------------------------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------- |
-| MAP-BUN-TOPOLOGY                     | Bun replaces pnpm, and Node wherever Node is not needed                 | Blockers Clear | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                         |
-| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                | Blockers Clear | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
-| MAP-FRAMEWORK-NEUTRAL-FOUNDATION     | Shared engineering guidance and composable project generation           | Blockers Clear | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md)         |
-| MAP-INSTRUCTION-DELIVERY             | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md)                         |
-| MAP-MUTATION-TESTING                 | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)                                 |
-| MAP-PIN-DETECT-MOVE                  | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)                                   |
-| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways               | Blockers Clear | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
-| MAP-REGISTER-INDEXES                 | an index per register, and a gate that keeps it true                    | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)                                 |
-| MAP-RULE-OWNERSHIP                   | one rule, one home, and a guard that keeps it there                     | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)                                     |
+| ID                                   | Title                                                                         | Status         | File                                                                               |
+| ------------------------------------ | ----------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------- |
+| MAP-BUN-TOPOLOGY                     | Bun replaces pnpm, and Node wherever Node is not needed                       | Blockers Clear | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                         |
+| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                      | Blockers Clear | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
+| MAP-FRAMEWORK-NEUTRAL-FOUNDATION     | Shared engineering guidance and composable project generation                 | Blockers Clear | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md)         |
+| MAP-INSTRUCTION-DELIVERY             | `.ai/` as the single source, four hosts, and a gate behind each adapter       | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md)                         |
+| MAP-MUTATION-TESTING                 | Mutation testing across language profiles                                     | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)                                 |
+| MAP-NATIVE-MOBILE-SURFACE            | The native mobile surface: Kotlin and Swift beside a Replit-only React Native | Blockers Clear | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md)                       |
+| MAP-PIN-DETECT-MOVE                  | Pin every dependency, scan the pins, move them deliberately                   | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)                                   |
+| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways                     | Blockers Clear | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
+| MAP-REGISTER-INDEXES                 | an index per register, and a gate that keeps it true                          | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)                                 |
+| MAP-RULE-OWNERSHIP                   | one rule, one home, and a guard that keeps it there                           | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)                                     |
 
 ## Complete
 
