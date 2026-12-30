@@ -9,26 +9,26 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 | Column         | Items |
 | -------------- | ----- |
-| Charting       | 3     |
-| Resolving      | 2     |
+| Charting       | 4     |
+| Resolving      | 1     |
 | Blockers Clear | 9     |
-| Complete       | 13    |
+| Complete       | 14    |
 | Closed         | 0     |
 
 ## Charting
 
 | ID                        | Title                                                                                                   | Status   | File                                                         |
 | ------------------------- | ------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------ |
+| MAP-API-VERSIONING        | The whole API contract, versioned so old callers keep working, on any framework                         | Charting | [MAP-API-VERSIONING.md](MAP-API-VERSIONING.md)               |
 | MAP-GENERATION-COVERAGE   | Every valid offered configuration generates a complete, gated project                                   | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)     |
 | MAP-PERCEIVED-PERFORMANCE | A useful first view early and honest feedback after, balanced across UX, UI and backend on every device | Charting | [MAP-PERCEIVED-PERFORMANCE.md](MAP-PERCEIVED-PERFORMANCE.md) |
 | MAP-SLOP-GATING           | Machine-authored tells stated once, tiered and gated on every surface, every framework                  | Charting | [MAP-SLOP-GATING.md](MAP-SLOP-GATING.md)                     |
 
 ## Resolving
 
-| ID                        | Title                                                                         | Status    | File                                                         |
-| ------------------------- | ----------------------------------------------------------------------------- | --------- | ------------------------------------------------------------ |
-| MAP-NATIVE-MOBILE-SURFACE | The native mobile surface: Kotlin and Swift beside a Replit-only React Native | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md) |
-| MAP-REPLIT-SURFACE        | the deploy target is a per-project choice, and Replit is the first one built  | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md)               |
+| ID                 | Title                                                                        | Status    | File                                           |
+| ------------------ | ---------------------------------------------------------------------------- | --------- | ---------------------------------------------- |
+| MAP-REPLIT-SURFACE | the deploy target is a per-project choice, and Replit is the first one built | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md) |
 
 ## Blockers Clear
 
@@ -54,6 +54,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | MAP-DESIGN-HANDOFF          | Optional external design-tool hand-off                                                  | Complete | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                   |
 | MAP-GATE-PARITY             | a gate authored here must mean the same thing downstream                                | Complete | [MAP-GATE-PARITY.md](MAP-GATE-PARITY.md)                         |
 | MAP-NATIVE-DESIGN-TIER      | a script-first design tier with no Claude Design                                        | Complete | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)           |
+| MAP-NATIVE-MOBILE-SURFACE   | The native mobile surface: Kotlin and Swift beside a Replit-only React Native           | Complete | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md)     |
 | MAP-NAVIGATION              | Can this repository describe itself to a cold agent?                                    | Complete | [MAP-NAVIGATION.md](MAP-NAVIGATION.md)                           |
 | MAP-PROGRESSIVE-ENHANCEMENT | the technology ladder, the no-JS floor, and the browser contract                        | Complete | [MAP-PROGRESSIVE-ENHANCEMENT.md](MAP-PROGRESSIVE-ENHANCEMENT.md) |
 | MAP-RETRY-AND-IDEMPOTENCY   | a repeated call is safe, and exactly one layer decides to repeat it                     | Complete | [MAP-RETRY-AND-IDEMPOTENCY.md](MAP-RETRY-AND-IDEMPOTENCY.md)     |
