@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 26/12/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 29/12/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -2215,3 +2215,47 @@ usable moment, and the consent and PECR question they raise. Handed off by
 MAP-PERCEIVED-PERFORMANCE F-02 (route 5).
 **Blocked by / Action:** Trigger: a surface's posture leaves `development`
 (`how-to/src/DEPLOYMENT-POSTURE.md`).
+
+---
+
+## 26/12/2026 — grill-with-docs routes decisions into story-plan sections that do not exist
+
+**Type:** Active gap
+**Summary:** `.claude/skills/grill-with-docs/SKILL.md:21` records a scope or requirement decision
+in "the `### Requirements` / `### Open Questions` sections of the story plan", but
+`project-management/src/17-STORY-PLANS/00-STORY-PLAN-US000-TEMPLATE.md` has neither heading
+(`rg -c 'Open Questions'` returns 0; the nearest are Problem Statement, Key Decisions and
+Dependencies), so the route points nowhere. Found while re-measuring
+`MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md` N-003, 26/12/2026; unrelated to that map.
+**Blocked by / Action:** Nothing blocks it. Repoint the skill's row at the template's real
+sections, or add the two headings to the template. Decide which, then edit the other in the same change.
+
+---
+
+## 26/12/2026 — syntek-base adopts its own requirements register once the intake slice ships
+
+**Type:** Planned feature
+**Summary:** `MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md` N-008 (Sam, Q11 → 2 "for now") leaves
+syntek-base's own `REQUIREMENTS-REGISTER.md` empty while S-02 (the requirements intake) is built.
+Once it ships, Sam, as syntek-base's client (`.claude/MEMORY.md`, 11/12/2026), adopts the register
+and enters his own requirements through `intake`. syntek-base's copy never travels, because
+`copier.yml` excludes `project-management/src/**` and the generated register comes from the blank
+`.copier/` seed. <!-- doc-references: template-only -->
+**Blocked by / Action:** Blocked on S-02's story reaching `Completed`. Then run
+`01-client-requirements` against Sam's sources, and update the MEMORY entry that says
+`/to-questionnaire` is never used here if adoption changes that.
+
+---
+
+## 29/12/2026 — a local-model redaction script waits for an engagement that needs one
+
+**Type:** Planned feature
+**Summary:** `MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md` N-011 (Sam, Q2, Q10 → 3) lets the
+developer redact client material by hand **or** with a local model running offline with no network
+call, so unredacted client data reaches no AI service and no new processor. The owning guide
+(S-05) states that constraint only; no runtime is named and no script ships, so the template has
+no runtime to track. Handed off by the map as an event-triggered outcome.
+**Blocked by / Action:** Trigger: the first engagement whose source volume makes hand redaction
+the bottleneck. Then build an optional drafting script that uses a locally installed runtime,
+reports "could not look" when none is present, never calls a network endpoint, and leaves the
+developer's confirmation as the gate.

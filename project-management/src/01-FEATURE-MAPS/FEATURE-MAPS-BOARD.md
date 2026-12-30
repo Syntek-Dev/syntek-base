@@ -9,20 +9,19 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 | Column         | Items |
 | -------------- | ----- |
-| Charting       | 4     |
+| Charting       | 3     |
 | Resolving      | 2     |
-| Blockers Clear | 8     |
+| Blockers Clear | 9     |
 | Complete       | 13    |
 | Closed         | 0     |
 
 ## Charting
 
-| ID                                   | Title                                                                                                   | Status   | File                                                                               |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------- |
-| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                                                | Charting | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
-| MAP-GENERATION-COVERAGE              | Every valid offered configuration generates a complete, gated project                                   | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)                           |
-| MAP-PERCEIVED-PERFORMANCE            | A useful first view early and honest feedback after, balanced across UX, UI and backend on every device | Charting | [MAP-PERCEIVED-PERFORMANCE.md](MAP-PERCEIVED-PERFORMANCE.md)                       |
-| MAP-SLOP-GATING                      | Machine-authored tells stated once, tiered and gated on every surface, every framework                  | Charting | [MAP-SLOP-GATING.md](MAP-SLOP-GATING.md)                                           |
+| ID                        | Title                                                                                                   | Status   | File                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------ |
+| MAP-GENERATION-COVERAGE   | Every valid offered configuration generates a complete, gated project                                   | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)     |
+| MAP-PERCEIVED-PERFORMANCE | A useful first view early and honest feedback after, balanced across UX, UI and backend on every device | Charting | [MAP-PERCEIVED-PERFORMANCE.md](MAP-PERCEIVED-PERFORMANCE.md) |
+| MAP-SLOP-GATING           | Machine-authored tells stated once, tiered and gated on every surface, every framework                  | Charting | [MAP-SLOP-GATING.md](MAP-SLOP-GATING.md)                     |
 
 ## Resolving
 
@@ -33,16 +32,17 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 ## Blockers Clear
 
-| ID                               | Title                                                                   | Status         | File                                                                       |
-| -------------------------------- | ----------------------------------------------------------------------- | -------------- | -------------------------------------------------------------------------- |
-| MAP-BUN-TOPOLOGY                 | Bun replaces pnpm, and Node wherever Node is not needed                 | Blockers Clear | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                 |
-| MAP-FRAMEWORK-NEUTRAL-FOUNDATION | Shared engineering guidance and composable project generation           | Blockers Clear | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md) |
-| MAP-INSTRUCTION-DELIVERY         | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md)                 |
-| MAP-MUTATION-TESTING             | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)                         |
-| MAP-PIN-DETECT-MOVE              | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)                           |
-| MAP-PM-TOOL-NEUTRAL-SYNC         | one sync seam for every PM tool, and Hive syncs both ways               | Blockers Clear | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                 |
-| MAP-REGISTER-INDEXES             | an index per register, and a gate that keeps it true                    | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)                         |
-| MAP-RULE-OWNERSHIP               | one rule, one home, and a guard that keeps it there                     | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)                             |
+| ID                                   | Title                                                                   | Status         | File                                                                               |
+| ------------------------------------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------- |
+| MAP-BUN-TOPOLOGY                     | Bun replaces pnpm, and Node wherever Node is not needed                 | Blockers Clear | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                         |
+| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                | Blockers Clear | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
+| MAP-FRAMEWORK-NEUTRAL-FOUNDATION     | Shared engineering guidance and composable project generation           | Blockers Clear | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md)         |
+| MAP-INSTRUCTION-DELIVERY             | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md)                         |
+| MAP-MUTATION-TESTING                 | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)                                 |
+| MAP-PIN-DETECT-MOVE                  | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)                                   |
+| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways               | Blockers Clear | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
+| MAP-REGISTER-INDEXES                 | an index per register, and a gate that keeps it true                    | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)                                 |
+| MAP-RULE-OWNERSHIP                   | one rule, one home, and a guard that keeps it there                     | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)                                     |
 
 ## Complete
 
