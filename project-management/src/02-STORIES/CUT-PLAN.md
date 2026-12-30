@@ -1,6 +1,6 @@
 # CUT-PLAN — which map slice becomes which story, and in what order
 
-**Last Updated**: 21/12/2026 **Version**: 0.2.8 **Maintained By**: Sam
+**Last Updated**: 30/12/2026 **Version**: 0.2.9 **Maintained By**: Sam
 **Language**: British English (en_GB)
 
 ---
@@ -612,7 +612,9 @@ states none (:112-113). N-007 cites this section by line (see **Owed**).
 **Amended 30/12/2026:** the map is `Complete` with no node open and no fog, S-01 dissolved into
 MAP-REPLIT-SURFACE S-06 on 26/12/2026, and S-03 and S-04 no longer wait on the forge migration. Only
 those two rows are updated and S-05 and S-06 added; S-05 builds before S-03 and waits on
-MAP-API-VERSIONING, which this plan does not list yet. The paragraph below, the S-01 and S-02 rows, and the rows elsewhere
+MAP-API-VERSIONING. **This plan does not list that map or MAP-REPLIT-SURFACE yet**; the latter's S-01 and
+S-06 build before S-02 here, and its S-07 last. The count table near the top still shows this map with four
+blocked slices. The paragraph below, the S-01 and S-02 rows, and the rows elsewhere
 that hold on S-01 deleting the React Native tree predate this and are restated at the cut-plan update
 P16 schedules.
 
@@ -632,7 +634,7 @@ criteria count and test code** from US009 to US012, all shipped (P15, Q3; see **
 | 2     | S-02     | The cross-native doctrine layer                | —   | —      | two to five blocking nodes (frontier vs slice table); may proceed ahead of the forge (:130)                        | `Blocked`  | —     |
 | 3     | S-03     | The Android surface (`INCLUDE_ANDROID`)        | —   | —      | S-02 and S-05; no longer the forge migration, and N-007 settled (30/12/2026)                                       | `Proposed` | —     |
 | 4     | S-04     | The iOS surface (`INCLUDE_IOS`)                | —   | —      | S-03; no longer the forge migration, and N-006 settled (30/12/2026); needs no owned Mac                            | `Proposed` | —     |
-| 5     | S-05     | The API contract for installed apps            | —   | —      | MAP-API-VERSIONING S-01 and MAP-RETRY-AND-IDEMPOTENCY S-03; built before S-03                                      | `Proposed` | —     |
+| 5     | S-05     | The API contract for installed apps            | —   | —      | MAP-API-VERSIONING S-01, whose blocking nodes are open, and MAP-RETRY-AND-IDEMPOTENCY S-03; built before S-03      | `Blocked`  | —     |
 | 6     | S-06     | Offline reading and writing on Android and iOS | —   | —      | S-03, S-04, S-05                                                                                                   | `Proposed` | —     |
 
 ---

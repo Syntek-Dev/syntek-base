@@ -19,7 +19,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 | ID                        | Title                                                                                                   | Status   | File                                                         |
 | ------------------------- | ------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------ |
-| MAP-API-VERSIONING        | Every API converts between versions, so old callers keep working                                        | Charting | [MAP-API-VERSIONING.md](MAP-API-VERSIONING.md)               |
+| MAP-API-VERSIONING        | The whole API contract, versioned so old callers keep working, on any framework                         | Charting | [MAP-API-VERSIONING.md](MAP-API-VERSIONING.md)               |
 | MAP-GENERATION-COVERAGE   | Every valid offered configuration generates a complete, gated project                                   | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)     |
 | MAP-PERCEIVED-PERFORMANCE | A useful first view early and honest feedback after, balanced across UX, UI and backend on every device | Charting | [MAP-PERCEIVED-PERFORMANCE.md](MAP-PERCEIVED-PERFORMANCE.md) |
 | MAP-SLOP-GATING           | Machine-authored tells stated once, tiered and gated on every surface, every framework                  | Charting | [MAP-SLOP-GATING.md](MAP-SLOP-GATING.md)                     |
