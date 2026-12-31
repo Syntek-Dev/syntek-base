@@ -395,6 +395,9 @@ Also answered: C-13, U-3 and U-11 (N-006), U-2 (N-008), D-02 and the primary key
   say how an async handler fits.
 - **A separate frontend on the same domain uses the session cookie (N-065):** AS:67, AE:22 and W4:91-93 allow that
   cookie to same-origin callers only, and a frontend on another subdomain is cross-origin.
+- **Messages are fixed text (N-069):** AE:117 copies Pydantic's `error["msg"]` into `details[].message`, so a
+  framework's or a validator's wording reaches the caller and can name a new field. It becomes fixed text chosen by
+  the kind of error. AE:69-70 gains the rule that a message never names a field.
 
 **Read beside L-6.** AE:189-199 and NINJA:304-307 show Ninja's `AnonRateThrottle` without saying whose address
 it counts. Neither makes the false claim, so neither is a row, but S-11 should read them.

@@ -1,7 +1,8 @@
 # API version conversion by framework — where one contract can attach
 
 **Written and all sources read**: 30/12/2026; **Method**: read-only; official documentation and
-tagged source, nothing installed or run, except Django Ninja, run on 31/12/2026 (see _Django Ninja, run_); **Labels**: _stated_ (the cited source says it),
+tagged source, nothing installed or run at that date. **Seven of the stacks were
+run on 31/12/2026** (see _Django Ninja, run_ and _The other six, run_); where a run and a reading differ, the run holds; **Labels**: _stated_ (the cited source says it),
 _inferred_ (follows from the cited source, not said there), _not stated_ (not found in what was read)
 
 Bracketed codes such as [DJ1] point to the list under **Sources**.
@@ -18,7 +19,11 @@ up before validation and the reply converted down.
 ## Verdict
 
 **The behaviour is portable; the attachment point is not.** Every stack can convert a buffered JSON
-body between authentication and validation, but four different shapes of hook do it:
+body between authentication and validation, but, as read, four different shapes of hook do it.
+**The runs of 31/12/2026 narrow this:** one hook was not enough in any stack run. Django
+Ninja, Go, Axum, Laravel and Express catch the reply and the request in two different places; Nuxt adds an error
+handler to its last middleware; Next uses one wrapper on every route file, with rewrites and a catch-all route
+(_The other six, run_). As read:
 
 - **One hook around the handler:** Go, Axum, Laravel, and Express under Angular SSR.
 - **A callback inside the controller:** Rails.
@@ -50,7 +55,7 @@ application code in Go, Axum, Next, Nuxt and Express, so their order there is th
 | **Django 6.1.4, plain**           | Yes where middleware authenticates; no where the view does (inferred) [DJ1]                                                     | Read yes; no public setter, `body` is read-only [DJ2]                                | Yes [DJ1]                                                          | No `content`; may be wrapped, never consumed [DJ1]                        | None made by Django itself: exceptions become responses between layers [DJ1]                                                                                              | None found; not stated                              | `Client` yes (inferred); `RequestFactory` no [DJ4]                                                                                                                 |
 | **Django Ninja 1.8.0**            | Yes: the auth callback for set-up [NJ7]; the parser, for bodies only [NJ1] [NJ2]                                                | Yes: its return value is what is validated [NJ2]                                     | Yes: the renderer [NJ4]                                            | Items skip the renderer [NJ1]                                             | 405 [NJ1]; an unhandled exception [NJ3]; a URL no operation matches and body-too-large (inferred) [NJ2] [NJ3]                                                             | Built in, one per `NinjaAPI` [NJ5]                  | Ninja `TestClient`: parser and renderer yes, Django middleware no (inferred) [NJ6]                                                                                 |
 | **Go 1.27.5 `net/http`**          | Yes: a wrapping `Handler` (inferred) [GO1]                                                                                      | Yes: `Request.Body` is an exported field [GO1]                                       | Yes, by passing a buffering `ResponseWriter` (inferred) [GO1]      | A wrapper may lose `Flusher`; test at run time [GO1]                      | None made by the mux if it wraps the mux; all if it wraps one route (inferred) [GO2]                                                                                      | None in the package; third party [GO4]              | Whichever handler the test calls (inferred) [GO3]                                                                                                                  |
-| **Rust, Axum 0.8.9**              | Yes: a Tower layer [AX1]                                                                                                        | Yes: split, buffer, rebuild [AX2]                                                    | Yes, `map_response` or after `next.run` [AX1]                      | Buffering fails on a long-running stream [AX2]                            | None made by the router with `layer`; 404 and 405 with `route_layer` [AX3] [AX4]                                                                                          | Third party: `utoipa` [AX7]                         | Yes: the router is called as a service [AX8]                                                                                                                       |
+| **Rust, Axum 0.8.9**              | Yes: a Tower layer [AX1]                                                                                                        | Yes: split, buffer, rebuild [AX2]                                                    | Yes, `map_response` or after `next.run` [AX1]                      | Buffering fails on a long-running stream [AX2]                            | None made by the router with `layer`; an unknown URL with `Router::route_layer`, and the 405 with `MethodRouter::route_layer` _(corrected 31/12/2026)_ [AX3] [AX4]        | Third party: `utoipa` [AX7]                         | Yes: the router is called as a service [AX8]                                                                                                                       |
 | **Next 16.5.3 route handlers**    | No framework hook; a function wrapping each handler (inferred) [NX1] [NX3], or one handler shared across a catch-all path [NX3] | In the wrapper yes; `proxy` can read it, and lists no way to pass a new one on [NX1] | In the wrapper yes (inferred); `proxy` runs before the route [NX1] | Handler may return a `ReadableStream` [NX2]                               | 404 and 405 (inferred) [NX4]                                                                                                                                              | None listed in the documentation index [NX6]        | No client stated for route handlers; calling the exported function skips `proxy` and Next's own 405 (inferred) [NX2] [NX4]; `proxy` has experimental helpers [NX1] |
 | **Nuxt 4.7.1, Nitro 2.14.0**      | Yes: ordered server middleware [NU1], with the exceptions in Section 2                                                          | Read yes; replacing it is not documented, only internal caches exist [NU3]           | Yes: `beforeResponse` holds `body` [NU2] [NU4]                     | The hook receives the stream or `Response` object itself (inferred) [NU4] | Thrown errors: the error handler sends them first [NU2] [NU10]. An unmatched path or wrong method goes to the page renderer instead of an API handler [NU5] [NU11] [NU12] | Built in, experimental [NU7]                        | End-to-end tests start a server, so yes (inferred) [NU8]                                                                                                           |
 | **Angular SSR 22.3.2 on Express** | Yes: Express middleware (inferred) [AN1] [EX1]                                                                                  | Yes: `req.body` is set by a middleware [EX1]                                         | Yes: response methods may be overridden [EX2]                      | Not stated                                                                | Errors go to a separate four-argument handler [EX3]; an unmatched `/api/` path falls through to page rendering (inferred) [AN1]                                           | Not stated                                          | None among Express's run-time dependencies; its own tests use third-party `supertest` [EX4]                                                                        |
@@ -59,8 +64,9 @@ application code in Go, Axum, Next, Nuxt and Express, so their order there is th
 
 **Errors from the HTTP server itself reach no hook in any row.** Go's server answers some requests before
 any handler runs, all as plain text: 400 for a missing or malformed `Host` or an invalid header, 431 for
-oversized headers, and 501 for an unsupported transfer encoding (stated in source) [GO2]. The servers
-beneath the other stacks are expected to do the same; their source was not opened (inferred).
+oversized headers, and 501 for an unsupported transfer encoding (stated in source) [GO2]. Hyper under
+Axum (400 and 431) and Node under Express (400) did the same when run on 31/12/2026; the rest are expected to
+(inferred).
 
 **First-party help with versioning or transforming:**
 
@@ -125,8 +131,9 @@ beneath the other stacks are expected to do the same; their source was not opene
 **Axum** — the Rust web framework the repository's own map names, with SeaORM and Utoipa
 (MAP-FRAMEWORK-NEUTRAL-FOUNDATION, D17 and D25).
 
-- `Router::layer` covers routes, fallbacks and the 405 reply; `route_layer` covers matched routes only
-  [AX3] [AX4]. Both run after routing, so neither can change the URL [AX1].
+- `Router::layer` covers routes, fallbacks and the 405 reply. `Router::route_layer` covers a matched path, its 405
+  included, but not an unknown URL; `MethodRouter::route_layer` also misses the 405 _(corrected 31/12/2026)_ [AX3]
+  [AX4]. All run after routing, so none can change the URL [AX1]; a layer wrapped around the whole `Router` can.
 - The default 2 MB limit applies to extractors, not to code that reads the body directly [AX5]. A
   conversion layer that buffers the body itself is therefore outside that limit (inferred).
 
@@ -152,7 +159,7 @@ beneath the other stacks are expected to do the same; their source was not opene
 - **h3's 405 is not reached in a normal Nuxt app.** Nuxt registers its page renderer on `/**` for every
   method, and h3 falls back to it when a route exists but not for that method [NU5] [NU11] [NU12]. The
   405 applies to Nitro with no renderer, which includes a production build with the experimental
-  `noVueServer` option [NU11]. The status a caller finally gets was not run.
+  `noVueServer` option [NU11]. Run on 31/12/2026: an unknown URL and a wrong method both gave 404.
 - **Error bodies depend on the `Accept` header.** Nuxt's error handler leaves `/api/` errors to Nitro as
   JSON, unless `Accept` includes `text/html`; then it renders an HTML page [NU10].
 - `localFetch`, Nitro's internal fetch, goes through the same application handler [NU2]. A page
@@ -192,17 +199,17 @@ beneath the other stacks are expected to do the same; their source was not opene
 
 Default status only; every one can be changed by application code.
 
-| Stack         | Malformed JSON                                                   | Fails validation                      | Body too large                                       | Wrong method                                                  |
-| ------------- | ---------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------- |
-| Django, plain | Application's                                                    | Application's                         | 400 [DJ3]                                            | Application's                                                 |
-| Django Ninja  | 400 [NJ2]                                                        | 422 [NJ3]                             | 400, from Django (inferred) [NJ2] [DJ3]              | 405, a short text body labelled `text/html` [NJ1] [DJ5]       |
-| Go            | Application's                                                    | Application's                         | Application's; `MaxBytesReader` gives an error [GO1] | 405, plain text [GO2]                                         |
-| Axum          | 400 [AX6]                                                        | 422 for a body, 400 for a query [AX6] | 413 [AX9]                                            | 405 with `Allow` [AX4]                                        |
-| Next          | Application's                                                    | Application's                         | No error under `proxy`; the body is cut [NX5]        | 405, empty [NX4]                                              |
-| Nuxt          | 400 when the type is exactly `application/json` [NU3]            | 400 [NU7]                             | No limit seen in the body reader [NU3]               | Goes to the page renderer; status not run [NU5] [NU11] [NU12] |
-| Express       | 400 [EX5] [EX6]                                                  | Application's                         | 413 [EX5] [EX6]                                      | Falls through to page rendering (inferred) [AN1]              |
-| Laravel       | No error in the decoder; it becomes empty input (inferred) [LA3] | 422 when JSON is expected [LA9]       | 413 [LA10] [LA11]                                    | 405 [LA12]                                                    |
-| Rails         | 400 [RA8]                                                        | 400 for a missing parameter [RA8]     | Not stated                                           | **404** [RA7]                                                 |
+| Stack         | Malformed JSON                                                   | Fails validation                      | Body too large                                       | Wrong method                                                                   |
+| ------------- | ---------------------------------------------------------------- | ------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Django, plain | Application's                                                    | Application's                         | 400 [DJ3]                                            | Application's                                                                  |
+| Django Ninja  | 400 [NJ2]                                                        | 422 [NJ3]                             | 400, from Django (inferred) [NJ2] [DJ3]              | 405, a short text body labelled `text/html` [NJ1] [DJ5]                        |
+| Go            | Application's                                                    | Application's                         | Application's; `MaxBytesReader` gives an error [GO1] | 405, plain text [GO2]                                                          |
+| Axum          | 400 [AX6]                                                        | 422 for a body, 400 for a query [AX6] | 413 [AX9]                                            | 405 with `Allow` [AX4]                                                         |
+| Next          | Application's                                                    | Application's                         | No error under `proxy`; the body is cut [NX5]        | 405, empty [NX4]                                                               |
+| Nuxt          | 400 when the type is exactly `application/json` [NU3]            | 400 [NU7]                             | No limit seen in the body reader [NU3]               | Goes to the page renderer, which gave 404 (run 31/12/2026) [NU5] [NU11] [NU12] |
+| Express       | 400 [EX5] [EX6]                                                  | Application's                         | 413 [EX5] [EX6]                                      | Falls through to page rendering (inferred) [AN1]                               |
+| Laravel       | No error in the decoder; it becomes empty input (inferred) [LA3] | 422 when JSON is expected [LA9]       | 413 [LA10] [LA11]                                    | 405 [LA12]                                                                     |
+| Rails         | 400 [RA8]                                                        | 400 for a missing parameter [RA8]     | Not stated                                           | **404** [RA7]                                                                  |
 
 ### 4. (a) What is common, as HTTP-observable behaviour
 
@@ -215,7 +222,7 @@ All _inferred_ from Sections 1 to 3. Each can be asserted by a client that knows
 - A validation failure can be answered after conversion.
 - A buffered JSON reply can be changed, along with its status and headers, before it is sent.
 - An unmatched URL can be answered with `404` in every stack, but not always by default: in Nuxt and
-  Angular SSR it goes to page rendering, and the status that gives was not run. Default bodies differ.
+  Angular SSR it goes to page rendering; Nuxt then gave 404 when run, and Angular SSR was not tried. Default bodies differ.
 
 ### 5. (b) What a contract must not assume
 
@@ -335,7 +342,7 @@ come from its default-branch documentation and were not checked against 3.x.
 | **N-005** | The refusal is one of the few replies every stack can make identical, because the contract's own code sends it (Section 4, inferred)                                                                                                                                                                                                                                                                       |
 | **N-006** | Body limits differ, and an Axum layer or Next `proxy` can sit outside the usual one (Sections 2 and 3)                                                                                                                                                                                                                                                                                                     |
 | **N-007** | Framework errors miss the hook differently in each stack, default statuses differ, and the HTTP server's own errors cannot be converted (Sections 1 and 3)                                                                                                                                                                                                                                                 |
-| **N-009** | JSON bodies are portable; URL changes are not (Axum and Ninja hooks run after routing); streams are not; raw bodies are not (Sections 2 and 5)                                                                                                                                                                                                                                                             |
+| **N-009** | JSON bodies are portable; URL changes were converted in every stack run, but only by attaching before the router or, in Next, by rewrites (runs of 31/12/2026); streams are not; raw bodies are not (Sections 2 and 5)                                                                                                                                                                                     |
 | **N-010** | No format read is shown to cover every need. Language coverage does not separate JSONata, CEL and JSON Patch, since each has a library in all six; port completeness and version drift do, and were not tested. Null against omitted rules out Merge Patch and JMESPath for that need (Section 6)                                                                                                          |
 | **N-015** | JSON Patch fails as a whole when one step fails (Section 6)                                                                                                                                                                                                                                                                                                                                                |
 | **N-020** | OpenAPI is built in for Ninja, experimental for Nitro, third party for Go, Axum, Laravel and Rails, and none found or not stated for the rest (Section 1)                                                                                                                                                                                                                                                  |
@@ -344,7 +351,7 @@ come from its default-branch documentation and were not checked against 3.x.
 | **N-035** | All ten official SDKs give the handler, or the code that builds the server, a route to headers; for PHP and Ruby that is only the code that builds the server (inferred). `_meta` is readable on tool calls in all ten (Section 8)                                                                                                                                                                         |
 | **N-036** | Most SDKs can vary the tool list per request without registering a tool twice; stateful sessions can fix the list at the start. FastMCP's per-tool versions do register one function per version, and are chosen by `_meta`; its middleware can change the list, arguments and results instead (Section 8)                                                                                                 |
 | **N-040** | The behaviour can be stated over HTTP; Bruno's requests are neutral, and its wrapper script is tied to Django at the build and start step though not in its target URL; Pact would miss leaked fields (Sections 4 and 7)                                                                                                                                                                                   |
-| **N-041** | Go, Axum and Laravel offer one hook; Next offers none but allows one shared catch-all handler; Angular SSR is really Express; Nuxt's middleware has documented gaps and its hooks change with Nitro v3 (Sections 1 and 2)                                                                                                                                                                                  |
+| **N-041** | Go, Axum and Laravel offer one hook, but the runs needed two attachment points in each; Next offers none and was run with a wrapper on every route file; Angular SSR is really Express; Nuxt's middleware has documented gaps and its hooks change with Nitro v3 (Sections 1 and 2)                                                                                                                        |
 
 ---
 
@@ -390,17 +397,82 @@ field `full_name`, the query `sort_by` and the path `/api/people`; the new one u
 - **Ninja's `TestClient`** ran D2's hook but not the outer middleware.
 - **Not tested:** a real ASGI server, speed, and a retired path later given a new meaning.
 
+### The other six, run
+
+Six throwaway spikes on 31/12/2026 answered N-067. Each built the same sample API in its framework's own router,
+body parsing and usual validation, and was sent the same 28 HTTP requests. The cases extend Django's 23 with rules
+settled since, so the two scores do not compare one to one. A small reference server passed 28 with conversion on and
+16 with it off. Independent checkers restarted every server, got the same scores and read the code. The code was
+discarded.
+
+**Every framework passed 28 of 28.** Go, Axum, Angular SSR and Laravel did it with one layer attached in two
+places: a reply half outside the limits, and a request half after sign-in and limits and before the router. Nuxt
+converts requests and successful replies in its last middleware, and errors in its error handler. Next does both
+in one wrapper, which runs after its router.
+
+| Framework, version run            | Reply half                                                   | Request half                                                                                           | Best simpler design tried              |
+| --------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | -------------------------------------- |
+| Go 1.27.5, `net/http`             | A handler outside sign-in                                    | A handler directly around the `ServeMux`                                                               | 27: one hook after the limit           |
+| Axum 0.8.9                        | A layer outside sign-in                                      | A layer around the whole `Router`, not `Router::layer`                                                 | 27: one hook around the router         |
+| Angular SSR 22.3.2, Express 5.3.0 | First middleware on the `/api` router                        | After the limit, before the resource router                                                            | 27: both halves after the limit        |
+| Laravel 13.50.0                   | Global middleware inside sign-in, outside the limiter        | Global middleware inside the limiter                                                                   | 26: one global hook                    |
+| Nuxt 4.7.1, Nitro 2.14.0          | Around the router's return value, plus Nitro's error handler | The last server middleware, which calls Nitro's router itself; a catch-all route makes the 404 and 405 | 23: hooks, error handler and catch-all |
+| Next 16.5.3                       | Inside one wrapper around every route file                   | The same wrapper; `next.config` rewrites carry old paths, and a catch-all route makes the 404          | 22: the wrapper alone                  |
+
+A second design also reached 28 in four frameworks and was not preferred: Axum with crash recovery only outside
+sign-in, which leaves a pinned caller's 500 with no version; Next through `proxy` and back (over twice
+the time per call in one rough run, and a secret header that skips sign-in); Nuxt through an in-process second request;
+and Laravel's route middleware plus an exception callback, which leaves a pinned caller's 404, 405 and 413 with no version.
+
+**Undocumented or unstable parts relied on**
+
+- **Go, Axum:** none.
+- **Next:** `request.url` keeps the original path after a rewrite; not stated in the documentation read.
+- **Nuxt:** `req.rawBody`, calling Nitro's router from middleware, `event.context.matchedRoute` (marked
+  experimental) and `req.originalUrl`. Nitro v3 changes these names.
+- **Angular SSR on Express:** Node's `writeHead`, `flushHeaders`, `write` and `end` are replaced on each reply, and
+  the body parsers are fed a replayed stream.
+- **Laravel:** `Request::initialize()`, `setJson()` and `setUserResolver()`, public but not found in the
+  documentation, and the inherited `$this->auth`.
+
+**Ways past the conversion that the 28 cases miss.** Most are faults of the spike, which a real layer can fix. The
+framework itself is the cause only for Nuxt's `send()`, Laravel's chunked body and an unwrapped Next route file.
+Next's list and nested-field gaps and Axum's hidden length were read in the code, not run:
+
+- **Next:** `/api/PEOPLE` escaped, because rewrites ignore letter case and the layer did not. A route file without the
+  wrapper has no sign-in, limit or conversion.
+- **Nuxt:** a reply written with `send()`, or JSON returned as text, goes out unconverted. The first cannot be caught
+  around the router. Renaming also reached unrelated nested fields.
+- **Laravel:** an encoded old path is not recognised, and a chunked body passes the size limit, which reads only
+  `Content-Length` (seen on `php -S`).
+- **Go, Next, Angular SSR:** a top-level list (Go, Next) or a nested field (Next, Angular SSR) was not converted.
+  Angular SSR also passes compressed JSON through.
+- **Axum:** `Location` and nested fields are not converted, and a reply whose length is hidden counts as a stream.
+
+**What the runs taught about the contract**
+
+- **Renaming one way is not enough.** An old caller that sends the new name would be accepted. Either the layer
+  refuses it, as in Go, or it renames the field so that the endpoint's own validation does, which works only where
+  unknown fields are refused.
+- **Framework messages leak new names,** in Axum, Nuxt and Laravel at least, so messages are fixed text.
+- **Streams are told apart by content type** in Go, Next and Angular SSR, by unknown length in Axum, and by the returned
+  type in Nuxt and Laravel.
+- **Some replies reach no layer:** malformed requests refused by the HTTP server, seen in Go, Axum and Angular SSR.
+  In Next, a 308 for a trailing or double slash and a 500 for `TRACE` escaped both designs; an empty 400 for an
+  unknown method, and a 500 for a malformed `%` escape or a route file that fails to load, escaped only the wrapper.
+
+**Not tested:** speed beyond one rough Next run, several versions in a chain, a real load balancer or PHP-FPM, and
+Django Ninja against these 28 cases.
+
 ## What is not known
 
-- **Only Django Ninja was run.** Every other row needs a spike before it is relied on, the _inferred_ cells most of all.
+- **Rails and plain Django were not run.** Their rows need a spike before they are relied on, the _inferred_ cells
+  most of all.
 - **Performance** of buffering and converting in any stack.
-- **Next:** whether a catch-all handler can take over every 404 and 405 under `/api/` once other routes
-  exist beside it.
-- **Nuxt:** the status a caller gets for an unmatched path or wrong method under `/api/`, and a supported
-  way to replace a parsed body. The internal caches in [NU3] are not a public API.
-- **Laravel:** how middleware treats a streamed reply.
-- **Angular SSR:** how Express middleware treats a streamed reply, and any OpenAPI support.
-- **HTTP servers other than Go's:** which requests they refuse before application code runs.
+- **Nuxt:** a supported way to replace a parsed body or the path. The internal caches in [NU3] are not a public API.
+- **Angular SSR:** any OpenAPI support.
+- **HTTP servers other than Go's:** the full list of requests they refuse before application code runs. Hyper (Axum)
+  and Node (Angular SSR) were seen doing so.
 - **JSONata:** how `null` behaves through the transform operator, and whether ports are complete
   or agree with each other.
 - **CEL:** whether each language's port supports optional entries and the map extensions.
@@ -607,4 +679,4 @@ Licences are given where they were read.
 
 `project-management/src/01-FEATURE-MAPS/MAP-API-VERSIONING.md` — N-002, N-003, N-004, N-005, N-006,
 N-007, N-009, N-010, N-015, N-020, N-022, N-032, N-035, N-036, N-040 and N-041, as set out in
-Section 9. Facts only; no design is chosen here. Date: 30/12/2026.
+Section 9. The runs of 31/12/2026 settled N-002 and N-067 there. Date: 30/12/2026, runs 31/12/2026.
