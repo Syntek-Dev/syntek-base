@@ -179,7 +179,7 @@ N-001 to N-003. Batch 5 (30/12/2026, Sam) settled N-006 and N-007, and batch 6 t
 
 **Build order (30/12/2026): MAP-REPLIT-SURFACE S-01 and S-06, then S-02, S-05, S-03, S-04, S-06.** Every node
 is settled, so no decision here holds a slice, but none can be cut first: S-02 needs the `MOBILE_STACK`
-question MAP-REPLIT-SURFACE S-06 introduces. **S-05 also waits on MAP-API-VERSIONING S-01** and
+question MAP-REPLIT-SURFACE S-06 introduces. **S-05 also waits on MAP-API-VERSIONING S-01, for all seven frameworks and not Django alone (N-068 there, Sam, 31/12/2026)** and
 MAP-RETRY-AND-IDEMPOTENCY S-03. S-01 dissolved into MAP-REPLIT-SURFACE S-06 on 26/12/2026. None waits on
 the forge migration, which stays its own uncharted map (**N-005**), and S-04 needs no owned Mac to
 ship, because this repository proves it on a GitHub-hosted runner (N-006).
