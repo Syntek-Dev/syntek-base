@@ -2,7 +2,7 @@
 
 **Written and all sources read**: 30/12/2026; **Method**: read-only; official documentation and
 tagged source, nothing installed or run at that date. **Seven of the stacks were
-run on 31/12/2026** (see _Django Ninja, run_ and _The other six, run_); where a run and a reading differ, the run holds; **Labels**: _stated_ (the cited source says it),
+run on 31/12/2026** (see _Django Ninja, run_, _The other six, run_, _The cost of a long chain, run_ and _MCP tools on FastMCP, run_); where a run and a reading differ, the run holds; **Labels**: _stated_ (the cited source says it),
 _inferred_ (follows from the cited source, not said there), _not stated_ (not found in what was read)
 
 Bracketed codes such as [DJ1] point to the list under **Sources**.
@@ -330,7 +330,8 @@ come from its default-branch documentation and were not checked against 3.x.
   change the list; `on_call_tool` may change arguments before the tool and the result after it [FM3].
   Headers are readable there through `get_http_headers()` [FM4].
 - FastMCP's response-caching middleware does **not** include custom headers in its key [FM3], so a list or
-  result that varies by an `API-Version` header could be served to the wrong caller (inferred).
+  result that varies by an `API-Version` header could be served to the wrong caller. Run
+  since: _MCP tools on FastMCP, run_.
 
 ### 9. Which open nodes each fact bears on
 
@@ -461,14 +462,108 @@ Next's list and nested-field gaps and Axum's hidden length were read in the code
   In Next, a 308 for a trailing or double slash and a 500 for `TRACE` escaped both designs; an empty 400 for an
   unknown method, and a 500 for a malformed `%` escape or a route file that fails to load, escaped only the wrapper.
 
-**Not tested:** speed beyond one rough Next run, several versions in a chain, a real load balancer or PHP-FPM, and
-Django Ninja against these 28 cases.
+**Not tested here:** speed beyond one rough Next run and several versions in a chain (both in the next section), a real
+load balancer or PHP-FPM, and Django Ninja against these 28 cases.
+
+### The cost of a long chain, run
+
+A throwaway spike on 31/12/2026 measured N-023: what a caller many versions behind costs on a large list. The records
+were about 800 bytes each, with a nested address and three nested lines. Chains of 1 to 50 steps cycled through five
+kinds of change: a renamed field, a renamed nested field, a rename in every nested line, a changed list value, and two
+fields joined or split. **Every step touched every record**, which is harsher than real use, where most versions leave
+most endpoints alone.
+
+**Whole requests through Django Ninja 1.8.0** on Python 3.14.11, with the design N-002 chose, through Django's test
+client. Median milliseconds, with no database and no network:
+
+| Steps behind          | List of 25 | List of 100 | List of 1,000 | Bulk write of 1,000 |
+| --------------------- | ---------- | ----------- | ------------- | ------------------- |
+| 0, the newest version | 1.28       | 4.54        | 45.1          | 43.1                |
+| 1                     | 1.65       | 5.93        | 59.1          | 55.2                |
+| 10                    | 1.70       | 6.15        | 61.8          | 58.0                |
+| 50                    | 1.87       | 6.96        | 69.0          | 66.4                |
+
+- **The first step costs the most:** about 30% more on these requests, nearly all of it reading the JSON and
+  writing it again. That happens once, however long the chain is.
+- **Each further step is small:** about 0.02 ms for 100 records and 0.2 ms for 1,000. Going from 1 step to 50 added 1 ms
+  and 10 ms, where the target is 500 ms at p95 in `code/docs/performance/API-AND-MONITORING.md`. These are medians; an independent rerun put p95 for
+  1,000 records at 64 to 65 ms with no steps and 87 to 94 ms with 50.
+
+**The steps alone, in the five languages behind the seven frameworks.** Milliseconds for 1,000 records:
+
+| Language           | Read the JSON | Write the JSON | 10 steps | 50 steps |
+| ------------------ | ------------- | -------------- | -------- | -------- |
+| Python 3.14.11     | 6.5           | 6.7            | 2.0      | 9.0      |
+| Node 26.13.0       | 2.6           | 1.1            | 2.3      | 6.2      |
+| PHP 8.5.14         | 4.5           | 2.1            | 2.7      | 12.1     |
+| Rust, `serde_json` | 4.1           | 1.0            | 2.2      | 9.5      |
+| Go 1.27.5          | 14.0          | 5.5            | 1.3      | 5.6      |
+
+- **Writing was timed on unconverted records.** In Node, writing converted ones took 2.9 to 3.0 ms, not 1.1; the others were
+  not measured. In Node, PHP and Rust, 50 steps cost more than the reading and writing, and 10 steps less.
+- **Merging old steps into one saves little.** In Python, 50 steps merged by hand took 0.7 ms in place of 9.0 ms for
+  1,000 records, and 0.07 ms in place of 0.9 ms for 100.
+- **Order of work barely matters** up to 1,000 records. At 10,000, taking each record through every step was about a third
+  faster in Python than taking each step through every record.
+- **Every language gave the same result** for all fifteen chain and list sizes they shared, and Python's chain run
+  backwards restored the original.
+- **Conversion rewrites numbers, and can damage them.** Node, PHP and Go wrote a price of `5.0` as `5`: the same value in
+  different bytes, so a comparison of converted replies must compare values. A whole number above 2^53 **loses digits** in
+  Node and in Go's default decoding: `9007199254740993` came back as `9007199254740992`. PHP and Python kept it, and so did
+  Go with `Decoder.UseNumber()`.
+
+**Not tested:** a real server under many calls at once, where conversion occupies the worker for the whole time shown;
+memory; and whole requests in the other six frameworks.
+
+### MCP tools on FastMCP, run
+
+A throwaway spike on 31/12/2026 tested N-036 on FastMCP 4.2.12 with MCP SDK 2.4.1 and Python 3.14.11. Each design ran on
+a real server and was called by FastMCP's own client, once on protocol 2026-07-28 and once on the older handshake. The
+old version named the tool `find_people`, its field `full_name` and one error code differently. With conversion off, 2 of
+the 20 cases passed.
+
+- **A1:** one middleware inside the limit. **A2:** the same work split in two, the reply half outside the limit and the
+  request half inside it, as N-067 has it for `/api/`.
+- **B:** FastMCP's per-tool versions, one function for each version, chosen by a middleware from our header or pin.
+- **C:** a FastMCP transform that renames tools and wraps each one when it is looked up.
+- **D:** a layer around FastMCP that rewrites the JSON messages.
+
+B and C were also given a middleware outside the limit that builds the error reply and converts its code and field names, as
+A2's reply half does. D's only builds it.
+
+| Design | 2026-07-28 | Older handshake | What failed or what it costs                                                                                                                                                                      |
+| ------ | ---------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1     | 18         | 19              | A caller over the limit gets the new error code                                                                                                                                                   |
+| **A2** | **19**     | **20**          | Only the header case below                                                                                                                                                                        |
+| B      | 19         | 20              | Only the header case, but each old version needs its own function, so handlers no longer know only the newest                                                                                     |
+| C      | 19         | 20              | Only the header case, but FastMCP also lists tools at startup, with no request, and the transform must allow it                                                                                   |
+| D      | 15         | 16              | It converts before the limit. As built, it also converted before a bad credential was refused, gave version refusals no code and could not read a streamed reply (8 of 20 on the older handshake) |
+
+- **The old tool list came from a frozen copy.** Conversion scripts edit data, not schemas, so they cannot produce an old
+  input or output schema. A2, C and D served the recorded list, and it reached the client unchanged. That does not
+  show the copy is right, which rests on N-076's gate. A checker confirmed on A2 that a tool the caller lacks the scope for is
+  left out and refused.
+- **One feature breaks across versions.** FastMCP keeps one server-wide copy of each tool's input schema, replaced
+  whenever any caller lists tools, and uses it to check headers taken from arguments (`x-mcp-header`). Where two versions
+  of a tool name that header differently, one caller's list makes another caller's correct call fail with a protocol
+  error, on 2026-07-28 only. With the feature unused, A2 passed 20 of 20 on both.
+- **FastMCP's response cache belongs inside the conversion, for reads only.** Placed outside, one credential used with two
+  versions was served the wrong tool list, and a call with no version was answered from the cache. Two credentials with
+  different pins were not mixed, because the cache is kept by access token. Inside, versions did not mix, but by default it
+  also keeps every tool's result for an hour, so a repeated call never reaches a tool that changes data.
+- **Streamed replies made no difference** to A2 on the older handshake. On 2026-07-28 the server did not stream these short
+  replies.
+- **Thirty mixed callers at once** never received each other's shape in A2, B, C or D.
+
+**Not tested:** an old tool with no counterpart in the newest version, other MCP libraries, resources, prompts, long sessions, background tasks, tools mounted from another
+server, and the prepare and carry-out pair in N-054.
 
 ## What is not known
 
 - **Rails and plain Django were not run.** Their rows need a spike before they are relied on, the _inferred_ cells
   most of all.
-- **Performance** of buffering and converting in any stack.
+- **Performance** under many calls at once in any stack, and of whole requests in any but Django Ninja (see _The cost
+  of a long chain, run_).
 - **Nuxt:** a supported way to replace a parsed body or the path. The internal caches in [NU3] are not a public API.
 - **Angular SSR:** any OpenAPI support.
 - **HTTP servers other than Go's:** the full list of requests they refuse before application code runs. Hyper (Axum)

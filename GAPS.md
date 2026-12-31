@@ -2121,8 +2121,10 @@ authenticity with security sign-off (that map's N-006): Hive signs nothing and o
 `additionalHeaders` secret, which any workspace admin can read back through the GraphQL `webhooks`
 query, so `WEBHOOKS.md`'s HMAC and signed-timestamp steps (`:105-133`) need a recorded exception or
 an amendment, as does `.claude/skills/pm-tool-sync/SKILL.md:121`; re-fetching the action by ID
-(`WEBHOOKS.md` step 6) stays. Webhook drift is detectable only with an admin credential. Not
-claimed by a map — it waits for its trigger.
+(`WEBHOOKS.md` step 6) stays. Webhook drift is detectable only with an admin credential. The
+receiver also follows MAP-API-VERSIONING N-043 and N-080: a register row and adapter for the sender, and
+an event that cannot be read is kept encrypted for 30 days by default. Not claimed by a map — it waits for its
+trigger.
 
 ## 26/12/2026 — a lone small item has two routes into a story
 
@@ -2266,3 +2268,17 @@ not "nothing to run", but its stated mechanism is wrong. The same guide says 20 
 path-filtered; its own command gives 26 of 34 on 30/12/2026.
 **Blocked by / Action:** Nothing blocks it. Correct the mechanism, decide whether the step-level rule
 stands on the remaining reason, and replace the count. No map claims it.
+
+---
+
+## 31/12/2026 — the page for a key's API version waits for a key-management screen
+
+**Type:** Active gap (event-triggered)
+**Summary:** MAP-API-VERSIONING N-083 settled that the owner of an API key or OAuth client gets a page
+showing its pinned API version and letting them change it, built with the first key-management screen.
+No such screen is designed or planned. Until then the owner moves the version through an API endpoint or
+a management command (that map's N-064).
+**Blocked by / Action:** **Trigger: a map or story first plans a key-management screen.** That work then
+carries this page: the current version, the versions it may move to (N-019) and, in a project with
+organisations, the screen for the administrator's list that S-06 on that map builds (N-084). Not claimed
+by a map — it waits for its trigger.

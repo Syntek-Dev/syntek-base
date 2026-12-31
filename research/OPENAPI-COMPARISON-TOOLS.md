@@ -1,7 +1,7 @@
 # OpenAPI comparison tools — which one can report every change N-014 calls breaking
 
 **Written**: 30/12/2026 · **Corrected**: 31/12/2026 · **Driver**: research node N-030 on
-`project-management/src/01-FEATURE-MAPS/MAP-API-VERSIONING.md` · **Feeds**: that map's N-016, and
+`project-management/src/01-FEATURE-MAPS/MAP-API-VERSIONING.md` · **Feeds**: that map's N-016 and N-045, and
 `MAP-NATIVE-MOBILE-SURFACE.md` N-019
 
 **How each fact was established:**
@@ -332,6 +332,67 @@ compiled):
 **Not tested:** any real framework, CI, another client generator, or a list used in a request.
 
 ---
+
+### 10. The migration check, run
+
+A throwaway spike on 31/12/2026 tested N-045: how CI stops a migration that breaks a supported version. It used Django
+6.1.4 and PostgreSQL 18.7. An old version returned a full name, a fax number, a total and tags; the newest dropped the
+fax and tags and split the name. Seventeen changes were planted, six that should pass and eleven that should fail. An
+independent check added the last three kinds, after finding that rows alone missed a change that breaks old writes.
+
+- **Empty:** migrate an empty database, write rows with the new code, then compare the old version's replies.
+- **Names:** compare the columns and tables a migration removes with the field names the supported versions return.
+- **Rows:** write rows with the **previous release's code**, migrate them, then compare the old version's replies.
+- **Rows and writes:** the same, then send the old version's writes again and compare once more.
+
+| Planted change                                    | Should | Empty    | Names    | Rows     | Rows and writes |
+| ------------------------------------------------- | ------ | -------- | -------- | -------- | --------------- |
+| No schema change                                  | pass   | pass     | pass     | pass     | pass            |
+| Drop a column no version returns                  | pass   | pass     | pass     | pass     | pass            |
+| Rename a column properly                          | pass   | pass     | pass     | pass     | pass            |
+| Drop a column the script can work out             | pass   | pass     | **fail** | pass     | pass            |
+| Drop a column whose version has retired           | pass   | pass     | **fail** | pass     | pass            |
+| Add a column and fill old rows properly           | pass   | pass     | pass     | pass     | pass            |
+| Drop a column an old handler still reads          | fail   | fail     | fail     | fail     | fail            |
+| Drop it, and the old reply sends a blank          | fail   | fail     | fail     | fail     | fail            |
+| Rename by dropping and adding, so values go       | fail   | **pass** | fail     | fail     | fail            |
+| Work a dropped value out wrongly                  | fail   | fail     | fail     | fail     | fail            |
+| Drop a column by raw SQL                          | fail   | fail     | **pass** | fail     | fail            |
+| Shorten a column, so values are cut               | fail   | fail     | **pass** | fail     | fail            |
+| Drop a table, and the old reply sends no tags     | fail   | fail     | fail     | fail     | fail            |
+| A data step overwrites existing values            | fail   | **pass** | **pass** | fail     | fail            |
+| A new column is read before old rows are filled   | fail   | **pass** | **pass** | fail     | fail            |
+| A migration deletes rows                          | fail   | **pass** | **pass** | fail     | fail            |
+| A new required column that old writes do not fill | fail   | fail     | **pass** | **pass** | fail            |
+| **Right, of 17**                                  |        | 13       | 9        | 16       | 17              |
+
+- **An empty database hides lost data.** All four it missed damage only rows that existed before the migration.
+- **Rows alone hide broken writes,** so the check needs both halves.
+- **Names say little.** Scripts read reply fields, not columns, and a removal says nothing about whether the value
+  survives another way. Its score is generous: the test columns share names with the reply fields, and a dropped table was
+  matched to its field by hand. It was not given the list of retired versions, which could clear one false alarm.
+- **The rows must hold real values.** With blank faxes, no discounts and no tags, Rows fell from 16 to 12. A test that
+  every field the old version returns has a real value would have named the blank fax and the missing tags, but not the
+  discount, which that version never returns.
+- **It is not tied to Django** (inferred). It needs the previous release running, the new migrations and HTTP replies.
+- **It would refuse a deliberate correction** of stored values, and a legal removal (N-074), unless the change declares it
+  (inferred).
+
+**The same check from a stored history (Sam's design, run).** One JSON file recorded, for the old version, the last
+migration it shipped with, its rows, its writes and its expected replies. CI migrated an empty database to that point,
+loaded the rows, applied the later migrations and compared. It got **17 of 17**, from a file of about 2 KB, using only the
+new code. It depends on the recorded migration still existing, so a migration that a supported version names cannot be
+deleted, a squash included.
+
+**Replies were compared exactly.** A checker found that a harmless new reply field then fails, so the real check must compare
+the recorded fields and ignore others.
+
+**A checker found one false failure:** a migration that inserts reference data clashes with stored rows for the same table.
+
+**Not tested:** third-party packages' own migrations, encrypted columns, row-level security, generated ids and times, large
+tables, locks, the previous release still running against the new schema during a deploy, and any
+other framework. Replies were built by plain functions, not sent over HTTP. A value the reply depends on but never shows
+can still slip through.
 
 ## What is not known
 

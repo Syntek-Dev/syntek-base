@@ -11,8 +11,8 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | -------------- | ----- |
 | Charting       | 3     |
 | Resolving      | 1     |
-| Blockers Clear | 10    |
-| Complete       | 15    |
+| Blockers Clear | 9     |
+| Complete       | 16    |
 | Closed         | 0     |
 
 ## Charting
@@ -31,24 +31,24 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 ## Blockers Clear
 
-| ID                                   | Title                                                                           | Status         | File                                                                               |
-| ------------------------------------ | ------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------- |
-| MAP-API-VERSIONING                   | The whole API contract, versioned so old callers keep working, on any framework | Blockers Clear | [MAP-API-VERSIONING.md](MAP-API-VERSIONING.md)                                     |
-| MAP-BUN-TOPOLOGY                     | Bun replaces pnpm, and Node wherever Node is not needed                         | Blockers Clear | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                         |
-| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                        | Blockers Clear | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
-| MAP-FRAMEWORK-NEUTRAL-FOUNDATION     | Shared engineering guidance and composable project generation                   | Blockers Clear | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md)         |
-| MAP-INSTRUCTION-DELIVERY             | `.ai/` as the single source, four hosts, and a gate behind each adapter         | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md)                         |
-| MAP-MUTATION-TESTING                 | Mutation testing across language profiles                                       | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)                                 |
-| MAP-PIN-DETECT-MOVE                  | Pin every dependency, scan the pins, move them deliberately                     | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)                                   |
-| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways                       | Blockers Clear | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
-| MAP-REGISTER-INDEXES                 | an index per register, and a gate that keeps it true                            | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)                                 |
-| MAP-RULE-OWNERSHIP                   | one rule, one home, and a guard that keeps it there                             | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)                                     |
+| ID                                   | Title                                                                   | Status         | File                                                                               |
+| ------------------------------------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------- |
+| MAP-BUN-TOPOLOGY                     | Bun replaces pnpm, and Node wherever Node is not needed                 | Blockers Clear | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                         |
+| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                | Blockers Clear | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
+| MAP-FRAMEWORK-NEUTRAL-FOUNDATION     | Shared engineering guidance and composable project generation           | Blockers Clear | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md)         |
+| MAP-INSTRUCTION-DELIVERY             | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md)                         |
+| MAP-MUTATION-TESTING                 | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)                                 |
+| MAP-PIN-DETECT-MOVE                  | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)                                   |
+| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways               | Blockers Clear | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
+| MAP-REGISTER-INDEXES                 | an index per register, and a gate that keeps it true                    | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)                                 |
+| MAP-RULE-OWNERSHIP                   | one rule, one home, and a guard that keeps it there                     | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)                                     |
 
 ## Complete
 
 | ID                          | Title                                                                                   | Status   | File                                                             |
 | --------------------------- | --------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------- |
 | MAP-ABSENCE                 | Absence is not one thing                                                                | Complete | [MAP-ABSENCE.md](MAP-ABSENCE.md)                                 |
+| MAP-API-VERSIONING          | The whole API contract, versioned so old callers keep working, on any framework         | Complete | [MAP-API-VERSIONING.md](MAP-API-VERSIONING.md)                   |
 | MAP-CAP-POSTURE             | what each dependency gives up, written down before it is needed                         | Complete | [MAP-CAP-POSTURE.md](MAP-CAP-POSTURE.md)                         |
 | MAP-CLAUDE-DESIGN-HANDOFF   | the design tier's client-facing half                                                    | Complete | [MAP-CLAUDE-DESIGN-HANDOFF.md](MAP-CLAUDE-DESIGN-HANDOFF.md)     |
 | MAP-DESIGN-HANDOFF          | Optional external design-tool hand-off                                                  | Complete | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                   |
