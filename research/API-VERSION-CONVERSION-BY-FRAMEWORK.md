@@ -1,7 +1,7 @@
 # API version conversion by framework — where one contract can attach
 
 **Written and all sources read**: 30/12/2026; **Method**: read-only; official documentation and
-tagged source, nothing installed or run; **Labels**: _stated_ (the cited source says it),
+tagged source, nothing installed or run, except Django Ninja, run on 31/12/2026 (see _Django Ninja, run_); **Labels**: _stated_ (the cited source says it),
 _inferred_ (follows from the cited source, not said there), _not stated_ (not found in what was read)
 
 Bracketed codes such as [DJ1] point to the list under **Sources**.
@@ -106,7 +106,8 @@ beneath the other stacks are expected to do the same; their source was not opene
   [NJ2]. The
   documentation names the **auth callback** as the place for set-up that needs the user but must happen
   before the body is validated [NJ7]. So points after authentication and before validation do exist. The
-  map's N-002 says there is no single hook; that holds, because the reply needs another one.
+  map's N-002 said there is no single hook. For both directions that holds, because the reply needs another
+  one; for the request alone one exists, `NinjaAPI.create_temporal_response` (below).
 - The parser and renderer are set once per API instance (stated for the renderer [NJ4]).
 - A "view" decorator starts before authentication and receives the finished response; an "operation"
   decorator starts after validation [NJ7]. Neither starts between the two.
@@ -347,9 +348,51 @@ come from its default-branch documentation and were not checked against 3.x.
 
 ---
 
+### Django Ninja, run
+
+A throwaway spike on 31/12/2026 answered N-002. It ran on Django Ninja 1.8.0, the locked version, in this
+repository's test stack, through Django's test client. The code was discarded. The old version named the
+field `full_name`, the query `sort_by` and the path `/api/people`; the new one uses `name`, `order` and
+`/api/contacts`, and handlers knew only the new names.
+
+- **A:** Django middleware for everything. **B:** a wrapper round each view Ninja mounts. **C:** Ninja's parser
+  and renderer.
+- **D1:** an outer middleware for the path and every reply, with Ninja's parser for the request.
+- **D2:** the same outer middleware, with `NinjaAPI.create_temporal_response` overridden for the request.
+
+| Case                                                           | A   | B   | C   | D1  | D2  |
+| -------------------------------------------------------------- | --- | --- | --- | --- | --- |
+| Renamed body or query field, version in the header             | yes | yes | yes | yes | yes |
+| Renamed body or query field, pinned key only                   | no  | no  | yes | yes | yes |
+| Renamed endpoint, version in the header, with or without an id | yes | no  | no  | yes | yes |
+| Renamed endpoint, pinned key only                              | no  | no  | no  | yes | yes |
+| Plain form field                                               | yes | yes | yes | yes | yes |
+| JSON field inside a file upload                                | yes | yes | no  | no  | yes |
+| Async handler                                                  | yes | no  | yes | yes | yes |
+| Handler's ready-made reply                                     | yes | yes | no  | yes | yes |
+| 422 names the old field, version in the header                 | yes | yes | yes | yes | yes |
+| 422 names the old field, pinned key only                       | no  | no  | yes | yes | yes |
+| 400, 401 and 429 replies reached                               | yes | yes | yes | yes | yes |
+| 405 reply reached                                              | yes | yes | no  | yes | yes |
+| Unknown URL and handler crash reached                          | yes | no  | no  | yes | yes |
+| Body too large reached                                         | no  | no  | no  | yes | yes |
+| Streamed reply converted                                       | no  | no  | no  | no  | no  |
+| New caller on the retired path gets 404                        | yes | yes | yes | no  | no  |
+| Current caller's request and reply untouched                   | yes | yes | yes | yes | yes |
+
+- **Order measured.** A and B convert before sign-in, so a caller with a bad key still triggers request
+  conversion and sign-in sees the new names. C, D1 and D2 run sign-in, then limits, then convert.
+- **The hook is internal.** Ninja calls `create_temporal_response` at `operation.py:233` (sync) and `:518`
+  (async), just before it builds the parameters. No documentation read here names it. D2 also sets Django's
+  private `request._body`.
+- **Some failures belong to the spike, not the design.** B's async and crash failures come partly from a simple
+  synchronous wrapper; A could read a pin through an early credential lookup; no design tried to convert a stream.
+- **Ninja's `TestClient`** ran D2's hook but not the outer middleware.
+- **Not tested:** a real ASGI server, speed, and a retired path later given a new meaning.
+
 ## What is not known
 
-- **Nothing was run.** Every row needs a spike before it is relied on, the _inferred_ cells most of all.
+- **Only Django Ninja was run.** Every other row needs a spike before it is relied on, the _inferred_ cells most of all.
 - **Performance** of buffering and converting in any stack.
 - **Next:** whether a catch-all handler can take over every 404 and 405 under `/api/` once other routes
   exist beside it.
