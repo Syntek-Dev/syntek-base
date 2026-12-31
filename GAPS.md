@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 30/12/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 31/12/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -355,8 +355,12 @@ collapse.
 it in a sentence; `SECURE_BROWSER_XSS_FILTER` goes; the survivor is reconciled with **both**
 `code/src/django/config/settings/production.py` and `staging.py`, which are what actually run,
 and says which of its lines are Django defaults rather than assignments and which hold in only
-one of the two environments. Retire when `SECURE_SSL_REDIRECT` appears in exactly one guide
-under `code/docs/security/`.
+one of the two environments. **Extended 31/12/2026:** on headers the collapse follows N-050 on
+MAP-API-VERSIONING, one setter per deployment: the edge where there is one, the app where there is
+not. So the surviving block says which header settings apply only where no edge sets them. S-07
+there edits the same two guides, so whichever lands second rebases on the first. Whether HSTS is an
+exception, because MAP-SUBDOMAIN-ROUTING N-023 keeps an app backstop behind the edge, is open for
+Sam. Retire when `SECURE_SSL_REDIRECT` appears in exactly one guide under `code/docs/security/`.
 
 ---
 
@@ -2079,9 +2083,13 @@ code under `code/src/**/*.py` reads it, and no `.env.*.example` carries it. So p
 limiting and audit-IP hashing have no trusted client-IP source on any deployed target, and the
 citation to the env example is wrong. Found re-measuring MAP-REPLIT-SURFACE N-004 (22/12/2026);
 it bites wider than Replit, which has no documented forwarded-header behaviour at all.
+**Extended 31/12/2026:** MAP-API-VERSIONING depends on this address. Its N-050 counts public and
+sign-in rate limits by trusted address, and its S-11 corrects the guides to say so, but no code
+supplies that address yet.
 **Blocked by / Action:** Nothing blocks it. Implement the setting and its client-IP helper (or
 retract the documentation), add it to the deployed `.env.*.example` files, and correct the
-citation. No map claims it; MAP-REPLIT-SURFACE N-004 reads it as an input.
+citation. No map claims it; MAP-REPLIT-SURFACE N-004 reads it as an input, and S-11 and N-050 on
+MAP-API-VERSIONING need the helper before any limit by address can be true in running code.
 
 ## 22/12/2026 — no document says migrations run once per release, and every container migrates at boot
 

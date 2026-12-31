@@ -518,6 +518,16 @@ Low-resolution until their nodes resolve; each story sharpens its cell, never lo
 gates on nothing and could ship first. The
 `Story` column is back-filled by `02-story-creation`; no number is reserved here.
 
+**Edges from MAP-API-VERSIONING (31/12/2026); no node, slice or status here changes.**
+
+- **S-02:** N-050 there limits sign-in and password reset, and counts sign-in by both address and
+  account. Those are access-decision limits, so they fail closed under N-010 here. Django Ninja's own
+  throttles fail open, so they cannot enforce them alone. S-07 there owns the contract text. **Open, to be
+  answered at this slice's cut:** is the per-account count the same thing as the lockout counter, which N-011
+  (settled) keeps in Postgres?
+- **S-03:** N-050 there also serves health under `/api/`, so `degraded` answers `200` on both health
+  routes. The `/api/` route shows overall status only (N-056 there); the form of its reply is open there.
+
 ---
 
 ## Frontier

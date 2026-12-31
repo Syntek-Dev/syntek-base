@@ -383,6 +383,10 @@ service — and never the same resources re-exposed through a second contract (`
 premise was half-false**: nothing is installed, but the mechanism choice is decided and recorded.
 With Sam's `Q3→3` ruling that publication is an API decision rather than a host decision, no
 question remains for this map. The _Out of scope_ row is now the surviving in-map record.
+_Edge 31/12/2026: MAP-API-VERSIONING versions the one API by a dated header, so being versioned is no
+longer a reason for a second framework, as the guide's DRF row ("a genuine versioned public REST
+product") implies. A different consumer or a different runtime still is. S-07 there owns the guide's
+wording; F-02 stays out of scope here._
 
 **F-03 → N-019 · N-022 (route 1).** ~~**Whether an environment host is the same class as a surface host.**~~ **Answered 01/09/2026:
 one rule, one class at the register level — and it was already committed rather than newly
