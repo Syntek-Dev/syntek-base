@@ -2073,24 +2073,6 @@ stay SHA-256. Workaround for a generated project: `how-to/src/TEMPLATE-GUIDE/15-
 to it, remove the pin, run the fixtures under SHA-256 as well as SHA-1, and delete the
 troubleshooting entry. No map claims it.
 
-## 22/12/2026 — `TRUSTED_PROXIES` is documented on every target and implemented on none
-
-**Type:** Active gap
-**Summary:** `how-to/docs/DEVELOPMENT.md:197-207` and `EDGE-REQUIREMENTS.md` Section 6 describe a
-`TRUSTED_PROXIES` setting — the `REMOTE_ADDR` values allowed to set `X-Forwarded-For` /
-`X-Real-IP`, default `[]`, set per environment — and cite `.env.production.example` for it. No
-code under `code/src/**/*.py` reads it, and no `.env.*.example` carries it. So per-IP rate
-limiting and audit-IP hashing have no trusted client-IP source on any deployed target, and the
-citation to the env example is wrong. Found re-measuring MAP-REPLIT-SURFACE N-004 (22/12/2026);
-it bites wider than Replit, which has no documented forwarded-header behaviour at all.
-**Extended 31/12/2026:** MAP-API-VERSIONING depends on this address. Its N-050 counts public and
-sign-in rate limits by trusted address, and its S-11 corrects the guides to say so, but no code
-supplies that address yet.
-**Blocked by / Action:** Nothing blocks it. Implement the setting and its client-IP helper (or
-retract the documentation), add it to the deployed `.env.*.example` files, and correct the
-citation. No map claims it; MAP-REPLIT-SURFACE N-004 reads it as an input, and S-11 and N-050 on
-MAP-API-VERSIONING need the helper before any limit by address can be true in running code.
-
 ## 22/12/2026 — no document says migrations run once per release, and every container migrates at boot
 
 **Type:** Active gap
