@@ -84,6 +84,15 @@ an agreement on scope, not a fidelity contract. Record a material divergence whe
 (a finding at workflow `22`) so the next story starts from the truth; do not bend the build to
 the drawing, and do not quietly rewrite the drawing to match the build either.
 
+### Shell an agent writes must work in the developer's own terminal — 30/12/2026
+
+The terminal is a setting **per developer, never per project** (Sam): one team may mix bash, zsh,
+PowerShell and Command Prompt across Linux, macOS, WSL 2 and Windows. Sam: shell written by agents respects bash, zsh and the other shells. The agent's terminal here is zsh,
+and five checks run through an unquoted loop variable (`$c`) all failed with exit 127, because zsh does
+not split it into words. Write one-off commands in the form bash and zsh read alike, or hand them to
+`bash` explicitly; give any new script the `#!/usr/bin/env bash` first line. The feature is
+`project-management/src/01-FEATURE-MAPS/MAP-SHELL-PORTABILITY.md`, S-04.
+
 ---
 
 ## Project Patterns

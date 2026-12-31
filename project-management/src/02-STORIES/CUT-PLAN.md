@@ -628,14 +628,14 @@ MAP-PIN-DETECT-MOVE S-09 builds on**, which holds that slice (P11; MAP-PIN-DETEC
 this map gains the edge at its next sitting (see **Owed**). **S-01's story also carries the `INCLUDE_MOBILE`
 criteria count and test code** from US009 to US012, all shipped (P15, Q3; see **Owed**).
 
-| Order | Slice(s) | Working title                                  | SP  | MoSCoW | Depends on                                                                                                         | Status     | Story |
-| ----- | -------- | ---------------------------------------------- | --- | ------ | ------------------------------------------------------------------------------------------------------------------ | ---------- | ----- |
-| 1     | S-01     | Retire the React Native surface                | —   | —      | N-001 to N-003 (blocking), and N-005 (blocking in the frontier); "the only slice cuttable in the near term" (:129) | `Blocked`  | —     |
-| 2     | S-02     | The cross-native doctrine layer                | —   | —      | two to five blocking nodes (frontier vs slice table); may proceed ahead of the forge (:130)                        | `Blocked`  | —     |
-| 3     | S-03     | The Android surface (`INCLUDE_ANDROID`)        | —   | —      | S-02 and S-05; no longer the forge migration, and N-007 settled (30/12/2026)                                       | `Proposed` | —     |
-| 4     | S-04     | The iOS surface (`INCLUDE_IOS`)                | —   | —      | S-03; no longer the forge migration, and N-006 settled (30/12/2026); needs no owned Mac                            | `Proposed` | —     |
-| 5     | S-05     | The API contract for installed apps            | —   | —      | MAP-API-VERSIONING S-01, whose blocking nodes are open, and MAP-RETRY-AND-IDEMPOTENCY S-03; built before S-03      | `Blocked`  | —     |
-| 6     | S-06     | Offline reading and writing on Android and iOS | —   | —      | S-03, S-04, S-05                                                                                                   | `Proposed` | —     |
+| Order | Slice(s) | Working title                                  | SP  | MoSCoW | Depends on                                                                                                                                                                                 | Status     | Story |
+| ----- | -------- | ---------------------------------------------- | --- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ----- |
+| 1     | S-01     | Retire the React Native surface                | —   | —      | N-001 to N-003 (blocking), and N-005 (blocking in the frontier); "the only slice cuttable in the near term" (:129)                                                                         | `Blocked`  | —     |
+| 2     | S-02     | The cross-native doctrine layer                | —   | —      | two to five blocking nodes (frontier vs slice table); may proceed ahead of the forge (:130)                                                                                                | `Blocked`  | —     |
+| 3     | S-03     | The Android surface (`INCLUDE_ANDROID`)        | —   | —      | S-02 and S-05; no longer the forge migration, and N-007 settled (30/12/2026)                                                                                                               | `Proposed` | —     |
+| 4     | S-04     | The iOS surface (`INCLUDE_IOS`)                | —   | —      | S-03; no longer the forge migration, and N-006 settled (30/12/2026); needs no owned Mac                                                                                                    | `Proposed` | —     |
+| 5     | S-05     | The API contract for installed apps            | —   | —      | MAP-API-VERSIONING S-01, which has no blocking node open since 31/12/2026 but must pass on all seven frameworks first (N-068 there), and MAP-RETRY-AND-IDEMPOTENCY S-03; built before S-03 | `Blocked`  | —     |
+| 6     | S-06     | Offline reading and writing on Android and iOS | —   | —      | S-03, S-04, S-05                                                                                                                                                                           | `Proposed` | —     |
 
 ---
 

@@ -9,17 +9,16 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 | Column         | Items |
 | -------------- | ----- |
-| Charting       | 4     |
+| Charting       | 3     |
 | Resolving      | 1     |
 | Blockers Clear | 9     |
-| Complete       | 14    |
+| Complete       | 16    |
 | Closed         | 0     |
 
 ## Charting
 
 | ID                        | Title                                                                                                   | Status   | File                                                         |
 | ------------------------- | ------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------ |
-| MAP-API-VERSIONING        | The whole API contract, versioned so old callers keep working, on any framework                         | Charting | [MAP-API-VERSIONING.md](MAP-API-VERSIONING.md)               |
 | MAP-GENERATION-COVERAGE   | Every valid offered configuration generates a complete, gated project                                   | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)     |
 | MAP-PERCEIVED-PERFORMANCE | A useful first view early and honest feedback after, balanced across UX, UI and backend on every device | Charting | [MAP-PERCEIVED-PERFORMANCE.md](MAP-PERCEIVED-PERFORMANCE.md) |
 | MAP-SLOP-GATING           | Machine-authored tells stated once, tiered and gated on every surface, every framework                  | Charting | [MAP-SLOP-GATING.md](MAP-SLOP-GATING.md)                     |
@@ -49,6 +48,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | ID                          | Title                                                                                   | Status   | File                                                             |
 | --------------------------- | --------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------- |
 | MAP-ABSENCE                 | Absence is not one thing                                                                | Complete | [MAP-ABSENCE.md](MAP-ABSENCE.md)                                 |
+| MAP-API-VERSIONING          | The whole API contract, versioned so old callers keep working, on any framework         | Complete | [MAP-API-VERSIONING.md](MAP-API-VERSIONING.md)                   |
 | MAP-CAP-POSTURE             | what each dependency gives up, written down before it is needed                         | Complete | [MAP-CAP-POSTURE.md](MAP-CAP-POSTURE.md)                         |
 | MAP-CLAUDE-DESIGN-HANDOFF   | the design tier's client-facing half                                                    | Complete | [MAP-CLAUDE-DESIGN-HANDOFF.md](MAP-CLAUDE-DESIGN-HANDOFF.md)     |
 | MAP-DESIGN-HANDOFF          | Optional external design-tool hand-off                                                  | Complete | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                   |
@@ -60,6 +60,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | MAP-RETRY-AND-IDEMPOTENCY   | a repeated call is safe, and exactly one layer decides to repeat it                     | Complete | [MAP-RETRY-AND-IDEMPOTENCY.md](MAP-RETRY-AND-IDEMPOTENCY.md)     |
 | MAP-SCRIPT-GUARDS           | Declared doctrine gains its script-layer enforcement                                    | Complete | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                     |
 | MAP-SENTENCE-RULES          | Text a reader acts on gets eight sentence rules, one owner, and a gate on changed lines | Complete | [MAP-SENTENCE-RULES.md](MAP-SENTENCE-RULES.md)                   |
+| MAP-SHELL-PORTABILITY       | Every script and documented command works from the developer's own terminal             | Complete | [MAP-SHELL-PORTABILITY.md](MAP-SHELL-PORTABILITY.md)             |
 | MAP-SUBDOMAIN-ROUTING       | which surface answers on which host                                                     | Complete | [MAP-SUBDOMAIN-ROUTING.md](MAP-SUBDOMAIN-ROUTING.md)             |
 | MAP-UPSTREAM-TRACKING       | watching what this template pins                                                        | Complete | [MAP-UPSTREAM-TRACKING.md](MAP-UPSTREAM-TRACKING.md)             |
 

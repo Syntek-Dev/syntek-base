@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 30/12/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 31/12/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -355,8 +355,12 @@ collapse.
 it in a sentence; `SECURE_BROWSER_XSS_FILTER` goes; the survivor is reconciled with **both**
 `code/src/django/config/settings/production.py` and `staging.py`, which are what actually run,
 and says which of its lines are Django defaults rather than assignments and which hold in only
-one of the two environments. Retire when `SECURE_SSL_REDIRECT` appears in exactly one guide
-under `code/docs/security/`.
+one of the two environments. **Extended 31/12/2026:** on headers the collapse follows N-050 on
+MAP-API-VERSIONING, one setter per deployment: the edge where there is one, the app where there is
+not. So the surviving block says which header settings apply only where no edge sets them. S-07
+there edits the same two guides, so whichever lands second rebases on the first. HSTS is the one
+exception (Sam, 31/12/2026, N-057 there): the app keeps matching values as a backstop, as
+MAP-SUBDOMAIN-ROUTING N-023 settled. Retire when `SECURE_SSL_REDIRECT` appears in exactly one guide under `code/docs/security/`.
 
 ---
 
@@ -861,22 +865,6 @@ in "project-management/src/20-FINDINGS/archive/FINDING-US003-ABSENCE-GUIDE-05-11
 **Blocked by / Action:** Nothing blocks it. Rewrite the example to the server-rendered form
 RENDERING sanctions, or record a sanctioned exception in RENDERING with the `response.ok` branch.
 No map or story claims this entry.
-
----
-
-## 05/11/2026 — two owners disagree on what absent and not-owned answer for a caller-scoped lookup
-
-**Type:** Active gap
-**Summary:** `code/docs/api-design/CLIENT-PATTERNS.md` → _Errors_ sends HTMX "Not permitted" as a
-403 with nothing to swap, so for a caller-scoped lookup absent (a 200 not-found partial) and
-not-owned (a 403) differ on the wire — the oracle `code/docs/security/AUTH-AND-AUTHZ.md` →
-_Anti-Enumeration_ forbids. And _Anti-Enumeration_ prescribes `"Access denied."` / `"FORBIDDEN"`
-for both, against the 404 and `not_found` that `code/docs/api-design/AUTH-AND-ERRORS.md` and
-`code/docs/ABSENCE.md` use. A documentation conflict with no shipped endpoint behind it. Finding
-F-006 in "project-management/src/20-FINDINGS/archive/FINDING-US003-ABSENCE-GUIDE-05-11-2026.md".
-**Blocked by / Action:** Nothing blocks it. Exempt a caller-scoped lookup from CLIENT-PATTERNS'
-403 row, and state once in _Anti-Enumeration_ which single answer absent and not-owned share. No
-map or story claims this entry.
 
 ---
 
@@ -2085,20 +2073,6 @@ stay SHA-256. Workaround for a generated project: `how-to/src/TEMPLATE-GUIDE/15-
 to it, remove the pin, run the fixtures under SHA-256 as well as SHA-1, and delete the
 troubleshooting entry. No map claims it.
 
-## 22/12/2026 — `TRUSTED_PROXIES` is documented on every target and implemented on none
-
-**Type:** Active gap
-**Summary:** `how-to/docs/DEVELOPMENT.md:197-207` and `EDGE-REQUIREMENTS.md` Section 6 describe a
-`TRUSTED_PROXIES` setting — the `REMOTE_ADDR` values allowed to set `X-Forwarded-For` /
-`X-Real-IP`, default `[]`, set per environment — and cite `.env.production.example` for it. No
-code under `code/src/**/*.py` reads it, and no `.env.*.example` carries it. So per-IP rate
-limiting and audit-IP hashing have no trusted client-IP source on any deployed target, and the
-citation to the env example is wrong. Found re-measuring MAP-REPLIT-SURFACE N-004 (22/12/2026);
-it bites wider than Replit, which has no documented forwarded-header behaviour at all.
-**Blocked by / Action:** Nothing blocks it. Implement the setting and its client-IP helper (or
-retract the documentation), add it to the deployed `.env.*.example` files, and correct the
-citation. No map claims it; MAP-REPLIT-SURFACE N-004 reads it as an input.
-
 ## 22/12/2026 — no document says migrations run once per release, and every container migrates at boot
 
 **Type:** Active gap
@@ -2147,8 +2121,10 @@ authenticity with security sign-off (that map's N-006): Hive signs nothing and o
 `additionalHeaders` secret, which any workspace admin can read back through the GraphQL `webhooks`
 query, so `WEBHOOKS.md`'s HMAC and signed-timestamp steps (`:105-133`) need a recorded exception or
 an amendment, as does `.claude/skills/pm-tool-sync/SKILL.md:121`; re-fetching the action by ID
-(`WEBHOOKS.md` step 6) stays. Webhook drift is detectable only with an admin credential. Not
-claimed by a map — it waits for its trigger.
+(`WEBHOOKS.md` step 6) stays. Webhook drift is detectable only with an admin credential. The
+receiver also follows MAP-API-VERSIONING N-043 and N-080: a register row and adapter for the sender, and
+an event that cannot be read is kept encrypted for 30 days by default. Not claimed by a map — it waits for its
+trigger.
 
 ## 26/12/2026 — a lone small item has two routes into a story
 
@@ -2292,3 +2268,17 @@ not "nothing to run", but its stated mechanism is wrong. The same guide says 20 
 path-filtered; its own command gives 26 of 34 on 30/12/2026.
 **Blocked by / Action:** Nothing blocks it. Correct the mechanism, decide whether the step-level rule
 stands on the remaining reason, and replace the count. No map claims it.
+
+---
+
+## 31/12/2026 — the page for a key's API version waits for a key-management screen
+
+**Type:** Active gap (event-triggered)
+**Summary:** MAP-API-VERSIONING N-083 settled that the owner of an API key or OAuth client gets a page
+showing its pinned API version and letting them change it, built with the first key-management screen.
+No such screen is designed or planned. Until then the owner moves the version through an API endpoint or
+a management command (that map's N-064).
+**Blocked by / Action:** **Trigger: a map or story first plans a key-management screen.** That work then
+carries this page: the current version, the versions it may move to (N-019) and, in a project with
+organisations, the screen for the administrator's list that S-06 on that map builds (N-084). Not claimed
+by a map — it waits for its trigger.
