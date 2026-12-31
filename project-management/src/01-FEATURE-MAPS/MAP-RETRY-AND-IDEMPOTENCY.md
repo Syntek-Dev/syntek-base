@@ -372,7 +372,14 @@ sibling claim shares its clause name.
   `next` and `results`. The page shape in N-056 there still needs a paginator of its own.
 - **Decision 3's worked example:** health is also to be served under `/api/` (N-050 there), so S-07 here
   words the example for the plain views at `/health/` and it must stay true once the second route exists.
-  What that route returns is open on that map.
+  That route returns readiness as JSON holding only `status` (N-057 there).
+- **N-014, stale writes:** `If-Match` covers one record. In a bulk update each record carries its own version
+  where stale writes matter (N-058 there).
+- **S-03, stored replies:** the reply is stored in the version the caller used and replayed exactly (N-049
+  there), so the store never converts one.
+- **S-08, exposed headers:** the headers a browser may read also include the one naming the version used, and
+  `ETag` (N-008 there), because a separate frontend may call the API (N-057 there).
+- **Open there:** what a caller sends in `If-Match`, the `ETag` or the version column (N-062).
 
 ---
 

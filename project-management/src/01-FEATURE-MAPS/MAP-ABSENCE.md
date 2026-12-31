@@ -628,8 +628,8 @@ their slices' stories.
 - **S-02:** S-07 there edits the same error-mapping guides, `AUTH-AND-ERRORS.md` and
   `NINJA-CONVENTIONS.md`, for its single error body (N-050). Whichever story is second rebases on the first.
 - **S-03:** a page must answer someone else's record exactly as it answers a missing one (N-050 there,
-  pages included), so this slice's 4xx leg gives both the same status and the same partial. Whether S-07
-  there waits for this slice is open on that map.
+  pages included), so this slice's 4xx leg gives both the same status and the same partial. S-07 there does
+  not wait for this slice: it states the rule, and this slice brings the pages into line (N-058 there).
 
 ---
 

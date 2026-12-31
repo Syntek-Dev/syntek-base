@@ -41,9 +41,8 @@ loaded than when a break is found.
 4. removing something already marked `deprecated` is only information;
 5. a removed request field or parameter is a warning, so the gate must fail on warnings too.
 
-**Its list marking is the opposite way round.** N-014 marks the **closed** lists. oasdiff takes a plain
-`enum` as closed and wants the **open** ones marked. **Which is marked is an open question for Sam**
-(Section 5).
+**It takes a plain `enum` as closed and wants the open lists marked.** N-014 first marked the closed ones; Sam
+chose the open ones on 31/12/2026 (N-058), so the two now agree (Section 5).
 
 **openapi-changes 0.6.0 is the credible second choice.** Its defaults are nearer N-014 on changed defaults,
 error statuses and removed fields, and it sees callbacks and `4XX` replies, which oasdiff misses [M]. But it
@@ -202,12 +201,12 @@ support N-016's "both".
 
 ### 5. The list marking
 
-**Which lists are marked is an open question for Sam.** This section gives both options and their effect, and
-chooses neither.
+**Sam chose option A, marking the open lists, on 31/12/2026** (N-058 on the driving map). Both options are kept
+here as the record of what was weighed. Which of the two open forms is used is not settled.
 
 **The facts:**
 
-- N-014 marks a **closed** list in the document. **No tool compared in Section 3 has a marking for closed**
+- N-014 marked a **closed** list in the document when this was written. **No tool compared in Section 3 has a marking for closed**
   [OD11] [PC2] [DF2].
 - In oasdiff a plain `enum` is closed. An open list is written in one of two forms [M]:
   - `x-extensible-enum` **in place of** `enum`. Beside `enum` it has no effect on a new value;
@@ -215,7 +214,7 @@ chooses neither.
     the only form openapi-changes appears to accept.
 - **Moving a plain list to either form is itself reported as breaking, once** [M].
 
-| Effect (inferred unless marked) | Option A: mark the **open** lists                                                          | Option B: mark the **closed** lists, as N-014 says now                                                                  |
+| Effect (inferred unless marked) | Option A: mark the **open** lists                                                          | Option B: mark the **closed** lists, as N-014 first said                                                                |
 | ------------------------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
 | What the document carries       | Each open list in one of the two forms above; a closed list is a plain `enum`              | A marking of our own on each closed list; an open list is a plain `enum`                                                |
 | What the wrapper does           | Nothing extra; oasdiff reads both forms today                                              | Rewrites each unmarked list into an open form, replacing `enum`, in temporary copies of both documents before comparing |
@@ -292,7 +291,7 @@ requests.** The reasons, in order:
 5. Apache-2.0 allows use and redistribution.
 
 **The costs:** its results move between releases, so an upgrade needs the planted-break fixtures re-run;
-3.2 support is unfinished; and the list marking is still open (Section 5).
+3.2 support is unfinished; and which open form to use is not settled (Section 5).
 
 ---
 
@@ -430,6 +429,6 @@ documentation sites of pb33f and Specmatic, or for the GitHub, npm and crates.io
 ## Feeds
 
 `project-management/src/01-FEATURE-MAPS/MAP-API-VERSIONING.md` — N-030, and through it N-016 and N-017;
-Section 5 bears on N-014's closed-list wording, which stays open for Sam, and Section 6 on N-020.
+Section 5 fed N-058, which marks the open lists, and Section 6 bears on N-020.
 `project-management/src/01-FEATURE-MAPS/MAP-NATIVE-MOBILE-SURFACE.md` — N-019. Facts and a best-supported
 option only; the decision is the developer's. Date: 30/12/2026, corrected 31/12/2026.

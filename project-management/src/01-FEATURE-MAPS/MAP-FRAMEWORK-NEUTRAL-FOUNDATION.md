@@ -149,13 +149,15 @@ amend D12 and D14; the nodes they settle are recorded under _Resolved decisions_
 - [MAP-API-VERSIONING](MAP-API-VERSIONING.md) owns the framework-neutral API contract. Edges, 31/12/2026;
   no node here is reopened:
   - **N-003, N-021:** the contract's one page per framework (N-028 there) lives under `code/docs/<profile>/`.
-  - **N-020:** an OIDC redirect cannot send a version header, and N-004 there lists no exemption for it.
-    Open: how that route fits the contract, for S-03 here and S-01 there.
+  - **N-020:** an OIDC redirect cannot send a version header, so that route sits outside the
+    versioned API, as incoming webhooks do (N-057 there, settled 31/12/2026).
   - **N-022:** a framework with no implementation reads as "not implemented" (S-07 there), which must map to
     one of the four check states. Open: which one.
   - **N-063:** the shared HTTP tests (N-040 there) need a place beside the per-package directories under
     `tests/api/`. Open: where.
   - **N-065:** open: is a headless CMS content API bound by that contract?
+  - **D18:** "pages never call the JSON API" binds only pages rendered by the same application as the API, so a
+    separate frontend may call it (N-057 there).
 - `code/docs/architecture/PROVIDER-NEUTRALITY.md` owns provider seams versus substrate.
   Selecting a different framework is a project-generation choice, not proof that application code
   can swap frameworks. PostgreSQL-specific guarantees remain explicit where selected.

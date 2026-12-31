@@ -526,7 +526,9 @@ gates on nothing and could ship first. The
   answered at this slice's cut:** is the per-account count the same thing as the lockout counter, which N-011
   (settled) keeps in Postgres?
 - **S-03:** N-050 there also serves health under `/api/`, so `degraded` answers `200` on both health
-  routes. The `/api/` route shows overall status only (N-056 there); the form of its reply is open there.
+  routes. The `/api/` route reports readiness as JSON holding only `status`, in the words N-012 here fixes
+  (N-057 there).
+- **Bearer tokens:** the admin bearer token stays, for non-browser clients only (N-057 there).
 
 ---
 

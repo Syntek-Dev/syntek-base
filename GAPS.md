@@ -358,9 +358,9 @@ and says which of its lines are Django defaults rather than assignments and whic
 one of the two environments. **Extended 31/12/2026:** on headers the collapse follows N-050 on
 MAP-API-VERSIONING, one setter per deployment: the edge where there is one, the app where there is
 not. So the surviving block says which header settings apply only where no edge sets them. S-07
-there edits the same two guides, so whichever lands second rebases on the first. Whether HSTS is an
-exception, because MAP-SUBDOMAIN-ROUTING N-023 keeps an app backstop behind the edge, is open for
-Sam. Retire when `SECURE_SSL_REDIRECT` appears in exactly one guide under `code/docs/security/`.
+there edits the same two guides, so whichever lands second rebases on the first. HSTS is the one
+exception (Sam, 31/12/2026, N-057 there): the app keeps matching values as a backstop, as
+MAP-SUBDOMAIN-ROUTING N-023 settled. Retire when `SECURE_SSL_REDIRECT` appears in exactly one guide under `code/docs/security/`.
 
 ---
 
