@@ -382,6 +382,9 @@ sibling claim shares its clause name.
   `ETag` (N-008 there), because a separate frontend may call the API (N-057 there). **Credentials:** a
   frontend that shares the site's domain signs in with the session cookie, so its listed origin is allowed
   credentials; one on another domain uses a bearer token and is not (N-065 there).
+- **S-03, a reused key:** an `Idempotency-Key` sent again with a different request is refused with its own code. An
+  MCP tool takes no key: one tool prepares the action and a second carries it out once (N-054 there).
+- **S-08, exposed headers:** `Deprecation` and `Sunset` too, which announce a retirement (N-039 there).
 - **N-014, `If-Match`:** it carries the `ETag`, built from the version column and the API version (N-062 there).
 - **N-015 and N-013, one transaction per API call:** on the JSON API a shared step after sign-in opens one
   transaction that spans the handler (N-061 there). `ATOMIC_REQUESTS` stays off and pages keep explicit `atomic`

@@ -154,7 +154,7 @@ amend D12 and D14; the nodes they settle are recorded under _Resolved decisions_
   - **N-020, S-03:** every project gets the API code until S-03 here adds the API choice (N-066 there). S-03 then
     leaves that code, its guidance and its gate out of a project that does not select the API.
   - **S-11:** S-01 there builds the version layer for all seven fullstack frameworks at once (N-041 there), so it
-    waits for their starter packages.
+    waits for their starter packages. S-12 there, the trusted caller address, waits for them too (N-073 there).
   - **N-022:** a framework with no implementation reads as "not implemented" (S-07 there), which must map to
     one of the four check states. Open: which one.
   - **N-063:** the shared HTTP tests (N-040 there) need a place beside the per-package directories under

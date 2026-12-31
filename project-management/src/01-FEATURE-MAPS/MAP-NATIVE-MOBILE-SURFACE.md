@@ -184,7 +184,9 @@ MAP-RETRY-AND-IDEMPOTENCY S-03. S-01 dissolved into MAP-REPLIT-SURFACE S-06 on 2
 the forge migration, which stays its own uncharted map (**N-005**), and S-04 needs no owned Mac to
 ship, because this repository proves it on a GitHub-hosted runner (N-006).
 
-**Edges on S-05 from MAP-API-VERSIONING (31/12/2026).** "Update required" must be readable before sign-in,
+**Edges on S-05 from MAP-API-VERSIONING (31/12/2026).** A retired version answers 410, but a write
+already queued in it is accepted for 30 days more unless a security retirement skips that, and two announced trial
+shut-offs come before closing (N-039 there). "Update required" must be readable before sign-in,
 because sign-in itself needs a version (N-004 there); N-005 there settles the refusal: 400 for a missing,
 malformed, unknown or future version and 410 for a retired one, each with its own code. "Every
 failed sign-in looks the same" (N-050 there) covers presenting credentials, not an expired or revoked
