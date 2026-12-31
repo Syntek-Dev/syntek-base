@@ -389,6 +389,12 @@ Also answered: C-13, U-3 and U-11 (N-006), U-2 (N-008), D-02 and the primary key
   OWA:194-195, `code/docs/rls/TESTING-AND-AUDIT.md:114`, `code/docs/rls/FUNDAMENTALS.md:182-183`, RLS:112,
   RLS:122-124 and RLS:153. Pages keep the middleware; the change is for token and key callers.
 - **No trailing slash (N-058; D-02):** PMS:76, PMS:92-93 and `code/docs/design-tokens/MOBILE.md:129`.
+- **One transaction spans the handler (N-061):** `code/docs/security/AUDIT-TRAIL.md:124-127` writes a refusal
+  outside any business transaction, so it must say how that row survives a rollback.
+  `code/docs/PROCESS-MODEL.md:109-111` keeps an atomic block inside one synchronous callable, so the guides must
+  say how an async handler fits.
+- **A separate frontend on the same domain uses the session cookie (N-065):** AS:67, AE:22 and W4:91-93 allow that
+  cookie to same-origin callers only, and a frontend on another subdomain is cross-origin.
 
 **Read beside L-6.** AE:189-199 and NINJA:304-307 show Ninja's `AnonRateThrottle` without saying whose address
 it counts. Neither makes the false claim, so neither is a row, but S-11 should read them.

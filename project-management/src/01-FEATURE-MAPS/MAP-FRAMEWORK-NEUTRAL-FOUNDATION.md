@@ -151,6 +151,8 @@ amend D12 and D14; the nodes they settle are recorded under _Resolved decisions_
   - **N-003, N-021:** the contract's one page per framework (N-028 there) lives under `code/docs/<profile>/`.
   - **N-020:** an OIDC redirect cannot send a version header, so that route sits outside the
     versioned API, as incoming webhooks do (N-057 there, settled 31/12/2026).
+  - **N-020, S-03:** every project gets the API code until S-03 here adds the API choice (N-066 there). S-03 then
+    leaves that code, its guidance and its gate out of a project that does not select the API.
   - **N-022:** a framework with no implementation reads as "not implemented" (S-07 there), which must map to
     one of the four check states. Open: which one.
   - **N-063:** the shared HTTP tests (N-040 there) need a place beside the per-package directories under

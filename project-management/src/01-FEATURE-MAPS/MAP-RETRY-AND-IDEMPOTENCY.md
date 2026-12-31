@@ -376,10 +376,17 @@ sibling claim shares its clause name.
 - **N-014, stale writes:** `If-Match` covers one record. In a bulk update each record carries its own version
   where stale writes matter (N-058 there).
 - **S-03, stored replies:** the reply is stored in the version the caller used and replayed exactly (N-049
-  there), so the store never converts one.
+  there), so the store never converts one. The one exception is a reply that could not be
+  converted: it is stored in the newest shape and tried again on a retry (N-060 there).
 - **S-08, exposed headers:** the headers a browser may read also include the one naming the version used, and
-  `ETag` (N-008 there), because a separate frontend may call the API (N-057 there).
-- **Open there:** what a caller sends in `If-Match`, the `ETag` or the version column (N-062).
+  `ETag` (N-008 there), because a separate frontend may call the API (N-057 there). **Credentials:** a
+  frontend that shares the site's domain signs in with the session cookie, so its listed origin is allowed
+  credentials; one on another domain uses a bearer token and is not (N-065 there).
+- **N-014, `If-Match`:** it carries the `ETag`, built from the version column and the API version (N-062 there).
+- **N-015 and N-013, one transaction per API call:** on the JSON API a shared step after sign-in opens one
+  transaction that spans the handler (N-061 there). `ATOMIC_REQUESTS` stays off and pages keep explicit `atomic`
+  blocks, so S-03 states the baseline for each surface. The claim on an `Idempotency-Key` must be committed
+  before that transaction opens; inside it, a duplicate would wait on the unique constraint and never get its `409`.
 
 ---
 

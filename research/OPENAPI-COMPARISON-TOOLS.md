@@ -9,6 +9,8 @@
 - **[M], measured.** An independent check on 30/12/2026 ran the released tools on about 110 small planted
   pairs of documents. [M] marks each result recorded from it. **Its raw output is not kept in this
   repository**, so those results cannot be inspected here, only repeated.
+- **Section 9, measured separately.** Its results come from a spike run on 31/12/2026 on a stand-in API. Its code
+  and raw output were discarded, so they too can only be repeated.
 - **Unmarked, read.** Taken from the cited source, on 30/12/2026 or, where Sources says so, 31/12/2026. The
   record of the check does not say which unmarked cells it also ran, so an unmarked cell is not confirmed.
 - **Not stated** means the sources read do not say; it does not mean no.
@@ -51,7 +53,8 @@ Its rules are coarser, it has no marking for an open list, and its exit code doe
 a failure. **openapi-diff 2.1.8 is ruled out for now**: it does not compare types in OpenAPI 3.1 documents,
 the version most of the generators read here emit, it refuses 3.2, and it passes a higher `minLength` [M].
 
-N-016 and the developer decide.
+**Decided on 31/12/2026** (N-016): oasdiff, a replay of recorded requests, and a
+proof for each reported break (Section 9).
 
 ---
 
@@ -91,8 +94,8 @@ N-016 and the developer decide.
   [CR1].
 
 **Schemathesis belongs to the other half of the gate.** Its documentation shows a custom check that sends
-the same request to a second server and compares status and body [SC4]. That is a replay, which N-016 is
-already weighing.
+the same request to a second server and compares status and body [SC4]. That is a replay, which is
+the second part of the gate N-016 settled.
 
 ### 2. Installing, running and adjusting them
 
@@ -202,7 +205,7 @@ support N-016's "both".
 ### 5. The list marking
 
 **Sam chose option A, marking the open lists, on 31/12/2026** (N-058 on the driving map). Both options are kept
-here as the record of what was weighed. Which of the two open forms is used is not settled.
+here as the record of what was weighed. The open form is `x-extensible-enum` in place of `enum` (N-016, Section 9).
 
 **The facts:**
 
@@ -291,14 +294,50 @@ requests.** The reasons, in order:
 5. Apache-2.0 allows use and redistribution.
 
 **The costs:** its results move between releases, so an upgrade needs the planted-break fixtures re-run;
-3.2 support is unfinished; and which open form to use is not settled (Section 5).
+3.2 support is unfinished; and the one client generator tried reads the two open forms very differently (Section 9).
+
+### 9. The gate, run
+
+A throwaway spike on 31/12/2026 answered N-016. It ran oasdiff 1.46.0, its checksum verified, on Linux. The API
+was a small stand-in written as plain functions, tied to no framework; requests were recorded from its old version
+and replayed through conversion scripts against its new one. The code and raw output were discarded.
+
+19 planted changes were judged by five rules. The severity file raised the changed-default rules, a removed error
+status and a removed optional reply field to errors, and warnings failed too.
+
+| Rule                                   | Wrong verdicts of 19 | What it got wrong                                                                                    |
+| -------------------------------------- | -------------------- | ---------------------------------------------------------------------------------------------------- |
+| Document comparison only               | 8                    | Refused six properly handled changes; missed a changed sort order and an unrecorded behaviour change |
+| Replay only                            | 6                    | Missed every break no recording exercised                                                            |
+| Both, and any script exists            | 5                    | Let four breaks through beside an unrelated or incomplete script                                     |
+| Both, and the endpoint has a recording | 5                    | Passed a tighter length limit, because the recorded value was short                                  |
+| **Both, and each break is proved**     | **1**                | A behaviour change on an endpoint with no recording                                                  |
+
+- **Proved** means an example on the reported endpoint gives a wrong result with the scripts off and the right one
+  with them on. A change handled by a new endpoint is declared instead.
+- **The proof also refused** an optional input whose removal loses a value old callers get back. That is right: no
+  script can restore it, so it goes to N-013.
+- **Read as not run:** an empty document and Swagger 2.0, by the wrapper's own check, and a missing file, by
+  oasdiff's exit code 102.
+
+**The two open forms, through OpenAPI Generator 7.29.0** [GE8] (`kotlin` and `swift6`, default options; output read, not
+compiled):
+
+| Form                                   | oasdiff, new value added | Generated Kotlin and Swift                                                |
+| -------------------------------------- | ------------------------ | ------------------------------------------------------------------------- |
+| Plain `enum`                           | A break                  | A closed enum type                                                        |
+| `x-extensible-enum` in place of `enum` | Clean                    | Plain text: an unknown value is safe, and the known values are not listed |
+| `anyOf` of the list and plain text     | Clean                    | **An empty type**, so the value is lost                                   |
+
+**Not tested:** any real framework, CI, another client generator, or a list used in a request.
 
 ---
 
 ## What is not known
 
-- **Whether the unmarked cells in Section 3 hold in practice.** The check's raw output is not kept, so
-  N-016's spike should still plant one break per row.
+- **Whether the unmarked cells in Section 3 hold in practice.** The check's raw output is not kept, and
+  N-016's spike planted 19 changes without recording a result for each row, so S-02's fixtures should plant one
+  break per row.
 - **openapi-changes:** its unmarked cells rest on reading its engine. Whether the released command applies
   every one was not confirmed.
 - **openapi-diff:** its published results track the main branch, not 2.1.8 exactly, and its authors say
@@ -307,7 +346,8 @@ requests.** The reasons, in order:
   misses was found.
 - **Whether each generator can write a vendor field on a list.** utoipa and swag document `x-` fields on a
   schema or field [GE3] [GE4]; the others were not checked for it.
-- **Client generators** for Kotlin, Swift and TypeScript, and how each treats the open-list forms.
+- **Client generators** beyond OpenAPI Generator 7.29.0 for Kotlin and Swift (Section 9): none was tried, and
+  none for TypeScript. Whether the generated code compiles was not checked.
 - **Smaller and newer tools** seen in a search but not examined: oastools, openapi-bc-checker, Breakwatch,
   SpecShield and SpecShift.
 
@@ -322,7 +362,7 @@ re-worded; nothing is quoted.
 **The [M] results have no source here.** They come from the independent check of 30/12/2026, whose raw output
 is not kept in the repository.
 
-**Licences:** oasdiff, openapi-changes, openapi-diff, the npm `openapi-diff` and Criteo's comparator are
+**Licences:** oasdiff, openapi-changes, openapi-diff, the npm `openapi-diff`, Criteo's comparator and OpenAPI Generator are
 Apache-2.0. libopenapi, Optic, Azure's tool, Schemathesis, Specmatic, the Bump.sh CLI, Django Ninja, Huma,
 swag, Nitro, Scramble and rswag are MIT; utoipa is MIT or Apache-2.0. **No licence was seen** for the
 documentation sites of pb33f and Specmatic, or for the GitHub, npm and crates.io release records: facts only.
@@ -425,10 +465,12 @@ documentation sites of pb33f and Specmatic, or for the GitHub, npm and crates.io
 - [GE6] `config/scramble.php` and `src/Support/Generator/OpenApi.php`,
   <https://github.com/dedoc/scramble/tree/v0.13.55> (31/12)
 - [GE7] <https://raw.githubusercontent.com/rswag/rswag/master/README.md>
+- [GE8] OpenAPI Generator 7.29.0, the client generator run in Section 9; licence read at
+  <https://raw.githubusercontent.com/OpenAPITools/openapi-generator/v7.29.0/LICENSE> (31/12)
 
 ## Feeds
 
 `project-management/src/01-FEATURE-MAPS/MAP-API-VERSIONING.md` — N-030, and through it N-016 and N-017;
-Section 5 fed N-058, which marks the open lists, and Section 6 bears on N-020.
-`project-management/src/01-FEATURE-MAPS/MAP-NATIVE-MOBILE-SURFACE.md` — N-019. Facts and a best-supported
-option only; the decision is the developer's. Date: 30/12/2026, corrected 31/12/2026.
+Section 5 fed N-058, which marks the open lists, Section 6 bears on N-020, and Section 9 settled N-016.
+`project-management/src/01-FEATURE-MAPS/MAP-NATIVE-MOBILE-SURFACE.md` — N-019. This note holds the facts;
+the decisions are in those rows. Date: 30/12/2026, corrected 31/12/2026.

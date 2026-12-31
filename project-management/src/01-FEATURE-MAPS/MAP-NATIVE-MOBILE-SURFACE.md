@@ -188,7 +188,11 @@ ship, because this repository proves it on a GitHub-hosted runner (N-006).
 because sign-in itself needs a version (N-004 there); N-005 there settles the refusal: 400 for a missing,
 malformed, unknown or future version and 410 for a retired one, each with its own code. "Every
 failed sign-in looks the same" (N-050 there) covers presenting credentials, not an expired or revoked
-session, so the different codes S-05 gives those two stand. **Open, for S-05 here:** what answers an app below its
+session, so the different codes S-05 gives those two stand. A generated client is
+built from the frozen document of the version its app release is fixed to, and moving to a newer one is a
+deliberate change in the app (N-021 there). An open list is written as `x-extensible-enum` in place of `enum`
+(N-016 there), which OpenAPI Generator 7.29.0 turned into plain text for Kotlin and Swift, so the app maps the
+known values and the "unknown" case of N-025 itself. **Open, for S-05 here:** what answers an app below its
 platform minimum while its API version is still supported, since 410 there covers a retired version only.
 
 **S-03 before S-04, deliberately.** Gradle builds and tests on Linux, so the Android surface can
