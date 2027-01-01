@@ -9,10 +9,10 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 | Column         | Items |
 | -------------- | ----- |
-| Charting       | 3     |
+| Charting       | 2     |
 | Resolving      | 1     |
 | Blockers Clear | 9     |
-| Complete       | 16    |
+| Complete       | 17    |
 | Closed         | 0     |
 
 ## Charting
@@ -21,7 +21,6 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | ------------------------- | ------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------ |
 | MAP-GENERATION-COVERAGE   | Every valid offered configuration generates a complete, gated project                                   | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)     |
 | MAP-PERCEIVED-PERFORMANCE | A useful first view early and honest feedback after, balanced across UX, UI and backend on every device | Charting | [MAP-PERCEIVED-PERFORMANCE.md](MAP-PERCEIVED-PERFORMANCE.md) |
-| MAP-SLOP-GATING           | Machine-authored tells stated once, tiered and gated on every surface, every framework                  | Charting | [MAP-SLOP-GATING.md](MAP-SLOP-GATING.md)                     |
 
 ## Resolving
 
@@ -61,6 +60,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | MAP-SCRIPT-GUARDS           | Declared doctrine gains its script-layer enforcement                                    | Complete | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                     |
 | MAP-SENTENCE-RULES          | Text a reader acts on gets eight sentence rules, one owner, and a gate on changed lines | Complete | [MAP-SENTENCE-RULES.md](MAP-SENTENCE-RULES.md)                   |
 | MAP-SHELL-PORTABILITY       | Every script and documented command works from the developer's own terminal             | Complete | [MAP-SHELL-PORTABILITY.md](MAP-SHELL-PORTABILITY.md)             |
+| MAP-SLOP-GATING             | Machine-authored tells stated once, tiered and gated on every surface, every framework  | Complete | [MAP-SLOP-GATING.md](MAP-SLOP-GATING.md)                         |
 | MAP-SUBDOMAIN-ROUTING       | which surface answers on which host                                                     | Complete | [MAP-SUBDOMAIN-ROUTING.md](MAP-SUBDOMAIN-ROUTING.md)             |
 | MAP-UPSTREAM-TRACKING       | watching what this template pins                                                        | Complete | [MAP-UPSTREAM-TRACKING.md](MAP-UPSTREAM-TRACKING.md)             |
 
