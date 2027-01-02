@@ -240,16 +240,15 @@ was retired for making.
 
 ### Planning cadence
 
-The story-point ceiling that drives the planning loop. Stories are planned one at a time through
-workflows `02`–`14`; when the open sprint's accepted points reach `<%SPRINT_CAPACITY_SP%>`,
-workflows `16` and `17` run for that sprint before the next story is planned. The grace value is
-a hard ceiling for the case where the next story would otherwise split badly — not a routine
-target. Full rules: `project-management/docs/PLANNING-GUIDE.md`.
+The story-point ceiling each sprint is built against. Once every map is cut to stories, workflow
+`03` slots the whole backlog into sprints of up to `<%SPRINT_CAPACITY_SP%>` points. The grace
+value is a hard ceiling for a story that would otherwise split badly, or one whose estimate grows
+at its `15` re-check — not a routine target. Rules: `project-management/docs/planning/CADENCE.md`.
 
-| Token                    | Meaning                                                  | Example value | Format           |
-| ------------------------ | -------------------------------------------------------- | ------------- | ---------------- |
-| `<%SPRINT_CAPACITY_SP%>` | Points that fill a sprint and trigger the `16`+`17` pass | `11`          | `int`            |
-| `<%SPRINT_GRACE_SP%>`    | Hard ceiling a sprint may stretch to                     | `13`          | `int` > capacity |
+| Token                    | Meaning                                                        | Example value | Format           |
+| ------------------------ | -------------------------------------------------------------- | ------------- | ---------------- |
+| `<%SPRINT_CAPACITY_SP%>` | Points that fill a sprint when `03` builds the sprints         | `11`          | `int`            |
+| `<%SPRINT_GRACE_SP%>`    | Hard ceiling a sprint may stretch to, incl. a `15` re-estimate | `13`          | `int` > capacity |
 
 Both default to the house values (11 / 13). Tune them to your team's **measured** velocity after
 two sprints rather than guessing up front — the cadence works at any ceiling, and a number that

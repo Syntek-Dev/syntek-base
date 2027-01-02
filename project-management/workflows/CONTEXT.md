@@ -2,9 +2,9 @@
 
 **Last Updated**: <%DATE%>
 
-Twenty-four numbered procedures, and here the numbers really are the running order: `02`–`15`
-run per story, `16`–`17` per sprint, `18` once the backlog is planned, and `19`–`24` build and
-ship it.
+Twenty-four numbered procedures, and here the numbers really are the running order: `02` cuts
+stories one map at a time, `03` builds every sprint once, `04`–`15` run per story sprint by
+sprint, `16`–`17` per sprint, `18` once the last sprint is planned, and `19`–`24` build and ship.
 
 ## Why this layer exists
 
@@ -44,42 +44,26 @@ after ten features and you are answering them against decisions already made.
 
 ## The planning cadence
 
-**Plan one story at a time, all the way through.** Take a single user story from
-`02-story-creation` through to `15-decisions` before starting the next one. Do not batch:
-do not write every story, then every schema, then every flow.
-
-The reason is compounding. Story 2 is planned with everything story 1 settled already in
-hand — its tables, its flows, its tokens, its ADRs. Story 7 inherits six stories' worth of
-resolved decisions. Batching throws that away and re-litigates the same questions at every
-gate.
+**Cut, then sprint, then specify story by story** — `02` batches per map, `03` runs once, and
+`04`–`15` run per story, sprint by sprint, before `18` consolidates. The rule, its reasons, the
+capacity ceiling and the re-estimate at `15` are owned by
+`project-management/docs/planning/CADENCE.md` → _Then cut, then sprint, then specify story by
+story_; this is the shape.
 
 ```text
-01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 10 → 11 → 12 → 13 → 14 → 15
-                                                                        │
-                                          sprint full? ─────────────────┤
-                                            │            no → └─────────→ next story
-                                           yes
-                                            ↓
-                                     16 → 17  (for that sprint's stories)
-                                            │
-                                            └→ next story
+01  chart and resolve every map (once)
+     ↓
+02  cut — one batch per map, until every map is cut
+     ↓
+03  build every sprint (once)
+     ↓
+for each sprint:  for each story → 04 … 15 (its flags)  →  16 → 17
+     ↓  (once the last sprint clears 17)
+18  consolidate  →  19 → 20 → 21  implement
 ```
 
-**When a sprint fills, plan it.** Each story that clears `15-decisions` is slotted into the
-open `SPRINT-##.md` record with its story points. When the accepted total reaches
-`<%SPRINT_CAPACITY_SP%>` SP — stretching to `<%SPRINT_GRACE_SP%>` only where the next
-story would otherwise split badly — run `16-sprint-plans` and `17-story-plans` for that
-sprint's stories before planning resumes. A completed sprint plan then informs the next
-set of stories, the same way each story informs the next. Rules and the ceiling:
-`project-management/docs/PLANNING-GUIDE.md`.
-
-**Then consolidate.** Planning per story means design work arrives per story: five stories
-produce five sets of tables, flows, tokens, components, and screens, and they will drift.
-That is the accepted cost of the loop, not an accident. Once every story is through `17`,
-`18-consolidate-design-work` reconciles the accumulated per-story work into one coherent
-design. Only then does implementation begin.
-
-Design and schema folders (`src/04`–`src/08`) carry that three-stage shape directly:
+Design and schema folders (`src/04`–`src/08`) carry the per-story → consolidated → shipped
+shape directly:
 
 ```text
 USER-STORY-IDEAS/   →   CONSOLIDATED-IDEAS/   →   IMPLEMENTATION/
@@ -97,9 +81,11 @@ project-management/workflows/
 │   ── Discover, once per feature (01) ──
 ├── 01-feature-map/             ← wayfinder: chart the decision frontier, resolve it
 │
-│   ── Specify, one story at a time (02–14) ──
-├── 02-story-creation/          ← write a well-formed user story with acceptance criteria
-├── 03-sprint-planning/         ← open a sprint record; accumulate stories against capacity
+│   ── Cut once per map, sprint once (02–03) ──
+├── 02-story-creation/          ← cut one map's slices into stories, in one batch
+├── 03-sprint-planning/         ← slot the whole backlog into sprints, once
+│
+│   ── Specify, one story at a time, sprint by sprint (04–14) ──
 ├── 04-database-schema/         ← design and sign off this story's schema before coding
 ├── 05-user-flow-design/        ← map this story's user journeys before wireframing
 ├── 06-brand-guides/            ← the brand tokens this story needs
@@ -113,12 +99,13 @@ project-management/workflows/
 ├── 14-logging-checks/          ← the story's log surface and its exclusion list
 │
 │   ── Decide & plan (15–17) ──
-├── 15-decisions/               ← author an ADR; end of the per-story loop
-├── 16-sprint-plans/            ← on sprint fill: the detailed sprint plan
-├── 17-story-plans/             ← on sprint fill: the per-story implementation plan
+├── 15-decisions/               ← ADR coherence + re-estimate; end of the per-story loop
+├── 16-sprint-plans/            ← last story in sprint clears 15: the sprint plan
+├── 17-story-plans/             ← last story in sprint clears 15: the story plans
 │
 │   ── Consolidate (18) ──
-├── 18-consolidate-design-work/ ← unify the per-story design + schema work, once
+├── 18-consolidate-design-work/ ← unify the per-story design + schema work, once,
+│                                  after the last sprint clears 17
 │
 │   ── Implement (19–21) ──
 ├── 19-backend-code/            ← implement Django models, services, and business logic
@@ -136,8 +123,8 @@ Every folder carries `CONTEXT.md`, `CLAUDE.md`, `STEPS.md` and `CHECKLIST.md`.
 | Workflow                           | Purpose                                                          |
 | ---------------------------------- | ---------------------------------------------------------------- |
 | `01-feature-map/`                  | Chart the feature's decision frontier with wayfinder, resolve it |
-| `02-story-creation/`               | Write a well-formed user story with acceptance criteria          |
-| `03-sprint-planning/`              | Open the sprint record and accumulate stories against capacity   |
+| `02-story-creation/`               | Cut one map's slices into stories, one batch per map             |
+| `03-sprint-planning/`              | Slot the whole backlog into sprints, once every map is cut       |
 | `04-database-schema/`              | Design and sign off this story's schema before coding            |
 | `05-user-flow-design/`             | Map this story's journeys and data touchpoints                   |
 | `06-brand-guides/`                 | The brand tokens this story introduces or consumes               |
@@ -150,9 +137,9 @@ Every folder carries `CONTEXT.md`, `CLAUDE.md`, `STEPS.md` and `CHECKLIST.md`.
 | `13-api-design/`                   | Design the Django Ninja API contract for the story               |
 | `14-logging-checks/`               | Set the story's log surface and what must never reach a log line |
 | `15-decisions/`                    | Confirm the story's ADRs hold and don't clash — the loop's last  |
-| `16-sprint-plans/`                 | On sprint fill: the detailed sprint plan                         |
-| `17-story-plans/`                  | On sprint fill: the per-story implementation plan (code master)  |
-| `18-consolidate-design-work/`      | Unify the per-story design and schema work into one system       |
+| `16-sprint-plans/`                 | When a sprint's last story clears `15`: the detailed sprint plan |
+| `17-story-plans/`                  | Same trigger: the per-story implementation plan (code master)    |
+| `18-consolidate-design-work/`      | Once the last sprint clears `17`: unify the per-story design     |
 | `19-backend-code/`                 | Implement Django models, services, and business logic (TDD)      |
 | `20-api-code/`                     | Implement the Django Ninja API layer                             |
 | `21-frontend-code/`                | Implement Django templates + django-components (HTMX/Alpine)     |

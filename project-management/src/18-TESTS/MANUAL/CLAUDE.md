@@ -194,7 +194,7 @@ The guide is written so a human **or** Claude Chrome can follow it. For an agent
      "../../05-USER-FLOW/IMPLEMENTATION/CLAUDE.md" — that {NN} reuses the step number of the
      area's consolidated flow, so that one number named a flow step, its diagram node and the
      walked row. Two facts broke it. (a) The guide is now authored at 17-story-plans, and
-     consolidation runs at 18-consolidate-design-work, once every story is planned: the number
+     consolidation runs at 18-consolidate-design-work, once the last sprint clears 17: the number
      the rule keyed on does not exist when the row is written. (b) When this was decided,
      "../../05-USER-FLOW/" held no flows at all, only its templates, so every guide written or
      backfilled would have had nothing to key on. Keying on a number another stage owns would

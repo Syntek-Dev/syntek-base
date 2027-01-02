@@ -32,6 +32,12 @@ What must be settled here: the specific **user role**, the measurable **goal and
 error case**. Make reasonable calls on minor gaps; always grill where the feature touches
 personal data, permissions, or money.
 
+**Stories are cut in batches, one map at a time** — one grilling round for every ready slice of
+the map, questions grouped by slice; then one dispatch of this skill per slice, in parallel, each
+drafting one story in a fresh context; one commit for the batch
+(`project-management/docs/planning/CADENCE.md` → _Then cut, then sprint, then specify story by
+story_). A dispatch drafts **its** slice only, from the answers the round settled for it.
+
 A story cut from a feature map arrives with recorded answers — the slice row's `Nodes`,
 `Acceptance` and `Carries` (fog the cut must land as criteria or Open questions:
 `project-management/workflows/02-story-creation/` Step 1), the map's `## Resolved decisions`,
@@ -60,7 +66,8 @@ map its decision frontier, resolve it across sessions, and cut stories from the 
    caller's ownership, personal data implies a lawful basis. State the requirement; leave the
    mechanism to the implementer.
 5. **Size it against `project-management/docs/planning/STORIES.md`** — that guide owns the
-   Fibonacci scale and both thresholds, and it is the one place they are written.
+   Fibonacci scale and both thresholds, and it is the one place they are written. The estimate
+   is **provisional**: `15-decisions` re-checks it.
 6. **Consult `project-management/docs/GDPR-GUIDE.md` and `SECURITY-GUIDE.md`** only to surface
    criteria the feature implies — never to design the solution.
 
@@ -78,7 +85,8 @@ planning, and no commit — those are `planner`, `sprint` and `git`, dispatched 
 ## Dispatch
 
 The commit is a separate dispatch, not a step here: an Agent tool call to `general-purpose`
-naming the `git` skill, with the message `docs(pm): add US### <short title>`. Each phase
+naming the `git` skill, made **once per map batch** after every story in it is saved, with a
+message such as `docs(pm): cut MAP-<FEATURE> into US###–US###`. Each phase
 dispatches separately because a phase that reviews its own output has nothing left to check —
 this is a convention the caller holds, not something the runtime enforces.
 

@@ -9,7 +9,7 @@ model: opus
 **Last Updated**: <%DATE%> **Version**: 0.1.0 **Maintained By**: <%ORG_NAME%>
 **Language**: British English (en_GB)
 
-The order planning runs in, and the trigger that fires sprint planning. Index:
+The order planning runs in, and the point ceiling every sprint is built against. Index:
 [`../PLANNING-GUIDE.md`](../PLANNING-GUIDE.md).
 
 ---
@@ -37,28 +37,45 @@ Stories may start once every node marked **blocking** is resolved. Fog of war ma
 
 ---
 
-## Then plan one story at a time
+## Then cut, then sprint, then specify story by story
 
-A single story runs the whole specify tier — `02-story-creation` through `15-decisions` — before
-the next story starts.
+Planning runs in three passes, and only the third is per story.
 
-The reason is compounding. Story 2 is planned with everything story 1 settled already in hand;
-story 7 inherits six stories' worth of resolved schema, flows, tokens, and ADRs. Batching a gate
-across the backlog throws that away and re-litigates the same questions at every gate.
+1. **Cut in batches, one map at a time.** `02-story-creation` takes every ready slice of one
+   resolved map in a single pass: one grilling round over the residue the map has not already
+   answered, grouped by slice; one `story` dispatch per slice, run in parallel so each story is
+   drafted in a fresh context; one commit for the batch. Maps are taken in the backlog's cut order.
+   Each story leaves `02` complete — Gherkin acceptance criteria, all FLAGS rows, and a
+   **provisional** story-point estimate.
+2. **Build every sprint at once.** Only when every map is cut does `03-sprint-planning` run, once:
+   one grilling round over the sprint goals and any MoSCoW or dependency conflict, one `sprint`
+   dispatch that slots the whole backlog into numbered sprints against the capacity below, one
+   commit.
+3. **Specify one story at a time, sprint by sprint.** Each story in sprint 1 runs the gates its
+   flags name, `04` through `15`, before the next story starts; when every story in the sprint has
+   cleared `15`, `16` and `17` run for that sprint; then sprint 2 begins.
+
+**Why the specify tier stays per story.** The compounding lives there. Story 2's schema, flows,
+tokens and ADRs are designed with story 1's already in hand; batching a gate across the backlog
+throws that away and re-litigates the same questions at every gate. Cutting and sprinting carry
+little of that — a story's shape is already on its map — so they batch.
+
+**The estimate is re-checked at `15`.** A story whose size moved is first absorbed into its
+sprint's grace; only what overflows grace moves to the next sprint, pushing the tail. The sprint
+is re-run through `03` only if that push breaks a dependency.
 
 ```text
-01  chart the feature (once)
+01  chart and resolve every map (once)
      ↓
-02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → 10 → 11 → 12 → 13 → 14 → 15
-                                                                   │
-                                          sprint full? ────────────┤
-                                            │            no → └────→ next story
-                                           yes
-                                            ↓
-                                     16 → 17  (for that sprint's stories)
-                                            │
-                                            └→ next story
-     ↓  (once every story is planned)
+02  cut — one batch per map, until every map is cut
+     ↓
+03  build every sprint (once)
+     ↓
+for each sprint, in order:
+     for each story, in sprint order:
+          04 → 05 → … → 15   (the gates its flags name)
+     16 → 17  (for that sprint's stories)
+     ↓  (once the last sprint clears 17)
 18  consolidate the per-story design work
      ↓
 19 → 20 → 21  implement
@@ -102,23 +119,23 @@ the rule lives; those are the local facts.
 
 ---
 
-## Sprint capacity — the trigger
+## Sprint capacity — the ceiling
 
-| Figure       | Value                       | Meaning                                                    |
-| ------------ | --------------------------- | ---------------------------------------------------------- |
-| **Capacity** | `<%SPRINT_CAPACITY_SP%>` SP | The sprint is full. Stop planning stories; plan the sprint |
-| **Grace**    | `<%SPRINT_GRACE_SP%>` SP    | Hard ceiling, for when the next story would split badly    |
+| Figure       | Value                       | Meaning                                                        |
+| ------------ | --------------------------- | -------------------------------------------------------------- |
+| **Capacity** | `<%SPRINT_CAPACITY_SP%>` SP | The sprint is full; `03` opens the next one for the next story |
+| **Grace**    | `<%SPRINT_GRACE_SP%>` SP    | Hard ceiling: a badly-splitting story, or a `15` re-estimate   |
 
 Set at generation time (`SPRINT_CAPACITY_SP` / `SPRINT_GRACE_SP` in `copier.yml`) and editable <!-- doc-references: template-only -->
 here afterwards — **this table is the canonical statement of both**.
 
 **Reading the ceiling:**
 
-- Capacity is a **trigger**, not a target to fill exactly. A sprint that lands on 10 SP because
+- Capacity is a **ceiling**, not a target to fill exactly. A sprint that lands on 10 SP because
   the next story is a 5 is a correct sprint, not an under-filled one.
-- Grace exists for one situation: the next story would overshoot, and splitting it would produce
-  two halves that make no sense alone. Grace is not a routine allowance — a sprint that habitually
-  runs to it means the capacity figure is wrong.
+- Grace exists for two situations: the next story would overshoot at `03` and splitting it would
+  produce two halves that make no sense alone, or a story's estimate grew at `15`. Grace is not a
+  routine allowance — a sprint that habitually runs to it means the capacity figure is wrong.
 - **Never split a story badly to hit the number.** A story split along an artificial seam costs
   more in rework than an oversized sprint costs in schedule.
 - Revisit both figures after two sprints against measured velocity. A ceiling that does not match
@@ -128,13 +145,14 @@ here afterwards — **this table is the canonical statement of both**.
 
 ## When a sprint plan is written
 
-The moment its sprint fills — not at the end of a backlog-wide checks phase. Because each story
-has already been through the full specify tier individually, the pre-sprint checks are complete
-for every story in the sprint **by construction**.
+When the last story in its sprint clears `15-decisions` — not at the end of a backlog-wide checks
+phase. The sprint already exists from `03`; what `16` waits for is its stories' specify tier,
+which each story has run individually, so the pre-sprint checks are complete **by construction**.
 
-**Prerequisites** — all must hold for **every story in the filling sprint**:
+**Prerequisites** — all must hold for **every story in the sprint being planned**:
 
-- The story has cleared `15-decisions` — the whole specify tier is done for it
+- The story has cleared `15-decisions` — the gates its flags name are done for it, and its
+  estimate has been re-checked
 - GDPR review complete (`src/09-GDPR/PLANNING/`)
 - Security threat model and assessment complete (`src/10-SECURITY/`)
 - QA plan exists with no unresolved `AC-GAP` entries (`src/11-QA/PLANNING/`)
@@ -143,15 +161,16 @@ for every story in the sprint **by construction**.
 - `US###.md` has complete acceptance criteria and a story-point estimate
 
 A story that cannot satisfy these is not ready to be counted towards the sprint — resolve it or
-drop it back to the backlog rather than planning a sprint around it.
+move it to a later sprint rather than planning the sprint around it.
 
 ---
 
 ## Then consolidate
 
-Planning per story means design arrives per story, and it drifts by construction. Once **every**
-story is planned, `18-consolidate-design-work` reconciles the accumulated schema, flows, tokens,
-components, and screens into one coherent design. Implementation starts after that, never before.
+Specifying per story means design arrives per story, and it drifts by construction. Once **every**
+sprint has cleared `17` — its story plans and blank manual testing guides written —
+`18-consolidate-design-work` reconciles the accumulated schema, flows, tokens, components, and
+screens into one coherent design. Implementation starts after that, never before.
 
 ---
 

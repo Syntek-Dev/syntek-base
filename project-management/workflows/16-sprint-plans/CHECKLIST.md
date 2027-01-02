@@ -18,6 +18,8 @@ model: opus
 
 - [ ] Step 0 drew its round from the recorded answers
       (`.claude/skills/grilling/SKILL.md` → _A decision already recorded is a fact_)
+- [ ] Every story in the sprint has cleared `15-decisions` — this plan is written when the last
+      one does, not when the sprint fills
 - [ ] GDPR review complete and documented for every in-scope story whose `GDPR` flag is not `N/A`
 - [ ] Security checks complete with no unresolved HIGH/CRITICAL findings
 - [ ] QA documents exist for every in-scope story whose `QA` flag is not `N/A`
@@ -26,7 +28,7 @@ model: opus
 - [ ] Logging plans exist for every in-scope story whose `Logging` flag is not `N/A`
 - [ ] Every skipped gate is skipped because its flag reads `N/A`, not because it was forgotten
 - [ ] All in-scope stories have complete acceptance criteria
-- [ ] Stories selected and prioritised using MoSCoW
+- [ ] The sprint's stories (slotted at `03`) confirmed and prioritised using MoSCoW
 - [ ] Each story mapped to its development phases (backend / API / frontend)
 - [ ] Sprint plan document created: `<exec-order>-SPRINT-PLAN-<sprint-number>.md` in
       `project-management/src/16-SPRINT-PLANS/`, both segments 2-digit zero-padded

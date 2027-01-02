@@ -681,25 +681,24 @@ LEGAL_APP:
 # is a claim that a choice exists. See how-to/src/TEMPLATE-TOKENS.md.
 
 # ── Planning cadence ─────────────────────────────────────────────────────────
-# The sprint point ceiling that triggers the sprint-planning pass. Stories are
-# planned one at a time through workflows 02–14; when the open sprint's accepted
-# story points reach SPRINT_CAPACITY_SP, workflows 16 and 17 run for that sprint
-# before the next story is planned. The grace value is the hard ceiling a sprint
-# may reach to avoid splitting a story badly — never a routine target.
+# The sprint point ceiling. Once every map is cut to stories, workflow 03 slots
+# the whole backlog into sprints of up to SPRINT_CAPACITY_SP points. The grace
+# value is the hard ceiling a sprint may reach to avoid splitting a story badly,
+# or to absorb a story re-estimated at workflow 15 — never a routine target.
 # Rules: project-management/docs/PLANNING-GUIDE.md (planning/CADENCE.md).
 
 SPRINT_CAPACITY_SP:
   type: int
   help: >-
-    Story points that fill a sprint and trigger the sprint-planning pass
-    (workflows 16 + 17). Tune to your team's measured velocity after two sprints.
+    Story points that fill a sprint when workflow 03 builds the sprints.
+    Tune to your team's measured velocity after two sprints.
   default: 11
 
 SPRINT_GRACE_SP:
   type: int
   help: >-
-    Hard ceiling a sprint may stretch to when the next story would otherwise
-    split badly. Must be greater than the capacity.
+    Hard ceiling a sprint may stretch to when a story would otherwise split
+    badly, or grows at re-estimate. Must be greater than the capacity.
   default: 13
   validator: >-
     <: if SPRINT_GRACE_SP <= SPRINT_CAPACITY_SP :>
@@ -898,6 +897,24 @@ _migrations:
   # Convert identical duplicates first; divergent local changes stop the update intact.
   # Ungated by version so this also reaches a project upgrading from an unreleased ref.
   - command: bash "<% _copier_conf.src_path %>/.copier/migrations/shared-ai-symlinks.sh"
+    when: "<% _stage == 'before' %>"
+
+  # The env files leave code/src/docker/ for code/src/env/, and `.env.prod` / `.env.testing`
+  # become `.env.production` / `.env.test` (13/12/2026). The live files are gitignored, so
+  # Copier never moves them; the `.example` twins are template-owned, and Copier deletes a
+  # developer's edit to a template file the template moves (measured by the N-011 tracer). So
+  # this is a BEFORE-stage entry, the only stage at which the edited template copy still exists
+  # to carry. The templates move with `git mv`, because Copier diffs the INDEX (`git
+  # write-tree`): a plain `mv` drops the edit, measured on the probe. Moved that way, an edited
+  # template survives as a whole-file add/add conflict against the new one. It plans every move
+  # before making one and REFUSES (exit 1, nothing moved, update stopped intact) when a
+  # destination is taken — never an overwrite, never an rm.
+  #
+  # UNGATED, AND ITS VERSION KEY IS PENDING, as the 18-TESTS split below is: the release is
+  # chosen when it is cut, and a key written before its release is the mis-keying the v6.0.0
+  # entry names. The trigger is project state — an env file still under code/src/docker/ — so
+  # a moved tree is a no-op, and an update to an unreleased ref is reached too.
+  - command: bash "<% _copier_conf.src_path %>/.copier/migrations/env-dir-move.sh"
     when: "<% _stage == 'before' %>"
 
   # v7.0.0 opens src/14 for the new 14-LOGGING artefact folder, shifting 14-DECISIONS and

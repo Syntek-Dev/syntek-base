@@ -31,9 +31,8 @@ model: opus
 
 ## Overview
 
-Security is reviewed at **design stage** — before code is written. Catching a structural
-vulnerability in a wireframe costs nothing to fix; catching it after implementation costs a
-sprint. This guide supports the `workflows/10-security-checks` workflow.
+Security is reviewed at **design stage**, before code is written: a structural flaw costs nothing
+to fix in a wireframe and a sprint after implementation. Workflow: `workflows/10-security-checks`.
 
 Three complementary frameworks are applied at each review:
 
@@ -42,8 +41,7 @@ Three complementary frameworks are applied at each review:
 - **NIST CSF 2.0** — risk management function mapped to each finding (Govern, Identify, Protect,
   Detect, Respond, Recover)
 
-All three are applied to the user flows and wireframes produced in `src/05-USER-FLOW/` and
-`src/08-WIREFRAMES/`.
+All three apply to the user flows and wireframes in `src/05-USER-FLOW/` and `src/08-WIREFRAMES/`.
 
 ### Two further baselines an audit is held to
 
@@ -63,15 +61,15 @@ and a finding that fails either is **release-blocking until triaged**:
 
 ## When to Run Security Checks
 
-Security checks run once per sprint cycle, after wireframes are signed off and before sprint
-plans are written:
+Security checks run per story, after its wireframes and before its sprint's `16` runs:
 
 ```text
-08-wireframes  →  09-gdpr-compliance  →  10-security-checks  →  11-qa-checks  →  13-api-design  →  15-decisions  →  16-sprint-plans  →  17-story-plans
+09-gdpr-compliance → 10-security-checks → 11-qa-checks → 12-seo-checks → 13-api-design
+  → 14-logging-checks → 15-decisions → 16-sprint-plans → 17-story-plans → 18-consolidate-design-work
 ```
 
 Any `HIGH` or `CRITICAL` findings must be resolved (by updating the design or adding explicit
-developer constraints) before proceeding to sprint planning.
+developer constraints) before the story's sprint plan (`16`) is written.
 
 ---
 

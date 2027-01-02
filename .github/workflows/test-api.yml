@@ -92,8 +92,8 @@ jobs:
       - name: Create .env.test
         if: steps.detect.outputs.present == 'true'
         run: |
-          cp code/src/docker/.env.test.example code/src/docker/.env.test
-          echo "SECRET_KEY=${{ secrets.TEST_SECRET_KEY || 'ci-ephemeral-not-for-production-0000000000' }}" >> code/src/docker/.env.test
+          cp code/src/env/.env.test.example code/src/env/.env.test
+          echo "SECRET_KEY=${{ secrets.TEST_SECRET_KEY || 'ci-ephemeral-not-for-production-0000000000' }}" >> code/src/env/.env.test
 
       # ONE STEP, because code/src/scripts/tests/api.sh already is this procedure — and
       # `.claude/CLAUDE.md` makes it non-negotiable that dev operations run through the

@@ -30,6 +30,8 @@ code/src/
 │   └── CONTEXT.md            ← the Rust surface: tree, house-constant name, build rationale
 ├── docker/                   ← Dockerfiles and Compose files for all environments
 │   └── CONTEXT.md            ← images, environments, Nginx proxy config
+├── env/                      ← one env file per environment; only the .example twins tracked
+│   └── CONTEXT.md            ← the four canonical names, the retired ones, who reads each
 ├── scripts/                  ← shell scripts for all development operations
 │   ├── _lib/                 ← shared shell helpers (e.g. worktree-detect.sh)
 │   ├── audits/               ← codebase health audits (cloc, stub detection)
@@ -60,6 +62,7 @@ code/src/
 | `mobile/`                   | **Mobile-only.** The Expo React Native app — one route at baseline. Absent unless the project opted in                                        | `mobile/CONTEXT.md`                   |
 | `rust/`                     | **Rust-only.** The Cargo workspace — one PyO3 crate at baseline, plus the desktop app if opted in                                             | `rust/CONTEXT.md`                     |
 | `docker/`                   | Dockerfiles and Compose files for all environments                                                                                            | `docker/CONTEXT.md`                   |
+| `env/`                      | The stack's env files, one per environment (`dev`, `test`, `staging`, `production`); only the `.example` templates are tracked                | `env/CONTEXT.md`                      |
 | `scripts/`                  | Shell scripts for **every** development operation — the only sanctioned way to run dev, test, db, and syntax tooling                          | `scripts/CONTEXT.md`                  |
 | `tests/`                    | API integration tests (Bruno collection)                                                                                                      | `tests/CONTEXT.md`                    |
 | `logs/`                     | Runtime log files (dev/test only; all gitignored)                                                                                             | `logs/CONTEXT.md`                     |

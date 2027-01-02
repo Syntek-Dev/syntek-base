@@ -141,7 +141,7 @@ heuristic.
 Template mode used to drop lockfiles, typecheck and tests, because each reads its
 authoritative half from the django container and that container could not be built here. That
 premise died when `uv.lock` was committed. All three now run, and the image builds, so all
-eight checks have a subject. `code/src/docker/.env.dev` being gitignored does not reinstate
+eight checks have a subject. `code/src/env/.env.dev` being gitignored does not reinstate
 the exemption: the hook falls back to the committed `.env.dev.example`, every value in which
 has a working default, so a fresh clone runs the gate before copying anything.
 

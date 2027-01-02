@@ -1,9 +1,9 @@
 # project-management/src/04-DATABASE
 
-Database design, in **three stages**. Each story designs the schema it needs
-(`USER-STORY-IDEAS/`); once every story is planned, `18-consolidate-design-work` reconciles
-those into one schema (`CONSOLIDATED-IDEAS/`); after the code ships, each story records what
-was actually built (`IMPLEMENTATION/`). Rendered ERDs live in `ERD-DIAGRAMS/`.
+Database design, in **three stages**. Each story designs the schema it needs (`USER-STORY-IDEAS/`);
+once the last sprint clears `17`, `18-consolidate-design-work` reconciles those into one schema
+(`CONSOLIDATED-IDEAS/`); after the code ships, each story records what was actually built
+(`IMPLEMENTATION/`). Rendered ERDs live in `ERD-DIAGRAMS/`.
 
 ## Directory Tree
 
@@ -30,7 +30,7 @@ project-management/src/04-DATABASE/
 
 ## Why three stages
 
-Stories are planned **one at a time** through workflows `01`–`13`, so each story designs the
+Stories are specified **one at a time** through workflows `04`–`15`, so each story designs the
 tables it needs without waiting for the rest of the backlog. That compounds well — story 7 is
 designed against six stories' worth of settled schema — but it guarantees drift: two stories
 will model the same entity differently, or each add a `created_by` with a different delete

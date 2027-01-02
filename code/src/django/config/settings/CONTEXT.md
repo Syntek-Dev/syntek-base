@@ -67,5 +67,5 @@ with teeth is CORS: introducing an API surface is the moment `CORS_ALLOWED_ORIGI
 
 - `code/src/django/config/settings/CLAUDE.md` — the operating rules: what may go in
   `base.py`, the CORS allowlist requirement, and the secrets rule
-- `code/src/docker/CONTEXT.md` — env files and `DJANGO_SETTINGS_MODULE` injection
+- `code/src/env/CONTEXT.md` — the env files · `code/src/docker/CONTEXT.md` — `DJANGO_SETTINGS_MODULE` injection
 - `code/docs/SECURITY.md` — security settings requirements

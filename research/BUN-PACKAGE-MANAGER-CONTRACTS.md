@@ -51,13 +51,13 @@ default trusted list, and the rule that declaring one replaces it, are fixed and
 
 ## 2. What the manifest enforces
 
-| Claim                                                                                                                                                   | Primary source                                                                                                        |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `engines` is ignored — a struct slot exists, nothing reads or enforces it, and there is no `engine-strict` option                                       | [npm.rs L713-714][npm-engines] · [#5846][i5846] (open request)                                                        |
-| `packageManager` is ignored — no reader exists anywhere in the install or run paths                                                                     | [#23573][i23573] (open request)                                                                                       |
-| There is no strict-peer mode: an unmet or out-of-range peer produces a warning, never a failure, and no `[install]` key or `.npmrc` option changes that | [PackageManagerEnqueue.rs L1840-1849][peer-warn] · [L2551-2606][peer-incorrect] · [bunfig.rs L1352-1564][bunfig-keys] |
-| **One exception:** when every version satisfying a required peer falls inside the age gate, the install exits 1 (observed on a 1.4.0 canary)            | [PR #38995][pr38995] (open, would downgrade it to a warning)                                                          |
-| No deprecation warnings are printed — the manifest parser does not read the field — so pnpm's `allowedDeprecatedVersions` has nothing to map to         | [#6883][i6883] (open) · [PR #35457][pr35457] (open)                                                                   |
+| Claim                                                                                                                                                                                                                                        | Primary source                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `engines` is ignored — a struct slot exists, nothing reads or enforces it, and there is no `engine-strict` option                                                                                                                            | [npm.rs L713-714][npm-engines] · [#5846][i5846] (open request)                                                        |
+| `packageManager` is ignored — no reader exists anywhere in the install or run paths                                                                                                                                                          | [#23573][i23573] (open request)                                                                                       |
+| There is no strict-peer mode: an unmet or out-of-range peer produces a warning, never a failure, and no `[install]` key or `.npmrc` option changes that                                                                                      | [PackageManagerEnqueue.rs L1840-1849][peer-warn] · [L2551-2606][peer-incorrect] · [bunfig.rs L1352-1564][bunfig-keys] |
+| **One exception:** when every version satisfying a required peer falls inside the age gate, the install exits 1 (observed on a 1.4.0 canary) — **corrected 11/12/2026: on 1.4.5 the peer is dropped silently at exit 0** (see _Corrections_) | [PR #38995][pr38995] (open, would downgrade it to a warning)                                                          |
+| No deprecation warnings are printed — the manifest parser does not read the field — so pnpm's `allowedDeprecatedVersions` has nothing to map to                                                                                              | [#6883][i6883] (open) · [PR #35457][pr35457] (open)                                                                   |
 
 ## 3. What `bunx` fetches and runs
 
@@ -101,14 +101,14 @@ default trusted list, and the rule that declaring one replaces it, are fixed and
 
 ### `bun ci` and the frozen install
 
-| Claim                                                                                                                                                                                 | Primary source                                                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bun ci` is exactly `bun install --frozen-lockfile`; `CI=1` does not imply frozen, `--production` does                                                                                | [mod.rs L997-999][ci-alias] · [CLI args L1294-1295][ci-frozen] · [registry tests L961-1045][frozen-reg-test]                                                                        |
-| With **no** `bun.lock`, a frozen install resolves from `package.json`, installs, writes no lockfile and exits 0                                                                       | [install_with_manager.rs L787-829][frozen-check] · [install docs L167-179][install-doc]                                                                                             |
-| With a foreign lockfile such as `pnpm-lock.yaml` and no `bun.lock`, it migrates and **writes** `bun.lock`, even when frozen                                                           | [install_with_manager.rs L2164-2196][frozen-migrate]                                                                                                                                |
-| Fails at exit 1, lockfile untouched: an edited dependency, an added, edited or trimmed override, a catalog change, a missing listed workspace, a new on-disk workspace a glob matches | [install tests L7437-7548][frozen-test] · [overrides tests L137-161][overrides-test] · [missing-workspace tests L33-70][missing-ws-test] · [pruned tests L1237-1272][pruned-new-ws] |
-| Passes: a workspace in `bun.lock` that is absent on disk (with a note), and adding or removing `patchedDependencies` or `trustedDependencies`                                         | [pruned tests L451-597][pruned-test]                                                                                                                                                |
-| Known false passes on stock Bun: a same-version dependency added to a second workspace, a retyped range that resolves the same, a dependency moved between groups                     | [#22689][i22689] (open) · [PR #41931][pr41931] (open)                                                                                                                               |
+| Claim                                                                                                                                                                                                                                                               | Primary source                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun ci` is exactly `bun install --frozen-lockfile`; `CI=1` does not imply frozen, `--production` does                                                                                                                                                              | [mod.rs L997-999][ci-alias] · [CLI args L1294-1295][ci-frozen] · [registry tests L961-1045][frozen-reg-test]                                                                        |
+| With **no** `bun.lock`, a frozen install resolves from `package.json`, installs, writes no lockfile and exits 0                                                                                                                                                     | [install_with_manager.rs L787-829][frozen-check] · [install docs L167-179][install-doc]                                                                                             |
+| With a foreign lockfile such as `pnpm-lock.yaml` and no `bun.lock`, it migrates and **writes** `bun.lock`, even when frozen — **corrected 11/12/2026: on 1.4.5 it migrates in memory, installs the foreign lock's versions and writes nothing** (see _Corrections_) | [install_with_manager.rs L2164-2196][frozen-migrate]                                                                                                                                |
+| Fails at exit 1, lockfile untouched: an edited dependency, an added, edited or trimmed override, a catalog change, a missing listed workspace, a new on-disk workspace a glob matches                                                                               | [install tests L7437-7548][frozen-test] · [overrides tests L137-161][overrides-test] · [missing-workspace tests L33-70][missing-ws-test] · [pruned tests L1237-1272][pruned-new-ws] |
+| Passes: a workspace in `bun.lock` that is absent on disk (with a note), and adding or removing `patchedDependencies` or `trustedDependencies`                                                                                                                       | [pruned tests L451-597][pruned-test]                                                                                                                                                |
+| Known false passes on stock Bun: a same-version dependency added to a second workspace, a retyped range that resolves the same, a dependency moved between groups                                                                                                   | [#22689][i22689] (open) · [PR #41931][pr41931] (open)                                                                                                                               |
 
 ## 5. The age gate, and what no release has fixed
 
@@ -140,6 +140,24 @@ default trusted list, and the rule that declaring one replaces it, are fixed and
 | Bun 1.4.0 shipped 20/08/2026; the latest release is bun-v1.4.2 (05/09/2026), with no 1.5 tag                                                                       | [bun-v1.4.0][rel140] · [bun-v1.4.2][rel142] · [1.4 release post][blog14] |
 
 ---
+
+## Corrections — measured 11/12/2026 on Bun 1.4.5
+
+Two MAP-BUN-TOPOLOGY tracer runs (11/12/2026, recorded under that map's _Frontier notes_, each
+re-checked by an independent skeptic) contradict this note's source reading on the released 1.4.5.
+The rows above stay as read at `6b394bf`; these are what the release does:
+
+- **A frozen install with a foreign `pnpm-lock.yaml` and no `bun.lock`** migrates in memory,
+  installs the pnpm lock's versions and **writes no `bun.lock`** (twice reproduced). Only a
+  non-frozen install saves it.
+- **A required peer whose every satisfying version is inside the age gate** is **dropped silently
+  at exit 0**, with no warning even under `--verbose` (a `file:` parent; the gate-off control
+  installs it).
+- **Further frozen false passes** beyond the three listed: a tampered `bun.lock` edge (a parent
+  recording a range its resolved child does not satisfy), and a root dependency absent from the
+  lock's root because it is already transitive.
+- **Issue states moved:** #40031 and #22689 closed as completed; PR #38995 and PR #41931 closed
+  unmerged; #25305 closed as not planned.
 
 ## What only a run can settle
 

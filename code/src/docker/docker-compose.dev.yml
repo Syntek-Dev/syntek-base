@@ -1,6 +1,6 @@
 # Development stack — hot-reload, reachable at http://localhost:81
 # Run from the project root:
-#   docker compose --env-file code/src/docker/.env.dev -f code/src/docker/docker-compose.dev.yml up
+#   docker compose --env-file code/src/env/.env.dev -f code/src/docker/docker-compose.dev.yml up
 #
 # Required env vars: POSTGRES_PASSWORD, SECRET_KEY
 # Optional:          POSTGRES_USER (default: <%PROJECT_SLUG%>), DEBUG (default: true)

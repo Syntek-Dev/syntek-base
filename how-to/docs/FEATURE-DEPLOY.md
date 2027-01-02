@@ -64,7 +64,7 @@ connect-src 'self' https://res.cloudinary.com https://storage.staging.<%PRIMARY_
 - `res.cloudinary.com` is the default Cloudinary delivery host. If the account uses a private
   CNAME / sub-domain for delivery, add that host too.
 - The object-store host must match `OBJECT_STORE_PUBLIC_ENDPOINT_URL` exactly
-  (`.env.staging` / `.env.prod`). If that value changes, update the directive.
+  (`.env.staging` / `.env.production`). If that value changes, update the directive.
 - Merge these hosts into the **existing** `img-src`/`media-src` lists — do not replace them.
 
 ---

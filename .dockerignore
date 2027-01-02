@@ -23,9 +23,13 @@
 # Virtualenv
 .venv
 
-# Environment
+# Environment — a bare pattern matches only at the context root, so the env directory and
+# any nested env file are excluded explicitly. No image reads an env file at build time.
 .env
 .env.*
+code/src/env
+**/.env
+**/.env.*
 !.env.example
 
 # Documentation layers

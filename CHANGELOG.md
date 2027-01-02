@@ -1,6 +1,6 @@
 # Changelog
 
-**Last Updated**: 10/12/2026 **Version**: 7.11.0 **Maintained By**: <%ORG_NAME%>
+**Last Updated**: 21/12/2026 **Version**: 7.12.0 **Maintained By**: <%ORG_NAME%>
 **Language**: British English (en_GB)
 
 All notable changes to this project will be documented in this file.
@@ -11,6 +11,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ---
 
 ## [Unreleased]
+
+### Changed
+
+- **Lookup tier 3 moves from the Perplexity API to Perplexity Computer.** Perplexity now keeps the API as a separate, prepaid-credit product, so `.mcp.json` and `.codex/config.toml` drop `npx -y @perplexity-ai/mcp-server` and its `PERPLEXITY_API_KEY` for `perplexity-computer`, the remote server at `https://www.perplexity.ai/rest/computer/mcp`. It signs in once with the developer's own Perplexity account (OAuth) and draws on the plan's Computer usage. No key or secret is involved. Computer can also act on connected services, so it is research only: `.claude/CLAUDE.md` Section 3.2 says so, `confirm_action_approve` is denied in `.claude/settings.json` and disabled in Codex, and the doctrine names `incognito: true` and `mode: light` for lookups. `audits/mcp-parity.sh` now compares a remote server's `url` as well as `command` and `args`. The research skill, `AGENTS.md`, both READMEs, the tooling guide and template guides `03` and `08` follow.
+
+## [7.12.0] - 21/12/2026
+
+### Changed
+
+- **Planning runs cut, then sprint, then specify story by story.** `project-management/docs/planning/CADENCE.md` replaces the one-story-at-a-time loop through `02`–`15` with three passes. `02-story-creation` cuts every ready slice of one resolved map in a single batch — one grilling round over the residue, one `story` dispatch per slice in parallel, one commit — leaving each story complete with a **provisional** estimate. Once every map is cut, `03-sprint-planning` runs once and slots the whole backlog into numbered sprints against `<%SPRINT_CAPACITY_SP%>`. The specify tier, `04`–`15`, stays per story and runs sprint by sprint; `16` and `17` run when the sprint's last story clears `15`, and `18` once the last sprint clears `17`. `15-decisions` gains a Step 13 that re-checks the estimate: a moved size is absorbed into the sprint's grace first, only the overflow pushes the tail, and `03` re-runs only if that push breaks a dependency. `16-sprint-plans` confirms and sequences the slotted stories rather than selecting them. The `story` and `sprint` skills, workflows `01`–`03` and `15`–`18`, the `03-SPRINTS` to `08-WIREFRAMES` folder pairs, the planning guides, `copier.yml`'s `SPRINT_CAPACITY_SP`/`SPRINT_GRACE_SP` help, `how-to/src/TEMPLATE-TOKENS.md`, the template guide and the seeded README follow.
+
+- **The env files move to `code/src/env/`, one canonical name per environment (N-063).** The four `.example` templates leave `code/src/docker/` for a new `code/src/env/` beside it, with its own `CONTEXT.md`/`CLAUDE.md` pair, and `.env.prod.example` becomes `.env.production.example`; `.env.dev`, `.env.test`, `.env.staging` and `.env.production` are the names in use, and `.env.prod` and `.env.testing` are retired. Every `--env-file` in the scripts, the pre-PR hook, `install.sh`, the CI workflows, `check-template-parsers.sh` and the docs points at the new path; the deny lists still cover the retired names as defence in depth, and `.dockerignore` now excludes the env directory and any nested env file. A generated project is moved by a new before-stage Copier migration, `env-dir-move.sh`, which carries the live files across and moves the templates through the index (`git mv`), so an edited template survives as a whole-file add/add conflict rather than being dropped, renames the retired names, and refuses with nothing moved when a destination is taken. Its version key is pending until the release is cut, as the 18-TESTS split's is.
+
+### Security
+
+- **Django 6.1.3 → 6.1.4, and the floor raised to `django>=6.1.4` (02/12/2026 security release).** It clears the seven advisories `pip-audit` reported against 6.1.3. **High:** CVE-2026-132092, SQL injection in the `range` and `in` lookups through aliases or key transforms containing `%` (`range` now takes exactly two values); CVE-2026-124827, a server-side file write through `RasterField` assignment (PostGIS only). **Moderate:** CVE-2026-115868, XSS in `truncatechars_html` and `Truncator.chars(html=True)`. **Low:** CVE-2026-125673, cache poisoning through `.` and `..` path segments in `UpdateCacheMiddleware` and `cache_page()`; CVE-2026-119642 and CVE-2026-127929, admin changelist enumeration through the `pk` alias on a `OneToOneField` primary key and through reverse relations; CVE-2026-132809, a heap buffer overflow in `OGRGeometry.wkb`. Raising the floor in `pyproject.toml` means no generated project can lock a vulnerable 6.1 release. `uv.lock` was re-resolved for Django alone through `dependencies/update.sh --apply --ecosystem python --package django`; nothing else in the lock moved. Existing cache entries are not invalidated by the upgrade, so a deployed project using per-view or middleware caching should clear its cache after upgrading (CVE-2026-125673). The stack versions in `.claude/skills/stack-django/SKILL.md` and `how-to/docs/DEVELOPMENT.md` now read 6.1.4.
+
+- **`semver` floored per major for GHSA-rfgr-cjwv-66j6 (moderate, ReDoS in range parsing).** Three `pnpm-workspace.yaml` overrides, one per major and each held inside it — `<5.7.3` → `^5.7.3`, `6.x` → `^6.3.2`, `7.x` → `^7.8.6` — clear the advisory from the dev-time Bruno graph and the mobile workspace's Expo and Jest graph. `pnpm-lock.yaml` moved for `semver` alone.
+
+### Fixed
+
+- **Rust: the yanked `owned_ttf_parser` 0.25.1 is replaced by 0.25.3, with `ab_glyph` 0.2.32 → 0.2.33 alongside it.** The yank failed `cargo-deny` in CI's dependency audit. 0.25.3 makes `PreParsedSubtables::face` private, which `ab_glyph` 0.2.32 reads directly, so the two move together as their same-day releases do. `Cargo.lock` was re-resolved for those two crates alone through `dependencies/update.sh --apply --ecosystem rust --package`.
+
+- **Two pre-PR gate failures that stood on `dev` are cleared, and a third is reported honestly.** `doc-references.sh` no longer flags `code/src/scripts/tests/pm-boards.sh` (a fixture path is passed to `printf` rather than backticked, and the self-folder comment drops its backticks) or the `pm-lib.sh` docstring, whose completion-tick example now reads `US### ✓` rather than a real story number. `.github/scripts/check-template-parsers.sh` now asks each probe's tool for `--version` from the manifest's directory before probing: a tool that is installed but will not run — a rustup toolchain whose patched glibc path a Nix garbage collection removed — is reported as a tool that could not look, with its own footer, never as a template that does not parse. It still fails.
 
 ## [7.11.0] - 10/12/2026
 

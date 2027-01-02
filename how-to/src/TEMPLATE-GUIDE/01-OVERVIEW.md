@@ -1,6 +1,6 @@
 # Overview — What syntek-base Is
 
-**Last Updated**: 14/08/2026
+**Last Updated**: 21/12/2026
 
 Read this before generating anything. It explains the bets the template makes, so you can decide
 whether they are bets you want to take.
@@ -72,19 +72,19 @@ register entry it became. The map keeps only a link — it is an index, never a 
 `/wayfinder suggest` mines `GAPS.md` and `DEFERRED.md` for what is worth charting next. Node
 types and the grilling-versus-wayfinder split: `08-CLAUDE-CODE.md`.
 
-The map comes first because everything from `02` to `14` is a **per-story loop**. Without one,
+The map comes first because the stories are cut from it and specified one at a time. Without one,
 each story rediscovers the same cross-cutting questions — the auth model, the tenancy boundary,
 where state lives — and answers them slightly differently, because each story sees only its own
 slice. Charting asks them once. Stories may begin as soon as every **blocking** node is resolved;
 fog of war may stay open, because a feature that must be fully known before any story is written
 is a feature that never starts.
 
-Specify through plan then runs **one story at a time** — a story goes all the way to
-`15-decisions` before the next one starts, so each story is planned against everything the
-previous ones established. When the open sprint fills, `16-sprint-plans` and `17-story-plans` run
-for that sprint before planning resumes. Once every story is planned,
-`18-consolidate-design-work` unifies the per-story design and schema work into one coherent
-whole, and only then does implementation begin.
+Then planning runs in three passes. Stories are **cut in batches, one map at a time**
+(`02-story-creation`); once every map is cut, `03-sprint-planning` **builds every sprint at once**;
+then the specify gates run **one story at a time, sprint by sprint** — each story goes through
+`15-decisions` before the next starts, and `16`/`17` run once a sprint's last story clears `15`.
+After the last sprint clears `17`, `18-consolidate-design-work` unifies the per-story design, and
+only then does implementation begin. The rule: `project-management/docs/planning/CADENCE.md`.
 
 A code workflow is never entered directly from a design gate. If that sounds heavy for a
 throwaway prototype, it is — use the `/prototype` skill instead, which exists precisely so the

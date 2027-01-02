@@ -9,56 +9,60 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 | Column         | Items |
 | -------------- | ----- |
-| Charting       | 5     |
-| Resolving      | 7     |
-| Blockers Clear | 4     |
-| Complete       | 9     |
+| Charting       | 1     |
+| Resolving      | 1     |
+| Blockers Clear | 9     |
+| Complete       | 18    |
 | Closed         | 0     |
 
 ## Charting
 
-| ID                                   | Title                                                                                   | Status   | File                                                                               |
-| ------------------------------------ | --------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------- |
-| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                                | Charting | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
-| MAP-GENERATION-COVERAGE              | Every valid offered configuration generates a complete, gated project                   | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md)                           |
-| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways                               | Charting | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
-| MAP-REPLIT-SURFACE                   | the deploy target is a per-project choice, and Replit is the first one built            | Charting | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md)                                     |
-| MAP-SENTENCE-RULES                   | Text a reader acts on gets eight sentence rules, one owner, and a gate on changed lines | Charting | [MAP-SENTENCE-RULES.md](MAP-SENTENCE-RULES.md)                                     |
+| ID                      | Title                                                                 | Status   | File                                                     |
+| ----------------------- | --------------------------------------------------------------------- | -------- | -------------------------------------------------------- |
+| MAP-GENERATION-COVERAGE | Every valid offered configuration generates a complete, gated project | Charting | [MAP-GENERATION-COVERAGE.md](MAP-GENERATION-COVERAGE.md) |
 
 ## Resolving
 
-| ID                               | Title                                                            | Status    | File                                                                       |
-| -------------------------------- | ---------------------------------------------------------------- | --------- | -------------------------------------------------------------------------- |
-| MAP-BUN-TOPOLOGY                 | Bun replaces pnpm, and Node wherever Node is not needed          | Resolving | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                 |
-| MAP-DESIGN-HANDOFF               | Optional external design-tool hand-off                           | Resolving | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                             |
-| MAP-FRAMEWORK-NEUTRAL-FOUNDATION | Shared engineering guidance and composable project generation    | Resolving | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md) |
-| MAP-MUTATION-TESTING             | Mutation testing across language profiles                        | Resolving | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)                         |
-| MAP-NATIVE-DESIGN-TIER           | a script-first design tier with no Claude Design                 | Resolving | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)                     |
-| MAP-NATIVE-MOBILE-SURFACE        | Retire React Native; the mobile surface becomes Kotlin and Swift | Resolving | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md)               |
-| MAP-SCRIPT-GUARDS                | Declared doctrine gains its script-layer enforcement             | Resolving | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                               |
+| ID                 | Title                                                                        | Status    | File                                           |
+| ------------------ | ---------------------------------------------------------------------------- | --------- | ---------------------------------------------- |
+| MAP-REPLIT-SURFACE | the deploy target is a per-project choice, and Replit is the first one built | Resolving | [MAP-REPLIT-SURFACE.md](MAP-REPLIT-SURFACE.md) |
 
 ## Blockers Clear
 
-| ID                       | Title                                                                   | Status         | File                                                       |
-| ------------------------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------- |
-| MAP-INSTRUCTION-DELIVERY | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md) |
-| MAP-PIN-DETECT-MOVE      | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)           |
-| MAP-REGISTER-INDEXES     | an index per register, and a gate that keeps it true                    | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)         |
-| MAP-RULE-OWNERSHIP       | one rule, one home, and a guard that keeps it there                     | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)             |
+| ID                                   | Title                                                                   | Status         | File                                                                               |
+| ------------------------------------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------- |
+| MAP-BUN-TOPOLOGY                     | Bun replaces pnpm, and Node wherever Node is not needed                 | Blockers Clear | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                         |
+| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                | Blockers Clear | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
+| MAP-FRAMEWORK-NEUTRAL-FOUNDATION     | Shared engineering guidance and composable project generation           | Blockers Clear | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md)         |
+| MAP-INSTRUCTION-DELIVERY             | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md)                         |
+| MAP-MUTATION-TESTING                 | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)                                 |
+| MAP-PIN-DETECT-MOVE                  | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)                                   |
+| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways               | Blockers Clear | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
+| MAP-REGISTER-INDEXES                 | an index per register, and a gate that keeps it true                    | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)                                 |
+| MAP-RULE-OWNERSHIP                   | one rule, one home, and a guard that keeps it there                     | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)                                     |
 
 ## Complete
 
-| ID                          | Title                                                               | Status   | File                                                             |
-| --------------------------- | ------------------------------------------------------------------- | -------- | ---------------------------------------------------------------- |
-| MAP-ABSENCE                 | Absence is not one thing                                            | Complete | [MAP-ABSENCE.md](MAP-ABSENCE.md)                                 |
-| MAP-CAP-POSTURE             | what each dependency gives up, written down before it is needed     | Complete | [MAP-CAP-POSTURE.md](MAP-CAP-POSTURE.md)                         |
-| MAP-CLAUDE-DESIGN-HANDOFF   | the design tier's client-facing half                                | Complete | [MAP-CLAUDE-DESIGN-HANDOFF.md](MAP-CLAUDE-DESIGN-HANDOFF.md)     |
-| MAP-GATE-PARITY             | a gate authored here must mean the same thing downstream            | Complete | [MAP-GATE-PARITY.md](MAP-GATE-PARITY.md)                         |
-| MAP-NAVIGATION              | Can this repository describe itself to a cold agent?                | Complete | [MAP-NAVIGATION.md](MAP-NAVIGATION.md)                           |
-| MAP-PROGRESSIVE-ENHANCEMENT | the technology ladder, the no-JS floor, and the browser contract    | Complete | [MAP-PROGRESSIVE-ENHANCEMENT.md](MAP-PROGRESSIVE-ENHANCEMENT.md) |
-| MAP-RETRY-AND-IDEMPOTENCY   | a repeated call is safe, and exactly one layer decides to repeat it | Complete | [MAP-RETRY-AND-IDEMPOTENCY.md](MAP-RETRY-AND-IDEMPOTENCY.md)     |
-| MAP-SUBDOMAIN-ROUTING       | which surface answers on which host                                 | Complete | [MAP-SUBDOMAIN-ROUTING.md](MAP-SUBDOMAIN-ROUTING.md)             |
-| MAP-UPSTREAM-TRACKING       | watching what this template pins                                    | Complete | [MAP-UPSTREAM-TRACKING.md](MAP-UPSTREAM-TRACKING.md)             |
+| ID                          | Title                                                                                                   | Status   | File                                                             |
+| --------------------------- | ------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------- |
+| MAP-ABSENCE                 | Absence is not one thing                                                                                | Complete | [MAP-ABSENCE.md](MAP-ABSENCE.md)                                 |
+| MAP-API-VERSIONING          | The whole API contract, versioned so old callers keep working, on any framework                         | Complete | [MAP-API-VERSIONING.md](MAP-API-VERSIONING.md)                   |
+| MAP-CAP-POSTURE             | what each dependency gives up, written down before it is needed                                         | Complete | [MAP-CAP-POSTURE.md](MAP-CAP-POSTURE.md)                         |
+| MAP-CLAUDE-DESIGN-HANDOFF   | the design tier's client-facing half                                                                    | Complete | [MAP-CLAUDE-DESIGN-HANDOFF.md](MAP-CLAUDE-DESIGN-HANDOFF.md)     |
+| MAP-DESIGN-HANDOFF          | Optional external design-tool hand-off                                                                  | Complete | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                   |
+| MAP-GATE-PARITY             | a gate authored here must mean the same thing downstream                                                | Complete | [MAP-GATE-PARITY.md](MAP-GATE-PARITY.md)                         |
+| MAP-NATIVE-DESIGN-TIER      | a script-first design tier with no Claude Design                                                        | Complete | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)           |
+| MAP-NATIVE-MOBILE-SURFACE   | The native mobile surface: Kotlin and Swift beside a Replit-only React Native                           | Complete | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md)     |
+| MAP-NAVIGATION              | Can this repository describe itself to a cold agent?                                                    | Complete | [MAP-NAVIGATION.md](MAP-NAVIGATION.md)                           |
+| MAP-PERCEIVED-PERFORMANCE   | A useful first view early and honest feedback after, balanced across UX, UI and backend on every device | Complete | [MAP-PERCEIVED-PERFORMANCE.md](MAP-PERCEIVED-PERFORMANCE.md)     |
+| MAP-PROGRESSIVE-ENHANCEMENT | the technology ladder, the no-JS floor, and the browser contract                                        | Complete | [MAP-PROGRESSIVE-ENHANCEMENT.md](MAP-PROGRESSIVE-ENHANCEMENT.md) |
+| MAP-RETRY-AND-IDEMPOTENCY   | a repeated call is safe, and exactly one layer decides to repeat it                                     | Complete | [MAP-RETRY-AND-IDEMPOTENCY.md](MAP-RETRY-AND-IDEMPOTENCY.md)     |
+| MAP-SCRIPT-GUARDS           | Declared doctrine gains its script-layer enforcement                                                    | Complete | [MAP-SCRIPT-GUARDS.md](MAP-SCRIPT-GUARDS.md)                     |
+| MAP-SENTENCE-RULES          | Text a reader acts on gets eight sentence rules, one owner, and a gate on changed lines                 | Complete | [MAP-SENTENCE-RULES.md](MAP-SENTENCE-RULES.md)                   |
+| MAP-SHELL-PORTABILITY       | Every script and documented command works from the developer's own terminal                             | Complete | [MAP-SHELL-PORTABILITY.md](MAP-SHELL-PORTABILITY.md)             |
+| MAP-SLOP-GATING             | Machine-authored tells stated once, tiered and gated on every surface, every framework                  | Complete | [MAP-SLOP-GATING.md](MAP-SLOP-GATING.md)                         |
+| MAP-SUBDOMAIN-ROUTING       | which surface answers on which host                                                                     | Complete | [MAP-SUBDOMAIN-ROUTING.md](MAP-SUBDOMAIN-ROUTING.md)             |
+| MAP-UPSTREAM-TRACKING       | watching what this template pins                                                                        | Complete | [MAP-UPSTREAM-TRACKING.md](MAP-UPSTREAM-TRACKING.md)             |
 
 ## Closed
 

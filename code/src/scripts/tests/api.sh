@@ -32,15 +32,15 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
 COMPOSE_FILE="$PROJECT_ROOT/code/src/docker/docker-compose.test.yml"
-ENV_FILE="$PROJECT_ROOT/code/src/docker/.env.test"
+ENV_FILE="$PROJECT_ROOT/code/src/env/.env.test"
 COLLECTION="$PROJECT_ROOT/code/src/tests/api"
 DEFAULT_OUTPUT="$SCRIPT_DIR/reports/api"
 
 # Every value in .env.test has a working default in docker-compose.test.yml, so the
 # committed example is a valid fallback.
-[[ -f "$ENV_FILE" ]] || ENV_FILE="$PROJECT_ROOT/code/src/docker/.env.test.example"
+[[ -f "$ENV_FILE" ]] || ENV_FILE="$PROJECT_ROOT/code/src/env/.env.test.example"
 if [[ ! -f "$ENV_FILE" ]]; then
-  printf 'api.sh error: no .env.test or .env.test.example in code/src/docker/\n' >&2
+  printf 'api.sh error: no .env.test or .env.test.example in code/src/env/\n' >&2
   exit 2
 fi
 

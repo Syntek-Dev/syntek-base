@@ -16,13 +16,14 @@ Opening a `SPRINT-##` record (`src/03-SPRINTS/`) and writing its plan
 
 ## Two artefacts, two moments
 
-| Artefact                                         | Written by           | When                                       | Holds                                               |
-| ------------------------------------------------ | -------------------- | ------------------------------------------ | --------------------------------------------------- |
-| `src/03-SPRINTS/SPRINT-##.md`                    | `03-sprint-planning` | Opened early; filled as stories clear `15` | Goal, status, timeline, capacity, story table, deps |
-| `src/16-SPRINT-PLANS/{exec}-SPRINT-PLAN-{##}.md` | `16-sprint-plans`    | The moment the sprint fills                | Phase breakdown, constraints, definition of done    |
+| Artefact                                         | Written by           | When                                           | Holds                                               |
+| ------------------------------------------------ | -------------------- | ---------------------------------------------- | --------------------------------------------------- |
+| `src/03-SPRINTS/SPRINT-##.md`                    | `03-sprint-planning` | All at once, after every map is cut to stories | Goal, status, timeline, capacity, story table, deps |
+| `src/16-SPRINT-PLANS/{exec}-SPRINT-PLAN-{##}.md` | `16-sprint-plans`    | When the sprint's last story clears `15`       | Phase breakdown, constraints, definition of done    |
 
-The **record** is the running ledger — it accumulates stories with their points, and it is what
-tells you the sprint is full. The **plan** is written once, against a settled story set.
+The **record** is the ledger — `03` fills it with stories and their provisional points, and it
+changes afterwards only when a `15` re-estimate overflows grace. The **plan** is written once,
+against a settled story set. Timing for both: [`CADENCE.md`](CADENCE.md).
 
 ---
 
@@ -133,12 +134,12 @@ sprint-wide summaries and the index — duplicating the detail guarantees the tw
 
 ## Capacity
 
-The point ceiling and the fill trigger live in [`CADENCE.md`](CADENCE.md) → _Sprint capacity_.
+The point ceiling and its grace live in [`CADENCE.md`](CADENCE.md) → _Sprint capacity — the ceiling_.
 Record capacity in the sprint record as `used / total SP`, and call out an under-capacity sprint
 in the notes rather than padding it.
 
 **The ledger and the plan count differently, and conflating them is the error.** The record
-accumulates every story admitted at gate `03`; the plan counts only stories that have cleared the
+holds every story slotted at gate `03`; the plan counts only stories that have cleared the
 specify tier, which is what [`CADENCE.md`](CADENCE.md) → _When a sprint plan is written_ means by
 "not ready to be counted towards the sprint". So a record can stand at capacity and owe no plan —
 its ledger is full, its plan-counted total is not. Say which number you mean.
@@ -148,13 +149,13 @@ its ledger is full, its plan-counted total is not. Say which number you mean.
 ## The backlog register
 
 **Every live `SPRINT-##.md` carries the same table, and the copies are identical.** It lists every
-record, its members in build order, and its capacity with its admission posture. Its shape, with
-illustrative values:
+record, its members in build order, and its capacity with its specify posture — `specifying`
+until every member has cleared `15`, then `specified`. Its shape, with illustrative values:
 
-| Sprint    | Members, in build order                  | SP                 |
-| --------- | ---------------------------------------- | ------------------ |
-| SPRINT-01 | US001 (`Must`, 5) then US002 (`Must`, 3) | 8 / 11 — admitting |
-| SPRINT-02 | US003 (`Should`, 5)                      | 5 / 11 — admitting |
+| Sprint    | Members, in build order                  | SP                  |
+| --------- | ---------------------------------------- | ------------------- |
+| SPRINT-01 | US001 (`Must`, 5) then US002 (`Must`, 3) | 8 / 11 — specified  |
+| SPRINT-02 | US003 (`Should`, 5)                      | 5 / 11 — specifying |
 
 One row per record. Mark which record the reader is in **in the prose above the table, never
 inside a cell** — a copy that legitimately differs from its siblings cannot be checked against
@@ -170,7 +171,7 @@ copies are held in step by hand. The do-this-now obligation is
 
 ## Related
 
-- [`CADENCE.md`](CADENCE.md) — the fill trigger and the point ceiling
+- [`CADENCE.md`](CADENCE.md) — when sprints are built and planned, and the point ceiling
 - [`STORIES.md`](STORIES.md) — the stories a sprint is built from
 - `src/03-SPRINTS/SPRINT-00-TEMPLATE.md` · `src/16-SPRINT-PLANS/00-SPRINT-PLAN-00-TEMPLATE.md`
 - `project-management/docs/VERSIONING-GUIDE.md` — when the sprint includes a release

@@ -17,10 +17,13 @@ project-management/workflows/16-sprint-plans/
 
 ## When to use this
 
-Use this workflow after GDPR, security, and QA checks are complete and before development begins.
-It produces a sprint plan document that:
+Run it once per sprint, when the **last** story in that sprint clears `15-decisions` — the
+sprint itself already exists from `03-sprint-planning`, built once for the whole backlog, and
+every member has run its own gates `04`–`15`, so the pre-sprint checks are complete by
+construction (trigger and prerequisites: `project-management/docs/planning/CADENCE.md` →
+_When a sprint plan is written_). It produces a sprint plan document that:
 
-- Selects and prioritises the stories entering the sprint
+- Confirms the MoSCoW order of the stories `03` slotted into the sprint
 - Assigns each story to a development phase (backend → API → frontend)
 - Records acceptance criteria, QA scenarios, and definition of done per story
 - Captures any outstanding design or security constraints developers must respect

@@ -7,36 +7,40 @@ Read order: `.claude/CLAUDE.md` → `.claude/MEMORY.md` → this folder's `CONTE
 
 ## Purpose (one line)
 
-Produce the **high-level** sprint record — sprint goal, candidate stories, and initial
-scope via MoSCoW — early in a sprint cycle, before design work begins.
+Run **once, after every map is cut**, and slot the whole backlog into numbered
+`SPRINT-##.md` records — goal, member stories, MoSCoW scope — before any design work begins.
 
 ## How to work here
 
 - **Routing:** run `STEPS.md` against `CHECKLIST.md`; use `sprint`.
   **Hard gate:** read `docs/PLANNING-GUIDE.md` before writing — the MoSCoW
   format must be correct.
-- **Charting an epic:** before decomposing a big, ambiguous feature/epic into candidate
-  stories, load `.claude/skills/wayfinder/SKILL.md` to chart it into a decision map
-  resolved across sessions.
+- **Charting is upstream:** an uncharted epic goes back to `01-feature-map` (wayfinder) and
+  `02-story-creation` — this workflow never decomposes one into stories.
 - **Model:** Opus throughout.
-- **Concrete steps:** confirm a story backlog exists in `src/02-STORIES/` and the prior
-  sprint is closing → pick candidate stories with MoSCoW (Must/Should/Could/Won't) →
-  write the goal and scope as `SPRINT-##.md` in `project-management/src/03-SPRINTS/` →
-  compute the FLAGS table as the **union** of the member stories' flags.
+- **Concrete steps:** confirm every map is cut — every `MAP-*.md` Slices row outside
+  `archive/` carries a `US###` → one grilling round over the sprint goals and any MoSCoW or
+  dependency conflict → **one `sprint` dispatch** that slots every story into numbered sprints
+  against the capacity in `docs/planning/CADENCE.md` → write each `SPRINT-##.md` in
+  `project-management/src/03-SPRINTS/` with its goal, Story Summary and MoSCoW scope → compute
+  each FLAGS table as the **union** of its member stories' flags → **one commit** for the set.
 - **The flags are computed, not authored** — the union of the Story Summary's stories, narrowed
   only for an explicit Part A / Part B split. Rule: `docs/planning/SPRINTS.md`.
-- **Definition of done:** `SPRINT-##.md` records intent (goal + candidates); the
-  definitive plan is deferred to `workflows/16-sprint-plans/` after the pre-sprint
-  checks — do not write story assignments or phase breakdowns here.
+- **Definition of done:** every story sits in exactly one `SPRINT-##.md`, no sprint exceeds its
+  grace, and no story precedes a dependency; the definitive per-sprint plan is
+  `workflows/16-sprint-plans/`, written once the sprint's last story clears `15` — do not write
+  phase breakdowns here.
+- **Re-runs:** only when a `15` re-estimate pushes a story across a dependency
+  (`docs/planning/CADENCE.md` → _Then cut, then sprint, then specify story by story_).
 - **Routing frontmatter:** this folder's `STEPS.md` and `CHECKLIST.md` carry `skills`/`model` frontmatter — read it first (see `.claude/CLAUDE.md` Section 2.5).
 
 ## Guardrails
 
-- **This record captures intent only.** Detailed story assignment, phase breakdown, and
-  GDPR/security/QA constraints belong to `workflows/16-sprint-plans/` — keep the two
-  distinct.
-- Check candidate stories against open GDPR (`src/09-GDPR/`), security
-  (`src/10-SECURITY/`), and QA (`src/11-QA/`) findings before committing scope.
+- **This record slots; `16` sequences.** Phase breakdown and the GDPR/security/QA constraints
+  belong to `workflows/16-sprint-plans/` — those gates run after `03`, per story — so keep the
+  two distinct.
+- Check every slotting against its dependencies and its MoSCoW priority before committing — a
+  story never lands in an earlier sprint than one it depends on.
 - Documentation only — no code.
 
 ## Output & naming

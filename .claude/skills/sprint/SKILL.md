@@ -3,8 +3,8 @@ name: sprint
 description: >-
   Slice a backlog of already-written user stories into balanced, dependency-ordered sprints for
   <%PROJECT_NAME%> — the MoSCoW mix, the capacity ceiling and its grace, tracer-bullet vertical
-  slices, and the `SPRINT-##.md` record that tracks them. Load when the question is what goes
-  into the next sprint and in what order, or when a detailed sprint plan is wanted. Not writing
+  slices, and the `SPRINT-##.md` records that track them. Load when the cut backlog has to be
+  built into every sprint in one pass, or when a detailed sprint plan is wanted. Not writing
   or refining the stories being sliced (`story`), not the per-story implementation plan
   (`planner`), not marking a sprint complete (`completion`), and not syncing it to the external
   PM tool (`pm-tool-sync`).
@@ -26,11 +26,15 @@ sprint goal, and a fork that cannot ask would invent one.
 Name what must be settled and wait — the round shape and question format belong to the
 `grilling` skill (`.claude/CLAUDE.md` Section 10).
 
+**Runs once, over the whole backlog, after every map is cut** — one grilling round for all
+sprints, one pass that builds every record (`project-management/docs/planning/CADENCE.md` →
+_Then cut, then sprint, then specify story by story_).
+
 **Read first, ask second.** Points, MoSCoW, dependencies and existing sprints are all in
 `project-management/src/02-STORIES/` and `03-SPRINTS/` (each with an `archive/` holding the
 `Closed` ones, which are never scheduled); capacity and velocity are in
 `project-management/docs/PLANNING-GUIDE.md` and `.claude/MEMORY.md`. Three inputs are not in
-the backlog: the **sprint goal or theme**, any **release deadline**, and **carry-over** from an
+the backlog: each **sprint's goal or theme**, any **release deadline**, and **carry-over** from an
 in-flight sprint. A goal, a deadline or a carry-over already written into the `SPRINT-##.md` is a
 recorded answer (`grilling` → _A decision already recorded is a fact_).
 
@@ -47,16 +51,16 @@ nobody agreed.
 
 ## Planning rules
 
-`project-management/docs/PLANNING-GUIDE.md` → _Sprint Capacity_ owns every number and wins on
-any disagreement. Applied here:
+`project-management/docs/planning/CADENCE.md` → _Sprint capacity — the ceiling_ owns every number
+and wins on any disagreement. Applied here:
 
-- **The ceiling is a trigger, not a target.** Stories are planned one at a time; each that
-  clears `15-decisions` is slotted into the open `SPRINT-##.md` with its points. At
-  `<%SPRINT_CAPACITY_SP%>` SP planning pauses and `16-sprint-plans` + `17-story-plans` run for
-  that sprint before the next story is picked up.
-- **Grace is `<%SPRINT_GRACE_SP%>` SP**, for the one case where the next story would otherwise
-  split badly. A sprint habitually running to grace means the ceiling is wrong — never split a
-  story along an artificial seam to hit a number.
+- **Capacity is a ceiling, not a target.** The whole backlog is slotted at once; a sprint
+  closes at `<%SPRINT_CAPACITY_SP%>` SP and the next story opens the next sprint. `16` and `17`
+  run for a sprint later, once its last story clears `15-decisions`.
+- **Grace is `<%SPRINT_GRACE_SP%>` SP**, for a story that would otherwise split badly, or one
+  whose estimate grew at the `15` re-check (`CADENCE.md` → _Sprint capacity — the ceiling_). A
+  sprint habitually running to grace means the ceiling is wrong — never split a story along an
+  artificial seam to hit a number.
 - **Selection order:** dependency-unblockers → Must Haves → blocking tech debt → Should Haves →
   Could Haves (only under capacity). Won't Have is documented, never scheduled.
 - Keep the MoSCoW mix Must-Have led, reserve buffer, group related stories so the sprint
@@ -76,25 +80,28 @@ the old form last. The old form survives until the contract slice, so CI stays g
 
 ## Steps
 
-1. Gather every unscheduled story from `02-STORIES/` (archived stories are `Closed` and
-   excluded; a dependency is still resolved by ID across `archive/`); extract points, MoSCoW and
-   dependencies; run the validation gate.
-2. Build the dependency order and assign stories within the ceiling and the MoSCoW mix.
-3. Write the sprint record from `project-management/src/03-SPRINTS/SPRINT-00-TEMPLATE.md`, and
-   the detailed plan — when one is asked for — from
-   `project-management/src/16-SPRINT-PLANS/00-SPRINT-PLAN-00-TEMPLATE.md`. A new sprint starts
-   `**Status:** Planned`, numbered after every `SPRINT-##` in `03-SPRINTS/` and its `archive/`;
-   run `bash project-management/src/00-ASSETS/scripts/pm-board.sh --write` after saving. Moving
-   it on — `In Progress`, `Done`, and `Closed` by archive — is `completion`'s.
+1. Confirm every map is cut — every live `MAP-*.md` Slices row carries a `US###`. Gather every
+   unscheduled story from `02-STORIES/` (archived stories are `Closed` and excluded; a dependency
+   is still resolved by ID across `archive/`); extract points, MoSCoW and dependencies; run the
+   validation gate.
+2. Build the dependency order across the whole backlog and fill sprints in turn within the
+   ceiling and the MoSCoW mix.
+3. Write every sprint record from `project-management/src/03-SPRINTS/SPRINT-00-TEMPLATE.md`,
+   and the detailed plan — when one is asked for — from
+   `project-management/src/16-SPRINT-PLANS/00-SPRINT-PLAN-00-TEMPLATE.md`. Each new sprint starts
+   `**Status:** Planned`, numbered after every `SPRINT-##` in `03-SPRINTS/` and its `archive/`,
+   with the backlog register identical in every copy; run
+   `bash project-management/src/00-ASSETS/scripts/pm-board.sh --write` after saving. Moving it
+   on — `In Progress`, `Done`, and `Closed` by archive — is `completion`'s.
 4. Record any new velocity or planning insight in `.claude/MEMORY.md`; log blockers and sprint
    dependencies in `GAPS.md`, never in `MEMORY.md`.
 
 ## Definition of done
 
-Every scheduled story passed the validation gate and every flagged gap was handed back; the
-sprint sits within the capacity ceiling and the guide's MoSCoW targets; no story is scheduled
-before its blocker; the record — and the plan, if asked for — is written from its template,
-correctly numbered and dated; British English, DD/MM/YYYY.
+Every open story is scheduled once, passed the validation gate, and every flagged gap was handed
+back; each sprint sits within the capacity ceiling and the guide's MoSCoW targets; no story is
+scheduled before its blocker; every record — and the plan, if asked for — is written from its
+template, correctly numbered and dated; British English, DD/MM/YYYY.
 
 ## Governing procedures (route here — do not restate at length)
 
@@ -103,7 +110,8 @@ Route to the one that matches the task and follow its `STEPS.md` against its `CH
 - `project-management/workflows/03-sprint-planning/` — **the procedure of record** for the
   high-level `SPRINT-##.md`
 - `project-management/workflows/16-sprint-plans/` — the detailed sprint plan
-- `project-management/workflows/17-story-plans/` — the per-story plans a planned sprint unlocks
+- `project-management/workflows/17-story-plans/` — the per-story plans a sprint unlocks once its
+  last story clears `15`
 
 ## Cross-references
 

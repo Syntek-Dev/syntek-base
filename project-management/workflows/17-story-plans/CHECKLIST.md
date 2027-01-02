@@ -18,7 +18,8 @@ Use this checklist to verify the story plan is complete before implementation be
 
 ## Prerequisites
 
-- [ ] Story is slotted into a sprint (`src/16-SPRINT-PLANS/`)
+- [ ] Every story in its sprint has cleared `15-decisions`, and the sprint plan is written
+      (`src/16-SPRINT-PLANS/`) — the trigger, not the sprint filling
 - [ ] Every 02–14 spec relevant to this story is signed off
 - [ ] Any ADR this story rests on is `Accepted` in `src/15-DECISIONS/`
 

@@ -17,10 +17,12 @@
 #   * the set of server names
 #   * each server's `command`
 #   * each server's `args`, in order
+#   * a remote server's `url` (Claude `"type": "http"`, Codex streamable HTTP)
 #
 # WHAT IT DELIBERATELY IGNORES — the keys that tune HOW A HOST SUPERVISES it, which
 # have no counterpart across the two formats and are not drift:
-#   * Codex's `startup_timeout_sec`, `tool_timeout_sec`, `enabled`
+#   * Codex's `startup_timeout_sec`, `tool_timeout_sec`, `enabled`, `disabled_tools`
+#   * Claude's `type` — implied on the Codex side by `url` versus `command`
 #   * environment blocks — Claude interpolates `${VAR}`, TOML cannot, so the two
 #     express the same intent with different text. Comparing them reports a
 #     difference on every correctly-configured secret.
@@ -74,9 +76,9 @@ There is no --path. This audit compares two files at fixed, repository-root path
 there is no surface to scope it to, so accepting a scope would either be ignored or
 produce a clean run over nothing. Passing it exits 2.
 
-Compared:    the server set, each command, each args list (in order)
-Not compared: startup_timeout_sec, tool_timeout_sec, enabled, and env blocks — these
-             are per-host supervision keys with no counterpart in the other format.
+Compared:    the server set, each command, each args list (in order), each url
+Not compared: startup_timeout_sec, tool_timeout_sec, enabled, disabled_tools, type and
+             env blocks — per-host supervision keys with no counterpart in the other format.
 
 Exit codes:
   0  the two are in step
@@ -156,6 +158,7 @@ def shape(entry):
     return (
         (entry.get("command") or ""),
         list(entry.get("args") or []),
+        (entry.get("url") or ""),
     )
 
 
@@ -167,13 +170,15 @@ for name in sorted(set(claude) | set(codex)):
         print(f"MISSING_CLAUDE|{name}|declared in .codex/config.toml, absent from .mcp.json")
         continue
 
-    c_cmd, c_args = shape(claude[name])
-    x_cmd, x_args = shape(codex[name])
+    c_cmd, c_args, c_url = shape(claude[name])
+    x_cmd, x_args, x_url = shape(codex[name])
 
     if c_cmd != x_cmd:
         print(f"COMMAND|{name}|claude={c_cmd!r} codex={x_cmd!r}")
     if c_args != x_args:
         print(f"ARGS|{name}|claude={c_args!r} codex={x_args!r}")
+    if c_url != x_url:
+        print(f"URL|{name}|claude={c_url!r} codex={x_url!r}")
 PY
   ) || die "failed to read the MCP configs"
 

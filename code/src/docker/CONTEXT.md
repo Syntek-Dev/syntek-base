@@ -108,9 +108,12 @@ docker/
 │   └── postgresql.dev.conf   # local tuning
 ├── docker-compose.<env>.yml  # one stack per environment: dev, test, staging, prod
 ├── docker-compose.usXXX.dev.yml.example    # worktree isolation template
-├── docker-compose.usXXX.test.yml.example   # worktree isolation template
-└── .env.<env>.example        # environment templates — copy, never commit the real file
+└── docker-compose.usXXX.test.yml.example   # worktree isolation template
 ```
+
+The env files the compose stacks take as `--env-file` are not here: they live one level up
+in `code/src/env/`, beside this folder, because environment configuration is not a
+container concern.
 
 ## Health check
 

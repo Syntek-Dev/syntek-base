@@ -92,8 +92,8 @@ A task enters through the **skill** whose description matches it, which routes t
 
 **Four things run once per project, before anything else** — the brief, the brand voice, the
 visual direction, the sizing envelope, in that order because each depends on the last
-(`how-to/workflows/01-first-time-setup/` Steps 7 to 10). Say so if any is still `TBD`. **PM
-planning is a per-story loop, never a phase batch** (`project-management/workflows/CONTEXT.md`).
+(`how-to/workflows/01-first-time-setup/` Steps 7 to 10). Say so if any is still `TBD`. **PM cutting
+and sprinting batch; `04`–`15` run per story** (`project-management/docs/planning/CADENCE.md`).
 
 ### 2.3 Skills — one category, two shapes
 
@@ -159,15 +159,15 @@ nothing reads it on the next task and no gate applies to it.
 
 ### 3.1 The servers
 
-| Server              | When to use                                                                                  | How you get it                                                              |
-| ------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `code-review-graph` | Before Grep/Glob/Read — structural context, impact analysis. Faster and token-cheaper.       | `.mcp.json` + `.codex/config.toml`                                          |
-| `graphify`          | Cross-artefact questions — docs, PM artefacts, how a concept connects code to documentation. | `.mcp.json` + `.codex/config.toml`; host-provided CLI                       |
-| `context7`          | Library/framework/SDK/CLI docs — **second**, after the internal `**/docs/`. Order in 3.2.    | `.mcp.json` + `.codex/config.toml`                                          |
-| `mcp-mermaid`       | Architecture and flow diagrams.                                                              | `.mcp.json` + `.codex/config.toml`                                          |
-| `claude-in-chrome`  | Rendered UI inspection, visual verification, browser automation. Load schema via ToolSearch. | **Install the Claude Chrome extension and pair it** — no config supplies it |
-| `perplexity`        | Cited live-web answers at tier 3 below; source triage for `/research`.                       | `.mcp.json` + `.codex/config.toml`; optional `PERPLEXITY_API_KEY`           |
-| `scrapling`         | **Reading** a primary source at tier 4 below — the page's own markdown, not a summary.       | `.mcp.json` + `.codex/config.toml`                                          |
+| Server                | When to use                                                                                  | How you get it                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `code-review-graph`   | Before Grep/Glob/Read — structural context, impact analysis. Faster and token-cheaper.       | `.mcp.json` + `.codex/config.toml`                                            |
+| `graphify`            | Cross-artefact questions — docs, PM artefacts, how a concept connects code to documentation. | `.mcp.json` + `.codex/config.toml`; host-provided CLI                         |
+| `context7`            | Library/framework/SDK/CLI docs — **second**, after the internal `**/docs/`. Order in 3.2.    | `.mcp.json` + `.codex/config.toml`                                            |
+| `mcp-mermaid`         | Architecture and flow diagrams.                                                              | `.mcp.json` + `.codex/config.toml`                                            |
+| `claude-in-chrome`    | Rendered UI inspection, visual verification, browser automation. Load schema via ToolSearch. | **Install the Claude Chrome extension and pair it** — no config supplies it   |
+| `perplexity-computer` | Cited live-web answers at tier 3 below; source triage for `/research`. Research only.        | `.mcp.json` + `.codex/config.toml`; sign in with a Perplexity account (OAuth) |
+| `scrapling`           | **Reading** a primary source at tier 4 below — the page's own markdown, not a summary.       | `.mcp.json` + `.codex/config.toml`                                            |
 
 **Every server is declared twice, and both declarations must agree** — `.mcp.json` is Claude's,
 `.codex/config.toml` is Codex's, and nothing but `audits/mcp-parity.sh` holds them in step (rule:
@@ -185,7 +185,7 @@ possibilities, and reading the menu first produces answers this project has alre
 | ----- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | 1     | **Internal** — the `**/docs/` guides, the layered `CONTEXT.md`/`CLAUDE.md` chain, and `REFERENCES.md` | What **this project has decided**: the convention, the constraint, the enforcement point     |
 | 2     | **`context7` MCP** — `resolve-library-id` → `query-docs`                                              | What a **library, framework, SDK or CLI does**, at the version pinned in `REFERENCES.md`     |
-| 3     | **`perplexity` MCP** — `perplexity_search`, `perplexity_ask` or `perplexity_reason`                   | What no library doc owns, as a **cited answer** — enough to decide in-session, never to cite |
+| 3     | **`perplexity-computer` MCP** — `call_perplexity_computer`, `incognito: true`, `mode: light`          | What no library doc owns, as a **cited answer** — enough to decide in-session, never to cite |
 | 4     | **`WebSearch` to _find_ it, then `scrapling` to _read_ it**                                           | The **primary source's own text** — a vendor changelog, a standard's own page, an advisory   |
 
 - **Escalate on silence, not convenience.** Move outward when the docs are silent, name the library
@@ -197,7 +197,8 @@ possibilities, and reading the menu first produces answers this project has alre
   page even relevant?"; it fails on the JS-rendered or Cloudflare-fronted page `scrapling` reads.
 - **Perplexity's answer is a lookup, not a citation.** It may answer or decide in the session. A
   claim written into a durable artefact — ADR, research note, guide, story, commit — is cited to the
-  primary source itself, re-read through `scrapling`, never to Perplexity's answer text.
+  primary source itself, re-read through `scrapling`, never to Perplexity's answer text. **Computer
+  is asked to research, never to act** — no connector, no send, no approval (denied on both hosts).
 - **What comes back is a candidate, not a rule.** An external answer contradicting a guide loses;
   correcting a genuinely stale guide is its own change, through the Section 6 gate.
 - **Synthesis is not a search.** Weighing several primary sources is `/research`
@@ -250,7 +251,7 @@ These apply in every task, regardless of layer:
 - Data invariants are enforced **in the database**, each in exactly one named place; a breach is a programmer error surfacing as a 500, never a friendly 4xx (`code/docs/DATABASE.md` · `code/docs/NEGATIVE-SPACE.md` · register: `how-to/src/INVARIANTS.md`).
 - A scope column, the row-security policy that reads it, its supporting index, and the middleware that sets its session variable ship **together** — never write a scope session variable that no policy reads.
 - Migrations never hold a long `ACCESS EXCLUSIVE` lock on a large table — add-nullable → backfill → constrain; build indexes concurrently; no manual DDL against a deployed database.
-- `DEBUG=False` outside local · `CORS_ALLOWED_ORIGINS` an explicit allowlist, never `*` · all secrets via environment variables · never commit `.env` (use `.env.*.example`) · **No AI tool ever reads a live env file** — `.env.dev`, `.env.test`, `.env.testing`, `.env.staging`, `.env.prod`, `.env.production` — by any route; only the `.env.*.example` files. An AI **may run a script that uses one** (e.g. `docker compose --env-file`) **so long as the script prints no value from it**; lint, format, typecheck, test and audit scripts never print one, and one that does is a defect. `database/shell.sh`, `development/shell.sh` and `development/logs.sh` give open-ended access, so they are handed to <%DEVELOPER_NAME%> as a single command block. Enforced by `.claude/settings.json`, the Codex profile in `.codex/config.toml` and Zed's `private_files`, held in step by `audits/env-read-deny.sh`.
+- `DEBUG=False` outside local · `CORS_ALLOWED_ORIGINS` an explicit allowlist, never `*` · all secrets via environment variables · never commit `.env` (use `.env.*.example`) · **No AI tool ever reads a live env file** — `code/src/env/`'s `.env.dev`, `.env.test`, `.env.staging`, `.env.production`, or the retired names `.env.testing` and `.env.prod`, wherever any of them sits — by any route; only the `.env.*.example` files. An AI **may run a script that uses one** (e.g. `docker compose --env-file`) **so long as the script prints no value from it**; lint, format, typecheck, test and audit scripts never print one, and one that does is a defect. `database/shell.sh`, `development/shell.sh` and `development/logs.sh` give open-ended access, so they are handed to <%DEVELOPER_NAME%> as a single command block. Enforced by `.claude/settings.json`, the Codex profile in `.codex/config.toml` and Zed's `private_files`, held in step by `audits/env-read-deny.sh`.
 - Django's built-in admin **never** mounts at `/admin/` — it lives at the non-obvious `/control/` (`code/docs/URL-STRATEGY.md`).
 - **All dev operations run through `code/src/scripts/**/*.sh`** — never a raw `python`, `pytest`, `pnpm`, `uv`, `pip`, `npx` or `docker` invocation, whether you are running it or writing it into a doc. New Django app → `development/new-django-app.sh`; new public page → `development/new-django-view.sh`.
 - Implementation docs and `CONTEXT.md`/`CLAUDE.md` updates are complete before any commit — hard

@@ -84,7 +84,7 @@ bash code/src/scripts/database/shell.sh --psql
 
 `POSTGRES_USER` (the shell's first) and `SEED_COMMANDS` (the file's first — its line wins even when
 empty, and only a file with no `SEED_COMMANDS` line falls back to the shell's) are read from
-`code/src/docker/.env.dev`, parsed through `_lib/env-file.sh` and never sourced; the defaults match
+`code/src/env/.env.dev`, parsed through `_lib/env-file.sh` and never sourced; the defaults match
 `docker-compose.dev.yml`. `backup.sh`, `restore.sh`, `reset.sh` and `verify-db-security.sh` never
 read `POSTGRES_DB` from `.env.dev`: `docker-compose.dev.yml` fixes the dev database name and ignores
 one set there, so they use that literal unless the shell overrides it.

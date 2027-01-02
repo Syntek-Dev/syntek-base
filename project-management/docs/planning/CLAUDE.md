@@ -7,8 +7,8 @@ this folder's `CONTEXT.md` (which file owns what, imported above) → this file.
 
 ## Purpose (one line)
 
-The three planning sub-documents — `CADENCE.md` (the loop and the point ceiling), `STORIES.md`
-(stories and story plans), `SPRINTS.md` (sprints and sprint plans) — behind the thin
+The three planning sub-documents — `CADENCE.md` (the planning order and the point ceiling),
+`STORIES.md` (stories and story plans), `SPRINTS.md` (sprints and sprint plans) — behind the thin
 `../PLANNING-GUIDE.md` index.
 
 ## How to work here

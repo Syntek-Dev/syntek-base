@@ -139,8 +139,12 @@ def check_settings(project: Path) -> None:
     servers = codex["mcp_servers"]
     require(servers.keys() == claude.keys(), "The coding tools expose different MCP servers")
     for name, server in claude.items():
-        require(servers[name]["command"] == server["command"], f"MCP command differs: {name}")
-        require(servers[name]["args"] == server["args"], f"MCP arguments differ: {name}")
+        # A remote server (Claude `"type": "http"`, Codex streamable HTTP) has a `url` and no
+        # command; parity binds the url instead, as `audits/mcp-parity.sh` does.
+        require(servers[name].get("url") == server.get("url"), f"MCP url differs: {name}")
+        same_command = servers[name].get("command") == server.get("command")
+        require(same_command, f"MCP command differs: {name}")
+        require(servers[name].get("args") == server.get("args"), f"MCP arguments differ: {name}")
         # Claude's `${KEY}` and `${KEY:-}` both mean what Codex's `env_vars` means: forward the
         # host's variable. The empty-default form only changes what an UNSET variable becomes (an
         # empty string, not the literal reference), so it is still a forward. Any other default is
@@ -402,6 +406,13 @@ def main() -> None:
         "--self-test", action="store_true", help="also prove the alias regression checks fail"
     )
     args = parser.parse_args()
+    # Copier 9.19.1 stages an update conflict with a 40-zero null hash, which only a SHA-1
+    # index accepts; on a host whose `init.defaultObjectFormat` is sha256 every fixture repo
+    # would be SHA-256 and the conflicted update dies with "malformed index info". The
+    # variable outranks that config. Copier runs git through plumbum, whose `local.env` is a
+    # copy of os.environ taken at import, so the variable is set in both.
+    os.environ["GIT_DEFAULT_HASH"] = "sha1"
+    local.env["GIT_DEFAULT_HASH"] = "sha1"
     config = yaml.safe_load((ROOT / "copier.yml").read_text())
     config["_tasks"] = [seed_task(config)]
     require(

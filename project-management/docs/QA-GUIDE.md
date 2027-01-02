@@ -41,14 +41,16 @@ This guide supports the `workflows/11-qa-checks` workflow.
 
 ## When to Run QA Checks
 
-QA checks run once per sprint cycle, after security checks and before sprint plans are written:
+QA checks run per story, in the specify tier: after that story's security checks, and before its
+sprint's `16-sprint-plans` runs (order: `planning/CADENCE.md`):
 
 ```text
-10-security-checks  →  11-qa-checks  →  13-api-design  →  15-decisions  →  16-sprint-plans  →  17-story-plans  →  19-backend-code
+10-security-checks → 11-qa-checks → 12-seo-checks → 13-api-design → 14-logging-checks
+  → 15-decisions → 16-sprint-plans → 17-story-plans → 18-consolidate-design-work → 19-backend-code
 ```
 
 QA checks are also the point where missing acceptance criteria in `src/02-STORIES/` are
-identified and fed back before sprint planning locks the scope.
+identified and fed back, before the story's sprint plan (`16`) is written.
 
 ---
 

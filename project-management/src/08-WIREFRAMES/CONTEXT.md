@@ -1,9 +1,9 @@
 # project-management/src/08-WIREFRAMES
 
 Wireframes, in **three stages**. Each story wireframes the screens it introduces
-(`USER-STORY-IDEAS/`); once every story is planned, `18-consolidate-design-work` rebuilds them
-as one coherent screen set on the consolidated components (`CONSOLIDATED-IDEAS/`); after the
-code ships, each story records the screen as built (`IMPLEMENTATION/`).
+(`USER-STORY-IDEAS/`); once the last sprint clears `17`, `18-consolidate-design-work` rebuilds them
+as one coherent screen set on the consolidated components (`CONSOLIDATED-IDEAS/`); after the code
+ships, each story records the screen as built (`IMPLEMENTATION/`).
 
 Screens are self-contained HTML that opens over `file://` — no build step, no CDN, no
 JavaScript framework, no external fonts. The only dependency is `SHARED/wireframe.css`, which

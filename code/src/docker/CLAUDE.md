@@ -29,8 +29,8 @@ container, `django`, server-renders everything.
 - **A service earns its place.** This stack is deliberately four containers. Do not add
   one speculatively — add it with the feature that needs it, and delete it with that
   feature. A compose file describing infrastructure nothing uses is worse than no file.
-- **`DEBUG=False` outside local**; secrets flow via `.env.<env>` files (never committed)
-  and env vars — never baked into an image, never a working default in production.
+- **`DEBUG=False` outside local**; secrets flow via the `code/src/env/` files (never
+  committed; that folder's own pair owns them) and env vars — never baked into an image, never a working default in production.
 - **Django's built-in admin is at `/control/`, never `/admin/`** — see
   `code/docs/URL-STRATEGY.md`.
 - **Nginx configs are `server_name _` catch-alls.** Add a specific `location` only for a
@@ -46,8 +46,7 @@ container, `django`, server-renders everything.
 ## Output & naming
 
 - **Hand-written:** `docker-compose.<env>.yml`, `Dockerfile.<env>`, `entrypoint.<env>.sh`,
-  the Nginx `.conf` files, `postgresql.dev.conf`, and the `.env.<env>.example` templates.
+  the Nginx `.conf` files and `postgresql.dev.conf`. The env templates live in `../env/`.
 - **Templates (copy, never edit in place):** `*.usXXX.*.example` for worktree stacks.
-- **Never committed:** `.env.dev`, `.env.test`, `.env.staging`, `.env.prod`.
 - Compose files and Dockerfiles carry the environment suffix; documentation
   `SCREAMING-SNAKE-CASE.md`; worktree files carry the `usNNN` story tag.

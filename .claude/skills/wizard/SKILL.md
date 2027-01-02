@@ -41,7 +41,7 @@ Helpers: `stage` · `say` · `step` · `warn` · `open_url` · `ask` · `ask_sec
 ### 1. Scope the procedure
 
 Read the repository before asking anything — the facts-up rule applies. For setup work that means the
-`.env.*.example` templates, `code/src/docker/`, `config/settings/`, and the `secrets.*` and
+`code/src/env/.env.*.example` templates, `code/src/docker/`, `config/settings/`, and the `secrets.*` and
 `vars.*` references in `.github/workflows/` — CI naming a secret is proof the wizard has to
 produce it. For a migration or cutover, establish where the system is now, where it must end up,
 and which actions along the way cannot be undone.
@@ -79,7 +79,7 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
 TOTAL_STAGES=2
 source "$PROJECT_ROOT/code/src/scripts/_lib/wizard.sh"
 
-ENV_FILE="$PROJECT_ROOT/code/src/docker/.env.dev"
+ENV_FILE="$PROJECT_ROOT/code/src/env/.env.dev"
 
 stage "Create the API credentials"
 open_url "https://example.com/dashboard/api-keys"

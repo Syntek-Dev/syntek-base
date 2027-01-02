@@ -29,7 +29,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
 COMPOSE_FILE="$PROJECT_ROOT/code/src/docker/docker-compose.test.yml"
-ENV_FILE="$PROJECT_ROOT/code/src/docker/.env.test"
+ENV_FILE="$PROJECT_ROOT/code/src/env/.env.test"
 DEFAULT_OUTPUT="$SCRIPT_DIR/reports/backend-coverage"
 APPS_DIR="$PROJECT_ROOT/code/src/django/apps"
 # The app whose coverage carries the 90% auth floor. Override if the project names it
@@ -39,9 +39,9 @@ AUTH_APP="${AUTH_APP:-users}"
 # Every value in .env.test has a working default in docker-compose.test.yml, so the
 # committed example is a valid fallback and a fresh clone can run the suite before
 # copying it.
-[[ -f "$ENV_FILE" ]] || ENV_FILE="$PROJECT_ROOT/code/src/docker/.env.test.example"
+[[ -f "$ENV_FILE" ]] || ENV_FILE="$PROJECT_ROOT/code/src/env/.env.test.example"
 if [[ ! -f "$ENV_FILE" ]]; then
-  printf 'backend-coverage.sh error: no .env.test or .env.test.example in code/src/docker/\n' >&2
+  printf 'backend-coverage.sh error: no .env.test or .env.test.example in code/src/env/\n' >&2
   exit 2
 fi
 

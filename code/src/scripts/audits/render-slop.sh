@@ -99,7 +99,7 @@ SIGNATURE_ROUND=10         # px the width is rounded to when forming a signature
 #
 #     Executable doesn't exist at .../chromium_headless_shell-1243/...
 #
-# Seven sites declare this release and `audits/playwright-pin.sh` holds them in step, so
+# Eight sites declare this release and `audits/playwright-pin.sh` holds them in step, so
 # move it here and let that gate name the rest. Pin and installer must name ONE version:
 # pinning only one means CI downloads a revision the detector refuses to use, and the gate
 # breaks in CI having been green locally.
@@ -111,7 +111,7 @@ SIGNATURE_ROUND=10         # px the width is rounded to when forming a signature
 # release matching its Chromium revision, and that number is what lands on this line. A
 # bundle bump is therefore the one change this gate cannot start; it can only confirm that
 # every site followed.
-PLAYWRIGHT_PIN="playwright==1.64.0"
+PLAYWRIGHT_PIN="playwright==1.65.3"
 PLAYWRIGHT_INSTALL="uv run --no-project --python 3.14 --with '$PLAYWRIGHT_PIN' playwright install chromium"
 
 # ── Defaults ──────────────────────────────────────────────────────────────────

@@ -239,24 +239,25 @@ through `code/src/scripts/`.
 
 ## MCP servers
 
-| Server              | Use                                                                                                               | How you get it                 |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------ |
-| `code-review-graph` | Structural context and impact analysis — cheaper than Grep                                                        | `.mcp.json`                    |
-| `graphify`          | Cross-artefact questions — docs, PM artefacts, a concept across code and docs; each graph is the other's fallback | `.mcp.json`; host-provided CLI |
-| `context7`          | Current library and framework documentation                                                                       | `.mcp.json`                    |
-| `mcp-mermaid`       | Architecture and flow diagrams                                                                                    | `.mcp.json`                    |
-| `perplexity`        | Cited web answers — the lookup tier between `context7` and web search                                             | `.mcp.json` + an optional key  |
-| `scrapling`         | Reading a primary source — the page's own markdown                                                                | `.mcp.json`                    |
-| `claude-in-chrome`  | Rendered UI inspection and browser automation                                                                     | the Chrome extension           |
+| Server                | Use                                                                                                               | How you get it                     |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `code-review-graph`   | Structural context and impact analysis — cheaper than Grep                                                        | `.mcp.json`                        |
+| `graphify`            | Cross-artefact questions — docs, PM artefacts, a concept across code and docs; each graph is the other's fallback | `.mcp.json`; host-provided CLI     |
+| `context7`            | Current library and framework documentation                                                                       | `.mcp.json`                        |
+| `mcp-mermaid`         | Architecture and flow diagrams                                                                                    | `.mcp.json`                        |
+| `perplexity-computer` | Cited web answers — the lookup tier between `context7` and web search                                             | `.mcp.json` + a Perplexity sign-in |
+| `scrapling`           | Reading a primary source — the page's own markdown                                                                | `.mcp.json`                        |
+| `claude-in-chrome`    | Rendered UI inspection and browser automation                                                                     | the Chrome extension               |
 
 The first six are **repo-scoped** — `.mcp.json` ships with the project, so anyone who clones it
 gets them, launched on demand through `uvx` and `npx`. The last one is yours to install; nothing
 in the repository supplies it.
 
-**`perplexity` alone fails to start without its key.** It reads `PERPLEXITY_API_KEY` from the
-environment, as `context7` reads `CONTEXT7_API_KEY`; the key is optional, and Claude Code asks before
-enabling a project's servers either way. How its answers may be used is `.claude/CLAUDE.md` Section
-3.2.
+**`perplexity-computer` alone waits for a sign-in.** It is a remote server Perplexity hosts, so
+there is no key: authenticate once with your Perplexity account through `/mcp`, and it draws on your
+plan's Computer usage. Claude Code asks before enabling a project's servers either way. It is used
+to research, never to act — approving a Computer action is denied in `.claude/settings.json`. How its
+answers may be used is `.claude/CLAUDE.md` Section 3.2.
 
 **Codex gets the same five from `.codex/config.toml`.** The two files are hand-maintained, neither
 host reads the other's, and `code/src/scripts/audits/mcp-parity.sh` is the only thing holding them

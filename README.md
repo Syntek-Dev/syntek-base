@@ -3,7 +3,7 @@
 **A Django-monolith project template that ships with its own documentation system and a Claude
 Code skill suite.**
 
-[![Version](https://img.shields.io/badge/version-7.11.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-7.12.0-blue.svg)](CHANGELOG.md)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green.svg)](LICENSE)
 [![Template: Copier](https://img.shields.io/badge/template-copier-blue.svg)](https://copier.readthedocs.io/)
 [![Status: active](https://img.shields.io/badge/status-active-brightgreen.svg)](https://github.com/Syntek-Dev/syntek-base)
@@ -105,10 +105,10 @@ the same skill set. Copier preserves the links and seeds a new project's memory 
 
 Open the repository in Codex and trust its project configuration to load `.codex/config.toml`.
 It defines workspace permissions and the same MCP servers as `.mcp.json`; model selection inherits
-your personal Codex settings. Context7 uses `CONTEXT7_API_KEY` from the environment. Perplexity,
-the cited web-answer tier between Context7 and web search in the lookup order, uses
-`PERPLEXITY_API_KEY` the same way; that key is optional, and without it only the Perplexity server
-fails to start. Use `/mcp` and `/skills` to inspect discovery in a fresh session. MCP commands require the existing host
+your personal Codex settings. Context7 uses `CONTEXT7_API_KEY` from the environment. Perplexity
+Computer, the cited web-answer tier between Context7 and web search in the lookup order, needs no
+key: sign in with your Perplexity account (`/mcp` in Claude Code, `codex mcp login
+perplexity-computer` in Codex); until you do, only that server is unavailable. Use `/mcp` and `/skills` to inspect discovery in a fresh session. MCP commands require the existing host
 toolchain; no credentials are stored in the project configuration.
 
 Claude model names, fork metadata and hooks remain specific to Claude Code. The shared instructions
@@ -273,4 +273,4 @@ see [SECURITY.md](SECURITY.md).
 
 ---
 
-_Maintained by Syntek Studio · v7.11.0 · British English (en_GB) throughout_
+_Maintained by Syntek Studio · v7.12.0 · British English (en_GB) throughout_

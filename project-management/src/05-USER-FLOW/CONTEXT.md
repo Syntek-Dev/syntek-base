@@ -1,9 +1,9 @@
 # project-management/src/05-USER-FLOW
 
-User journeys, in **three stages**. Each story maps the flows it introduces
-(`USER-STORY-IDEAS/`); once every story is planned, `18-consolidate-design-work` stitches those
-fragments into whole journeys (`CONSOLIDATED-IDEAS/`); after the code ships, each story records
-the flow as built (`IMPLEMENTATION/`). Rendered diagrams live in `DIAGRAMS/`.
+User journeys, in **three stages**. Each story maps the flows it introduces (`USER-STORY-IDEAS/`);
+once the last sprint clears `17`, `18-consolidate-design-work` stitches those fragments into whole
+journeys (`CONSOLIDATED-IDEAS/`); after the code ships, each story records the flow as built
+(`IMPLEMENTATION/`). Rendered diagrams live in `DIAGRAMS/`.
 
 ## Directory Tree
 

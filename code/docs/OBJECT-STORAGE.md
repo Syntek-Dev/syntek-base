@@ -84,7 +84,7 @@ is the deep interface the rest of the application depends on, and it exposes int
 (`store_document`, `issue_download_url`, `remove_document`), never S3 vocabulary.
 
 **The client is configured from the environment, never from a literal.** The first feature adds
-these to `code/src/docker/.env.*.example` and to a settings module, and no value among them is
+these to `code/src/env/.env.*.example` and to a settings module, and no value among them is
 ever committed:
 
 | Variable                           | Purpose                                                           |

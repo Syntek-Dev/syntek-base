@@ -53,6 +53,7 @@ consumes this API; none of them changes the rule above for the web.
 │   │   ├── rust/                    ← RUST-ONLY — the Cargo workspace (PyO3, binaries, CLI)
 │   │   │                              ← incl. crates/desktop/ — DESKTOP-ONLY Slint app
 │   │   ├── docker/                  ← Dockerfiles and Compose files (dev/test/staging/prod)
+│   │   ├── env/                     ← env files, one per environment (only .example tracked)
 │   │   ├── improvement-architecture/ ← /improve-codebase-architecture reports
 │   │   ├── logs/                    ← dev log file, host-mounted (dev only; gitignored)
 │   │   ├── scripts/                 ← shell scripts — ALL dev operations run through here
@@ -178,7 +179,7 @@ decision test, the headings that never belong in an orientation file, and the en
 
 ## Repository State
 
-Current version: **7.11.0** — see `VERSION`, `CHANGELOG.md`, and `RELEASES.md`.
+Current version: **7.12.0** — see `VERSION`, `CHANGELOG.md`, and `RELEASES.md`.
 
 Versioning is two-tier: the root project tracks the monorepo on single-track semver, and each
 deployable sub-package carries its own independent semver — `code/src/django/` (manifest: root

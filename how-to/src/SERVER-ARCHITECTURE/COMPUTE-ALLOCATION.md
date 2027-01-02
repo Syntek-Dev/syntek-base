@@ -98,12 +98,12 @@ always point at `<bridge-gw>:<proxyPort>` — never at a service port directly:
 - **Engine-neutral object store.** The S3 gateway is consumed via boto3 — the app knows
   only the `OBJECT_STORE_*` variables, never a specific vendor, so swapping the backing
   engine changes nothing app-side. **Not wired at baseline:**
-  `code/src/docker/.env.prod.example` declares no `OBJECT_STORE_*` key (its only
+  `code/src/env/.env.production.example` declares no `OBJECT_STORE_*` key (its only
   infrastructure keys are `DATABASE_URL` and `REDIS_URL`), and no S3 client is
   configured under `code/src/django/config/settings/`.
 - The Valkey DB split is a locked convention: **DB 0 = Celery broker + pub/sub +
   rate-limit store; DB 1 = Django cache**. **Not wired at baseline either:**
-  `.env.prod.example` carries a single `REDIS_URL` on DB 0 and no `CACHE_URL`, and
+  `.env.production.example` carries a single `REDIS_URL` on DB 0 and no `CACHE_URL`, and
   `config/settings/base.py` points `CACHES` at that same `REDIS_URL` — so cache and
   broker share DB 0 until the second variable is introduced. Per-app ACL passwords
   come from the `<%PROJECT_SLUG%>-env.age` secret (`NIXOS-HANDOFF.md`).

@@ -41,8 +41,8 @@ Locale: <%LOCALE%> · <%TIMEZONE%> · <%CURRENCY%> · dates DD/MM/YYYY.
    official documentation, the library's own source, the specification or RFC, the standard
    (OWASP, NIST, ICO, WCAG). Treat a blog or write-up as a scout that points at the primary,
    never as the authority you cite. **Scout wide with Perplexity** when the question spans many
-   sources: `perplexity_research` sweeps and triages them, `perplexity_search` finds one, and what
-   the note takes from either is the citations — never the answer text. **Read every web source with
+   sources: `call_perplexity_computer` (research only, `incognito: true`) sweeps and triages them,
+   and what the note takes from it is the citations — never the answer text. **Read every web source with
    the `scrapling` MCP** (`get`, or a `css_selector` for one section), which returns the page's
    own markdown. **The three readers are an escalation ladder, climbed only on failure:** `get`
    is the default and needs no browser; `fetch` for a source that arrives as an empty shell; then

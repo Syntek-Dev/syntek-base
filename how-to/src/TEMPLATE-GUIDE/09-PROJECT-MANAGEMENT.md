@@ -1,6 +1,6 @@
 # The PM Layer — Using `project-management/src/`
 
-**Last Updated**: 19/11/2026
+**Last Updated**: 21/12/2026
 
 Twenty-four numbered folders is a lot to meet at once. This explains what each is for, which ones
 you will actually touch, and the two patterns that govern them — so the layer reads as a system
@@ -35,7 +35,7 @@ by its ID across the folder **and** its `archive/`. See _Status and boards_ belo
 | ----------------- | ------- | --------------------------------------------------------------------------- |
 | **Reference**     | `00`    | Logos and export scripts. Not a workflow stage.                             |
 | **Discover**      | `01`    | Chart the feature's decision frontier. Once per feature.                    |
-| **Specify**       | `02–14` | Story, schema, flows, design, GDPR, security, QA, SEO, API. **Per story.**  |
+| **Specify**       | `02–14` | Stories per map, sprints once, then the design gates **per story**.         |
 | **Decide & plan** | `15–17` | ADRs, then the sprint plan, then the story plan.                            |
 | **Record**        | `18–22` | Tests, reviews, findings, bugs, refactors. After code ships. **Per story.** |
 | **Record**        | `23`    | Declared incidents. **Not** per story, and no workflow — see below.         |
@@ -43,12 +43,12 @@ by its ID across the folder **and** its `archive/`. See _Status and boards_ belo
 ```text
 00-ASSETS      reference
 01-FEATURE-MAPS     ← chart it (once per feature)
-02-STORIES     ┐
-03-SPRINTS     │
-04-DATABASE    │
+02-STORIES          ← cut: one batch per map
+03-SPRINTS          ← every sprint built once, after every map is cut
+04-DATABASE    ┐
 05-USER-FLOW   │
 06-BRAND-GUIDE │
-07-COMPONENTS  ├─ specify: one story at a time, 02 → 14
+07-COMPONENTS  ├─ specify: one story at a time, sprint by sprint
 08-WIREFRAMES  │
 09-GDPR        │
 10-SECURITY    │
@@ -58,7 +58,7 @@ by its ID across the folder **and** its `archive/`. See _Status and boards_ belo
 14-LOGGING     ┘
 15-DECISIONS   ← ADRs; end of the per-story loop
 16-SPRINT-PLANS┐
-17-STORY-PLANS ┘ ← fire when the sprint fills
+17-STORY-PLANS ┘ ← fire when the sprint's last story clears 15
 18-TESTS       ┐ ← bar the manual guide in MANUAL/, authored at 17 before code
 19-REVIEWS     │
 20-FINDINGS    ├─ records, written after the code ships
@@ -93,13 +93,14 @@ in `src/18-TESTS/AUTOMATED/` is written at `22`; both are only **verified** at `
 
 ## The cadence, in one paragraph
 
-Chart the feature (`01`). Then take **one story** all the way from `02` to `15` before starting
-the next — so each story is planned against everything the previous ones settled. Each finished
-story is slotted into the open sprint record with its points; when that hits the capacity ceiling,
-`16-sprint-plans` and `17-story-plans` run for that sprint and then planning resumes. Once every
-story is planned, `18-consolidate-design-work` unifies the design work. Only then does code start.
+Chart every map (`01`). Cut each map's stories in **one batch** (`02`); once every map is cut,
+build **every sprint at once** (`03`). Then, sprint by sprint, take **one story** through the
+gates its flags name, `04` to `15`, before starting the next — so each is planned against what
+the previous ones settled. When a sprint's last story clears `15`, `16-sprint-plans` and
+`17-story-plans` run for it. Once the last sprint clears `17`, `18-consolidate-design-work`
+unifies the design work. Only then does code start.
 
-Full rules: `project-management/docs/PLANNING-GUIDE.md`.
+Full rules: `project-management/docs/planning/CADENCE.md`.
 
 ---
 
@@ -179,7 +180,7 @@ shortcut.
 | ----------------- | --------------------------------------------------------- |
 | `01-FEATURE-MAPS` | Starting anything bigger than one story                   |
 | `02-STORIES`      | Always                                                    |
-| `03-SPRINTS`      | Always — the record accumulates stories until it fills    |
+| `03-SPRINTS`      | Always — every sprint built once, after all maps are cut  |
 | `04-DATABASE`     | The story touches the schema                              |
 | `05-USER-FLOW`    | It introduces or changes a user journey                   |
 | `06-BRAND-GUIDE`  | It needs a token — usually "reused existing", in 3 lines  |
@@ -192,7 +193,7 @@ shortcut.
 | `13-API-DESIGN`   | It adds or changes Django Ninja surface                   |
 | `14-LOGGING`      | It emits anything worth an operator seeing                |
 | `15-DECISIONS`    | A choice is hard to reverse                               |
-| `16`, `17`        | When the sprint fills — `17` also writes the manual guide |
+| `16`, `17`        | A sprint's last story clears `15` — `17` adds the guide   |
 | `18`–`22`         | After the code ships                                      |
 | `23-INCIDENTS`    | Something broke in staging or production — never a story  |
 
@@ -214,9 +215,9 @@ filenames and `DD/MM/YYYY` in prose.
 
 ## Four mistakes worth avoiding
 
-1. **Batching a gate across the backlog.** Writing all the stories, then all the schemas, throws
-   away the compounding the per-story loop exists for — and turns consolidation into a ten-way
-   collision instead of a two-way one.
+1. **Batching a specify gate across the backlog.** Stories are cut in batches and sprints built
+   at once, but `04`–`15` are not: all the schemas, then all the flows, throws away the
+   compounding the per-story loop exists for — and turns consolidation into a ten-way collision.
 2. **Editing stage 1 after consolidation.** It is the audit trail. Corrections go to
    `CONSOLIDATED-IDEAS/`.
 3. **Skipping a folder silently.** "No SEO here" is a legitimate answer, recorded as `SEO: N/A`

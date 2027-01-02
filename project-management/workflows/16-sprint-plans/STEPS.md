@@ -36,14 +36,14 @@ Load `.claude/skills/grill-with-docs` and interview <%DEVELOPER_NAME%>
 **Recorded answers** (`.claude/skills/grilling/SKILL.md` → _A decision already recorded is a fact_):
 the right-hand column below, beside the question each usually settles.
 
-| Question                                                                             | Usually settled in                                                                                                                       |
-| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Has the sprint genuinely filled, or is it being planned early to keep momentum       | The record's `**Capacity:**` field (`src/03-SPRINTS/SPRINT-##.md`), against the trigger in `project-management/docs/planning/CADENCE.md` |
-| The MoSCoW split — could anything marked Must survive being Should                   | Each member's `## MoSCoW Priority` (`src/02-STORIES/US###.md`)                                                                           |
-| Build order versus sprint number — does anything need pulling ahead of its number    | The `<exec-order>` prefixes in `src/16-SPRINT-PLANS/`, and any number reserved in a member story                                         |
-| Which stories carry cross-sprint dependencies, and is every blocker actually cleared | Each member's `## Dependencies`, checked against the tree                                                                                |
-| Is any story oversized, better split along a user-value seam, never a layer boundary | Each member's `## Story Points`, and its slice row's `Nodes` and `Acceptance` (`src/01-FEATURE-MAPS/`)                                   |
-| Is every prerequisite in Step 1 met                                                  | The gate artefacts themselves — measured, never asked                                                                                    |
+| Question                                                                             | Usually settled in                                                                                                                        |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Has every member cleared `15` (its gates done, its estimate re-checked)              | Each member's `**Status:**` and its `15` ADR set, against `project-management/docs/planning/CADENCE.md` → _When a sprint plan is written_ |
+| The MoSCoW split — could anything marked Must survive being Should                   | Each member's `## MoSCoW Priority` (`src/02-STORIES/US###.md`)                                                                            |
+| Build order versus sprint number — does anything need pulling ahead of its number    | The `<exec-order>` prefixes in `src/16-SPRINT-PLANS/`, and any number reserved in a member story                                          |
+| Which stories carry cross-sprint dependencies, and is every blocker actually cleared | Each member's `## Dependencies`, checked against the tree                                                                                 |
+| Is any story oversized, better split along a user-value seam, never a layer boundary | Each member's `## Story Points`, and its slice row's `Nodes` and `Acceptance` (`src/01-FEATURE-MAPS/`)                                    |
+| Is every prerequisite in Step 1 met                                                  | The gate artefacts themselves — measured, never asked                                                                                     |
 
 _Done when every question is answered — from an artefact or by <%DEVELOPER_NAME%> — and
 <%DEVELOPER_NAME%> has confirmed the scope._
@@ -59,12 +59,13 @@ Verify the following are complete and committed before writing the sprint plan:
 - `project-management/src/13-API-DESIGN/` — API design, for stories whose `API` flag is not `N/A`
 - `project-management/src/14-LOGGING/` — logging plans, for stories whose `Logging` flag is not `N/A`
 
-### Step 2 — Select Stories
+### Step 2 — Confirm the Sprint's Stories
 
 > **Model:** opus
 
-Open `project-management/src/02-STORIES/` and list candidate stories for the sprint.
-Apply MoSCoW prioritisation:
+The members are already chosen — `03-sprint-planning` slotted them into
+`src/03-SPRINTS/SPRINT-##.md`. List them, with any estimate `15` re-checked, and confirm the
+MoSCoW prioritisation:
 
 | Priority   | Meaning                                        |
 | ---------- | ---------------------------------------------- |

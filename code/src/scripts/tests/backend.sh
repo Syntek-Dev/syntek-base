@@ -21,16 +21,16 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
 COMPOSE_FILE="$PROJECT_ROOT/code/src/docker/docker-compose.test.yml"
-ENV_FILE="$PROJECT_ROOT/code/src/docker/.env.test"
+ENV_FILE="$PROJECT_ROOT/code/src/env/.env.test"
 DEFAULT_OUTPUT="$SCRIPT_DIR/reports/backend"
 
 # Every value in .env.test has a working default in docker-compose.test.yml, so the
 # committed example is a valid fallback and a fresh clone can run the suite before
 # copying it. Passing a missing --env-file just makes compose die with "couldn't find
 # env file", which says nothing about what to do next.
-[[ -f "$ENV_FILE" ]] || ENV_FILE="$PROJECT_ROOT/code/src/docker/.env.test.example"
+[[ -f "$ENV_FILE" ]] || ENV_FILE="$PROJECT_ROOT/code/src/env/.env.test.example"
 if [[ ! -f "$ENV_FILE" ]]; then
-  printf 'backend.sh error: no .env.test or .env.test.example in code/src/docker/\n' >&2
+  printf 'backend.sh error: no .env.test or .env.test.example in code/src/env/\n' >&2
   exit 2
 fi
 

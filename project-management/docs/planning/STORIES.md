@@ -67,6 +67,8 @@ whichever question the survivor does not ask:
   cut, rather than being estimated harder.
 - A story you cannot estimate is a story you do not understand yet. That is a signal to go back
   to the map, not to guess.
+- The estimate set at `02` is **provisional** — sprints are built from it, and it is re-checked
+  at `15`. What happens when it moves: [`CADENCE.md`](CADENCE.md).
 
 ---
 
@@ -112,8 +114,8 @@ cross-reference pointing at the old number. The next free number is taken across
 ## The story plan
 
 `<exec-order>-STORY-PLAN-US###-<DESCRIPTOR>.md` in `src/17-STORY-PLANS/`, written by
-`17-story-plans` when the story's sprint fills. **This is the master a developer codes from** —
-not the story, and not the sprint plan.
+`17-story-plans` once the last story in its sprint clears `15`. **This is the master a developer
+codes from** — not the story, and not the sprint plan.
 
 **The prefix is build order, and it is renumbered whenever build order changes.** `<exec-order>`
 is 2-digit zero-padded and gives the story's position in the settled build sequence across the
@@ -150,7 +152,7 @@ assumed, the plan is corrected there — before code, not after.
 
 ## Related
 
-- [`CADENCE.md`](CADENCE.md) — when in the loop each of these is written
+- [`CADENCE.md`](CADENCE.md) — when in the cadence each of these is written
 - [`SPRINTS.md`](SPRINTS.md) — the sprint the story is slotted into
 - `project-management/docs/QA-GUIDE.md` — the scenario format acceptance criteria must support
 - `src/02-STORIES/US000-TEMPLATE.md` · `src/17-STORY-PLANS/00-STORY-PLAN-US000-TEMPLATE.md`

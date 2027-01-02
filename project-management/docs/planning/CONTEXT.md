@@ -9,7 +9,7 @@ The planning standard, split into three sub-documents behind
 project-management/docs/planning/
 ├── CONTEXT.md    ← this file
 ├── CLAUDE.md     ← operating rules for this folder
-├── CADENCE.md    ← the loop, the sprint-fill trigger, the point ceiling
+├── CADENCE.md    ← batch cut, one-off sprint build, per-story specify, the point ceiling
 ├── STORIES.md    ← story format, statuses, estimation, per-story plans
 └── SPRINTS.md    ← MoSCoW, sequencing, development phases, sprint plans
 ```
@@ -18,7 +18,7 @@ project-management/docs/planning/
 
 | File         | Owns                                                                                                                                                        | Serves                                     |
 | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `CADENCE.md` | The per-story loop, the fill trigger, `SPRINT_CAPACITY_SP`/`SPRINT_GRACE_SP`                                                                                | Every workflow `01`–`17`                   |
+| `CADENCE.md` | Batch cutting, the one-off sprint build, per-story specify, `SPRINT_CAPACITY_SP`/`SPRINT_GRACE_SP`                                                          | Every workflow `01`–`18`                   |
 | `STORIES.md` | Connextra format, the status lifecycle (vocabulary owner: `completion`), board and archive, Fibonacci estimation, the story plan and its build-order prefix | `src/02-STORIES/` · `src/17-STORY-PLANS/`  |
 | `SPRINTS.md` | MoSCoW, sprint status with its board and archive, the sprint plan's exec-order/sprint-number pair, the four phases                                          | `src/03-SPRINTS/` · `src/16-SPRINT-PLANS/` |
 
@@ -36,8 +36,8 @@ neither may be generalised into a rule about prefixed plan filenames. Above them
 
 ## Why the split
 
-This was one file (`SPRINT-PLANNING-GUIDE.md`) until the cadence outgrew its name: the per-story
-loop governs workflows `01`–`17`, not sprint planning, and nobody looking for "how does planning
+This was one file (`SPRINT-PLANNING-GUIDE.md`) until the cadence outgrew its name: the cadence
+governs workflows `01`–`18`, not sprint planning, and nobody looking for "how does planning
 work here" would have opened a sprint guide.
 
 Same pattern as `../GDPR-GUIDE.md` over `../gdpr/`: a thin index, sub-documents by audience.
@@ -46,7 +46,7 @@ Same pattern as `../GDPR-GUIDE.md` over `../gdpr/`: a thin index, sub-documents 
 
 - `../PLANNING-GUIDE.md` — the index
 - `project-management/workflows/CONTEXT.md` — the workflow index and cadence diagram
-- `project-management/workflows/01-feature-map/` — the map the loop is cut from
+- `project-management/workflows/01-feature-map/` — the map the stories are cut from
 
 **Last Updated**: <%DATE%>
 

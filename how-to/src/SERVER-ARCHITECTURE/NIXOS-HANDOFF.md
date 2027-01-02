@@ -68,7 +68,7 @@ the reusable template; the three-surface default (public/marketing · authentica
 
 ## The agenix plane — secrets the app stack requires (names only, never contents)
 
-- **Source:** this repo's `code/src/docker/.env.prod.example` (the variable each
+- **Source:** this repo's `code/src/env/.env.production.example` (the variable each
   secret feeds) and `.claude/CLAUDE.md` Section 6 — secrets travel by environment variable
   and are never hardcoded, so every row here is a name, never a value.
 
@@ -93,7 +93,7 @@ them.
 
 ## The app-env plane — `/etc/<%ORG_SLUG%>/.env.<env>`
 
-- **Source:** this repo's `code/src/docker/.env.prod.example`, the canonical variable
+- **Source:** this repo's `code/src/env/.env.production.example`, the canonical variable
   set the deploy side fills — as far as it goes: it declares the Django keys plus
   `DATABASE_URL`, `REDIS_URL`, `IMAGE_TAG` and `GUNICORN_*`, and nothing else (see the
   list below). Which product each connection string points at is a per-project answer
@@ -103,7 +103,7 @@ them.
 The app `.env` is **not** an agenix secret: it is placed at
 `/etc/<%ORG_SLUG%>/.env.<env>` (`chmod 640 root:deploy`) and read by the Compose services
 via `env_file`. The canonical variable set is this repo's template
-`code/src/docker/.env.prod.example` — the deploy side fills it. The
+`code/src/env/.env.production.example` — the deploy side fills it. The
 server-topology-coupled values it must supply:
 
 - `DATABASE_URL` / `REDIS_URL` / `CACHE_URL` / `OBJECT_STORE_ENDPOINT_URL` — all
@@ -114,11 +114,11 @@ server-topology-coupled values it must supply:
   mail relay
 - `CLOUDINARY_AUTH_TOKEN_KEY` — token-based media auth
 - `GUNICORN_*` / `CELERY_*` — the assigned-compute knobs (`COMPUTE-ALLOCATION.md`).
-  Only `GUNICORN_*` is live: `.env.prod.example` declares no `CELERY_*` key and no
+  Only `GUNICORN_*` is live: `.env.production.example` declares no `CELERY_*` key and no
   Compose file defines a `worker` or `beat` service, so supplying one today is inert.
 
 The same holds across the rest of that list: `DATABASE_URL`, `REDIS_URL` and
-`GUNICORN_*` are the only entries **on it** that `.env.prod.example` declares (its other
+`GUNICORN_*` are the only entries **on it** that `.env.production.example` declares (its other
 keys — `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`,
 `DJANGO_ADMIN_PATH`, `IMAGE_TAG` — are not server-topology-coupled). `CACHE_URL`,
 `OBJECT_STORE_ENDPOINT_URL`, `OBJECT_STORE_PUBLIC_ENDPOINT_URL`, `TRUSTED_PROXIES`,

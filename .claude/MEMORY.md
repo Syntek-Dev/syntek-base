@@ -81,6 +81,26 @@ another AI tool or a bare CLI command, never from one host's hook alone. **CI ru
 again on whichever forge the project uses** (GitHub, Forgejo, Gitea or another), so a gate never
 assumes GitHub Actions. Place every new gate on these tiers.
 
+### Design artefacts scope and agree the work; the implementation may differ from them — 21/12/2026
+
+Sam, closing MAP-NATIVE-DESIGN-TIER batch 5: the design tier and the planning chain exist so the
+implementation is **properly scoped and agreed**, not so it matches them exactly. An ERD may differ
+from the models, SQL, tables and columns that ship; a wireframe from the built screen; the same for
+flows, component sheets and plans. So a check comparing a design artefact with what was built
+**reports differences as information**, never fails the build for them, and an approved design is
+an agreement on scope, not a fidelity contract. Record a material divergence where its owner says
+(a finding at workflow `22`) so the next story starts from the truth; do not bend the build to
+the drawing, and do not quietly rewrite the drawing to match the build either.
+
+### Shell an agent writes must work in the developer's own terminal — 30/12/2026
+
+The terminal is a setting **per developer, never per project** (Sam): one team may mix bash, zsh,
+PowerShell and Command Prompt across Linux, macOS, WSL 2 and Windows. Sam: shell written by agents respects bash, zsh and the other shells. The agent's terminal here is zsh,
+and five checks run through an unquoted loop variable (`$c`) all failed with exit 127, because zsh does
+not split it into words. Write one-off commands in the form bash and zsh read alike, or hand them to
+`bash` explicitly; give any new script the `#!/usr/bin/env bash` first line. The feature is
+`project-management/src/01-FEATURE-MAPS/MAP-SHELL-PORTABILITY.md`, S-04.
+
 ---
 
 ## Project Patterns
@@ -109,6 +129,16 @@ assumes GitHub Actions. Place every new gate on these tiers.
 ### Sam is syntek-base's client — 11/12/2026
 
 syntek-base has no outside client: Sam is the client, so a decision that a generated project would put to a client is asked of Sam in the grilling round, and `/to-questionnaire` is never used here (Sam, 11/12/2026, `CUT-PLAN.md` P16). A node a session cannot settle goes to `/prototype` or `/research` instead.
+
+### The NixOS deploy repositories, and which one is live — 13/12/2026
+
+`Syntek-Dev/syntek-nixos-client-deployment` (private) is the NixOS server-management repository Sam
+will turn into the template for future servers; the only deployed server is
+`~/Repos/syntek/i-had-dad-deployment/` (host `arwyn-1`, Hetzner, real users). Read the deployed one
+as evidence for deploy-repository decisions (MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-014, N-015, N-033):
+nixos-anywhere + disko, `nixos-rebuild --target-host` behind a `Justfile`, the `syntek-ops` Rust
+CLI, NixOS VM tests, Docker Compose per app with PostgreSQL, Valkey and MinIO as host services
+(Sam, 13/12/2026).
 
 ### Never write the retired health-test name anywhere — 02/11/2026
 

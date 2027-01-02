@@ -13,7 +13,7 @@
 #   1. The overlay example's `django` service sets DJANGO_CSRF_TRUSTED_ORIGINS_EXTRA under
 #      `environment:`.
 #   2. That value names both the advertised :3080 origin and the 127.0.0.NNN:3080 origin.
-#   3. code/src/docker/.env.dev.example names the variable.
+#   3. code/src/env/.env.dev.example names the variable.
 #
 # FAILS CLOSED: a missing overlay example or .env.dev.example exits 2, never 0 — the file
 # this check reads is not an optional surface, so its absence is an error, not a no-op.
@@ -36,7 +36,7 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
 REPORTS_DIR="$PROJECT_ROOT/code/src/scripts/audits/reports"
 
 OVERLAY_REL="code/src/docker/docker-compose.usXXX.dev.yml.example"
-ENV_EXAMPLE_REL="code/src/docker/.env.dev.example"
+ENV_EXAMPLE_REL="code/src/env/.env.dev.example"
 VAR="DJANGO_CSRF_TRUSTED_ORIGINS_EXTRA"
 # Copier renders the slug token, so match the origin around it rather than spelling it.
 NAME_ORIGIN_RE='http://dev-usNNN\.[^,"]*\.localhost:3080'
@@ -59,7 +59,7 @@ worktree-overlay.sh — Verify the worktree dev overlay trusts its own published
 Checks code/src/docker/docker-compose.usXXX.dev.yml.example sets
 DJANGO_CSRF_TRUSTED_ORIGINS_EXTRA on the django service, naming both the advertised
 http://dev-usNNN.<slug>.localhost:3080 origin and http://127.0.0.NNN:3080, and that
-code/src/docker/.env.dev.example names the variable.
+code/src/env/.env.dev.example names the variable.
 
 Usage:
   worktree-overlay.sh                    Check and print the result

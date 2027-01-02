@@ -57,8 +57,8 @@ This single command:
 
 ### Step 3 — Review Environment Files
 
-Open `code/src/docker/.env.dev` and confirm the auto-generated secrets look correct.
-For staging and production, populate `code/src/docker/.env.staging` and `.env.prod`
+Open `code/src/env/.env.dev` and confirm the auto-generated secrets look correct.
+For staging and production, populate `code/src/env/.env.staging` and `.env.production`
 manually — those secrets are never generated automatically.
 
 > **Model:** opus
@@ -89,7 +89,7 @@ bash code/src/scripts/database/migrate.sh run
 bash code/src/scripts/database/reset.sh --seed --yes
 ```
 
-This applies all migrations and creates two dev accounts from `code/src/docker/.env.dev`:
+This applies all migrations and creates two dev accounts from `code/src/env/.env.dev`:
 
 - **Superuser** (`DJANGO_SUPERUSER_*`) — full admin access
 - **Staff user** (`SEED_STAFF_*`) — staff-only access for testing permission boundaries

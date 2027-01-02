@@ -1,6 +1,6 @@
 # GAPS.md — syntek-base's own open items
 
-**Last Updated**: 10/12/2026 | **Maintained By**: Syntek Studio
+**Last Updated**: 31/12/2026 | **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 Active gaps, blockers and standing limitations belonging to **`syntek-base` itself** — the
@@ -278,32 +278,6 @@ story writing component CSS re-measures the set and states where it lives.
 
 ---
 
-## 31/08/2026 — htmx is pinned at major 2, and the v4 migration waits on two named triggers
-
-**Type:** Planned feature
-**Summary:** `MAP-ABSENCE.md` N-012 (31/08/2026) pinned the htmx doctrine to major **2**,
-**self-vendored** like Alpine (self-hosted, never a CDN, vendored by the first page that uses
-it) — django-htmx was dropped the same day (declared, entirely unwired, every guide hand-rolls
-its headers; removal is a `MAP-ABSENCE.md` S-03 leg). No page loads htmx yet, so the pin is
-doctrine nothing loads. htmx 4.0.0 went GA on 28/08/2026, but npm `latest` is still 2.x.
-v4 renames every event to the colon-segmented grammar
-(`htmx:before:swap`), swaps 4xx responses by default, and needs `hx-headers:inherited` for the
-`<body>` CSRF pattern — roughly eleven shipped surfaces plus `negative-space.sh`'s
-`htmx-handler-absent` clause encode the v2 grammar. A silent upgrade would therefore falsify
-shipped doctrine and blind the error handler.
-**Blocked by / Action:** Migrate only when **both** triggers fire: the repo chooses to vendor
-the 4.x GA (npm `latest` has moved and the event-grammar migration is charted), **and** a base
-template exists that actually loads htmx. The migration is then its own charted feature (event
-grammar, swap policy, CSRF inheritance, the gate regex) — never a side-effect of another
-story.
-
-**Annotated 05/11/2026 (US003, finding F-007 in "project-management/src/20-FINDINGS/archive/FINDING-US003-ABSENCE-GUIDE-05-11-2026.md"):** `code/docs/ABSENCE.md` joins the
-surfaces that encode htmx 2's behaviour. It states that htmx 2 swaps no 4xx or 5xx by default, which
-is why its HTMX expected-miss row answers a 200 not-found partial; v4 swaps 4xx by default and would
-falsify that row, so the migration moves it with the rest.
-
----
-
 ## 01/09/2026 — a RUSTSEC advisory against an unchanged `Cargo.lock` is invisible
 
 **Type:** Active gap
@@ -355,8 +329,12 @@ collapse.
 it in a sentence; `SECURE_BROWSER_XSS_FILTER` goes; the survivor is reconciled with **both**
 `code/src/django/config/settings/production.py` and `staging.py`, which are what actually run,
 and says which of its lines are Django defaults rather than assignments and which hold in only
-one of the two environments. Retire when `SECURE_SSL_REDIRECT` appears in exactly one guide
-under `code/docs/security/`.
+one of the two environments. **Extended 31/12/2026:** on headers the collapse follows N-050 on
+MAP-API-VERSIONING, one setter per deployment: the edge where there is one, the app where there is
+not. So the surviving block says which header settings apply only where no edge sets them. S-07
+there edits the same two guides, so whichever lands second rebases on the first. HSTS is the one
+exception (Sam, 31/12/2026, N-057 there): the app keeps matching values as a backstop, as
+MAP-SUBDOMAIN-ROUTING N-023 settled. Retire when `SECURE_SSL_REDIRECT` appears in exactly one guide under `code/docs/security/`.
 
 ---
 
@@ -395,7 +373,7 @@ pass has cleared it.
 **Type:** Active gap
 **Summary:** Every `SPRINT-##.md` under `project-management/src/03-SPRINTS/` now carries the same
 backlog register — one row per live record, its members in build order, its capacity and its
-admission posture — and every copy is meant to be identical. <!-- 20/09/2026: read "and the five
+specify posture — and every copy is meant to be identical. <!-- 20/09/2026: read "and the five
      copies" until the register reached seven. --> **Nothing checks that they are.** `code/src/scripts/audits/doctrine-drift.sh` is the audit built for exactly this defect
 class, "a rule restated in two guides is not redundancy, it is a fork", and it cannot see these
 tables on two independent counts: it reads **fenced code blocks only** by design ("Prose is free;
@@ -609,23 +587,6 @@ OPS-01 as a known Fail for merge, 03/11/2026 in session. The move remains open w
 `code/src/scripts/audits/CLAUDE.md` and, in the same change, repoint `playwright-pin.sh`'s site,
 its header and its `--self-test` fixtures so the eight-site parity holds. No map or story claims
 this entry.
-
----
-
-## 03/11/2026 — `copy-slop.sh` says `exclamation-count` cannot be annotated, and its code annotates it
-
-**Type:** Active gap
-**Summary:** `code/src/scripts/audits/copy-slop.sh`'s header comment (`:130`) and its `--help`
-text (`:217`) both say `exclamation-count` is the one clause that cannot be annotated. Its code
-(`:725-733`) implements a file-scoped annotation for exactly that clause:
-`slop-allow: exclamation-count` anywhere in the file silences it (proven by US002's QA pass: 14
-marks warn, a file-level annotation clears). A reader who trusts the header or `--help` concludes a
-warning has no answer, against `code/src/scripts/audits/CLAUDE.md`'s rule to answer each warning
-with an annotation. `code/src/scripts/audits/slop-family/CONTEXT.md`'s member-to-scope mapping
-already states the code's behaviour. Finding F-011 in
-"project-management/src/20-FINDINGS/archive/FINDING-US002-AUDITS-REGISTER-HEADROOM-03-11-2026.md".
-**Blocked by / Action:** Nothing blocks it. Reword both to "a file-scoped annotation naming the
-clause". No map or story claims this entry.
 
 ---
 
@@ -881,36 +842,6 @@ No map or story claims this entry.
 
 ---
 
-## 05/11/2026 — two owners disagree on what absent and not-owned answer for a caller-scoped lookup
-
-**Type:** Active gap
-**Summary:** `code/docs/api-design/CLIENT-PATTERNS.md` → _Errors_ sends HTMX "Not permitted" as a
-403 with nothing to swap, so for a caller-scoped lookup absent (a 200 not-found partial) and
-not-owned (a 403) differ on the wire — the oracle `code/docs/security/AUTH-AND-AUTHZ.md` →
-_Anti-Enumeration_ forbids. And _Anti-Enumeration_ prescribes `"Access denied."` / `"FORBIDDEN"`
-for both, against the 404 and `not_found` that `code/docs/api-design/AUTH-AND-ERRORS.md` and
-`code/docs/ABSENCE.md` use. A documentation conflict with no shipped endpoint behind it. Finding
-F-006 in "project-management/src/20-FINDINGS/archive/FINDING-US003-ABSENCE-GUIDE-05-11-2026.md".
-**Blocked by / Action:** Nothing blocks it. Exempt a caller-scoped lookup from CLIENT-PATTERNS'
-403 row, and state once in _Anti-Enumeration_ which single answer absent and not-owned share. No
-map or story claims this entry.
-
----
-
-## 05/11/2026 — the `#status` region's `announce` trigger has no listener
-
-**Type:** Active gap
-**Summary:** `code/docs/accessibility/TESTING-AND-COMPONENTS.md` → _Announcing dynamic updates_
-writes the base template's `#status` live region only through a server
-`HX-Trigger: {"announce": …}`, and no listener for `announce` ships anywhere under
-`code/src/django/`, so the documented path announces nothing. `code/docs/ABSENCE.md` no longer
-depends on it. Finding F-009 in "project-management/src/20-FINDINGS/archive/FINDING-US003-ABSENCE-GUIDE-05-11-2026.md".
-**Blocked by / Action:** Nothing blocks it. Ship the listener with the first base template that
-loads htmx, or state in the guide that the path is declared, not wired. No map or story claims this
-entry.
-
----
-
 ## 05/11/2026 — `doc-references.sh` does not test file-relative Markdown link targets
 
 ✅ CLOSED 06/11/2026 — fixed in US004's workflow 23 fix rounds (findings F-035 and F-037 to F-040 in
@@ -1002,23 +933,6 @@ or story claims this entry.
   thin in-house adapter over it. `code/docs/logging/CLOUDINARY.md` now says so. **Still to build:**
   that adapter, with its tests, when the first thing needs public media. Nothing is wired at
   baseline.
-
----
-
-## 11/11/2026 — the FastMCP doctrine describes 3.x, and 4.x is the current major
-
-**Type:** Planned feature
-**Summary:** FastMCP 4.0.0 shipped on 31/08/2026, and 4.1.6 was current at the 09/11/2026
-sweep. 4.x moves to MCP Python SDK v2, removes server-initiated sampling and roots and every
-3.x deprecation shim, makes model fields snake_case, and moves background tasks into a separate
-`fastmcp-tasks` package. `fastmcp` is not a declared dependency and nothing imports it, but
-`code/docs/MCP-SERVER.md`, its `mcp-server/` sub-docs, the `stack-fastmcp` skill and the
-`FastMCP 3.x` row in `REFERENCES.md` all describe the 3.x API. Ruling D10 (09/11/2026) kept the
-docs on 3.x for the sweep.
-**Blocked by / Action:** Nothing blocks it. It is a docs-and-skill rewrite against FastMCP's
-"Upgrading from FastMCP 3" guide, cut as its own story, and never a version bump folded into
-another change. Do it before the first story that builds the `/mcp/` surface, so that story is
-not built on a superseded API. No map or story claims this entry.
 
 ---
 
@@ -1198,6 +1112,9 @@ F-029 in "project-management/src/20-FINDINGS/archive/FINDING-US008-HOST-ONLY-COO
 order, each saying whether it acts or advises. The file is a protected path
 (`.claude/hooks/CONTEXT.md`), so the edit goes through that rule. No map or story claims this
 entry.
+**Re-measured 21/12/2026 (MAP-DESIGN-HANDOFF N-010):** wider than recorded. `copier.yml` declares
+13 migration scripts; `env-dir-move.sh`, `cookie-domain-conflict.sh` and
+`v7.10.0-host-only-cookies.sh` are also absent from the register, beside the three above.
 
 ---
 
@@ -1818,3 +1735,600 @@ instruction chain is what is broken.
 live session, then find a profile shape that keeps the deny and the chain, or report it upstream.
 `MAP-INSTRUCTION-DELIVERY` S-02 carries a note, because its Codex leg cannot pass until the
 chain loads. No map or story claims this entry.
+
+---
+
+## 11/12/2026 — a web-only render ships a `pnpm-lock.yaml` with an importer for the absent mobile tree
+
+**Type:** Active gap
+**Summary:** `pnpm-lock.yaml:225` lists the `code/src/mobile` importer, and Copier excludes the
+tree but not its lock entry, so every default-answer project carries an importer for a directory it
+does not have. pnpm 12 tolerates it; `bun pm migrate` refuses it (`InvalidLockfile`) and a plain
+`bun install` then re-resolves silently with exit 0 (MAP-BUN-TOPOLOGY tracer run 1, 11/12/2026).
+**Blocked by / Action:** MAP-BUN-TOPOLOGY S-01 deletes `pnpm-lock.yaml` and decides how the shipped
+lock is produced per render (N-020); until then the defect stands. No map claims it yet.
+
+---
+
+## 11/12/2026 — `dependency-drift.sh` reports "no drift" when it cannot parse `package.json`
+
+**Type:** Active gap
+**Summary:** In a `copier update` preview whose `package.json` came out conflict-marked, the audit
+read the incoming side without `package.json` and printed "No dependency drift" — while the
+`packageManager` pin was changing (MAP-BUN-TOPOLOGY tracer run 1, N-010, 11/12/2026). An unreadable
+manifest reported as clean is the false clean `code/docs/GATE-REPORTING.md` forbids, and it affects
+every preview `template-update.sh` runs today, not only a Bun swap.
+**Blocked by / Action:** Nothing blocks it. Fix through `bugfix`: an unparseable manifest reports
+could-not-read and a non-zero exit. MAP-BUN-TOPOLOGY N-022 also needs it. No map claims it.
+
+---
+
+## 11/12/2026 — `check-security.sh`'s severity grep matches nothing on pnpm 12
+
+**Type:** Active gap
+**Summary:** `.claude/hooks/lib/check-security.sh:50` greps `[0-9]+ (low|moderate|high|critical)
+severity`, which matches **0** lines of pnpm 12.18's audit output (`Severity: 1 low | 6 moderate |
+1 high`) and of Bun's (MAP-BUN-TOPOLOGY tracer run 1, N-006, 11/12/2026). The leg fails only because
+pnpm exits 1 on findings, so the grep is dead code and the leg's stated mechanism is not the one
+working.
+**Blocked by / Action:** Nothing blocks it. Fix through `bugfix`: gate on the exit code and parse
+structured output, or remove the grep. MAP-BUN-TOPOLOGY N-026 re-points the gate later. No map
+claims it.
+
+---
+
+## 11/12/2026 — the `v7.7.0-pm-boards` migration ran twice in one update
+
+**Type:** Active gap
+**Summary:** Updating a real v7.5.0 project to a tagged spike v8.0.0 with Copier 9.19.1
+(MAP-BUN-TOPOLOGY tracer run 2, N-010, 11/12/2026), the `v7.7.0-pm-boards` migration ran twice in
+the one update. The cause is not known: a duplicated `_migrations` entry, a `when:` that matches both
+stages, or Copier re-running the before and after passes. A migration that is not idempotent would
+act twice on a real project.
+**Blocked by / Action:** Nothing blocks it. Diagnose through `bugfix` against a pinned Copier, with
+`copier.yml`'s `_migrations` block and the stage conditions read first. No map claims it.
+**Re-measured 21/12/2026 (MAP-DESIGN-HANDOFF N-010):** the cause is in the template, not Copier.
+`copier.yml:1057-1068` declares the script twice on purpose, keyed v7.7.0 and v7.8.0, and Copier
+runs a migration whose key is above the old version and at or below the new, so an update crossing
+both runs it twice. The comment states every step is idempotent. Closing this entry is workflow
+`22`'s.
+
+---
+
+## 11/12/2026 — the forge migration has no map
+
+**Type:** Planned feature
+**Summary:** The move off GitHub (Forgejo is the named target, `MAP-RULE-OWNERSHIP.md`) touches
+44 workflows (measured 30/12/2026; this entry said 37, the count at 20/09/2026) and GitHub-specific
+required-check semantics, and no map holds it. MAP-NATIVE-MOBILE-SURFACE N-005 (Sam, 11/12/2026)
+settled that it is charted as its own `MAP-FORGE-MIGRATION`. **Native mobile no longer waits on it**
+(Sam, 30/12/2026): Forgejo is a while off, so that map's standing preference 3 became a portability
+rule. MAP-FRAMEWORK-NEUTRAL-FOUNDATION F-08 still cites this migration.
+**Input for the map:** Forgejo Runner has no official macOS support — it is tested on Linux only
+(read 30/12/2026) — so the iOS job needs its own answer at the move.
+**Blocked by / Action:** Nothing blocks the charting. Chart `MAP-FORGE-MIGRATION` through
+`wayfinder` after the P16 resolve pass; that map claims this entry and removes it.
+
+---
+
+## 11/12/2026 — the orphan audit cannot see `code/src/`
+
+**Type:** Active gap
+**Summary:** `template-orphans.sh` scans `project-management/src/` alone (`SCAN_ROOTS`). A
+`/prototype` run for MAP-NATIVE-MOBILE-SURFACE N-001 (11/12/2026, Copier 9.19.1) updated a
+mobile-true project to a template that retires the surface: the project's own
+`code/src/mobile/app/profile.tsx` was left behind and `template-update.sh` reported "No orphans
+predicted". Every optional surface (`mobile/`, `rust/`, `rust/crates/desktop/`) and any future
+retired or renamed tree under `code/src/` has the same blind spot. The same run showed a
+**modified** template file is deleted silently, with no conflict or `.rej`.
+**Blocked by / Action:** MAP-NATIVE-MOBILE-SURFACE S-01 was to extend the scan to the trees it
+retired; it dissolved on 26/12/2026 (the React Native tree is kept, so nothing is retired), and
+this entry now holds the whole case. Chart through `wayfinder` before cutting. No map claims it.
+
+---
+
+## 13/12/2026 — a freshly generated project fails its own gates, and generation needs perl
+
+**Type:** Active gap
+**Summary:** The MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-011 and N-012 tracers (13/12/2026, Copier
+9.19.1, each re-run by an independent verifier) measured four defects in today's default
+generation. **`doc-references.sh` is red at HEAD**, in the template and in a fresh render:
+`code/src/scripts/tests/pm-boards.sh:63` and `:606` cite `../17-STORY-PLANS/`, and
+`project-management/src/00-ASSETS/scripts/pm-lib.sh:296` is an instance citation (fe9f423e); a
+fresh render adds four citations of the gitignored `code/src/scripts/tests/reports/`. **A fresh
+render fails markdownlint and Prettier** (224 errors over 32 files; 36 files) though the
+unrendered template is clean: 200 MD060 where a rendered token un-aligns a padded table (e.g.
+`.copier/VERSION-HISTORY.md` aligned on `<%DATE%>`), 24 MD012 where a false conditional block
+leaves blank lines. **Generation hard-requires perl** (the `perl -0777` pyproject task), against
+N-009's "Copier and git only". **The `uv lock` task prints `uv not found`** whenever `uv lock`
+fails, uv installed or not (`A && B || C`).
+**Blocked by / Action:** Nothing blocks. Fix in a story of its own; a regression probe that renders
+the template and runs the docs gates over the result would keep it fixed. No map claims it.
+
+---
+
+## 13/12/2026 — two Claude guard hooks fail open without python3
+
+**Type:** Active gap
+**Summary:** `.claude/hooks/pre-pr-check.sh:32` and `template-docs-readonly.sh` parse the hook's
+JSON with `python3`. With python3 absent each exits 0 with no output and blocks nothing — the PR
+gate and the `TEMPLATE-GUIDE` read-only guard both fail open (MAP-FRAMEWORK-NEUTRAL-FOUNDATION
+N-011, verifier re-run, 13/12/2026). `post-pr-comment.sh` also calls python3. A guard that cannot
+look must block, not pass (`code/docs/GATE-REPORTING.md`). `context-threshold-handoff.sh` likewise
+exits 0 silently without `jq`.
+**Blocked by / Action:** Nothing blocks a shell fix now (fail closed when the parser is missing).
+MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-052 later moves the hooks behind the fail-closed
+hook launcher, which does not exist yet; this entry is the interim defect. No map claims it.
+
+---
+
+## 13/12/2026 — the project MCP config fetches three servers unpinned, and mcp-mermaid cannot render on NixOS
+
+**Type:** Active gap
+**Summary:** `.mcp.json` (lines 14, 19, 26) and `.codex/config.toml` (lines 53, 58, 71) launch
+context7 and mcp-mermaid (and, until 22/12/2026, perplexity) with `npx -y` and no version, so every session fetches
+whatever is latest — a supply-chain exposure no age gate or lock covers. On NixOS the mcp-mermaid
+route also fails: its Playwright 1.66 downloads its own Chromium, which lacks `libglib-2.0`,
+`libnss3`, `libX11` and more, so rendering fails on Node and on Bun alike (MAP-BUN-TOPOLOGY tracer
+run 3, N-012 local half, re-run by an independent skeptic, 13/12/2026). It works in Claude on the
+maintainer's machine only because a user-level install pinned to the nixpkgs Playwright browser
+bundle shadows the project entry; Codex has no such override, and a generated project on NixOS
+inherits the broken route.
+**Blocked by / Action:** Nothing blocks. Pin each server's version in both files (held in step by
+`audits/mcp-parity.sh`) and document the NixOS browser route — point Playwright at a provided
+browser bundle rather than letting it download one. MAP-BUN-TOPOLOGY S-02's "no unpinned `bunx`
+fetch" acceptance covers the launcher after a Bun switch; this entry holds today's `npx` launches
+and the NixOS rendering failure. No map claims it.
+
+---
+
+## 14/12/2026 — the pre-PR gate checks the session's checkout, not the PR's branch, and fires on text
+
+**Type:** Active gap
+**Summary:** Two defects in how the `PreToolUse` hook (`.claude/settings.json`) reaches
+`.claude/hooks/pre-pr-check.sh`. **Wrong tree:** the hook finds the script through
+`git rev-parse --show-toplevel` in the hook's working directory — the session's checkout — and the
+script takes `PROJECT_ROOT` from its own location (`:45-46`) and the branch and commit from there
+(`:124-125`). A PR raised for a worktree's branch (a leading `cd <worktree>`, or `--head <branch>`
+from the main checkout) is gated against whatever the main checkout has checked out; the PR's own
+branch is never examined, and the report names the wrong branch. Found by reading, not exercised.
+Worktrees are the documented route for parallel stories (`how-to/workflows/02-worktree-setup/`),
+so this is the normal path. **False trigger:** the fast-path guard (`:35`) greps the whole command
+string for the PR-create pattern, so any command merely containing that text — a heredoc writing
+this very entry, on 14/12/2026 — runs the full gate (it built and started the test stack) and is
+blocked.
+**Blocked by / Action:** Nothing blocks. Resolve the root from the command itself (a leading `cd`,
+`git -C`, or `--head` mapped to its worktree via `git worktree list`) and fail closed with a message
+when it cannot be resolved; match the PR-create command only in command position (first word of a
+pipeline segment), not inside quoted or heredoc text. A probe raising a dry-run PR from a worktree,
+and one echoing the pattern inside a heredoc, would pin both fixes. No map claims it.
+
+---
+
+## 14/12/2026 — `shipped-readme.sh` counts a directory holding only ignored files as shipping source
+
+**Type:** Active gap
+**Summary:** Check 12 (`.github/scripts/shipped-readme.sh:346-348`) globs `code/src/*/` on disk and
+skips a directory only when `is_generated` (`:155-157`) says `git check-ignore` matches it. A
+directory whose **contents** are ignored, but not the directory itself, passes that test, so it is
+treated as shipping source and must appear in `.copier/README.md`'s Project Tree. Measured
+14/12/2026: after switching from a branch carrying the env move to one without it, `code/src/env/`
+stayed on disk holding only the gitignored live env files (`git check-ignore code/src/env` exits 1
+with or without the trailing slash; `git status --ignored` lists it `!!`), and the pre-commit hook
+blocked an unrelated map commit with "Project Tree omits source directory: code/src/env". The
+script's own comment (`:145-150`) names this class — "whether the audit is red became a property of
+the developer's disk rather than of the repository" — but the directory case slips past its fix.
+**Blocked by / Action:** Nothing blocks. Treat a directory as shipping only when git tracks
+something under it (`git ls-files -- "$d" | head -1` non-empty, outside copier's `_exclude`), keeping
+`check-ignore` for files; a self-test case with a directory of ignored files only would pin it. No
+map claims it.
+
+---
+
+## 14/12/2026 — an AI tracer cannot bring a scratch test stack up through `server.sh`
+
+**Type:** Active gap
+**Summary:** `code/src/scripts/tests/server.sh:29,123` requires the live test env file
+(`code/src/env/` plus the test name) and dies without it; it has no fallback to the `.example` twin
+and no `--env-file` override. In a `git archive` scratch copy that file is absent by design, and
+creating it is denied: the `.claude/settings.json` deny rules match any shell command whose text
+ends in or contains the live env filename, so even copying the `.example` twin into place inside a
+throwaway directory is refused (MAP-MUTATION-TESTING N-015 tracer and its skeptic, 14/12/2026). The
+tracers ran their stacks on the compose file's own fake defaults through a spike script instead,
+so the project's script — the one every dev operation must go through (`.claude/CLAUDE.md`
+Section 6) — was bypassed for exactly the runs meant to prove it. The deny rules are working as
+intended; the script is what leaves no compliant route.
+**Blocked by / Action:** Nothing blocks. Give `server.sh` (and its siblings that read the same
+file) a fallback to the `.example` twin when the live file is absent, as `.claude/hooks/pre-pr-check.sh:98-101`
+already does, reporting which file it used; the deny rules stay as they are. No map claims it.
+
+---
+
+## 17/12/2026 — the first page added to `OVERFLOW_PAGES` breaks e2e collection
+
+**Type:** Active gap
+**Summary:** `code/src/django/tests/e2e/test_e2e_marketing_overflow.py:52-53` builds a test id with
+`viewport['width']`, but the `VIEWPORTS` values it is given are `Viewport` dataclass instances
+(`code/src/django/tests/e2e/browser_types.py:44`). The table ships empty, so nothing fails here and
+all 6 e2e tests skip; a project that adds a row the way the file's own comment shows gets
+`TypeError: 'Viewport' object is not subscriptable` and pytest exits 2 at collection (reproduced
+twice in scratch, MAP-MUTATION-TESTING N-051 tracer and its skeptic, 17/12/2026). Line 76 also
+passes the dataclass straight to `set_viewport_size`, which expects the mapping
+`Viewport.to_playwright()` returns.
+**Blocked by / Action:** Nothing blocks. Read `viewport.width`, pass `viewport.to_playwright()`, and
+correct the `dict[str, int]` annotations; a self-test that collects the module with one row would
+pin it. No map claims it.
+
+---
+
+## 21/12/2026 — `export-pm-files.sh` hard-codes Chrome paths and carries a fourth token copy
+
+**Type:** Active gap
+**Summary:** `project-management/src/00-ASSETS/scripts/export-pm-files.sh` prints PDFs through
+hard-coded Chrome or Chromium paths absent on NixOS (research `NATIVE-DESIGN-TIER-TOOLING.md`
+N-001.7), and its inline CSS carries 18 literal hex colours (e.g. `:627`), in effect a fourth copy of
+the design tokens. `00-ASSETS/scripts/CONTEXT.md:14`, `:43` also say it produces a delivery zip; it
+produces a PDF (`:2`). Nothing in a script, workflow or CI job calls it (re-measured 21/12/2026).
+**Blocked by / Action:** Nothing blocks. MAP-NATIVE-DESIGN-TIER N-014 (S-03) removes its `database`
+and `user-flow` types; this entry holds its other types (stories, GDPR and the rest): find the
+browser the way `render-slop.sh` does or print through `syntek design`, read colours from the token
+layer, and correct the `CONTEXT.md` wording. MAP-FRAMEWORK-NEUTRAL-FOUNDATION N-052 ports
+`00-ASSETS/scripts/` to syntek-cli, so a fix may land as that port. No map claims it.
+
+---
+
+## 21/12/2026 — the human's `gh` token and SSH keys are in every agent's reach
+
+**Type:** Active gap
+**Summary:** Agents run as the same OS user as the developer, so `gh auth token --user Syntek-Studio`
+returns the human's token and the SSH agent socket (`/run/user/1000/ssh-agent`, mode 600, owned by
+that user) signs and pushes with every loaded key (re-measured 21/12/2026; research
+`NATIVE-DESIGN-TIER-TOOLING.md` N-005.9). MAP-NATIVE-DESIGN-TIER N-017 makes design approval a
+security-key signature with touch and PIN, which an agent cannot produce; everything else the token
+and keys can do, an agent can.
+**Blocked by / Action:** Nothing blocks; host and GitHub settings are Sam's call (`GAPS.md`
+21/11/2026). Options: a separate `gh` profile or keyring for agent sessions, a fine-grained token
+for agents, or keys loaded only on demand. No map claims it.
+
+---
+
+## 21/12/2026 — the design tier cannot compare a DB-IMPL ERD with the models, because no model exists
+
+**Type:** Active gap
+**Summary:** MAP-NATIVE-DESIGN-TIER F-01. The design tier's ERD source is the column and FK tables in the `04` stage files (N-009); comparing a shipped story's DB-IMPL record with the Django models or the migration state needs a model to compare with, and the template has none. The comparison **reports differences as information, never failing**: a design scopes and agrees the work, and the build may legitimately differ (Sam, 21/12/2026).
+**Blocked by / Action:** Trigger: the first Django model lands in syntek-base (likely the `design_tokens` app, MAP-NATIVE-DESIGN-TIER N-010/N-029). syntek-cli's `design/` folder is Rust (N-030), so the check needs the migration state or a Python leg. No map claims it.
+
+---
+
+## 21/12/2026 — no gallery of the real django-components, because none exists
+
+**Type:** Active gap
+**Summary:** MAP-NATIVE-DESIGN-TIER F-02. A gallery of the real django-components is a code-layer surface outside the design tier's `04`-`08`; the design-side component sheet is S-03 there (N-014). The template ships zero components.
+**Blocked by / Action:** Trigger: the first django-component ships (the same trigger as the 01/11/2026 entry on component rungs). No map claims it.
+
+---
+
+## 21/12/2026 — design apps over MCP wait for a need the CLI cannot meet
+
+**Type:** Active gap
+**Summary:** MAP-NATIVE-DESIGN-TIER F-07. VectorCraft (asset inspection, the palette check through `color.used`) or FigCraft (token-bound exploration) over their stdio MCP, confined to read and write roots, as a per-developer set-up and never a copier-written `.mcp.json` entry (N-019). The CLI route (N-008) needs no MCP today.
+**Blocked by / Action:** Trigger: N-008's re-evaluation (VectorCraft 1.0 with a stable native format or token-bound fills; FigCraft once MAP-DESIGN-HANDOFF N-020 emits DTCG) or N-019 Q12's (an agent needs structured design reads the CLI cannot give), whichever fires first. No map claims it.
+
+---
+
+## 21/12/2026 — no check runs at the 360 px minimum width
+
+**Type:** Active gap
+**Summary:** `code/docs/responsive/BREAKPOINTS.md:36-55` makes 360 the smallest supported width, but the e2e suite tests 375/768/1280 (`code/src/django/tests/e2e/conftest.py:41-45`), `render-slop.sh` reuses 1280, and MAP-NATIVE-DESIGN-TIER N-027 keeps the design tier on the same set, so 360 to 374 px is never measured (re-measured 21/12/2026).
+**Blocked by / Action:** Nothing blocks. Add 360 to the e2e viewport set, or record why 375 stands for it. No map claims it.
+
+---
+
+## 21/12/2026 — `how-to/src/` says `copier.yml` excludes nothing there
+
+**Type:** Active gap
+**Summary:** `how-to/src/CLAUDE.md:40` and `:65` and `how-to/src/CONTEXT.md:39` say `copier.yml`
+excludes nothing in `how-to/src/`. That has been false since `STORE-LISTING.md` was gated on
+`INCLUDE_MOBILE` (`copier.yml:266`), and MAP-DESIGN-HANDOFF N-012 (21/12/2026) adds a second gated
+folder, the per-tool guide folder its S-02 will create under `how-to/src/`. Found by that node's
+re-measure.
+**Blocked by / Action:** Nothing blocks it. Correct the three lines; MAP-DESIGN-HANDOFF S-01 or S-02
+touches the same files and may carry it. No map claims it.
+
+---
+
+## 21/12/2026 — `INCLUDE_CLICKUP`'s reason for defaulting true may not hold on Copier 9.19.1
+
+**Type:** Active gap
+**Summary:** `copier.yml:328-331` says defaulting `INCLUDE_CLICKUP` to false "would delete a working
+workflow out of every existing project on its next `copier update`". On update Copier 9.19.1
+renders the old copy from the old answers against the new template's exclude patterns
+(`copier/_main.py:1418-1427`); an answer the old copy never recorded is undefined there, so falsy,
+and `not INCLUDE_CLICKUP` would then exclude the workflow from both copies, deleting nothing.
+Inference from the source, not measured (MAP-DESIGN-HANDOFF N-010 re-measure, 21/12/2026).
+**Blocked by / Action:** Nothing blocks it. A generate-then-update probe against a pinned Copier
+settles it; correct the comment either way. No map claims it.
+
+---
+
+## 22/12/2026 — Copier 9.19.1 cannot update a SHA-256 repository, so `shipped-ai` pins its fixtures to SHA-1
+
+**Type:** Active gap
+**Summary:** On a conflicted update Copier 9.19.1 stages the conflict with a 40-zero null object ID
+(`copier/_main.py:1682`), which only a SHA-1 index accepts; a SHA-256 repository fails with
+`fatal: malformed index info`. Any host whose `init.defaultObjectFormat` is `sha256` hit it in
+`.github/scripts/shipped-ai.sh --self-test` (the `ungated-seed-task` case), and so will any
+generated project kept in a SHA-256 repository on its first conflicted `copier update`. Upstream
+fixed both halves on `master` — `e02798b27` (11/12/2026, updating SHA-256 repositories) and
+`1fa8cf268` (#2963, 15/12/2026, the null object ID) — neither in a release yet. Interim:
+`shipped-ai.py` sets `GIT_DEFAULT_HASH=sha1` for its fixture repositories (in `os.environ` and
+plumbum's `local.env`, which copies the environment at import); the developer's own repositories
+stay SHA-256. Workaround for a generated project: `how-to/src/TEMPLATE-GUIDE/15-TROUBLESHOOTING.md`.
+**Blocked by / Action:** Blocked by a Copier release carrying #2963. Then raise the Copier floor
+to it, remove the pin, run the fixtures under SHA-256 as well as SHA-1, and delete the
+troubleshooting entry. No map claims it.
+
+## 22/12/2026 — no document says migrations run once per release, and every container migrates at boot
+
+**Type:** Active gap
+**Summary:** Each `code/src/docker/django/entrypoint.*.sh` runs `migrate` at container start
+(`entrypoint.prod.sh:6-7`), and its `exec "$@"` hook (`:12-18`), kept so a worker or one-off task
+container can reuse the image, runs only after it — so every web replica, worker and scheduler
+built from it migrates too, unserialised. No guide states that a migration runs once per
+release and never per instance or from a worker (`code/docs/DATABASE.md`,
+`code/docs/data-structures/SCHEMA-MIGRATIONS.md` and `MIGRATION-GATES.md` all assume a single
+step). Found re-measuring MAP-REPLIT-SURFACE N-007 (22/12/2026); it binds every target — a
+multi-replica OCI deploy (Azure Container Apps, Kubernetes) needs a release job, not boot-time
+migration.
+**Blocked by / Action:** Nothing blocks it. State the rule in `DATABASE.md`, give the image a
+release mode (or a separate release command) so only that step migrates, and keep workers and
+schedulers from migrating. No map claims it.
+
+## 26/12/2026 — three documents say `_tasks` never run on update, and Copier runs them
+
+**Type:** Active gap
+**Summary:** `how-to/src/TEMPLATE-GUIDE/06-GENERATION.md:22` ("no `_tasks` at all") and its
+`rm -rf .copier` row (`:210`), and the header of `.copier/migrations/v6.0.0-rename-feature-surfaces.sh`
+(`:33-34`), say Copier runs no `_tasks` on update. Copier's documentation, `copier.yml:84-87` and
+`:1117-1120`, `06-GENERATION.md:146` and `14-UPDATING.md:33-35` say it runs them on copy and update,
+which is why the template copy-gates some tasks and leaves `uv lock` ungated. The same guide's
+migrations table (`:200-211`) also omits v7.7.0, v7.8.0, `env-dir-move`, `split-18-tests` and
+`shared-ai-symlinks`, and lists v6.0.0 as advisory where the script acts on directories and
+citations. Found by MAP-BUN-TOPOLOGY's N-021 research (26/12/2026), which cleared its F-03.
+**Blocked by / Action:** Nothing blocks it. Correct the three statements and the migrations table
+(`06-GENERATION.md` is a protected template guide, edited as template work). No map claims it.
+
+## 26/12/2026 — a Hive webhook waits for a deployed HTTP-serving package
+
+**Type:** Active gap (event-triggered)
+**Summary:** MAP-PM-TOOL-NEUTRAL-SYNC N-005 settled Hive's inbound path as a nightly CI poll that
+opens one rolling bot PR, because Hive documents a closed trigger list with no delete or comment
+trigger (v1 Webhook Object) and a fresh project has no deployed receiver. A webhook would cut the
+delay from a night to seconds for action inserts and updates. It is deferred, not ruled out. When
+built it implements the sync seam's Receiver interface (that map's N-003, later syntek-cli's
+`pm/`) in whichever HTTP-serving package the project has, of any framework profile
+(MAP-FRAMEWORK-NEUTRAL-FOUNDATION) — a plain Django view is only the Django profile's form of it
+(`code/docs/api-design/WEBHOOKS.md:15-32`). The poll stays as the fallback for deletes, comments
+and missed deliveries.
+**Blocked by / Action:** **Trigger: the project has a deployed HTTP-serving package** (posture above
+`development` on a web or API surface, `how-to/src/DEPLOYMENT-POSTURE.md`). Then decide
+authenticity with security sign-off (that map's N-006): Hive signs nothing and offers only a static
+`additionalHeaders` secret, which any workspace admin can read back through the GraphQL `webhooks`
+query, so `WEBHOOKS.md`'s HMAC and signed-timestamp steps (`:105-133`) need a recorded exception or
+an amendment, as does `.claude/skills/pm-tool-sync/SKILL.md:121`; re-fetching the action by ID
+(`WEBHOOKS.md` step 6) stays. Webhook drift is detectable only with an admin credential. The
+receiver also follows MAP-API-VERSIONING N-043 and N-080: a register row and adapter for the sender, and
+an event that cannot be read is kept encrypted for 30 days by default. Not claimed by a map — it waits for its
+trigger.
+
+## 26/12/2026 — a lone small item has two routes into a story
+
+**Type:** Active gap
+**Summary:** `.claude/skills/wayfinder/SKILL.md:286-287` routes a single small gap "to
+`02-story-creation`" rather than charting a map, and several entries here say "cut as a story
+through `02-story-creation`". That workflow accepts only a resolved map's Slices row
+(`project-management/workflows/02-story-creation/STEPS.md:28-41`, `CHECKLIST.md:21-22`), runs as a
+batch per map, and fills the story's FLAGS from the slice manifest (`US000-TEMPLATE.md:36-37`).
+`docs/planning/STORIES.md:90-91` adds a third source — a change after `Completed` is "cut as a new
+story" — with no route named. Found re-measuring MAP-PM-TOOL-NEUTRAL-SYNC N-002 (26/12/2026), which
+sends a new Hive item through a `REQ-###` and a map instead.
+**Blocked by / Action:** Nothing blocks it. Decide whether `02-story-creation` gains a single-item
+entry (and where its flags come from) or wayfinder and the register entries route a lone item
+through a one-slice map; then align the three sites. No map claims it.
+
+---
+
+## 26/12/2026 — the Antislop slop lists claim MIT but their repository carries no licence
+
+**Type:** Active gap
+**Summary:** The Antislop paper (arXiv 2510.15061, CC BY 4.0) says its code and slop lists are MIT,
+but its repository carries no licence file, so the lists are unlicensed and give facts only: no
+adapted wording and no list text (`research/AI-SLOP-TELLS.md` Section 8). Handed off by
+MAP-SLOP-GATING F-06 (route 5).
+**Blocked by / Action:** Trigger: the repository gains a licence file, or its owner states one there.
+Then re-check; if permissive, the lists may be adapted with a `README.md` Influences row in the
+same change.
+
+---
+
+## 26/12/2026 — measured first-view timing gates wait for the first real page or screen
+
+**Type:** Planned feature
+**Summary:** Lighthouse, throttled-Playwright and platform-tracing gates for both moments (first
+useful view, fully usable) on every surface are in scope (Sam, 26/12/2026), but nothing can be
+measured yet: no `base.html`, no component, no mobile or desktop screen beyond the baseline. Until
+then `code/docs/PERFORMANCE.md` rule 4's "enforced in CI" has no gate behind it. Handed off by
+MAP-PERCEIVED-PERFORMANCE F-01 (route 5).
+**Blocked by / Action:** Trigger: the first real page or screen exists. Then build the gate per
+surface against the budgets the map settles.
+
+---
+
+## 26/12/2026 — field measurement of the two moments waits for a deployed surface
+
+**Type:** Planned feature
+**Summary:** Real-user Web Vitals and startup telemetry for the first useful view and the fully
+usable moment, and the consent and PECR question they raise. Handed off by
+MAP-PERCEIVED-PERFORMANCE F-02 (route 5).
+**Blocked by / Action:** Trigger: a surface's posture leaves `development`
+(`how-to/src/DEPLOYMENT-POSTURE.md`).
+
+---
+
+## 26/12/2026 — grill-with-docs routes decisions into story-plan sections that do not exist
+
+**Type:** Active gap
+**Summary:** `.claude/skills/grill-with-docs/SKILL.md:21` records a scope or requirement decision
+in "the `### Requirements` / `### Open Questions` sections of the story plan", but
+`project-management/src/17-STORY-PLANS/00-STORY-PLAN-US000-TEMPLATE.md` has neither heading
+(`rg -c 'Open Questions'` returns 0; the nearest are Problem Statement, Key Decisions and
+Dependencies), so the route points nowhere. Found while re-measuring
+`MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md` N-003, 26/12/2026; unrelated to that map.
+**Blocked by / Action:** Nothing blocks it. Repoint the skill's row at the template's real
+sections, or add the two headings to the template. Decide which, then edit the other in the same change.
+
+---
+
+## 26/12/2026 — syntek-base adopts its own requirements register once the intake slice ships
+
+**Type:** Planned feature
+**Summary:** `MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md` N-008 (Sam, Q11 → 2 "for now") leaves
+syntek-base's own `REQUIREMENTS-REGISTER.md` empty while S-02 (the requirements intake) is built.
+Once it ships, Sam, as syntek-base's client (`.claude/MEMORY.md`, 11/12/2026), adopts the register
+and enters his own requirements through `intake`. syntek-base's copy never travels, because
+`copier.yml` excludes `project-management/src/**` and the generated register comes from the blank
+`.copier/` seed. <!-- doc-references: template-only -->
+**Blocked by / Action:** Blocked on S-02's story reaching `Completed`. Then run
+`01-client-requirements` against Sam's sources, and update the MEMORY entry that says
+`/to-questionnaire` is never used here if adoption changes that.
+
+---
+
+## 29/12/2026 — a local-model redaction script waits for an engagement that needs one
+
+**Type:** Planned feature
+**Summary:** `MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md` N-011 (Sam, Q2, Q10 → 3) lets the
+developer redact client material by hand **or** with a local model running offline with no network
+call, so unredacted client data reaches no AI service and no new processor. The owning guide
+(S-05) states that constraint only; no runtime is named and no script ships, so the template has
+no runtime to track. Handed off by the map as an event-triggered outcome.
+**Blocked by / Action:** Trigger: the first engagement whose source volume makes hand redaction
+the bottleneck. Then build an optional drafting script that uses a locally installed runtime,
+reports "could not look" when none is present, never calls a network endpoint, and leaves the
+developer's confirmation as the gate.
+
+---
+
+## 30/12/2026 — no Mac exists for the self-hosted iOS runner
+
+**Type:** Blocker
+**Summary:** MAP-NATIVE-MOBILE-SURFACE N-006 (Sam, 30/12/2026) runs iOS CI in generated projects on
+an owned Mac, one fresh macOS virtual machine per job, and Sam owns no Mac. Until one exists, a
+generated project's iOS job reports as not run. S-04 is not held: this public repository proves the
+iOS tree on a GitHub-hosted macOS runner. The virtual-machine tooling is unchecked. Apple's licence
+allows two macOS virtual machines per Mac for development and testing (macOS 27 licence, Section
+2B(iii)).
+**Blocked by / Action:** Blocked on buying a Mac. Then choose and prove the per-job virtual-machine
+tooling, register the runner for private repositories only, and write the operator guide through
+`how-to/workflows/09-write-operator-guide/`. Re-check GitHub's self-hosted runner charge first: a fee
+for private repositories was postponed, not withdrawn.
+
+---
+
+## 30/12/2026 — the template guides say a binary breaks generation, and Copier copies it unchanged
+
+**Type:** Active gap
+**Summary:** `11-CUSTOMISING.md` (_Binaries and `_templates_suffix`_), `02-STACK.md` (_Why Expo rather
+than bare React Native_, constraint 1), `12-EXTENDING.md` and the comment above `*.pdf` in
+`copier.yml` say a binary must be excluded or generation fails. Measured 30/12/2026 on Copier 9.19.3 <!-- doc-references: template-only -->
+with an empty `_templates_suffix`: a 60 KB random-byte JAR and a small PNG were copied
+byte-for-byte, exit 0. An exclusion entry would instead stop the file reaching the project, which
+matters to the Gradle wrapper in MAP-NATIVE-MOBILE-SURFACE S-03. Not tested: the template's minimum
+Copier version, and a binary that happens to decode as UTF-8, which would still go through Jinja.
+**Blocked by / Action:** Nothing blocks it. Test the minimum supported Copier version, then correct
+all four places. `02-STACK.md` calls this the deciding reason for Expo, so restate that reasoning
+rather than only deleting the line. No map claims it.
+
+---
+
+## 30/12/2026 — the required-checks guide says a skipped job never reports, and GitHub says it reports success
+
+**Type:** Active gap
+**Summary:** `project-management/docs/git/PR-AND-REQUIRED-CHECKS.md` (_The guard's level matters_) says
+a job-level surface guard makes the job skip "rather than report, and the check never arrives".
+GitHub's _Troubleshooting required status checks_ page (read 30/12/2026) says a job skipped by a
+conditional reports "Success"; only a workflow skipped by path, branch or commit-message filtering
+stays pending. The step-level rule may still stand on the reason `test.yml` gives, that "never ran" is
+not "nothing to run", but its stated mechanism is wrong. The same guide says 20 of 26 audits are
+path-filtered; its own command gives 26 of 34 on 30/12/2026.
+**Blocked by / Action:** Nothing blocks it. Correct the mechanism, decide whether the step-level rule
+stands on the remaining reason, and replace the count. No map claims it.
+
+---
+
+## 31/12/2026 — the page for a key's API version waits for a key-management screen
+
+**Type:** Active gap (event-triggered)
+**Summary:** MAP-API-VERSIONING N-083 settled that the owner of an API key or OAuth client gets a page
+showing its pinned API version and letting them change it, built with the first key-management screen.
+No such screen is designed or planned. Until then the owner moves the version through an API endpoint or
+a management command (that map's N-064).
+**Blocked by / Action:** **Trigger: a map or story first plans a key-management screen.** That work then
+carries this page: the current version, the versions it may move to (N-019) and, in a project with
+organisations, the screen for the administrator's list that S-06 on that map builds (N-084). Not claimed
+by a map — it waits for its trigger.
+
+---
+
+## 02/01/2027 — the htmx request with no indicator has no check until a page exists
+
+**Type:** Active gap
+**Summary:** MAP-PERCEIVED-PERFORMANCE N-026 (Sam, 02/01/2027). Every non-instant htmx request must carry
+an indicator and a disabled control (that map's N-015), and nothing checks it. A check built today would
+pass having read no request, and a line-by-line search cannot tell which indicator belongs to which
+request, the same limit the 31/08/2026 entry on the PE gate's markup half records.
+**Blocked by / Action:** **Trigger: the first page that loads htmx.** Build the check with that page, over
+parsed or rendered HTML and not by line, in the htmx version that page vendors, with fixtures at both
+poles. Until then the rule is checked at review. Not claimed by a map; it waits for its trigger.
+
+---
+
+## 02/01/2027 — `wizard.sh` reads `NO_COLOUR`, so the standard `NO_COLOR` setting is ignored
+
+**Type:** Active gap
+**Summary:** `code/src/scripts/_lib/wizard.sh:32` turns colour off only when `NO_COLOUR` is set. The
+convention command-line tools share is spelt `NO_COLOR`, so a developer who sets it still gets colour from
+every wizard. Found while settling MAP-PERCEIVED-PERFORMANCE N-021; MAP-FRAMEWORK-NEUTRAL-FOUNDATION
+N-019 requires `NO_COLOR` on every CLI, and this script is one.
+**Blocked by / Action:** Nothing blocks it. Read `NO_COLOR` instead, with a test that sets it on a
+terminal and finds no escape codes. It is an identifier, so the British-spelling rule does not apply. Not
+claimed by a map.
+
+---
+
+## 02/01/2027 — a Slint app built on NixOS does not start until it can find the Wayland libraries
+
+**Type:** Active gap
+**Summary:** Measured on a throwaway Slint 1.18.1 build for MAP-PERCEIVED-PERFORMANCE N-022: built with plain
+`cargo` on NixOS, the app exits at start because it cannot load the Wayland library. Slint's last line
+reads "No backends configured", which hides the real one above it. With the Wayland, xkbcommon, EGL and
+fontconfig libraries on `LD_LIBRARY_PATH` it opened. `how-to/src/NIXOS-SETUP.md` and the desktop guides say
+nothing about it. **The template's own desktop app was not run**; the same failure is expected, not seen.
+**Blocked by / Action:** Nothing blocks it. Run `code/src/scripts/desktop/run.sh` on NixOS first. If it
+fails the same way, document the libraries in `NIXOS-SETUP.md`, supply them through the development shell
+or the script, and quote the misleading message so a search finds it. Desktop projects only. Not claimed
+by a map.
+
+---
+
+## 02/01/2027 — `CUT-PLAN.md` omits MAP-PERCEIVED-PERFORMANCE, and its MAP-ABSENCE line references are stale
+
+**Type:** Active gap
+**Summary:** Two faults in `project-management/src/02-STORIES/CUT-PLAN.md`. **1:** it has no section for
+MAP-PERCEIVED-PERFORMANCE, `Complete` with nine slices since 02/01/2027, so a cut in plan order would miss
+them. **2:** its bare references into `MAP-ABSENCE.md`, such as `:746`, `:619-621`, `:615` and `:484-488`,
+no longer land on what they cite. They had drifted already and the 02/01/2027 htmx edits moved them again.
+No gate reads a bare line reference.
+**Blocked by / Action:** P16 in that file holds cutting until the map pass ends. Do both when the plan is
+next updated and before any story is cut: add the map with its order and dependencies, and cite
+MAP-ABSENCE by heading or node instead of by line. Not claimed by a map.

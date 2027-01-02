@@ -170,15 +170,17 @@ hostnames.
 | **`timeout`** (coreutils)   | The bound on each graphify refresh, so a hung run is reported timed out. Advisory: without it no refresh starts, and the hook reports that unmeasured. macOS needs coreutils on PATH under that name, not `gtimeout`. |
 
 The six MCP servers the project ships — `code-review-graph`, `graphify`, `context7`, `mcp-mermaid`,
-`perplexity` and `scrapling` — need **no installation**. They are declared in the shipped
+`perplexity-computer` and `scrapling` — need **no installation**. They are declared in the shipped
 `.mcp.json` (and in `.codex/config.toml`, which must declare the same set) and launched on demand
-through `uvx` and `npx`. The `graphify` server is launched the same way, but it reads a
+through `uvx` and `npx`, bar `perplexity-computer`, which Perplexity hosts. The `graphify` server is launched the same way, but it reads a
 `graphify-out/` store that only the host `graphify` CLI above builds; without one the agent, not
 the server, reports graphify unmeasured.
 
-**`perplexity` needs one optional thing more: a `PERPLEXITY_API_KEY` in your environment.** It is
-the cited web-answer tier of the lookup order, between `context7` and web search. Without the key
-only that one server fails to start; everything else runs as normal.
+**`perplexity-computer` needs one optional thing more: a sign-in with your Perplexity account.**
+It is the cited web-answer tier of the lookup order, between `context7` and web search, and it
+draws on your plan's Computer usage rather than a paid API key. Sign in through `/mcp` in Claude
+Code or `codex mcp login perplexity-computer` in Codex; until you do, only that one server is
+unavailable and everything else runs as normal.
 
 ---
 

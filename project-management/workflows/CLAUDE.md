@@ -18,11 +18,11 @@ design, GDPR, security, QA, SEO and API gates, into code, documentation, PR, and
   `STEPS.md` against its `CHECKLIST.md`. The numbering is the running order. Load the
   matching skills (`story`, `sprint`, `planner`, `gdpr-mechanics`, `security`,
   `qa-tester`, `seo`, `git`, `version`, `completion`) for the heavy steps.
-- **The cadence is per story, not per phase** (`CONTEXT.md` → _The planning cadence_):
-  one story runs `02`→`15` before the next begins; when the open sprint reaches
-  `<%SPRINT_CAPACITY_SP%>` SP (grace `<%SPRINT_GRACE_SP%>`), `16` and `17` run for that
-  sprint's stories; once every story is planned, `18` consolidates the per-story design
-  and schema work. Do not batch a gate across the whole backlog.
+- **Cut, then sprint, then specify story by story** (`CONTEXT.md` → _The planning cadence_;
+  owner: `project-management/docs/planning/CADENCE.md`): `02` runs as one batch per map;
+  `03` runs once, after every map is cut; each story then runs `04`→`15` before the next,
+  sprint by sprint; `16` and `17` run when a sprint's last story clears `15`; `18` runs once,
+  after the last sprint clears `17`.
 - **Grill first:** every substantial workflow — design, code, test, QA, review, refactor —
   opens with a grilling pass; the owning skill loads `.claude/skills/grill-with-docs` and
   interviews <%DEVELOPER_NAME%> before producing the artefact (`.claude/CLAUDE.md` Section 10).
@@ -39,13 +39,13 @@ design, GDPR, security, QA, SEO and API gates, into code, documentation, PR, and
 
 ## Guardrails
 
-- **The gates bite in order:** a story is not planned until `15` is done; a sprint is not
-  planned until it fills; **no code starts until `18` has consolidated the design**; a PR
-  is not mergeable until `23-pr-and-review/` is signed off; a release follows
+- **The gates bite in order:** no sprint is built until every map is cut; a sprint is not
+  planned until its last story clears `15`; **no code starts until `18` has consolidated the
+  design**; a PR is not mergeable until `23-pr-and-review/` is signed off; a release follows
   `24-release/` only. Do not skip forward.
-- **Do not batch the specify tier.** Running `01` for ten stories, then `03` for ten
-  stories, defeats the compounding the loop exists for and guarantees a consolidation
-  pass with ten-way collisions instead of two-way ones.
+- **Do not batch the specify tier.** Only `02` and `03` batch. Running `04` for ten stories,
+  then `05` for ten stories, defeats the compounding the loop exists for and guarantees a
+  consolidation pass with ten-way collisions instead of two-way ones.
 - **Stage-1 design artefacts are frozen once `18` runs** — `USER-STORY-IDEAS/` is the
   audit trail of what each story asked for, never rewritten in place.
 - **These are instructional files** — each `CONTEXT.md`, `STEPS.md`, and `CHECKLIST.md`

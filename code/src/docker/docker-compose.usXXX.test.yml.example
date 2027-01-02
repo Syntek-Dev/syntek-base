@@ -7,7 +7,7 @@
 #   docker compose \
 #     -f code/src/docker/docker-compose.test.yml \
 #     -f code/src/docker/docker-compose.usNNN.test.yml \
-#     --env-file code/src/docker/.env.test \
+#     --env-file code/src/env/.env.test \
 #     up -d
 #
 # Container names: <%PROJECT_SLUG%>-test-usNNN-*-1

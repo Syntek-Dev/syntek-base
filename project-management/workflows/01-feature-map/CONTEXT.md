@@ -44,8 +44,9 @@ questions, story by story, and answering them inconsistently.
 
 ## Key concepts
 
-- **Runs once per feature, not per story.** Everything from `02` to `15` is a per-story loop;
-  this sits outside it and upstream of it.
+- **Runs once per feature, not per story.** `02` cuts each resolved map in one batch, `03`
+  sprints the whole backlog once, and `04` to `15` is the per-story loop
+  (`project-management/docs/planning/CADENCE.md`); this sits upstream of all three.
 - **Two modes, several sessions.** **CHART** maps the frontier in one session. **RESOLVE** settles
   a **batch** of related nodes per later session — grouped because deciding them apart would mean
   deciding them twice — graduates each outcome to its real home, and redraws the frontier.

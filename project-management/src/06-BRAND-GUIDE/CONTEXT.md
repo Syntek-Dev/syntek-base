@@ -1,10 +1,10 @@
 # project-management/src/06-BRAND-GUIDE
 
-The brand guidelines, in **three stages** over one cumulative deliverable. Each story records
-the tokens it needs (`USER-STORY-IDEAS/`); once every story is planned,
-`18-consolidate-design-work` reconciles them into one token set (`CONSOLIDATED-IDEAS/`) and
-re-runs the generator; after the code ships, each story records what actually landed in the
-token layer (`IMPLEMENTATION/`).
+The brand guidelines, in **three stages** over one cumulative deliverable. Each story records the
+tokens it needs (`USER-STORY-IDEAS/`); once the last sprint clears `17`,
+`18-consolidate-design-work` reconciles them into one token set (`CONSOLIDATED-IDEAS/`) and re-runs
+the generator; after the code ships, each story records what actually landed in the token layer
+(`IMPLEMENTATION/`).
 
 The **PDF stays one document**. `guide-build/` is the cumulative deliverable, regenerated at
 consolidation — there is no per-story brand guide.

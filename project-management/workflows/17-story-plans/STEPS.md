@@ -49,7 +49,7 @@ Consult `project-management/REFERENCES.md` as you work through these steps:
 
 ## Prerequisites
 
-- [ ] Story slotted into a sprint (`src/16-SPRINT-PLANS/##-SPRINT-PLAN-##.md`)
+- [ ] Every story in its sprint cleared `15`; its sprint plan written (`src/16-SPRINT-PLANS/`)
 - [ ] Every 02–14 spec relevant to this story exists and is signed off (GDPR, security,
       QA, SEO, API design as applicable)
 - [ ] Any ADR this story rests on is `Accepted` in `src/15-DECISIONS/`

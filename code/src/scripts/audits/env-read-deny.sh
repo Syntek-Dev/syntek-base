@@ -20,6 +20,11 @@
 # This script is the only thing holding them in step. The six names below are the list; a new
 # live env file joins it here and in all three configs in the same change.
 #
+# Four of the six are canonical — dev, test, staging and production, the files in code/src/env/.
+# testing and prod are RETIRED names (13/12/2026) and stay denied as defence in depth: a project
+# that predates the rename, or a hand-made copy under the old name, is still a live env file. The
+# globs are path-independent (**/), so the move from code/src/docker/ needed no change here.
+#
 # What it cannot see: a per-run override (Codex `-s`, `-c sandbox_mode=…`, the bypass flag) or
 # a user-level setting that widens access. Those are outside the repository.
 #

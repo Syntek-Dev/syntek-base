@@ -72,8 +72,9 @@ disagree with: its prefix either tracks build order or means nothing.
 
 ## When to run
 
-- After `workflows/16-sprint-plans/` has slotted the story into a sprint and sequenced its
-  phase
+- Once per sprint, when the **last** story in it has cleared `workflows/15-decisions/` and
+  `workflows/16-sprint-plans/` has written that sprint's plan and sequenced its phases — for
+  every story in the sprint (trigger: `project-management/docs/planning/CADENCE.md`)
 - After any ADR the story rests on has been accepted (`workflows/15-decisions/`)
 - Before `workflows/19-backend-code/` — no story enters implementation without a completed
   plan
