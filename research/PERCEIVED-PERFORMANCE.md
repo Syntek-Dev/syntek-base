@@ -513,3 +513,42 @@ behind Nginx — and what does streaming cost the page cache (`cache_marketing`,
 **Feeds.** N-016 (shell-first mechanics, the streaming option), N-017 (the spike needs an async
 view and buffering off on its scratch stack) and S-03's exit criterion that the page cache still
 holds.
+
+### N-015 — should the template move to htmx 4? (read 01/01/2027)
+
+**Answer: yes, for the guides now; pick the exact release when the first page vendors it.** Put to Sam
+and accepted 02/01/2027.
+
+- **Upstream treats 4.0 as released.** The htmx site says npm does not mark it `latest` so that 2.x
+  users are not upgraded by accident, and that it will be marked `latest` at some point in 2027.
+  npm reads `latest: 2.0.11`, `next: 4.0.2`. ([htmx.org](https://htmx.org/), npm registry)
+- **Nothing forces the move.** htmx 2 is to be supported in perpetuity.
+  ([The fetchening](https://htmx.org/essays/the-fetchening/))
+- **4.x is still settling.** 4.0.1 fixed an older response overwriting a newer one under `hx-sync`
+  replace; 4.0.2 fixed a swap failure in Chrome 124 to 145 that 4.0.1's own workaround had caused.
+  ([releases](https://github.com/bigskysoftware/htmx/releases)) Dozens of issues are open, among them
+  #4275 (`hx-include` omits form fields), #4184 (morph discards typed text) and #4248 (a preloaded
+  response cannot be cancelled). **Read by title only, not reproduced.**
+- **CSP.** Indicator styles use a constructable stylesheet, needing no `unsafe-inline`.
+- **Size**, `gzip -9`: 4.0.2 is 13.4 KB, 2.0.11 is 16.9 KB.
+- **Cost here.** No template loads htmx. The v2 grammar sits in guides, skills, `observability.js`,
+  the `htmx-handler-absent` audit clause and its fixtures.
+
+### N-022 — a Slint window drawn before its data (measured 02/01/2027)
+
+Throwaway release build, Slint 1.18.1 on winit and femtovg, Wayland, i9-9900K, NixOS. A 2 s sleep stands
+in for the API. Time runs from just before the process starts to the first `AfterRendering` callback.
+
+| Mode and state                                    | Runs | First frame       | Fully usable      |
+| ------------------------------------------------- | ---- | ----------------- | ----------------- |
+| Window first, very first run                      | 1    | 333 ms            | 2,059 ms          |
+| Window first, program evicted from the file cache | 3    | 147 to 162 ms     | 2,063 to 2,077 ms |
+| Window first, warm                                | 5    | 137 to 145 ms     | 2,052 to 2,060 ms |
+| Load first, warm (first run discarded)            | 5    | 2,142 to 2,152 ms | the same          |
+
+**Limits.** No true cold start: the shared libraries stayed cached. One fast machine, one small window.
+`AfterRendering` fires before the compositor shows the frame, so the screen is slightly later.
+
+**Found on the way.** On NixOS a plain `cargo` build starts only when the Wayland, xkbcommon, EGL and
+fontconfig libraries are on `LD_LIBRARY_PATH`. Without them Slint ends its error with "No backends
+configured", which hides the real line above it: "The wayland library could not be loaded".
