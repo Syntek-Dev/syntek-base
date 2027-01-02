@@ -2269,3 +2269,45 @@ request, the same limit the 31/08/2026 entry on the PE gate's markup half record
 **Blocked by / Action:** **Trigger: the first page that loads htmx.** Build the check with that page, over
 parsed or rendered HTML and not by line, in the htmx version that page vendors, with fixtures at both
 poles. Until then the rule is checked at review. Not claimed by a map; it waits for its trigger.
+
+---
+
+## 02/01/2027 — `wizard.sh` reads `NO_COLOUR`, so the standard `NO_COLOR` setting is ignored
+
+**Type:** Active gap
+**Summary:** `code/src/scripts/_lib/wizard.sh:32` turns colour off only when `NO_COLOUR` is set. The
+convention command-line tools share is spelt `NO_COLOR`, so a developer who sets it still gets colour from
+every wizard. Found while settling MAP-PERCEIVED-PERFORMANCE N-021; MAP-FRAMEWORK-NEUTRAL-FOUNDATION
+N-019 requires `NO_COLOR` on every CLI, and this script is one.
+**Blocked by / Action:** Nothing blocks it. Read `NO_COLOR` instead, with a test that sets it on a
+terminal and finds no escape codes. It is an identifier, so the British-spelling rule does not apply. Not
+claimed by a map.
+
+---
+
+## 02/01/2027 — a Slint app built on NixOS does not start until it can find the Wayland libraries
+
+**Type:** Active gap
+**Summary:** Measured on a throwaway Slint 1.18.1 build for MAP-PERCEIVED-PERFORMANCE N-022: built with plain
+`cargo` on NixOS, the app exits at start because it cannot load the Wayland library. Slint's last line
+reads "No backends configured", which hides the real one above it. With the Wayland, xkbcommon, EGL and
+fontconfig libraries on `LD_LIBRARY_PATH` it opened. `how-to/src/NIXOS-SETUP.md` and the desktop guides say
+nothing about it. **The template's own desktop app was not run**; the same failure is expected, not seen.
+**Blocked by / Action:** Nothing blocks it. Run `code/src/scripts/desktop/run.sh` on NixOS first. If it
+fails the same way, document the libraries in `NIXOS-SETUP.md`, supply them through the development shell
+or the script, and quote the misleading message so a search finds it. Desktop projects only. Not claimed
+by a map.
+
+---
+
+## 02/01/2027 — `CUT-PLAN.md` omits MAP-PERCEIVED-PERFORMANCE, and its MAP-ABSENCE line references are stale
+
+**Type:** Active gap
+**Summary:** Two faults in `project-management/src/02-STORIES/CUT-PLAN.md`. **1:** it has no section for
+MAP-PERCEIVED-PERFORMANCE, `Complete` with nine slices since 02/01/2027, so a cut in plan order would miss
+them. **2:** its bare references into `MAP-ABSENCE.md`, such as `:746`, `:619-621`, `:615` and `:484-488`,
+no longer land on what they cite. They had drifted already and the 02/01/2027 htmx edits moved them again.
+No gate reads a bare line reference.
+**Blocked by / Action:** P16 in that file holds cutting until the map pass ends. Do both when the plan is
+next updated and before any story is cut: add the map with its order and dependencies, and cite
+MAP-ABSENCE by heading or node instead of by line. Not claimed by a map.
