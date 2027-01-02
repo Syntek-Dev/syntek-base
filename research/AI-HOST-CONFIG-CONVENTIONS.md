@@ -226,12 +226,95 @@ logging every load:
 
 ---
 
+## Corrections — re-measured 11/12/2026
+
+Re-read and re-measured on Claude Code 2.1.345, Codex 0.176.0, `agy` 1.5.21 and OpenCode v2.5.0
+(llama.cpp v1.1.1, vLLM v0.35.0 from docs only). One reader per host, plus three
+`MAP-INSTRUCTION-DELIVERY` tracers (N-009, N-024, N-025), each re-run by an independent skeptic.
+The sections above stay as read on 09/10/2026; these are what the current releases do.
+
+- **Codex: a deny-glob permission profile drops the ancestor chain.** With this repository's
+  `default_permissions = "workspace-no-env"`, whose filesystem table holds deny globs, Codex loads
+  only the instruction file in the working directory and drops every ancestor, including the root
+  `AGENTS.md`. Bisected: the same profile without a deny glob loads the full chain, and one dummy
+  deny glob is enough to drop it. Measured with `codex debug prompt-input`, which renders the
+  model-visible input with no model call ([AGENTS.md][cdx-agents]).
+- **Codex: trust has three states.** With no trust entry, the project's `AGENTS.md` and skills
+  load but `.codex/config.toml` is ignored, including its fallback filenames. An explicit
+  `untrusted` loads no project `AGENTS.md`, and `trusted` applies everything. `.codex/skills/` is
+  also scanned as a skill root, and the skill list shows names and paths without descriptions by
+  default. Measured.
+- **Codex: MCP `env_vars` also takes `{name, source}` objects.** Plain strings stay valid. The
+  `-c` override is deprecated, and profiles are now separate `<name>.config.toml` files
+  ([MCP][cdx-mcp], [config reference][cdx-cfg-ref]).
+- **Claude Code: on-demand files are now truncated.** From v2.1.309, a subdirectory `CLAUDE.md`
+  and the files it imports are cut at 40,000 characters with a 200K context window. Startup files
+  are not cut, but they warn at that size. The setting that chooses between `CLAUDE.md` and
+  `AGENTS.md` is now `instructionFiles`, with four values, and is still ignored in project
+  settings ([memory][cc-memory]). A per-server MCP `timeout` (ms) caps tool calls
+  ([MCP][cc-mcp]).
+- **Antigravity: discovery runs upward only.** It reads `AGENTS.md`, `GEMINI.md`,
+  `.agents/AGENTS.md`, `.agents/GEMINI.md` and `.agents/rules/*.md` from the launch folder up to the
+  repository root, never below. A nested `AGENTS.md` reaches it only from the folder `agy` starts
+  in ([rules][ag-rules]). The 24,000-byte rule-file limit stands, and a skill body is cut at
+  24,000 bytes too ([skills][ag-skills]).
+- **Antigravity: budget overflow demotes items rather than cutting them.** The 20,000-token rules
+  budget (`defaultRulesBudget`) and a separate customization budget demote the largest items to
+  pointers or names.
+- **Antigravity: workflows were not removed on 19/10/2026.** They are deprecated and still work
+  ([workflows][ag-workflows]).
+- **Antigravity: inherited environment reaches stdio MCP servers (tracer N-024).** It passes the
+  whole inherited environment, secret-shaped names included, to stdio servers declared in
+  `.agents/mcp_config.json`. Its `env` field does **not** interpolate: `"${VAR}"` arrives as
+  literal text and overrides the inherited value. Measured in `-p` print mode only.
+- **OpenCode v2.5.0: falls back to `CLAUDE.md`.** It reads `CLAUDE.md` in any directory without an
+  `AGENTS.md`, and `OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1` turns that off. Its `instructions`
+  array resolves files, globs and URLs, searched in each directory from the workspace up to the
+  project root ([V2 instructions][oc2-instructions]). Measured with a local fake provider.
+- **OpenCode: the published schema now carries the V2 keys.** `https://opencode.ai/config.json`
+  includes them, with the V1 keys marked deprecated ([config schema][oc-schema]).
+- **OpenCode: external directories are allowed by default.** The base policy now allows them
+  ([V2 permissions][oc2-permissions]).
+- **OpenCode: one skill reached through two roots is listed once (tracer N-025).** Skills are
+  keyed by path, and `.agents/skills` registers after `.claude/skills`, so it wins. The Claude
+  scan is switched off only by a server-start environment variable, and doing so also hides
+  `~/.claude/skills`. Any `*.md` at a skills root's top level registers as a skill.
+- **OpenCode and Antigravity drop malformed MCP entries silently (tracer N-009).** A wrongly
+  typed entry disappears from the loaded config, and an unknown key is stripped, with exit 0. A
+  host CLI exiting cleanly therefore proves nothing about a rendered file.
+- **llama.cpp: the 9931 default port is now in a stable release.** It ships in v1.1.1. The
+  official CPU Docker image still uses 8080 ([server README][lc-server],
+  [CPU Dockerfile][lc-docker]).
+
+### Re-checked 02/01/2027
+
+Release notes, docs and tagged source for Claude Code 2.1.358, Codex 0.180.0, `agy` 1.6.2 and
+OpenCode v2.6.7. Read, not run, except the Codex chain. Claude Code's entries for 2.1.355 to
+2.1.358 were not read.
+
+- **Codex: the ancestor-chain defect stands on 0.180.0.** Measured with `codex debug prompt-input`:
+  from `project-management/`, the repository's profile loads that folder's file only, and the plain
+  `:workspace` profile loads the whole chain. An [open upstream issue][cdx-54110] describes what
+  looks like the same fault: a read deny makes the start folder look like the project root.
+  Starting at the repository root avoids it.
+- **Remote MCP servers are documented on all four hosts.** Claude Code takes `type: "http"` and
+  `url`; Codex `url`; Antigravity `serverUrl`; OpenCode `type: "remote"` and `url`. One tool is
+  blocked by a `mcp__server__tool` deny rule, `disabled_tools`, `disabledTools` and a `permissions`
+  deny respectively ([Claude][cc-mcp], [Codex][cdx-mcp], [Antigravity][ag-mcp],
+  [OpenCode][oc2-mcp]).
+- **OpenCode: the V1 config keys are deprecated in the published schema**, and the V2 keys are
+  present ([config schema][oc-schema]).
+- **Antigravity: a `PreToolUse` hook that errors lets the action through**, since 1.5.25. Blocking
+  needs exit 0 with a deny decision ([releases][ag-releases]).
+
 ## What only a run can settle
 
 - Whether OpenCode v2 and Antigravity follow a symlinked `AGENTS.md`.
-- Whether Antigravity hands the inherited environment to a stdio MCP server
-  (`MAP-INSTRUCTION-DELIVERY` N-024).
-- How OpenCode v2 presents one skill reached through two compatibility roots (N-025).
+- Whether Antigravity loads a workspace `.agents/mcp_config.json` when launched from a
+  subdirectory, and whether `--sandbox` filters the environment it passes (N-024 measured the
+  inherited environment from the repository root, in `-p` mode only).
+- Whether this repository's deny-glob Codex profile drops the ancestor chain in a live session,
+  as `codex debug prompt-input` shows it does.
 - Whether llama-server's `/v1/responses` satisfies Codex end to end.
 - Whether vLLM's `/v1/messages` streams the way Claude Code requires.
 
@@ -266,7 +349,8 @@ logging every load:
 ## Feeds
 
 `project-management/src/01-FEATURE-MAPS/MAP-INSTRUCTION-DELIVERY.md` — nodes N-001, N-006 and
-N-011, resolved 09/10/2026, and slices S-01, S-02, S-04, S-10, S-12 and S-13, whose stories cite
+N-011, resolved 09/10/2026; tracers N-009, N-024 and N-025, resolved 11/12/2026 (_Corrections_);
+and slices S-01, S-02, S-04, S-10, S-12 and S-13, whose stories cite
 this note from their ADRs and story plans. **Re-measure before leaning on it:** every host here
 shipped a behaviour change in the month before it was written.
 
@@ -292,6 +376,8 @@ shipped a behaviour change in the month before it was written.
 [cdx-agents-src]: https://github.com/openai/codex/blob/rust-v0.160.1/codex-rs/core/src/agents_md.rs
 [cdx-prompt]: https://github.com/openai/codex/blob/rust-v0.160.1/codex-rs/protocol/src/prompts/base_instructions/default.md
 [cdx-7782]: https://github.com/openai/codex/discussions/7782
+[cdx-54110]: https://github.com/openai/codex/issues/54110
+[ag-releases]: https://github.com/google-antigravity/antigravity-cli/releases
 [ag-rules]: https://antigravity.google/docs/rules
 [ag-skills]: https://antigravity.google/docs/skills
 [ag-mcp]: https://antigravity.google/docs/mcp

@@ -73,6 +73,14 @@ US010's re-cut took `Triaged` from `FINDING-US000-TEMPLATE.md` and presented it 
 lists a status value as settled, read it in `.claude/skills/completion/SKILL.md`; a value found
 only in a template or an artefact is a question, not a fact.
 
+### Gates run in three tiers: slim pre-commit, host-neutral pre-PR, forge-neutral CI — 11/12/2026
+
+Sam, settling `MAP-INSTRUCTION-DELIVERY` N-010: **pre-commit stays slim and efficient**, checking
+only what is staged. **The pre-PR gate runs the bigger checks**, and must be runnable from Claude,
+another AI tool or a bare CLI command, never from one host's hook alone. **CI runs the checks
+again on whichever forge the project uses** (GitHub, Forgejo, Gitea or another), so a gate never
+assumes GitHub Actions. Place every new gate on these tiers.
+
 ### Design artefacts scope and agree the work; the implementation may differ from them — 21/12/2026
 
 Sam, closing MAP-NATIVE-DESIGN-TIER batch 5: the design tier and the planning chain exist so the
