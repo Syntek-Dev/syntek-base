@@ -278,32 +278,6 @@ story writing component CSS re-measures the set and states where it lives.
 
 ---
 
-## 31/08/2026 — htmx is pinned at major 2, and the v4 migration waits on two named triggers
-
-**Type:** Planned feature
-**Summary:** `MAP-ABSENCE.md` N-012 (31/08/2026) pinned the htmx doctrine to major **2**,
-**self-vendored** like Alpine (self-hosted, never a CDN, vendored by the first page that uses
-it) — django-htmx was dropped the same day (declared, entirely unwired, every guide hand-rolls
-its headers; removal is a `MAP-ABSENCE.md` S-03 leg). No page loads htmx yet, so the pin is
-doctrine nothing loads. htmx 4.0.0 went GA on 28/08/2026, but npm `latest` is still 2.x.
-v4 renames every event to the colon-segmented grammar
-(`htmx:before:swap`), swaps 4xx responses by default, and needs `hx-headers:inherited` for the
-`<body>` CSRF pattern — roughly eleven shipped surfaces plus `negative-space.sh`'s
-`htmx-handler-absent` clause encode the v2 grammar. A silent upgrade would therefore falsify
-shipped doctrine and blind the error handler.
-**Blocked by / Action:** Migrate only when **both** triggers fire: the repo chooses to vendor
-the 4.x GA (npm `latest` has moved and the event-grammar migration is charted), **and** a base
-template exists that actually loads htmx. The migration is then its own charted feature (event
-grammar, swap policy, CSRF inheritance, the gate regex) — never a side-effect of another
-story.
-
-**Annotated 05/11/2026 (US003, finding F-007 in "project-management/src/20-FINDINGS/archive/FINDING-US003-ABSENCE-GUIDE-05-11-2026.md"):** `code/docs/ABSENCE.md` joins the
-surfaces that encode htmx 2's behaviour. It states that htmx 2 swaps no 4xx or 5xx by default, which
-is why its HTMX expected-miss row answers a 200 not-found partial; v4 swaps 4xx by default and would
-falsify that row, so the migration moves it with the rest.
-
----
-
 ## 01/09/2026 — a RUSTSEC advisory against an unchanged `Cargo.lock` is invisible
 
 **Type:** Active gap
@@ -2282,3 +2256,16 @@ a management command (that map's N-064).
 carries this page: the current version, the versions it may move to (N-019) and, in a project with
 organisations, the screen for the administrator's list that S-06 on that map builds (N-084). Not claimed
 by a map — it waits for its trigger.
+
+---
+
+## 02/01/2027 — the htmx request with no indicator has no check until a page exists
+
+**Type:** Active gap
+**Summary:** MAP-PERCEIVED-PERFORMANCE N-026 (Sam, 02/01/2027). Every non-instant htmx request must carry
+an indicator and a disabled control (that map's N-015), and nothing checks it. A check built today would
+pass having read no request, and a line-by-line search cannot tell which indicator belongs to which
+request, the same limit the 31/08/2026 entry on the PE gate's markup half records.
+**Blocked by / Action:** **Trigger: the first page that loads htmx.** Build the check with that page, over
+parsed or rendered HTML and not by line, in the htmx version that page vendors, with fixtures at both
+poles. Until then the rule is checked at review. Not claimed by a map; it waits for its trigger.
