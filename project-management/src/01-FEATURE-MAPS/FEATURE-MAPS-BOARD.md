@@ -11,8 +11,8 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | -------------- | ----- |
 | Charting       | 1     |
 | Resolving      | 1     |
-| Blockers Clear | 9     |
-| Complete       | 18    |
+| Blockers Clear | 8     |
+| Complete       | 19    |
 | Closed         | 0     |
 
 ## Charting
@@ -29,17 +29,16 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 
 ## Blockers Clear
 
-| ID                                   | Title                                                                   | Status         | File                                                                               |
-| ------------------------------------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------- |
-| MAP-BUN-TOPOLOGY                     | Bun replaces pnpm, and Node wherever Node is not needed                 | Blockers Clear | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                         |
-| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back                | Blockers Clear | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
-| MAP-FRAMEWORK-NEUTRAL-FOUNDATION     | Shared engineering guidance and composable project generation           | Blockers Clear | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md)         |
-| MAP-INSTRUCTION-DELIVERY             | `.ai/` as the single source, four hosts, and a gate behind each adapter | Blockers Clear | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md)                         |
-| MAP-MUTATION-TESTING                 | Mutation testing across language profiles                               | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)                                 |
-| MAP-PIN-DETECT-MOVE                  | Pin every dependency, scan the pins, move them deliberately             | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)                                   |
-| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways               | Blockers Clear | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
-| MAP-REGISTER-INDEXES                 | an index per register, and a gate that keeps it true                    | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)                                 |
-| MAP-RULE-OWNERSHIP                   | one rule, one home, and a guard that keeps it there                     | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)                                     |
+| ID                                   | Title                                                         | Status         | File                                                                               |
+| ------------------------------------ | ------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------- |
+| MAP-BUN-TOPOLOGY                     | Bun replaces pnpm, and Node wherever Node is not needed       | Blockers Clear | [MAP-BUN-TOPOLOGY.md](MAP-BUN-TOPOLOGY.md)                                         |
+| MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK | what the client asked for, and what the client said back      | Blockers Clear | [MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md](MAP-CLIENT-REQUIREMENTS-AND-FEEDBACK.md) |
+| MAP-FRAMEWORK-NEUTRAL-FOUNDATION     | Shared engineering guidance and composable project generation | Blockers Clear | [MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md](MAP-FRAMEWORK-NEUTRAL-FOUNDATION.md)         |
+| MAP-MUTATION-TESTING                 | Mutation testing across language profiles                     | Blockers Clear | [MAP-MUTATION-TESTING.md](MAP-MUTATION-TESTING.md)                                 |
+| MAP-PIN-DETECT-MOVE                  | Pin every dependency, scan the pins, move them deliberately   | Blockers Clear | [MAP-PIN-DETECT-MOVE.md](MAP-PIN-DETECT-MOVE.md)                                   |
+| MAP-PM-TOOL-NEUTRAL-SYNC             | one sync seam for every PM tool, and Hive syncs both ways     | Blockers Clear | [MAP-PM-TOOL-NEUTRAL-SYNC.md](MAP-PM-TOOL-NEUTRAL-SYNC.md)                         |
+| MAP-REGISTER-INDEXES                 | an index per register, and a gate that keeps it true          | Blockers Clear | [MAP-REGISTER-INDEXES.md](MAP-REGISTER-INDEXES.md)                                 |
+| MAP-RULE-OWNERSHIP                   | one rule, one home, and a guard that keeps it there           | Blockers Clear | [MAP-RULE-OWNERSHIP.md](MAP-RULE-OWNERSHIP.md)                                     |
 
 ## Complete
 
@@ -51,6 +50,7 @@ One row per feature map in `01-FEATURE-MAPS/` and `01-FEATURE-MAPS/archive/`, fi
 | MAP-CLAUDE-DESIGN-HANDOFF   | the design tier's client-facing half                                                                    | Complete | [MAP-CLAUDE-DESIGN-HANDOFF.md](MAP-CLAUDE-DESIGN-HANDOFF.md)     |
 | MAP-DESIGN-HANDOFF          | Optional external design-tool hand-off                                                                  | Complete | [MAP-DESIGN-HANDOFF.md](MAP-DESIGN-HANDOFF.md)                   |
 | MAP-GATE-PARITY             | a gate authored here must mean the same thing downstream                                                | Complete | [MAP-GATE-PARITY.md](MAP-GATE-PARITY.md)                         |
+| MAP-INSTRUCTION-DELIVERY    | `.ai/` as the single source, four hosts, and a gate behind each adapter                                 | Complete | [MAP-INSTRUCTION-DELIVERY.md](MAP-INSTRUCTION-DELIVERY.md)       |
 | MAP-NATIVE-DESIGN-TIER      | a script-first design tier with no Claude Design                                                        | Complete | [MAP-NATIVE-DESIGN-TIER.md](MAP-NATIVE-DESIGN-TIER.md)           |
 | MAP-NATIVE-MOBILE-SURFACE   | The native mobile surface: Kotlin and Swift beside a Replit-only React Native                           | Complete | [MAP-NATIVE-MOBILE-SURFACE.md](MAP-NATIVE-MOBILE-SURFACE.md)     |
 | MAP-NAVIGATION              | Can this repository describe itself to a cold agent?                                                    | Complete | [MAP-NAVIGATION.md](MAP-NAVIGATION.md)                           |

@@ -1732,7 +1732,9 @@ Measured with `codex debug prompt-input`, which makes no model call, on 11/12/20
 The env read-deny must not be weakened to fix it: the deny is the non-negotiable, and the
 instruction chain is what is broken.
 **Blocked by / Action:** Nothing blocks it. Fix through `bugfix` when Sam asks: confirm it in a
-live session, then find a profile shape that keeps the deny and the chain, or report it upstream.
+live session, then find a profile shape that keeps the deny and the chain. **Re-measured 02/01/2027:**
+still present on Codex 0.180.0, and `https://github.com/openai/codex/issues/54110` looks like the same
+fault, open with no fix announced. Until then, start Codex at the repository root.
 `MAP-INSTRUCTION-DELIVERY` S-02 carries a note, because its Codex leg cannot pass until the
 chain loads. No map or story claims this entry.
 
@@ -2332,3 +2334,41 @@ No gate reads a bare line reference.
 **Blocked by / Action:** P16 in that file holds cutting until the map pass ends. Do both when the plan is
 next updated and before any story is cut: add the map with its order and dependencies, and cite
 MAP-ABSENCE by heading or node instead of by line. Not claimed by a map.
+
+---
+
+## 02/01/2027 — the Base to Engine budget contract is undecided
+
+**Type:** Deferred decision
+**Summary:** MAP-INSTRUCTION-DELIVERY S-01 declares each host's instruction budget in `.ai/settings.toml`. How
+Syntek AI Engine will read it, through a versioned interface or as a plain file, is not decided.
+**Blocked by / Action:** Waits on its trigger: the Engine repository exists. Decide it there, with Engine as
+the consumer. From that map's F-08; not claimed by a map.
+
+---
+
+## 02/01/2027 — the ClickUp export hook reports success when it failed to stage the export
+
+**Type:** Active gap
+**Summary:** `project-management/src/00-ASSETS/scripts/precommit-clickup.sh` regenerates the client exports and
+then runs `git add … 2>/dev/null || true`. Reproduced in a throwaway clone: with git's index lock held by
+another process, the hook printed its success line and exited 0 with the export left unstaged, so a commit
+carries the story without its export. Lefthook runs its hooks in parallel and `sync-trees` also stages files,
+which is the likely source of the clash; that part is inferred, not reproduced.
+**Blocked by / Action:** Nothing blocks it. Fix through `bugfix`: retry while the index is locked, then fail
+with a message. Until then, run `export-clickup-stories.sh` and stage `project-management/export/clickup/`
+before committing a story. Not claimed by a map.
+
+---
+
+## 02/01/2027 — the audit-trail and GDPR guides still disagree in two places
+
+**Type:** Active gap
+**Summary:** `code/docs/security/AUDIT-TRAIL.md` owns the audit trail. **1:** its passage _Where this guide
+overrules the GDPR sub-document_ says the `gdpr_erase` example in
+`project-management/docs/gdpr/DATA-RIGHTS.md` uses `AuditEntry` and is the thing to correct; that example now
+uses `AuditLog`, so the passage describes a fault that is gone. **2:** the _GDPR Audit Logging_ example in
+`project-management/docs/gdpr/COMPLIANCE.md` writes the actions `gdpr_erasure` and `gdpr_sar_export`, which
+are not in the registered `DOMAIN.SUBJECT.VERB` form the owner requires.
+**Blocked by / Action:** Nothing blocks it. Read the passage's four points against `DATA-RIGHTS.md`, remove
+what no longer holds, and correct the two action names. Not claimed by a map.

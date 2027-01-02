@@ -286,6 +286,27 @@ The sections above stay as read on 09/10/2026; these are what the current releas
   official CPU Docker image still uses 8080 ([server README][lc-server],
   [CPU Dockerfile][lc-docker]).
 
+### Re-checked 02/01/2027
+
+Release notes, docs and tagged source for Claude Code 2.1.358, Codex 0.180.0, `agy` 1.6.2 and
+OpenCode v2.6.7. Read, not run, except the Codex chain. Claude Code's entries for 2.1.355 to
+2.1.358 were not read.
+
+- **Codex: the ancestor-chain defect stands on 0.180.0.** Measured with `codex debug prompt-input`:
+  from `project-management/`, the repository's profile loads that folder's file only, and the plain
+  `:workspace` profile loads the whole chain. An [open upstream issue][cdx-54110] describes what
+  looks like the same fault: a read deny makes the start folder look like the project root.
+  Starting at the repository root avoids it.
+- **Remote MCP servers are documented on all four hosts.** Claude Code takes `type: "http"` and
+  `url`; Codex `url`; Antigravity `serverUrl`; OpenCode `type: "remote"` and `url`. One tool is
+  blocked by a `mcp__server__tool` deny rule, `disabled_tools`, `disabledTools` and a `permissions`
+  deny respectively ([Claude][cc-mcp], [Codex][cdx-mcp], [Antigravity][ag-mcp],
+  [OpenCode][oc2-mcp]).
+- **OpenCode: the V1 config keys are deprecated in the published schema**, and the V2 keys are
+  present ([config schema][oc-schema]).
+- **Antigravity: a `PreToolUse` hook that errors lets the action through**, since 1.5.25. Blocking
+  needs exit 0 with a deny decision ([releases][ag-releases]).
+
 ## What only a run can settle
 
 - Whether OpenCode v2 and Antigravity follow a symlinked `AGENTS.md`.
@@ -355,6 +376,8 @@ shipped a behaviour change in the month before it was written.
 [cdx-agents-src]: https://github.com/openai/codex/blob/rust-v0.160.1/codex-rs/core/src/agents_md.rs
 [cdx-prompt]: https://github.com/openai/codex/blob/rust-v0.160.1/codex-rs/protocol/src/prompts/base_instructions/default.md
 [cdx-7782]: https://github.com/openai/codex/discussions/7782
+[cdx-54110]: https://github.com/openai/codex/issues/54110
+[ag-releases]: https://github.com/google-antigravity/antigravity-cli/releases
 [ag-rules]: https://antigravity.google/docs/rules
 [ag-skills]: https://antigravity.google/docs/skills
 [ag-mcp]: https://antigravity.google/docs/mcp
